@@ -181,6 +181,43 @@ PJT05_TEST_TEMPLATE=../private/course-template.pptx python -m unittest discover 
 
 `verification.json`、`baseline/`、`examples/`、`*-recheck/`、`negative/` を確認してください。意図的に編集した例と偽装ハッシュでも適用拒否されること、終了コード0でも挙動が違えば不合格になること、無効なコマンドが不合格になることを再現します。詳細は [O-3検証記録](evidence/o3-verification.md) へ。配布テンプレートと講座内生成物は公開GitHubに置きません。
 
+### O-4：各スライドの講師ノート（話す要点と出典）
+
+発注書の任意要件O-4に対応します。既存のスライドの見た目を変えず、PowerPointの標準ノート欄へ講師用の話す要点、演習、発問、出典を追加します。指定2題材の表紙・進め方・まとめを含む各30枚が対象です。
+
+- 本文27枚は主張ID、本文、出典ID・資料名・該当箇所・取得日時・リンク、保存済み照合結果と理由を結び付けます。照合が「支持されない」「確認できない」の本文は未確認の案として記載し、読み上げる前に元資料を確認するよう明示します。
+- 題材別の説明の仕方・演習の促し方は [topics/speaker-cues.json](topics/speaker-cues.json) の54件から選択します。主張・タイトル・出典ID・URLが一致しない場合は保存済みカードの演習・発問と確認手順に切り替え、新たな事実や出典を推測しません。これはLLMによる自由な台本生成ではなく、既存の調査記録・構成を再利用する決定的な生成です。
+- 表紙・進め方・まとめは学習目標・講義構成・振り返りの要点と、生成時に用いた代表的な構成用出典を記載します。個別の主張との照合は本文ページで確認してください。
+- O-2図表・O-3実行例が掲載されているページでは、図表の前提や実行例の期待結果を説明するための補足をノートに追加します。実行結果はO-3レポートを参照します。
+- O-1の自動更新時は、生成時のノート本文・書式・出典リンクが一致する場合に限って対象ノートも更新します。手修正されている場合は更新を保留し、他ページの追記を保持します。更新後の演習・発問の適合性は講師の確認事項です。図表・実行例付き主張の自動更新保留は従来どおりです。
+
+**発注者の手順（外部API不要）**：PowerPointで開き、標準表示の下部「ノート」を展開、または「表示」→「ノート」で確認します。発表者ツール・ノート表示で内容を確認し、ノートを編集して別名保存できます。配布テンプレート・生成物はリポジトリ外に置いてください。
+
+```bash
+python -m pjt05 git --record evidence/replay/git-research.json --template ../private/course-template.pptx --speaker-notes --output ../o4-output
+python -m pjt05 agents --record evidence/replay/agents-research.json --template ../private/course-template.pptx --speaker-notes --output ../o4-output
+python -m pjt05 verify-notes --pptx ../o4-output/git.pptx --claim-map ../o4-output/git-claim-map.json --output ../o4-recheck
+```
+
+`--speaker-notes` を指定した場合だけノートを生成します。O-3も同時に実行する場合は上記生成コマンドに `--verify-execution` を追加します（Linux隔離環境が必要）。出力先は新規ディレクトリを推奨します。検証コマンドは元PPTXを書き換えません。
+
+- `*-notes-report.json` / `notes-report.json`：入力のSHA-256、ページ、主張ID、ノート本文と出典リンク・書式の照合結果（matched/conflict）、件数
+- `*-claim-map.json`：全ページのノート段落、出典と本文・書式の識別ハッシュ
+- `*-review.html` / `review.html`：R-2の各ページにO-4ノート概要と出典を表示
+- `verify-notes` の終了コード0は全ページ一致、2は競合、1は入力等のエラーです。PowerPointでノートを編集した場合も一致しなくなることは正常で、編集内容を誤りと断定しません。書式を含む保守的な照合のため、別アプリで保存し直しただけでも競合する可能性があります。
+
+**一括デモ（O-3のLinux隔離環境が必要）**：
+
+```bash
+python scripts/verify_o4_demo.py ../o4-demo --template ../private/course-template.pptx
+# LibreOffice と PyMuPDF がある場合、通常スライドとノートページをPDF化
+python scripts/verify_o4_demo.py ../o4-render --template ../private/course-template.pptx --render
+python scripts/verify_o4_demo.py ../o4-public --public-demo
+PJT05_TEST_TEMPLATE=../private/course-template.pptx python -m unittest discover -s tests -v
+```
+
+`notes/` のPPTX、`*-notes-readback.md`（実際のPPTXから読み直した全ノート）、`verification.json`、`negative/`、`partial-update/` を確認します。ノートの誤差や講師編集を検知して止める例、対象スライドとノートだけを部分更新する例も再現します。詳細は [O-4検証記録](evidence/o4-verification.md) を参照してください。
+
 ### 提出時の調査記録から再生成する
 
 提出時に使った[Gitの調査記録](evidence/replay/git-research.json)と[AIエージェントの調査記録](evidence/replay/agents-research.json)を同梱しています。出典の書誌情報、公開一次資料を要約した記録、確定した本文、照合結果を収録しています。講座配布テンプレートはリポジトリ外の所定の場所に置いてください。
