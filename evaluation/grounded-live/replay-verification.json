@@ -1,0 +1,114 @@
+{
+  "course": {
+    "git": {
+      "slides": 30,
+      "claims": 27,
+      "status_counts": {
+        "支持される": 18,
+        "確認できない": 9
+      },
+      "anchors": 23,
+      "anchored_decisions": 18,
+      "decisions": 18,
+      "notes": {
+        "matched": 30,
+        "conflict": 0
+      },
+      "execution": {
+        "passed": 8,
+        "failed": 0,
+        "blocked": 0,
+        "unavailable": 0,
+        "not_requested": 0,
+        "not_applicable": 19
+      },
+      "visuals": 4,
+      "api_calls": 0,
+      "factcheck_and_mapping_match": true,
+      "review_has_anchors": true
+    },
+    "agents": {
+      "slides": 30,
+      "claims": 27,
+      "status_counts": {
+        "支持される": 17,
+        "確認できない": 10
+      },
+      "anchors": 27,
+      "anchored_decisions": 17,
+      "decisions": 17,
+      "notes": {
+        "matched": 30,
+        "conflict": 0
+      },
+      "execution": {
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unavailable": 0,
+        "not_requested": 0,
+        "not_applicable": 25
+      },
+      "visuals": 4,
+      "api_calls": 0,
+      "factcheck_and_mapping_match": true,
+      "review_has_anchors": true
+    }
+  },
+  "public": {
+    "git": {
+      "slides": 30,
+      "claims": 27,
+      "status_counts": {
+        "支持される": 18,
+        "確認できない": 9
+      },
+      "anchors": 23,
+      "anchored_decisions": 18,
+      "decisions": 18,
+      "notes": {
+        "matched": 30,
+        "conflict": 0
+      },
+      "execution": {
+        "passed": 8,
+        "failed": 0,
+        "blocked": 0,
+        "unavailable": 0,
+        "not_requested": 0,
+        "not_applicable": 19
+      },
+      "visuals": 4,
+      "api_calls": 0,
+      "factcheck_and_mapping_match": true,
+      "review_has_anchors": true
+    },
+    "agents": {
+      "slides": 30,
+      "claims": 27,
+      "status_counts": {
+        "支持される": 17,
+        "確認できない": 10
+      },
+      "anchors": 27,
+      "anchored_decisions": 17,
+      "decisions": 17,
+      "notes": {
+        "matched": 30,
+        "conflict": 0
+      },
+      "execution": {
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unavailable": 0,
+        "not_requested": 0,
+        "not_applicable": 25
+      },
+      "visuals": 4,
+      "api_calls": 0,
+      "factcheck_and_mapping_match": true,
+      "review_has_anchors": true
+    }
+  }
+}

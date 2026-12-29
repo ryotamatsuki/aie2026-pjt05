@@ -103,11 +103,46 @@ def write_lecture_records(out, rows, predictions, model):
         core.write_json(out/f'{t}-grounded-record.json',record)
 
 
+class RecordedResponses:
+    """Reapply an archived run; refuse a changed input, prompt stage, or order."""
+    def __init__(self, batches):
+        self.batches = iter(batches)
+        self.used = 0
+
+    def ask(self, instruction, data, *, schema=None):
+        stage = 'locator' if instruction == grounded.LOCATOR_PROMPT else 'verifier' if instruction == grounded.VERIFY_PROMPT else None
+        batch = next(self.batches, None)
+        if batch is None or stage is None or batch['stage'] != stage or batch['input'] != data:
+            raise ValueError('保存済みモデル応答と照合入力・段階が一致しません')
+        self.used += 1
+        return batch['output']
+
+    def finish(self):
+        if next(self.batches, None) is not None:
+            raise ValueError('保存済みモデル応答に未使用のバッチがあります')
+
+
+def replay_trace(rows, cards, combined, trace, prior_result=None):
+    model = RecordedResponses(trace['batches'])
+    pred = grounded.run(cards, combined, model)
+    model.finish()
+    prior = None
+    if prior_result is not None:
+        if prior_result['model'] != trace['model']:
+            raise ValueError('比較モデルが一致しません')
+        prior = prior_result['rows']
+        if [x['id'] for x in prior] != [c['id'] for c in cards] or any(x['status'] not in core.STATUSES for x in prior):
+            raise ValueError('単段モデルの保存済み比較結果が一致しません')
+    return pred, prior
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('stage', choices=['baseline','live'])
+    p.add_argument('stage', choices=['baseline','live','replay'])
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--model')
+    p.add_argument('--trace', type=Path, help='replay: frozen live-transcript.json')
+    p.add_argument('--prior-result', type=Path, help='replay: frozen p1-model-result.json')
     p.add_argument('--max-calls', type=int, default=100)
     p.add_argument('--compare-model', action='store_true',
                    help='追加で同一Geminiモデルの旧P1方式も実行')
@@ -121,16 +156,28 @@ def main():
     if a.stage == 'baseline':
         print(json.dumps({k:v for k,v in baseline.items() if k!='rows'},ensure_ascii=False,indent=2))
         return
-    if not a.model or a.max_calls < 1:
-        p.error('live requires --model and positive --max-calls')
-    llm = Gemini(a.model,a.max_calls)
-    trace = []
     combined = {'sources':{}}
     cards = []
     for _,_,c,rec in rows:
         sid = c['id']
         combined['sources'][sid] = rec['sources'][c['source_id']]
         cards.append(dict(c,source_id=sid))
+    if a.stage == 'replay':
+        if not a.trace:
+            p.error('replay requires --trace')
+        saved = core.read_json(a.trace)
+        pred, prior = replay_trace(rows,cards,combined,saved,
+                                  core.read_json(a.prior_result) if a.prior_result else None)
+        result = summarize(rows,pred,prior)
+        result.update(mode='archived Gemini responses; no new API',model=saved['model'],api_calls=0)
+        write_lecture_records(out,rows,pred,saved['model'])
+        core.write_json(out/'replay-result.json',result)
+        print(json.dumps({k:v for k,v in result.items() if k!='rows'},ensure_ascii=False,indent=2))
+        return
+    if not a.model or a.max_calls < 1:
+        p.error('live requires --model and positive --max-calls')
+    llm = Gemini(a.model,a.max_calls)
+    trace = []
     start = perf_counter()
     try:
         pred = grounded.run(cards,combined,llm,transcript=trace)

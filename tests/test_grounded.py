@@ -108,3 +108,17 @@ class GroundedTests(unittest.TestCase):
                 mapping=core.read_json(out/f'{t}-claim-map.json')
                 self.assertTrue(all('grounded' in c for c in mapping['claims'].values()))
                 self.assertIn('根拠箇所（保存要点）',(out/f'{t}-review.html').read_text())
+
+    def test_archived_response_input_binding(self):
+        from evaluation.grounded_run import RecordedResponses
+        payload=[{'id':'x','claim':'claim','passages':[{'id':'n1','text':'note'}]}]
+        batch={'stage':'locator','input':payload,'output':{'selections':[{'id':'x','passage_ids':['n1']}]}}
+        replay=RecordedResponses([batch])
+        self.assertEqual(replay.ask(grounded.LOCATOR_PROMPT,payload),batch['output'])
+        replay.finish()
+        for instruction, altered in ((grounded.VERIFY_PROMPT,payload),
+                                     (grounded.LOCATOR_PROMPT,[dict(payload[0],claim='changed')])):
+            with self.assertRaises(ValueError):
+                RecordedResponses([batch]).ask(instruction,altered)
+        with self.assertRaises(ValueError):
+            RecordedResponses([batch]).finish()

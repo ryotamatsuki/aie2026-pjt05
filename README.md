@@ -446,7 +446,7 @@ O-6は動画提出に限定し、R-1（見た目の検査修正の自動化）�
 
 ## P1-1 続編：根拠箇所の特定＋LLM意味照合
 
-P1のオフライン意味照合に、保存要点から根拠を選ぶモデルと、その選択済み要点だけで主張を照合するモデル呼び出しを追加しました。**Geminiの新規実測はAPIキー設定待ちです。** モックを用いた回帰検証と実測の精度は混同しません。
+P1のオフライン意味照合に、保存要点から根拠を選ぶモデルと、その選択済み要点だけで主張を照合するモデル呼び出しを追加しました。**Gemini実測済み（2026-12-29、GitHub Actions）**。モックでの回帰と実測の精度は混同しません。結果は [実測報告](evidence/p1-grounded-verification.md) と [全回帰記録](evidence/p1-grounded-regression.md) を参照してください。
 
 - 保存済みの教材本文を変更せず、複数要点がある場合は最大4件をIDで選定。要点が1件の場合はその1件を候補として渡します。照合担当への入力には前段の判定や正解ラベルを含めません。
 - 主張全体の対象・数値・単位・時期・条件・否定・量化を照合し、すべて成立なら支持、明示的矛盾なら反証、それ以外は要確認。既存の明確な反証、矛盾、注入検知、コマンド区切り検知はモデルで上書きしません。
@@ -484,3 +484,36 @@ python -m pjt05 git --record evidence/replay/git-research.json \
 比較は同一174件・同一保存根拠・同一モデルで、P1オフライン、P1単段モデル、新方式を分けて集計します。入力は固定シードで並べ替え、正解を送信しません。結果は `live-result.json`（混同行列・誤支持・各クラス再現率・要確認率・根拠提示率・教材判定分布）、`live-transcript.json`（応答・トークン・中断時の部分記録）、`p1-model-result.json`、各題材の再生成用JSONです。中断時は部分記録のみで、成功を報告しません。目標は重大な誤支持0、正例の保留/否定20%以下、確定判定の根拠提示率95%以上。モデル応答は揺らぐため一回の計測だけで一般化しません。
 
 GitHub Actionsを使う場合はリポジトリの **Settings → Secrets and variables → Actions → New repository secret** で名前を `GEMINI_API_KEY` として登録します。専用ブランチ `feature/p1-grounded-llm` で `evaluation/run-gemini.request` を新規作成または更新したコミットのみが評価のトリガーです。キー登録まではトリガーファイルを作成しません。mainへのマージ不要。結果はActionsの `grounded-comparison` 成果物から取得します。
+
+
+### 実測結果（2026-12-29、Gemini 3.1 Flash-Lite）
+
+[Actions実行 #1](https://github.com/ryotamatsuki/aie2026-pjt05/actions/runs/52535993285) は成功、固定174件を同一モデル・同一根拠で比較。
+
+| 独立評価120件 | P1オフライン | P1単段Gemini | 二段階Gemini |
+|---|---:|---:|---:|
+| 三値正答率 | 83.3% (100) | 96.7% (116) | 94.2% (113) |
+| 誤支持 | 0 | 0 | 0 |
+| 支持／反証の再現率 | 77.5%／72.5% | 100%／100% | 100%／100% |
+| 不足の再現率 | 100% | 90% | 82.5% |
+| 正例の保留・否定 | 22.5% | 0% | 0% |
+| 確定判定の位置・ハッシュ付き根拠 | —（要点番号のみ） | —（要点番号のみ） | 87/87 (100%) |
+
+実教材54件：P1オフライン1支持／53保留、単段36支持／1反証／17保留、二段階35支持／19保留。二段階は35の確定判定すべてに根拠、19保留中15件にも部分根拠。正解未付与の教材では精度向上・講師時間短縮を断定しない。二段階は旧オフライン比10.8ポイント上昇、同一Gemini単段比2.5ポイント低下。情報不足を誤って反証にする7件が残る。API試行88回（新61、旧27、再試行含む）、入力67,831・出力18,643トークン、合計1005.728秒。実費未計測。二段階の既定採用は保留し、実装を選択可能な方式として維持する。
+
+実測の再現（新規APIなし、同じ予測の再生と再集計であり、新たな生成ではない）：
+
+[Actions実行 #1](https://github.com/ryotamatsuki/aie2026-pjt05/actions/runs/52535993285) の grounded-comparison ZIPをリポジトリ外の `../grounded-comparison` に展開してください。生のモデル入出力は公開Gitの恒久コミット対象外です。Actions成果物の保持期間は14日（2027-01-12まで）なので、必要に応じて利用者の非公開領域に保存してください。公開Gitには全判定結果・単段の処理済み結果・検証記録を保存します。
+
+```bash
+(cd evaluation/grounded-live && sha256sum -c SHA256SUMS)
+python evaluation/grounded_run.py replay --out ../grounded-replay \
+  --trace ../grounded-comparison/live-transcript.json \
+  --prior-result evaluation/grounded-live/p1-model-result.json
+for topic in git agents; do
+  python -m pjt05 "$topic" --record "../grounded-replay/$topic-grounded-record.json" \
+    --template ../private/course-template.pptx --speaker-notes --verify-execution --output ../grounded-decks
+done
+```
+
+全174件の判定・集計、両題材の再生成用JSONが実測と一致。実測記録で公開・配布テンプレート双方を再生成し、各27件の本文・照合・根拠・R-2、各30枚のノート、各4図表、Git8件・AI2件の隔離実行を確認した。単体・回帰テスト57/57（公開デモと配布テンプレートそれぞれ）に合格。O-1〜O-6の承認済み旧版の回帰は別に実施した。
