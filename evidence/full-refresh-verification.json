@@ -1,0 +1,90 @@
+{
+  "code_commit": "f34be219bce0dab78b1f0b464b48d3c8ddd08250",
+  "template_sha256": "75aa40db51cf676fa19a541a4ea1a3734f60eb5a8fcdf18d3d9ea062ece53f2c",
+  "topics": {
+    "git": {
+      "run": {
+        "topic": "git",
+        "mode": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "template": "course",
+        "source_mode": "live",
+        "slides": 30,
+        "claims_checked": 27,
+        "seconds": 24.428,
+        "api_calls": 15,
+        "tokens": {
+          "promptTokenCount": 27398,
+          "candidatesTokenCount": 3445,
+          "thoughtsTokenCount": 0
+        },
+        "api_cost_usd": null
+      },
+      "replay": {
+        "topic": "git",
+        "mode": "replay",
+        "model": "gemini-3.1-flash-lite",
+        "template": "course",
+        "source_mode": "saved-record",
+        "slides": 30,
+        "claims_checked": 27,
+        "seconds": 0.33,
+        "api_calls": 0,
+        "tokens": {},
+        "api_cost_usd": 0
+      },
+      "refreshed_sources": {
+        "再取得済み": 8
+      },
+      "verdicts": {
+        "支持される": 17,
+        "確認できない": 10
+      },
+      "estimated_standard_cost_usd": "0.012017",
+      "same_slide_content_and_fact_checks": true,
+      "local_replay_from_distributed_record": true
+    },
+    "agents": {
+      "run": {
+        "topic": "agents",
+        "mode": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "template": "course",
+        "source_mode": "live",
+        "slides": 30,
+        "claims_checked": 27,
+        "seconds": 113.115,
+        "api_calls": 13,
+        "tokens": {
+          "promptTokenCount": 23822,
+          "candidatesTokenCount": 3021,
+          "thoughtsTokenCount": 0
+        },
+        "api_cost_usd": null
+      },
+      "replay": {
+        "topic": "agents",
+        "mode": "replay",
+        "model": "gemini-3.1-flash-lite",
+        "template": "course",
+        "source_mode": "saved-record",
+        "slides": 30,
+        "claims_checked": 27,
+        "seconds": 0.32,
+        "api_calls": 0,
+        "tokens": {},
+        "api_cost_usd": 0
+      },
+      "refreshed_sources": {
+        "再取得済み": 4
+      },
+      "verdicts": {
+        "支持される": 21,
+        "確認できない": 6
+      },
+      "estimated_standard_cost_usd": "0.010487",
+      "same_slide_content_and_fact_checks": true,
+      "local_replay_from_distributed_record": true
+    }
+  }
+}

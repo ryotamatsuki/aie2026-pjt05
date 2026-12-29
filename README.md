@@ -28,16 +28,36 @@ python -m pjt05 git --record ../output/git-research.json --template ../private/c
 python -m pjt05 agents --record ../output/agents-research.json --template ../private/course-template.pptx --output ../replay
 ```
 
-各実行でPPTX、出典一覧、照合結果、保存用調査記録、実行条件を出力します。Geminiで生成した調査記録には確定した下書きと照合結果も保存します。同じ記録を `--record` に渡すと、モデルを再呼び出しせず、その下書きと照合結果からPPTXを再生成します。配布物のない公開環境では `--template ...` の代わりに `--public-demo` を使ってください。
+各実行でPPTX、出典一覧、照合結果、保存用調査記録、実行条件を出力します。配布物のない公開環境では、配布テンプレート指定の代わりに `--public-demo` で動作を確認できます。
 
-Gemini APIの利用設定と課金条件を確認してから、`GEMINI_API_KEY` を環境変数に設定し、次を実行します。実際に利用可能なモデルIDを指定してください。
+### 提出時の調査記録から再生成する
+
+提出時に使った[Gitの調査記録](evidence/replay/git-research.json)と[AIエージェントの調査記録](evidence/replay/agents-research.json)を同梱しています。出典の書誌情報、公開一次資料を要約した記録、確定した本文、照合結果を収録しています。講座配布テンプレートはリポジトリ外の所定の場所に置いてください。
 
 ```bash
-python -m pjt05 git --template ../private/course-template.pptx --output ../live \
-  --model gemini-3.1-flash-lite --max-llm-calls 50
+python -m pjt05 git --record evidence/replay/git-research.json --template ../private/course-template.pptx --output ../pjt05-replay
+python -m pjt05 agents --record evidence/replay/agents-research.json --template ../private/course-template.pptx --output ../pjt05-replay
 ```
 
-最新の公開情報から要点を取り直すときは、上のコマンドに `--refresh` を追加します。取得先と利用規約を確認したうえで使います。実行記録には呼び出し数と取得できたトークン数が残ります。API料金の見積もりは利用モデルの入力・出力単価と使用量で算出してください。**保存済み記録モードのAPI費用は０円**で、実測時間は [evidence/evaluation.json](evidence/evaluation.json) にあります。Gemini 3.1 Flash-Liteで両題材を検証しました。成功した２回の本生成は各７回で、Gitは23.61秒、AIエージェントは22.24秒でした。成功した本生成の利用量を標準単価で換算すると２題材合計で約0.011米ドルです。実際の請求額とは区別します。講座提供のBedrockは使いません。
+これらのコマンドはAPIキーやAPI呼び出しを必要としません。出力した本文・照合結果が通し実行時と一致することを確認済みです。
+
+### 公式情報を再取得して生成する
+
+Gemini APIを使う場合は、プロジェクトの課金・データ利用条件を確認し、`GEMINI_API_KEY` を環境変数で設定してください。実動作確認に使用したのは Gemini 3.1 Flash-Lite です。
+
+```bash
+python -m pjt05 git --model gemini-3.1-flash-lite --refresh --max-llm-calls 26 --template ../private/course-template.pptx --output ../pjt05-live
+python -m pjt05 agents --model gemini-3.1-flash-lite --refresh --max-llm-calls 26 --template ../private/course-template.pptx --output ../pjt05-live
+```
+
+調査、本文生成、照合、配布テンプレートへのPPTX出力を各題材で１回ずつ通しました。成功した実行で記録されたトークンをGeminiの公開標準単価で換算した推計値です。実際の請求額は別途確認してください。
+
+| 題材 | 一次資料の再取得 | 保存要点 | 枚数 | API試行 | 所要時間 | 費用推計 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GitとGitHub | 8 | 0 | 30 | 15 | 24.43 秒 | 0.012017 米ドル |
+| AIエージェント | 4 | 0 | 30 | 13 | 113.11 秒 | 0.010487 米ドル |
+
+再取得した出典を記録し、取得できない出典は保存時点を保持して表示します。詳細は[通し実行の検証記録](evidence/full-refresh-verification.json)をご覧ください。
 
 ### 情報源・利用条件
 

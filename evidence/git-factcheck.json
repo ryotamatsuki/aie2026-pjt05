@@ -3,273 +3,374 @@
     {
       "claim_id": "git-01",
       "slide": 3,
-      "claim": "Gitは変更履歴を管理するツールであり、GitHubはGitリポジトリを公開・共有するためのプラットフォームです。",
+      "claim": "Gitは変更履歴を管理するツールであり、GitHubはGitリポジトリを公開し共有するためのプラットフォームです。",
       "source_id": "git",
       "status": "支持される",
-      "reason": "Gitは履歴管理ツール、GitHubはGitリポジトリを共有する場所であると述べられているため。",
+      "reason": "Gitが履歴管理ツールであること、GitHubが共有用プラットフォームであることが根拠から示されている。",
       "url": "https://docs.github.com/en/get-started/using-git/about-git",
       "locator": "GitとGitHubの役割"
     },
     {
       "claim_id": "git-02",
       "slide": 4,
-      "claim": "Gitリポジトリとは、プロジェクトのファイルとその変更履歴がすべて記録・保存されている場所を指します。",
+      "claim": "Gitリポジトリとは、プロジェクトのファイルとその変更履歴をすべて記録・保存しておく場所のことです。",
       "source_id": "git",
       "status": "支持される",
-      "reason": "Gitリポジトリにはファイルの履歴が記録されるとされており、その場所に保存されるという主張と整合する。",
+      "reason": "リポジトリがファイルと改訂履歴を含む単位であると明記されており、目的と一致する。",
       "url": "https://docs.github.com/en/get-started/using-git/about-git",
       "locator": "GitとGitHubの役割"
     },
     {
       "claim_id": "git-03",
       "slide": 5,
-      "claim": "git initコマンドは新規リポジトリを初期化し、git cloneコマンドは既存のリポジトリを複製して手元に作成します。",
+      "claim": "git initコマンドで新規リポジトリを作成し、git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
       "source_id": "book",
-      "status": "支持される",
-      "reason": "git initはリポジトリの初期化、git cloneは既存リポジトリのコピー作成に使われるため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "status": "確認できない",
+      "reason": "git initの説明はあるが、git cloneコマンドに関する言及は根拠に含まれていない。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-04",
       "slide": 6,
-      "claim": "Gitにおけるステージングエリアは、次のコミットに含めたい変更内容をあらかじめ選別するために使用されます。",
+      "claim": "Gitのステージングエリアは、次に実行するコミットに含めたい変更内容をあらかじめ選別しておくための場所です。",
       "source_id": "book",
       "status": "支持される",
-      "reason": "Gitのステージは次のコミットに含める内容を選ぶために使うと示されているため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "reason": "コミット作成にはステージングが必要であるという説明から、選別を行う場所であると読み取れる。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-05",
       "slide": 7,
-      "claim": "git statusコマンドを使うことで、作業ツリーの状態やステージングエリアへの追加状況を確認できます。",
+      "claim": "git statusコマンドを使用することで、作業中のファイルやステージングエリアにおける現在の状態を確認できます。",
       "source_id": "book",
       "status": "支持される",
-      "reason": "git statusは、作業ツリーやステージの変更状態を表示すると示されているため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "reason": "リポジトリの状態確認にgit statusを使用すると記載されている。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-06",
       "slide": 8,
-      "claim": "git diffは現在の作業内容とステージ間の差分を表示し、--stagedオプションでステージ済み内容の確認が可能です。",
+      "claim": "git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。",
       "source_id": "book",
-      "status": "支持される",
-      "reason": "git diffは作業ツリーとステージの差、--stagedはステージ済みの差を表示するため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "status": "確認できない",
+      "reason": "git diffの差分表示機能については記載があるが、--stagedオプションについては根拠に情報がない。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-07",
       "slide": 9,
-      "claim": "git addコマンドにファイルやディレクトリのパスを指定することで、特定の変更内容をステージングできます。",
+      "claim": "git addコマンドにファイルパスを指定して実行することで、特定のファイルの変更内容をステージングエリアへ追加できます。",
       "source_id": "book",
       "status": "支持される",
-      "reason": "git addにパスを渡すと、そのパスの変更をステージできると示されているため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "reason": "ファイルを個別に選択して管理対象（ステージング）にできるという説明があるため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-08",
       "slide": 10,
-      "claim": "git commitコマンドを実行すると、ステージングエリアに置かれた変更内容が新しい履歴として保存されます。",
+      "claim": "git commitコマンドを実行すると、ステージングエリアに準備された変更内容が新たなコミット履歴として記録されます。",
       "source_id": "book",
       "status": "支持される",
-      "reason": "git commitはステージされた内容を新しい履歴として記録すると示されているため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "reason": "ステージング後にコミットで保存するという手順の説明から、ステージの内容が記録されると判断できる。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-09",
       "slide": 11,
-      "claim": "git logコマンドを使用することで、これまでに記録されたコミットの履歴を確認することができます。",
+      "claim": "git logコマンドを使用することで、プロジェクトにおいて過去に行われたすべてのコミット履歴を一覧表示できます。",
       "source_id": "book",
-      "status": "支持される",
-      "reason": "git logコマンドを用いることでコミット履歴が確認できると記されているため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "status": "確認できない",
+      "reason": "提供された根拠には、git logコマンドに関する説明が存在しないため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-10",
       "slide": 12,
-      "claim": "Gitのブランチは特定のコミットを指し示すポインタであり、そこから独立した作業を実現します。",
+      "claim": "Gitのブランチは特定のコミットを指し示すポインタであり、そこから独立した作業を可能にします。",
       "source_id": "book",
-      "status": "支持される",
-      "reason": "ブランチが特定のコミットを指し、そこから独立して作業を進められるとあるため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "status": "確認できない",
+      "reason": "提供された根拠には、Gitのブランチの機能や仕組みについての説明がないため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-11",
       "slide": 13,
-      "claim": "git switch -cコマンドを使用すると、新しいブランチを作成して即座に切り替えることができます。",
+      "claim": "git switch -cコマンドを使用することで、新規にブランチを作成し、即座に切り替えることができます。",
       "source_id": "switch",
       "status": "支持される",
-      "reason": "git switch -cは新しいブランチを作成して切り替えると記されているため。",
+      "reason": "指定のオプションを使用することで、ブランチ作成と切り替えができるため。",
       "url": "https://git-scm.com/docs/git-switch",
       "locator": "DESCRIPTION・OPTIONS"
     },
     {
       "claim_id": "git-12",
       "slide": 14,
-      "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへ作業場所を切り替えられます。",
+      "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
       "source_id": "switch",
-      "status": "支持される",
-      "reason": "git switchは既存のブランチへ切り替え可能であると記されているため。",
+      "status": "確認できない",
+      "reason": "提供された根拠には、既存ブランチへの切り替えに関する記述がないため。",
       "url": "https://git-scm.com/docs/git-switch",
       "locator": "DESCRIPTION・OPTIONS"
     },
     {
       "claim_id": "git-13",
       "slide": 15,
-      "claim": "リモートとは、共同作業のために情報をやりとりする別のリポジトリを参照するための設定です。",
+      "claim": "リモートとは、共同開発を行う際にデータをやり取りするための、外部リポジトリを参照する設定のことです。",
       "source_id": "book",
-      "status": "支持される",
-      "reason": "リモートは共同作業でやりとりする別リポジトリを参照する設定であるため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "status": "確認できない",
+      "reason": "提供された根拠には、リモートリポジトリに関する説明が存在しないため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-14",
       "slide": 16,
-      "claim": "git fetchはリモートリポジトリから情報を取得するのみで、通常は作業中のブランチに統合しません。",
+      "claim": "git fetchコマンドを実行すると、リモートの最新情報を取得しますが、通常は現在のブランチには統合されません。",
       "source_id": "book",
-      "status": "支持される",
-      "reason": "git fetchは情報を取得するが作業ブランチへ統合しないとあるため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "status": "確認できない",
+      "reason": "提供された根拠には、git fetchコマンドに関する説明が存在しないため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-15",
       "slide": 17,
-      "claim": "git pushはリモート側のブランチ参照を更新し、対応するGitオブジェクトを送信する操作です。",
+      "claim": "git pushコマンドは、ローカルで作成したGitオブジェクトを送信し、リモート側の参照先を更新します。",
       "source_id": "push",
       "status": "支持される",
-      "reason": "git pushがリモートの参照更新とオブジェクト送付を行うとあるため。",
+      "reason": "コマンドを利用して、ローカルの参照をリモートへ更新・送信できるため。",
       "url": "https://git-scm.com/docs/git-push",
       "locator": "DESCRIPTION"
     },
     {
       "claim_id": "git-16",
       "slide": 18,
-      "claim": "Gitは競合が発生した際に自動解決できない場合、ユーザー自身による調整と修正を求めます。",
+      "claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
       "source_id": "book",
-      "status": "支持される",
-      "reason": "競合が自動解決できない場合、ユーザーに調整を求めるとあるため。",
-      "url": "https://git-scm.com/book/en/v2",
-      "locator": "Git Basics・Git Branching"
+      "status": "確認できない",
+      "reason": "提供された根拠には、競合の発生や解決に関する説明が存在しないため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
     },
     {
       "claim_id": "git-17",
       "slide": 19,
-      "claim": "フォークとは、元のリポジトリと関連付けられた、自分専用のコピーとなるリポジトリのことです。",
+      "claim": "フォークとは、元のリポジトリと関連付けられた、自分専用のコピーリポジトリのことです。",
       "source_id": "fork",
       "status": "支持される",
-      "reason": "フォークは元と関連付けられた別リポジトリであるため、主張は支持されます。",
+      "reason": "フォークはリポジトリのコピーであり、元となる上流リポジトリと接続状態が維持される仕組みであると記述されています。",
       "url": "https://docs.github.com/en/pull-requests/reference/forks",
       "locator": "What makes forks distinct from branches"
     },
     {
       "claim_id": "git-18",
       "slide": 20,
-      "claim": "フォークしたリポジトリには、元のリポジトリとは独立した独自のアクセス権限や設定が適用されます。",
+      "claim": "フォークしたリポジトリは独立しており、独自の権限や設定を持つことが可能です。",
       "source_id": "fork",
       "status": "支持される",
-      "reason": "フォークには独自の権限と設定があるとの根拠から支持されます。",
+      "reason": "フォークは独立した設定や権限を持ち、独自の課題管理や公開範囲を持つ別個のリポジトリとして機能することが明記されています。",
       "url": "https://docs.github.com/en/pull-requests/reference/forks",
       "locator": "What makes forks distinct from branches"
     },
     {
       "claim_id": "git-19",
       "slide": 21,
-      "claim": "プルリクエストは、あるブランチで行った変更内容を別のブランチへ取り込むよう提案する機能です。",
+      "claim": "プルリクエストは、特定のブランチで行った変更を、別のブランチへ反映するよう依頼する機能です。",
       "source_id": "pr",
       "status": "支持される",
-      "reason": "あるブランチの変更を別のブランチへ取り込む提案機能であるため支持されます。",
+      "reason": "プルリクエストはプロジェクトへのコード変更を提案し、レビューを行う機能であると述べられており、意図が合致しています。",
       "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
       "locator": "概要と比較ブランチ"
     },
     {
       "claim_id": "git-20",
       "slide": 22,
-      "claim": "プルリクエストには、変更を取り込む対象であるベースブランチと、変更が含まれるヘッドブランチが必要です。",
+      "claim": "プルリクエストには、統合先の「base」ブランチと、変更が含まれる「head」ブランチがあります。",
       "source_id": "pr",
-      "status": "支持される",
-      "reason": "取り込み先のベースと変更を持つヘッドが必要との根拠があるため支持されます。",
+      "status": "確認できない",
+      "reason": "提供された根拠には、プルリクエストにおける「base」や「head」という名称のブランチについての定義や言及が含まれていません。",
       "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
       "locator": "概要と比較ブランチ"
     },
     {
       "claim_id": "git-21",
       "slide": 23,
-      "claim": "GitHubのプルリクエスト画面では、提出された変更の差分やコミット履歴を詳細に確認できます。",
+      "claim": "GitHub上のプルリクエスト画面から、具体的な変更差分やコミット履歴を詳細に確認できます。",
       "source_id": "pr",
       "status": "支持される",
-      "reason": "GitHubのPRで差分やコミットが確認できるとの根拠から支持されます。",
+      "reason": "プルリクエストページでコミット履歴やファイル差分などの情報を集約して確認できると明記されています。",
       "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
       "locator": "概要と比較ブランチ"
     },
     {
       "claim_id": "git-22",
       "slide": 24,
-      "claim": "GitHub flowにおいて、作業中のブランチに新たなコミットを追加すると、該当するPRに自動で反映されます。",
+      "claim": "GitHub flowでは、同一作業ブランチへの追加コミットが、自動的にプルリクエストへ反映されます。",
       "source_id": "flow",
       "status": "支持される",
-      "reason": "作業ブランチへの追加コミットが対応するPRに反映されると明記されています。",
+      "reason": "プルリクエスト上で追加のコミットとプッシュを行うことで内容を更新できると記載されており、反映される仕組みが示されています。",
       "url": "https://docs.github.com/en/get-started/using-github/github-flow",
       "locator": "GitHub flowの手順"
     },
     {
       "claim_id": "git-23",
       "slide": 25,
-      "claim": "GitHub flowでは、レビューを通じて合意された変更内容を、プルリクエスト経由でリポジトリに取り込めます。",
+      "claim": "GitHub flowにおいて、関係者の合意が得られた変更は、プルリクエストから直接取り込めます。",
       "source_id": "flow",
       "status": "支持される",
-      "reason": "GitHub flowにおいて、合意した変更はPR経由で取り込めるため支持されます。",
+      "reason": "承認を得た後にプルリクエストをマージすることで、作業内容を反映できると記載されています。",
       "url": "https://docs.github.com/en/get-started/using-github/github-flow",
       "locator": "GitHub flowの手順"
     },
     {
       "claim_id": "git-24",
       "slide": 26,
-      "claim": "GitHub上で共有した変更は、該当するリポジトリと作業ブランチを開くことで内容を確認可能です。",
+      "claim": "共有された変更内容は、該当するGitHubリポジトリと作業ブランチを開くことで確認可能です。",
       "source_id": "flow",
-      "status": "支持される",
-      "reason": "GitHubで共有した変更はリポジトリと作業ブランチを開いて確認可能とあるためです。",
+      "status": "確認できない",
+      "reason": "リポジトリやブランチを開くことで確認可能という具体的な手順については、提供された根拠に記載がありません。",
       "url": "https://docs.github.com/en/get-started/using-github/github-flow",
       "locator": "GitHub flowの手順"
     },
     {
       "claim_id": "git-25",
       "slide": 27,
-      "claim": "作業ブランチの変更内容をGitHub上で確認するためには、変更をリモートリポジトリへ送信する必要があります。",
+      "claim": "作業ブランチの変更をGitHub上で閲覧するには、あらかじめ変更内容をリモートへ送信してください。",
       "source_id": "flow",
       "status": "支持される",
-      "reason": "作業ブランチの変更をGitHubで閲覧するには、該当する変更をリモートへ送信することが不可欠であるため。",
+      "reason": "作業用のブランチを作成・コミット後、リモート環境へプッシュすることでGitHub上で変更を閲覧可能になるため。",
       "url": "https://docs.github.com/en/get-started/using-github/github-flow",
       "locator": "GitHub flowの手順"
     },
     {
       "claim_id": "git-26",
       "slide": 28,
-      "claim": ".gitignoreは未追跡ファイルを除外できますが、既に追跡済みのファイルには直接適用されません。",
+      "claim": ".gitignoreは未追跡ファイルを除外しますが、既に追跡されているファイルには適用されません。",
       "source_id": "ignore",
       "status": "支持される",
-      "reason": ".gitignoreは追跡対象外のファイルを除外できるが、追跡済みのファイルには直接は影響しないため。",
+      "reason": "gitignoreファイルは追跡対象外の指定を行うものであり、既に追跡されているファイルには影響しないと明記されているため。",
       "url": "https://git-scm.com/docs/gitignore",
       "locator": "DESCRIPTION"
     },
     {
       "claim_id": "git-27",
       "slide": 29,
-      "claim": "GitHub flowは、ブランチの作成やコミット、PRを活用して変更の共有と確認を行う開発手法です。",
+      "claim": "GitHub flowは、ブランチ、コミット、プルリクエストを組み合わせて変更を共有・確認します。",
       "source_id": "flow",
       "status": "支持される",
-      "reason": "GitHub flowは、ブランチやコミット、プルリクエストを用いて変更を共有し確認する開発フローであるため。",
+      "reason": "ブランチ作成、コミット、プッシュ、プルリクエストを通じたレビュー・フィードバックの手順が示されており、これらを組み合わせて作業が進められているため。",
       "url": "https://docs.github.com/en/get-started/using-github/github-flow",
       "locator": "GitHub flowの手順"
     }
   ],
-  "needs_review": []
+  "needs_review": [
+    {
+      "claim_id": "git-03",
+      "slide": 5,
+      "claim": "git initコマンドで新規リポジトリを作成し、git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
+      "source_id": "book",
+      "status": "確認できない",
+      "reason": "git initの説明はあるが、git cloneコマンドに関する言及は根拠に含まれていない。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
+    },
+    {
+      "claim_id": "git-06",
+      "slide": 8,
+      "claim": "git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。",
+      "source_id": "book",
+      "status": "確認できない",
+      "reason": "git diffの差分表示機能については記載があるが、--stagedオプションについては根拠に情報がない。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
+    },
+    {
+      "claim_id": "git-09",
+      "slide": 11,
+      "claim": "git logコマンドを使用することで、プロジェクトにおいて過去に行われたすべてのコミット履歴を一覧表示できます。",
+      "source_id": "book",
+      "status": "確認できない",
+      "reason": "提供された根拠には、git logコマンドに関する説明が存在しないため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
+    },
+    {
+      "claim_id": "git-10",
+      "slide": 12,
+      "claim": "Gitのブランチは特定のコミットを指し示すポインタであり、そこから独立した作業を可能にします。",
+      "source_id": "book",
+      "status": "確認できない",
+      "reason": "提供された根拠には、Gitのブランチの機能や仕組みについての説明がないため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
+    },
+    {
+      "claim_id": "git-12",
+      "slide": 14,
+      "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+      "source_id": "switch",
+      "status": "確認できない",
+      "reason": "提供された根拠には、既存ブランチへの切り替えに関する記述がないため。",
+      "url": "https://git-scm.com/docs/git-switch",
+      "locator": "DESCRIPTION・OPTIONS"
+    },
+    {
+      "claim_id": "git-13",
+      "slide": 15,
+      "claim": "リモートとは、共同開発を行う際にデータをやり取りするための、外部リポジトリを参照する設定のことです。",
+      "source_id": "book",
+      "status": "確認できない",
+      "reason": "提供された根拠には、リモートリポジトリに関する説明が存在しないため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
+    },
+    {
+      "claim_id": "git-14",
+      "slide": 16,
+      "claim": "git fetchコマンドを実行すると、リモートの最新情報を取得しますが、通常は現在のブランチには統合されません。",
+      "source_id": "book",
+      "status": "確認できない",
+      "reason": "提供された根拠には、git fetchコマンドに関する説明が存在しないため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
+    },
+    {
+      "claim_id": "git-16",
+      "slide": 18,
+      "claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+      "source_id": "book",
+      "status": "確認できない",
+      "reason": "提供された根拠には、競合の発生や解決に関する説明が存在しないため。",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例"
+    },
+    {
+      "claim_id": "git-20",
+      "slide": 22,
+      "claim": "プルリクエストには、統合先の「base」ブランチと、変更が含まれる「head」ブランチがあります。",
+      "source_id": "pr",
+      "status": "確認できない",
+      "reason": "提供された根拠には、プルリクエストにおける「base」や「head」という名称のブランチについての定義や言及が含まれていません。",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+      "locator": "概要と比較ブランチ"
+    },
+    {
+      "claim_id": "git-24",
+      "slide": 26,
+      "claim": "共有された変更内容は、該当するGitHubリポジトリと作業ブランチを開くことで確認可能です。",
+      "source_id": "flow",
+      "status": "確認できない",
+      "reason": "リポジトリやブランチを開くことで確認可能という具体的な手順については、提供された根拠に記載がありません。",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "GitHub flowの手順"
+    }
+  ]
 }
