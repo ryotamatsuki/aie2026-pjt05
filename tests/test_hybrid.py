@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import Mock
 from pjt05 import hybrid as h, grounded as g, core
-from evaluation.hybrid_run import dataset, blind_audit, summarize
+from evaluation.hybrid_run import CheckpointGemini, dataset, blind_audit
 from pathlib import Path
 import tempfile
 
@@ -13,6 +13,29 @@ def fixture(claim='対象Aは記録を保存し、対象Bは削除する。'):
 def atom(part,relation,ids,kind='none',counter=''):
     return dict(part=part,relation=relation,passage_ids=ids,type=kind,counterfact=counter,reason='test')
 class HybridTests(unittest.TestCase):
+    def test_checkpoint_reuses_only_successful_identical_requests(self):
+        with tempfile.TemporaryDirectory() as directory:
+            location = Path(directory)
+            interrupted = Mock(model='model-a')
+            interrupted.ask.side_effect = [{'verdicts': []}, ValueError('HTTP 503')]
+            first = CheckpointGemini(interrupted, location)
+            first.ask('audit', ['first'])
+            with self.assertRaises(ValueError):
+                first.ask('audit', ['second'])
+
+            resumed = Mock(model='model-a')
+            resumed.ask.return_value = {'verdicts': ['new answer']}
+            second = CheckpointGemini(resumed, location)
+            self.assertEqual(second.ask('audit', ['first']), {'verdicts': []})
+            self.assertEqual(second.ask('audit', ['second']), {'verdicts': ['new answer']})
+            self.assertEqual(second.reused, 1)
+            resumed.ask.assert_called_once_with('audit', ['second'], schema=None)
+
+            changed_model = Mock(model='model-b')
+            changed_model.ask.return_value = {'verdicts': []}
+            CheckpointGemini(changed_model, location).ask('audit', ['first'])
+            changed_model.ask.assert_called_once()
+
     def test_full_coverage_and_agreement(self):
         c,rec,row=fixture()
         atoms=[atom('対象Aは記録を保存し、','supported',['n1']),atom('対象Bは削除する。','supported',['n2'])]

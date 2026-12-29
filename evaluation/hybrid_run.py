@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from pjt05 import core,grounded,hybrid
 from pjt05.live import Gemini
-from evaluation.run import freeze,metrics
+from evaluation.run import freeze
 from evaluation.grounded_run import write_lecture_records
 
 S,R,U=core.STATUSES
@@ -17,6 +17,33 @@ AUDIT_PROMPT=(
  '記載不足・部分支持・曖昧な条件・矛盾する要点なら確認できない。'
  '推測や外部知識を使わない。特に情報がないことを反証にしない。'
  '各主張に関係する要点番号を示し、判定理由を具体的に説明。JSONのみ。')
+
+
+class CheckpointGemini:
+    """Reuse successful responses only for the identical model, prompt and input."""
+
+    def __init__(self, client, directory):
+        self.client = client
+        self.directory = directory
+        self.directory.mkdir(parents=True, exist_ok=True)
+        self.reused = 0
+
+    def ask(self, instruction, data, *, schema=None):
+        fingerprint = grounded.digest([self.client.model, instruction, data, schema])
+        path = self.directory / f'{fingerprint}.json'
+        if path.exists():
+            saved = core.read_json(path)
+            if saved.get('request_sha256') != fingerprint or not isinstance(saved.get('response'), dict):
+                raise ValueError(f'チェックポイントが不正です: {path.name}')
+            self.reused += 1
+            return saved['response']
+
+        response = self.client.ask(instruction, data, schema=schema)
+        temporary = path.with_suffix('.tmp')
+        core.write_json(temporary, {'request_sha256': fingerprint, 'response': response})
+        temporary.replace(path)
+        return response
+
 
 def dataset():
     for line in (ROOT/'evaluation/hybrid/frozen.sha256').read_text().splitlines():
@@ -118,23 +145,24 @@ def main():
     start=perf_counter();usage={}
     def stage(name,llm,func):
         before=llm.calls;tokens=dict(llm.usage);t=perf_counter()
+        checkpoint=CheckpointGemini(llm,out/'checkpoint'/name)
         try:
-            data=func()
+            data=func(checkpoint)
             core.write_json(out/f'{name}.json',data)
             return data
         finally:
             usage[name]={'calls':llm.calls-before,'tokens':{k:v-tokens.get(k,0) for k,v in llm.usage.items()},
-                         'seconds':round(perf_counter()-t,3),'model':llm.model}
+                         'seconds':round(perf_counter()-t,3),'model':llm.model,
+                         'reused_responses':checkpoint.reused}
             core.write_json(out/'usage.json',usage)
             print(name,usage[name],flush=True)
     judge=Gemini(a.audit_model,a.max_audit_calls)
-    audit=stage('audit',judge,lambda:blind_audit(rows,judge))
+    audit=stage('audit',judge,lambda client:blind_audit(rows,client))
     llm=Gemini(a.model,a.max_calls)
-    single=stage('single',llm,lambda:core.check_cards(cards,combined,llm))
-    # Keep historical two-stage policy and default batch size (6) for exact comparability.
-    # 8 reduces API calls; prompt/guard remain unchanged; disclose batching difference.
-    ground=stage('grounded',llm,lambda:grounded.run(cards,combined,llm,batch_size=8))
-    hyb=stage('hybrid',llm,lambda:hybrid.run(cards,combined,llm,prior=single,batch_size=6))
+    single=stage('single',llm,lambda client:core.check_cards(cards,combined,client))
+    # Batches of 8 reduce calls. The historical grounded run used batches of 6.
+    ground=stage('grounded',llm,lambda client:grounded.run(cards,combined,client,batch_size=8))
+    hyb=stage('hybrid',llm,lambda client:hybrid.run(cards,combined,client,prior=single,batch_size=6))
     result=summarize(rows,audit,single,ground,hyb)
     result.update(usage=usage,seconds=round(perf_counter()-start,3))
     write_hybrid_records(out,rows,hyb,llm.model)

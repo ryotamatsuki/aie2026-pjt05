@@ -5,6 +5,7 @@ on:
     paths: ['evaluation/hybrid/run.request']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: pjt05-hybrid-evaluation
   cancel-in-progress: false
@@ -20,6 +21,27 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - name: Read optional checkpoint run
+        id: checkpoint
+        run: |
+          prior=$(sed -n 's/^resume_run=\([0-9][0-9]*\)$/\1/p' evaluation/hybrid/run.request)
+          if [[ "$prior" =~ ^[0-9]+$ ]]; then
+            echo "run-id=$prior" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.checkpoint.outputs.run-id != ''
+        with:
+          name: hybrid-comparison
+          run-id: ${{ steps.checkpoint.outputs.run-id }}
+          github-token: ${{ github.token }}
+          path: /tmp/hybrid-resume
+      - name: Restore successful model responses
+        if: steps.checkpoint.outputs.run-id != ''
+        run: |
+          if [ -d /tmp/hybrid-resume/checkpoint ]; then
+            mkdir -p /tmp/hybrid-results
+            cp -a /tmp/hybrid-resume/checkpoint /tmp/hybrid-results/
+          fi
       - name: Frozen 120 and lecture 54, blind audit then comparisons
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
