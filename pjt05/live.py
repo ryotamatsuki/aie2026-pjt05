@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 import os
@@ -153,8 +154,12 @@ class Gemini:
                 if delay > 75 or self.calls >= self.max_calls:
                     raise ValueError('Gemini APIの再試行条件が実行上限を超えました') from None
                 sleep(max(1.0, delay + 1.0))
-            except URLError:
-                raise ValueError('Gemini APIに接続できませんでした') from None
+            except (URLError, TimeoutError, ConnectionError) as error:
+                cause = error.reason if isinstance(error, URLError) else error
+                if (not isinstance(cause, (TimeoutError, ConnectionError)) or attempt == 2
+                        or self.calls >= self.max_calls):
+                    raise ValueError('Gemini APIへの接続・読み込みが完了しませんでした') from None
+                sleep(5 * (attempt + 1))
         raise RuntimeError('Gemini APIの再試行回数を超えました')
 
 
@@ -173,7 +178,9 @@ def refresh_sources(record: dict, llm: Gemini) -> None:
             '読んだ公開資料から現在確認できる事実を、対象論点に沿った日本語の'
             '短い要点にしてください。原文を転載せず言い換えてください。'
             '確認できない主張は補わないでください。JSONは {"notes":["要点",...]} です。',
-            {'public_page': page, 'old_notes': source['notes']},
+            {'public_page': page, 'topics_to_find': [
+                card['title'] for card in record.get('cards', []) if card['source_id'] == key
+            ]},
             schema={'type': 'object', 'required': ['notes'], 'properties': {
                 'notes': {'type': 'array', 'items': {'type': 'string'}, 'minItems': 1, 'maxItems': 36},
             }},
@@ -186,6 +193,7 @@ def refresh_sources(record: dict, llm: Gemini) -> None:
         refreshed += 1
         source['notes'] = notes
         source['refresh_status'] = '再取得済み'
+        source['retrieved_text_sha256'] = sha256(page.encode('utf-8')).hexdigest()
         source.pop('refresh_problem', None)
         source['retrieved_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
     if not refreshed:

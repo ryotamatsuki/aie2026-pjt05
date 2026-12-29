@@ -8,9 +8,9 @@
       "GitとGitHubの役割"
     ],
     "book": [
-      "Pro Git",
-      "https://git-scm.com/book/en/v2",
-      "Git Basics・Git Branching"
+      "gittutorial",
+      "https://git-scm.com/docs/gittutorial",
+      "Git公式チュートリアルの操作例"
     ],
     "switch": [
       "git-switch",
