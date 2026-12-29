@@ -1,0 +1,30 @@
+name: RC3 current source and blind verification
+on:
+  push:
+    branches: [release/pjt05-rc3]
+    paths: ['evaluation/rc3/current/run.request']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Bounded live verification
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m evaluation.rc3_current --out /tmp/current
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc3-current
+          path: /tmp/current
+          retention-days: 14

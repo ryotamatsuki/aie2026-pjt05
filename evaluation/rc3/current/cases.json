@@ -1,0 +1,245 @@
+{
+  "scope": "source-note-limited; authored before model predictions; same source families as development, not source-disjoint",
+  "cases": [
+    {
+      "id": "cur-01",
+      "sources": [
+        "diff"
+      ],
+      "claim": "git diffの無指定実行で作業ツリーとステージの差を確認できる。",
+      "gold": "支持される"
+    },
+    {
+      "id": "cur-02",
+      "sources": [
+        "diff"
+      ],
+      "claim": "git diff --stagedは--cachedと別の意味である。",
+      "gold": "支持されない"
+    },
+    {
+      "id": "cur-03",
+      "sources": [
+        "diff"
+      ],
+      "claim": "git diffの最大表示行数は1000行である。",
+      "gold": "確認できない"
+    },
+    {
+      "id": "cur-04",
+      "sources": [
+        "switch"
+      ],
+      "claim": "git switchは既存の指定ブランチへ切り替える操作である。",
+      "gold": "支持される"
+    },
+    {
+      "id": "cur-05",
+      "sources": [
+        "switch"
+      ],
+      "claim": "git switchは変更の消失が起きる場合も既定で必ず切り替える。",
+      "gold": "支持されない"
+    },
+    {
+      "id": "cur-06",
+      "sources": [
+        "switch"
+      ],
+      "claim": "git switchはWindowsで平均2秒以内に完了する。",
+      "gold": "確認できない"
+    },
+    {
+      "id": "cur-07",
+      "sources": [
+        "fetch"
+      ],
+      "claim": "git fetchはオブジェクトと参照を外部リポジトリから取り込む。",
+      "gold": "支持される"
+    },
+    {
+      "id": "cur-08",
+      "sources": [
+        "fetch"
+      ],
+      "claim": "git fetchはリモート追跡ブランチを一切更新しない。",
+      "gold": "支持されない"
+    },
+    {
+      "id": "cur-09",
+      "sources": [
+        "fetch"
+      ],
+      "claim": "git fetchは毎回100MB以上を転送する。",
+      "gold": "確認できない"
+    },
+    {
+      "id": "cur-10",
+      "sources": [
+        "remote"
+      ],
+      "claim": "git remoteの管理対象には追跡するリポジトリが含まれる。",
+      "gold": "支持される"
+    },
+    {
+      "id": "cur-11",
+      "sources": [
+        "remote"
+      ],
+      "claim": "git remoteはリモートリポジトリの設定そのものを書き換える。",
+      "gold": "支持されない"
+    },
+    {
+      "id": "cur-12",
+      "sources": [
+        "remote"
+      ],
+      "claim": "登録できるリモートは最大10個である。",
+      "gold": "確認できない"
+    },
+    {
+      "id": "cur-13",
+      "sources": [
+        "branch"
+      ],
+      "claim": "git branchは指定コミットを指すブランチを作成できる。",
+      "gold": "支持される"
+    },
+    {
+      "id": "cur-14",
+      "sources": [
+        "branch"
+      ],
+      "claim": "git branchで新規作成すると必ずその枝に切り替わる。",
+      "gold": "支持されない"
+    },
+    {
+      "id": "cur-15",
+      "sources": [
+        "branch"
+      ],
+      "claim": "各ブランチ名の長さは最大64文字である。",
+      "gold": "確認できない"
+    },
+    {
+      "id": "cur-16",
+      "sources": [
+        "merge"
+      ],
+      "claim": "自動で解決できない競合に遭遇するとgit mergeは停止する。",
+      "gold": "支持される"
+    },
+    {
+      "id": "cur-17",
+      "sources": [
+        "merge"
+      ],
+      "claim": "git mergeは解決不能な競合を検出しても停止しない。",
+      "gold": "支持されない"
+    },
+    {
+      "id": "cur-18",
+      "sources": [
+        "merge"
+      ],
+      "claim": "マージ競合は平均1分で解決できる。",
+      "gold": "確認できない"
+    },
+    {
+      "id": "cur-19",
+      "sources": [
+        "init"
+      ],
+      "claim": "git initは空のリポジトリを新規作成できる。",
+      "gold": "支持される"
+    },
+    {
+      "id": "cur-20",
+      "sources": [
+        "init"
+      ],
+      "claim": "git initでは空のGitリポジトリを作成できない。",
+      "gold": "支持されない"
+    },
+    {
+      "id": "cur-21",
+      "sources": [
+        "init"
+      ],
+      "claim": "git initは最低500MBの空き容量が必要である。",
+      "gold": "確認できない"
+    },
+    {
+      "id": "cur-22",
+      "sources": [
+        "clone"
+      ],
+      "claim": "git cloneは別ディレクトリへリポジトリを複製する。",
+      "gold": "支持される"
+    },
+    {
+      "id": "cur-23",
+      "sources": [
+        "clone"
+      ],
+      "claim": "git cloneはリポジトリの複製を作成できない。",
+      "gold": "支持されない"
+    },
+    {
+      "id": "cur-24",
+      "sources": [
+        "clone"
+      ],
+      "claim": "git cloneの最大同時接続数は5である。",
+      "gold": "確認できない"
+    },
+    {
+      "id": "cur-25",
+      "sources": [
+        "running"
+      ],
+      "claim": "Runnerは通常ツールの結果をモデルに返す。",
+      "gold": "支持される"
+    },
+    {
+      "id": "cur-26",
+      "sources": [
+        "running"
+      ],
+      "claim": "max_turns=Noneでもターン上限は無効化できない。",
+      "gold": "支持されない"
+    },
+    {
+      "id": "cur-27",
+      "sources": [
+        "running"
+      ],
+      "claim": "Runnerは必ず10ミリ秒以内にツールを実行する。",
+      "gold": "確認できない"
+    },
+    {
+      "id": "cur-28",
+      "sources": [
+        "tracing"
+      ],
+      "claim": "Agents SDKではツール実行等をトレースとして記録できる。",
+      "gold": "支持される"
+    },
+    {
+      "id": "cur-29",
+      "sources": [
+        "tracing"
+      ],
+      "claim": "Agents SDKではトレースを無効にすることは不可能である。",
+      "gold": "支持されない"
+    },
+    {
+      "id": "cur-30",
+      "sources": [
+        "tracing"
+      ],
+      "claim": "トレースのデータ保持は必ず90日である。",
+      "gold": "確認できない"
+    }
+  ]
+}

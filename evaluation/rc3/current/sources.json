@@ -1,0 +1,363 @@
+{
+  "diff": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-diff.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-diff.adoc",
+    "title": "Git git-diff",
+    "spans": [
+      [
+        29,
+        35
+      ],
+      [
+        50,
+        58
+      ]
+    ],
+    "notes": [
+      "引数なしのgit diffは作業ツリーとインデックスを比較する。",
+      "--stagedは--cachedと同義であり、ステージ済み変更を既定ではHEADと比較する。"
+    ],
+    "blob_sha": "f7489a0da92c2d11fd262562e090863083ad163b",
+    "content_sha256": "c5eea9827631ce88e47a09eb565871b3ec46d3823bff470a0bf1f2f756bd0d06",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-diff"
+    ]
+  },
+  "switch": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-switch.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
+    "title": "Git git-switch",
+    "spans": [
+      [
+        18,
+        30
+      ]
+    ],
+    "notes": [
+      "git switchは指定されたブランチに移り、作業ツリーとインデックスをそのブランチに合わせる。",
+      "変更を失う場合は既定で操作を中止するが、--discard-changesや--mergeで動作を変えられる。"
+    ],
+    "blob_sha": "d6c4f229a5984d043381689c342062ae5340cf71",
+    "content_sha256": "85cc2b0ac4705f8b67a5e7662e641c515f4d34da2105c8ccd622642b2e5567e8",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-switch"
+    ]
+  },
+  "fetch": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-fetch.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-fetch.adoc",
+    "title": "Git git-fetch",
+    "spans": [
+      [
+        19,
+        31
+      ]
+    ],
+    "notes": [
+      "git fetchは別リポジトリの参照と必要なオブジェクトを取得し、リモート追跡ブランチを更新する。"
+    ],
+    "blob_sha": "61fed797afb6fab7349c159fab2e8504a235f9ea",
+    "content_sha256": "f91b89212977f9ed7159bc47dd6c280941e9faab6f8edb43cc65d77d7c1e62a0",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-fetch"
+    ]
+  },
+  "remote": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-remote.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-remote.adoc",
+    "title": "Git git-remote",
+    "spans": [
+      [
+        26,
+        32
+      ],
+      [
+        36,
+        41
+      ]
+    ],
+    "notes": [
+      "git remoteは追跡対象のリポジトリ群を管理する。設定と参照を変更するのはローカルだけである。"
+    ],
+    "blob_sha": "315100409d363d0f5da612d46271ca3554ffcafe",
+    "content_sha256": "7a1d52d6bc738ea116cdcb6332092c8a3ccc0970ef71e2a2118bcf205cfedcf2",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-remote"
+    ]
+  },
+  "branch": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-branch.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-branch.adoc",
+    "title": "Git git-branch",
+    "spans": [
+      [
+        59,
+        69
+      ],
+      [
+        375,
+        381
+      ]
+    ],
+    "notes": [
+      "git branchによる作成では新しいブランチの先端が指定コミットを指す。新規ブランチへの切替は別の操作である。"
+    ],
+    "blob_sha": "a803c24858885f45c87c97d3e979d51cab206a96",
+    "content_sha256": "e089f45fff63ded9689ecd080df5aa247ad5d403a3d7ab333ca5207d80952abf",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-branch"
+    ]
+  },
+  "merge": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-merge.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-merge.adoc",
+    "title": "Git git-merge",
+    "spans": [
+      [
+        46,
+        53
+      ]
+    ],
+    "notes": [
+      "自動解決できない競合がある場合、git mergeは停止し、競合解消後に続行する。"
+    ],
+    "blob_sha": "5b7b41cd10a8bed333f1ec34c7d1d730eae76f92",
+    "content_sha256": "c9a7496b59d400da2b2d68857afb95293d8ae6fcd605aabc0553a13f1aa6eadd",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-merge"
+    ]
+  },
+  "init": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-init.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-init.adoc",
+    "title": "Git git-init",
+    "spans": [
+      [
+        19,
+        26
+      ]
+    ],
+    "notes": [
+      "git initは空のGitリポジトリを作成できる。"
+    ],
+    "blob_sha": "9e022a7ba8bde6b5af1f42fee8193881526543ee",
+    "content_sha256": "4d1a19bddcc85c8c7a8f8bc3748b297226fa71de9b1e26006cb839f37488ea35",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-init"
+    ]
+  },
+  "clone": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-clone.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-clone.adoc",
+    "title": "Git git-clone",
+    "spans": [
+      [
+        24,
+        32
+      ]
+    ],
+    "notes": [
+      "git cloneは新しく作成したディレクトリにリポジトリの複製を作る。"
+    ],
+    "blob_sha": "eba60b83331e37343417e7d2ab106ddd7b94be67",
+    "content_sha256": "5bd8443aa8d3cb67c1267545af854908d2d3f02bc8e06f4d5b9979405a881a8a",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-clone"
+    ]
+  },
+  "agents": {
+    "repo": "openai/openai-agents-python",
+    "ref": "v0.30.0",
+    "path": "docs/agents.md",
+    "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/agents.md",
+    "title": "OpenAI Agents SDK agents",
+    "spans": [
+      [
+        21,
+        40
+      ]
+    ],
+    "notes": [
+      "Agents SDKではエージェントに呼出し可能なツール、引継ぎ先、入出力ガードレールなどを設定できる。"
+    ],
+    "blob_sha": "7be9eb1cb675ef585ba1665778070610a5425ede",
+    "content_sha256": "f305ead7ffdf4d8b3e2e2f0310a8d7dddde6fec40bccad9702afdfb99b92ea8f",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "MIT",
+    "license_url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/LICENSE",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://openai.github.io/openai-agents-python/agents"
+    ]
+  },
+  "running": {
+    "repo": "openai/openai-agents-python",
+    "ref": "v0.30.0",
+    "path": "docs/running_agents.md",
+    "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md",
+    "title": "OpenAI Agents SDK running",
+    "spans": [
+      [
+        27,
+        45
+      ]
+    ],
+    "notes": [
+      "Agents SDKのRunnerは既定でツールの実行結果をモデルへ戻す。最終出力なら実行結果を返し、引継ぎなら別エージェントを呼ぶ。",
+      "max_turnsを超える場合は既定で例外が発生し、Noneを指定して上限を無効化できる。"
+    ],
+    "blob_sha": "e847155be0f48c27674d6c2d8246bb50338af9f0",
+    "content_sha256": "d384ee1f68c6f7fb38fdb952330bf388dcfedaf3f240ae8e91d722482b9d5641",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "MIT",
+    "license_url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/LICENSE",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://openai.github.io/openai-agents-python/running_agents"
+    ]
+  },
+  "tracing": {
+    "repo": "openai/openai-agents-python",
+    "ref": "v0.30.0",
+    "path": "docs/tracing.md",
+    "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/tracing.md",
+    "title": "OpenAI Agents SDK tracing",
+    "spans": [
+      [
+        1,
+        11
+      ],
+      [
+        31,
+        39
+      ]
+    ],
+    "notes": [
+      "Agents SDKのトレースはモデル生成、ツール呼出し、引継ぎ、ガードレールなどのイベントを記録する。",
+      "トレースは既定で有効だが無効化もできる。"
+    ],
+    "blob_sha": "850672d36658be15f64f3c5b34d9953a615d5476",
+    "content_sha256": "ec1cc756352fec766bcfc07e28131fdbca9ea391e0a85c11aa2056d62c2b9b57",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "MIT",
+    "license_url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/LICENSE",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://openai.github.io/openai-agents-python/tracing"
+    ]
+  }
+}
