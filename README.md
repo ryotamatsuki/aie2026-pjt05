@@ -103,6 +103,46 @@ PJT05_TEST_TEMPLATE=../private/course-template.pptx python -m unittest discover 
 
 検証の狙いは「選択した主張だけの変更、未承認更新0件、対象外差分0件」です。詳しくは[O-1検証記録](evidence/o1-verification.md)を参照してください。現在は生成時に登録された単一runのテキスト・出典・要確認欄を対象とし、一般のPowerPointや表セル・図形への適用は未実装です。新根拠の意味・鮮度や事実項目の定義は講師が確認してください。
 
+### O-2：編集できる図解・表・グラフ
+
+指定2題材それぞれ30枚のうち4枚に、講師がPowerPointで編集できるネイティブ図形・接続線、表、グラフを配置します。画像化していません。出典へのリンク、主張、演習、確認問題を保持し、図表のあるページだけ本文下部を再構成します。
+
+| 題材 | ページ／主張ID | 図表 |
+| --- | --- | --- |
+| GitとGitHub | 6 / git-04、21 / git-19 | ステージ・コミットの流れ、PRの関係（図解） |
+| GitとGitHub | 9 / git-07 | 2ファイルを変更し1ファイルを追加した場合の状態（集合縦棒） |
+| GitとGitHub | 28 / git-26 | .gitignoreの追跡済み／未追跡の違い（表） |
+| AIエージェント | 10 / agents-08、11 / agents-09 | 判断・実行・観測のループ、ツール呼出しと結果（図解） |
+| AIエージェント | 16 / agents-14 | 最大4回の反復予算と残り回数（折れ線） |
+| AIエージェント | 18 / agents-16 | 観測結果と次の処理の例（表） |
+
+図表は既存の調査記録に基づく題材別設定 [topics/visuals.json](topics/visuals.json) から生成します。数値は条件を明示した仮想演習であり、性能測定値ではありません。主張ID・タイトル・一次資料IDとURLが一致し、R-2が「支持される」のときだけ図表を生成します。図表の意味と設計例の妥当性は講師が別途確認してください。任意の題材や根拠からAIが自律的に図表の内容を考案する機能ではありません。
+
+**再現コマンド（API不要）**：
+
+```bash
+python -m pip install -r requirements.txt
+python -m pjt05 git --record evidence/replay/git-research.json --template ../private/course-template.pptx --output ../o2-output
+python -m pjt05 agents --record evidence/replay/agents-research.json --template ../private/course-template.pptx --output ../o2-output
+python scripts/verify_o2_demo.py ../o2-verification --template ../private/course-template.pptx
+PJT05_TEST_TEMPLATE=../private/course-template.pptx python -m unittest discover -s tests -v
+# LibreOffice (soffice)、PyMuPDF、NumPy を別途導入した環境で表示差分も確認
+python scripts/verify_o2_demo.py ../o2-render-check --template ../private/course-template.pptx --render
+# 配布テンプレートなしの公開デモ
+python scripts/verify_o2_demo.py ../o2-public --public-demo
+```
+
+出力された `git.pptx` と `agents.pptx` をPowerPointで開き、表中のページを表示します。図解は各図形と接続線を個別に選択し、図形テキストや位置を変更できます。表はセルを選択して編集できます。グラフは「グラフのデザイン」→「データの編集」で埋め込まれたワークシートのデータを変更できます。グラフ下の注記と埋込データの出典・条件も確認してください。編集後は別名保存し、再度開いて確認してください。
+
+- `*-visual-report.json`：生成・保留の理由、主張ID、図表設定、PPTX内の図形名とshape ID
+- `*-claim-map.json`：主張・根拠・判定から図表まで追跡
+- `*-review.html`：講師確認レポート（図表の種類・根拠・独立確認の注意）
+- `verification.json`：一括検証結果（従来の図表なし版との照合、表示比較オプション）
+
+`--no-visuals` で従来レイアウトを使えます。 `--visual-catalog PATH` で異なる図表設定JSONを指定できます。既存のO-1部分更新は図表のない主張では従来どおり動作しますが、図表付きの主張では本文だけ更新すると図表が古くなる恐れがあるため、候補を要確認として自動適用を停止します。PowerPointで講師が図表を編集した場合、生成時の図表メタデータは自動同期されません。
+
+実行ログ、件数および制約は [O-2検証記録](evidence/o2-verification.md) を参照してください。配布テンプレートおよびその生成成果物は講座内限定のため公開GitHubには置きません。
+
 ### 提出時の調査記録から再生成する
 
 提出時に使った[Gitの調査記録](evidence/replay/git-research.json)と[AIエージェントの調査記録](evidence/replay/agents-research.json)を同梱しています。出典の書誌情報、公開一次資料を要約した記録、確定した本文、照合結果を収録しています。講座配布テンプレートはリポジトリ外の所定の場所に置いてください。
