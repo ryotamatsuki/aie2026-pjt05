@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local inputs, outputs, and credentials
+.env
+.env.*
+!.env.example
+/private/
+/outputs/
+*.pptx
