@@ -1,0 +1,27 @@
+name: RC3 selective education comparison
+on:
+  push:
+    branches: [release/pjt05-rc3]
+    paths: ['evaluation/rc3/current/run-education.request']
+permissions:
+  contents: read
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m evaluation.rc3_selective_grade --out /tmp/selective
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc3-selective
+          path: /tmp/selective
