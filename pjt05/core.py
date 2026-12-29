@@ -1,0 +1,156 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import re
+import unicodedata
+
+
+STATUSES = ('支持される', '支持されない', '確認できない')
+TOPICS = ('git', 'agents')
+
+
+def read_json(path: Path):
+    with path.open(encoding='utf-8') as stream:
+        return json.load(stream)
+
+
+def write_json(path: Path, data) -> None:
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def load_topic(directory: Path, topic: str) -> dict:
+    if topic not in TOPICS:
+        raise ValueError(f'未対応の題材: {topic}')
+    catalog = read_json(directory / 'sources.json')
+    lines = (directory / f'{topic}.txt').read_text(encoding='utf-8').splitlines()
+    slides = []
+    unit = ''
+    for line in lines[3:]:
+        if line.startswith('# '):
+            unit = line[2:]
+            continue
+        if not line:
+            continue
+        title, source, claim, exercise, check = line.split('|')
+        slides.append({
+            'id': f'{topic}-{len(slides) + 1:02d}',
+            'section': unit, 'title': title, 'source_id': source,
+            'claim': claim, 'exercise': exercise, 'check': check,
+        })
+    if len(slides) != 27 or any(not card['section'] for card in slides):
+        raise ValueError('構成は27枚の内容カードと導入・まとめで計30枚です')
+    used_sources = {}
+    for card in slides:
+        key = card['source_id']
+        title, url, locator = catalog['sources'][key]
+        if key not in used_sources:
+            used_sources[key] = {
+                'title': title, 'url': url, 'locator': locator, 'primary': True,
+                'retrieved_at': catalog['captured_at'], 'notes': [],
+            }
+        used_sources[key]['notes'].append(card['claim'])
+    return {
+        'schema_version': 1, 'topic': topic, 'title': lines[0][2:],
+        'audience': lines[1][1:], 'objectives': lines[2][1:],
+        'capture_method': catalog['capture_method'],
+        'cards': slides, 'sources': used_sources,
+    }
+
+
+def validate_record(record: dict, topic: str) -> None:
+    if record.get('schema_version') != 1 or record.get('topic') != topic:
+        raise ValueError('調査記録の版または題材が一致しません')
+    cards = record['cards']
+    ids = {card['id'] for card in cards}
+    if len(cards) != 27 or len(ids) != 27:
+        raise ValueError('調査記録には異なるIDの内容カード27件が必要です')
+    for card in cards:
+        for key in ('id', 'section', 'title', 'claim', 'exercise', 'check', 'source_id'):
+            if not isinstance(card.get(key), str) or not card[key].strip():
+                raise ValueError(f'カードの必須項目が空です: {key}')
+        card_source = record['sources'].get(card['source_id'])
+        if not card_source or not card_source['notes']:
+            raise ValueError(f'参照先に根拠要点がありません: {card["id"]}')
+    for source in record['sources'].values():
+        if not source['url'].startswith('https://') or not source['retrieved_at']:
+            raise ValueError('出典URLまたは取得日時が不正です')
+
+
+def normalize(text: str) -> str:
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', text)).rstrip('。.')
+
+
+def compare_exact(claim: str, source: dict) -> tuple[str, str]:
+    assertion = normalize(claim)
+    if any(assertion == normalize(note) for note in source['notes']):
+        return STATUSES[0], '保存した出典要点と一致しました。'
+    if any(assertion == normalize(note) for note in source.get('contradicts', [])):
+        return STATUSES[1], '保存した反証例と一致しました。元資料の対象範囲と比較してください。'
+    return STATUSES[2], '保存した要点だけでは一致・不一致を確定できません。'
+
+
+def check_card(card: dict, record: dict, llm=None) -> dict:
+    source = record['sources'].get(card['source_id'])
+    if source is None:
+        status, reason = STATUSES[2], '指定された出典IDが記録にありません。'
+    else:
+        status, reason = compare_exact(card['claim'], source)
+        if llm is not None:
+            result = llm.ask(
+                '引用可能な根拠要点だけから主張を判定してください。要点にない情報は'
+                '確認できないと判定してください。対象、単位、時期の差を確認してください。'
+                'JSONのキーは status と reason。status は 支持される、支持されない、'
+                '確認できない のいずれか。reason は70字以内。原文引用は禁止です。',
+                {'claim': card['claim'], 'evidence_notes': source['notes']},
+            )
+            if result.get('status') in STATUSES and isinstance(result.get('reason'), str) and result['reason'].strip():
+                status, reason = result['status'], result['reason'][:180]
+            else:
+                status, reason = STATUSES[2], '自動照合の結果が不正なため、講師の確認が必要です。'
+    return {
+        'claim_id': card['id'], 'slide': card['slide'], 'claim': card['claim'],
+        'source_id': card['source_id'], 'status': status, 'reason': reason,
+        'url': source['url'] if source else None,
+        'locator': source['locator'] if source else None,
+    }
+
+
+def plan_cards(record: dict) -> list[dict]:
+    return [dict(card, slide=index) for index, card in enumerate(record['cards'], start=3)]
+
+
+def compose_cards(cards: list[dict], llm) -> list[dict]:
+    if llm is None:
+        return cards
+    sections = {}
+    for card in cards:
+        sections.setdefault(card['section'], []).append(card)
+    result = []
+    for values in sections.values():
+        proposals = llm.ask(
+            '講義構成の順序とIDを保ち、各claimを自然で簡潔な日本語に整えてください。'
+            '追加の事実、数値、例、出典を導入しないでください。JSONは'
+            '{"cards":[{"id":"入力のID","claim":"80字程度の本文"}]}です。',
+            [{'id': card['id'], 'claim': card['claim']} for card in values],
+        ).get('cards')
+        if not isinstance(proposals, list) or [p.get('id') for p in proposals] != [v['id'] for v in values]:
+            raise ValueError('LLMの本文が指定の枚数・順序と一致しません')
+        for card, proposal in zip(values, proposals, strict=True):
+            claim = proposal.get('claim')
+            if not isinstance(claim, str) or not claim.strip() or len(claim) > 120 or '\n' in claim:
+                raise ValueError(f'LLMの本文が不正です: {card["id"]}')
+            result.append(dict(card, claim=claim))
+    return result
+
+
+def reports(output: Path, topic: str, record: dict, checks: list[dict]) -> None:
+    bibliography = [
+        dict(source_id=key, **{k: value[k] for k in ('title', 'url', 'locator', 'retrieved_at', 'primary')})
+        for key, value in record['sources'].items()
+    ]
+    write_json(output / f'{topic}-sources.json', bibliography)
+    write_json(output / f'{topic}-factcheck.json', {
+        'claims': checks,
+        'needs_review': [c for c in checks if c['status'] != STATUSES[0]],
+    })

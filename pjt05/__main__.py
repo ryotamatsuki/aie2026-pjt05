@@ -1,0 +1,70 @@
+from argparse import ArgumentParser
+from pathlib import Path
+from time import perf_counter
+
+from .core import (TOPICS, check_card, compose_cards, load_topic, plan_cards,
+                   read_json, reports, validate_record, write_json)
+from .live import Gemini, refresh_sources
+from .slides import render_deck
+
+
+def main():
+    root = Path(__file__).resolve().parents[1]
+    parser = ArgumentParser(description='調査記録を使って講義スライドを生成')
+    parser.add_argument('topic', choices=TOPICS)
+    parser.add_argument('--catalog', type=Path, default=root / 'topics')
+    parser.add_argument('--record', type=Path, help='保存済みの調査記録から再生成')
+    parser.add_argument('--output', type=Path, required=True)
+    templates = parser.add_mutually_exclusive_group(required=True)
+    templates.add_argument('--template', type=Path, help='リポジトリ外のコース配布PPTX')
+    templates.add_argument('--public-demo', action='store_true', help='配布テンプレートを使わない動作確認')
+    parser.add_argument('--model', help='本文と照合に使う Gemini のモデルID')
+    parser.add_argument('--refresh', action='store_true', help='公式資料を再取得して調査記録を更新')
+    parser.add_argument('--max-llm-calls', type=int, default=50)
+    args = parser.parse_args()
+    if args.refresh and (not args.model or args.record):
+        parser.error('--refresh は --model と併用し、--record とは併用しません')
+    if args.max_llm_calls < 1:
+        parser.error('--max-llm-calls は１以上です')
+    if args.template and args.template.resolve().is_relative_to(root):
+        parser.error('配布テンプレートはリポジトリ外に置いてください')
+    if args.output.resolve().is_relative_to(root) and args.template:
+        parser.error('配布テンプレートでの生成結果はリポジトリ外に出力してください')
+    start = perf_counter()
+    try:
+        record = read_json(args.record) if args.record else load_topic(args.catalog, args.topic)
+        validate_record(record, args.topic)
+        llm = Gemini(args.model, args.max_llm_calls) if args.model else None
+        if args.refresh:
+            refresh_sources(record, llm)
+        cards = compose_cards(plan_cards(record), llm)
+        checks = [check_card(card, record, llm) for card in cards]
+        args.output.mkdir(parents=True, exist_ok=True)
+        stem = args.topic
+        target = args.output / f'{stem}.pptx'
+        temp = args.output / f'{stem}.working.pptx'
+        try:
+            render_deck(record, cards, checks, args.template, temp)
+            temp.replace(target)
+        finally:
+            temp.unlink(missing_ok=True)
+        reports(args.output, stem, record, checks)
+        write_json(args.output / f'{stem}-research.json', record)
+        write_json(args.output / f'{stem}-run.json', {
+            'topic': stem, 'mode': 'gemini' if llm else 'offline',
+            'model': llm.model if llm else None,
+            'template': 'course' if args.template else 'public-demo',
+            'source_mode': 'live' if args.refresh else 'saved-record',
+            'slides': len(cards) + 3, 'claims_checked': len(checks),
+            'seconds': round(perf_counter() - start, 3),
+            'api_calls': llm.calls if llm else 0,
+            'tokens': llm.usage if llm else {},
+            'api_cost_usd': None if llm else 0,
+        })
+    except (KeyError, TypeError, ValueError, OSError) as error:
+        parser.exit(1, f'生成できませんでした。{error}\n')
+    print(target)
+
+
+if __name__ == '__main__':
+    main()
