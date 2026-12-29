@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json
 import os
 import re
+from time import sleep
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -103,14 +104,7 @@ class Gemini:
             data=json.dumps(body).encode(),
             headers={'x-goog-api-key': self.key, 'Content-Type': 'application/json'},
         )
-        self.calls += 1
-        try:
-            with build_opener(SameSiteRedirect()).open(request, timeout=90) as response:
-                payload = json.load(response)
-        except HTTPError as error:
-            raise ValueError(f'Gemini APIがHTTP {error.code}を返しました') from None
-        except URLError:
-            raise ValueError('Gemini APIに接続できませんでした') from None
+        payload = self._send(request)
         for key in self.usage:
             self.usage[key] += payload.get('usageMetadata', {}).get(key, 0)
         candidates = payload.get('candidates', [])
@@ -124,6 +118,38 @@ class Gemini:
         if not isinstance(value, dict):
             raise ValueError('Gemini APIの応答がJSONオブジェクトではありません')
         return value
+
+
+    def _send(self, request: Request) -> dict:
+        for attempt in range(3):
+            if self.calls >= self.max_calls:
+                raise ValueError('LLM呼び出しが設定上限に達しました')
+            self.calls += 1
+            try:
+                with build_opener(SameSiteRedirect()).open(request, timeout=90) as response:
+                    return json.load(response)
+            except HTTPError as error:
+                if error.code != 429 or attempt == 2:
+                    raise ValueError(f'Gemini APIがHTTP {error.code}を返しました') from None
+                try:
+                    details = json.load(error).get('error', {}).get('details', [])
+                except (ValueError, OSError):
+                    details = []
+                quota_ids = [str(item.get('quotaId', '')) for entry in details
+                             for item in entry.get('violations', [])]
+                if any('perday' in item.casefold() for item in quota_ids):
+                    raise ValueError('Gemini APIの日次割当を超えました') from None
+                hints = [entry.get('retryDelay') for entry in details]
+                hint = next((str(x)[:-1] for x in hints if re.fullmatch(r'[0-9.]+s', str(x))), None)
+                retry_after = error.headers.get('Retry-After') if error.headers else None
+                delay = float(retry_after) if str(retry_after).isdigit() else (
+                    float(hint) if hint is not None else 20 * (attempt + 1))
+                if delay > 75 or self.calls >= self.max_calls:
+                    raise ValueError('Gemini APIの再試行条件が実行上限を超えました') from None
+                sleep(max(1.0, delay + 1.0))
+            except URLError:
+                raise ValueError('Gemini APIに接続できませんでした') from None
+        raise RuntimeError('Gemini APIの再試行回数を超えました')
 
 
 def refresh_sources(record: dict, llm: Gemini) -> None:

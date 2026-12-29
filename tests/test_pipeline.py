@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from pptx import Presentation
 
-from pjt05.core import TOPICS, check_card, compose_cards, draft_from_record, load_topic, plan_cards, read_json, write_json
+from pjt05.core import TOPICS, check_card, check_cards, compose_cards, draft_from_record, load_topic, plan_cards, read_json, write_json
 
 
 from pjt05.live import refresh_sources
@@ -63,6 +63,21 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(check_card(negative, record)['status'], '支持されない')
         self.assertEqual(check_card(dict(card, source_id='missing'), record)['status'], '確認できない')
         self.assertEqual(check_card(dict(card, claim='Gitは架空の機能を持つ。'), record)['status'], '確認できない')
+
+
+    def test_batched_verdicts_are_matched_by_id(self):
+        record = load_topic(ROOT / 'topics', 'git')
+        cards = plan_cards(record)[:2]
+        class ReverseVerifier:
+            def ask(self, instruction, data):
+                return {'checks': [
+                    {'id': data[1]['id'], 'status': '支持されない', 'reason': '反証あり'},
+                    {'id': data[0]['id'], 'status': '支持される', 'reason': '根拠あり'},
+                ]}
+        self.assertEqual([c['status'] for c in check_cards(cards, record, ReverseVerifier())],
+                         ['支持される', '支持されない'])
+        self.assertTrue(all(c['status'] == '確認できない' for c in check_cards(cards, record, StubGemini())))
+
 
     def test_llm_stage_contract(self):
         llm = StubGemini()

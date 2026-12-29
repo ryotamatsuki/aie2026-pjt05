@@ -116,6 +116,37 @@ def check_card(card: dict, record: dict, llm=None) -> dict:
     }
 
 
+def check_cards(cards: list[dict], record: dict, llm=None) -> list[dict]:
+    checks = [check_card(card, record) for card in cards]
+    if llm is None:
+        return checks
+
+    batch_size = 8
+    for start in range(0, len(cards), batch_size):
+        batch = cards[start:start + batch_size]
+        result = llm.ask(
+            '各主張を対応する根拠要点だけで個別に判定してください。'
+            '支持される、支持されない、確認できないの三値を使い、別の主張の根拠は混ぜないでください。'
+            '根拠にない情報は確認できないと判定してください。原文引用は禁止です。'
+            'JSON形式は {"checks":[{"id":"入力ID","status":"判定","reason":"70字以内の判定根拠"}]} です。',
+            [{'id': card['id'], 'claim': card['claim'],
+              'evidence_notes': record['sources'][card['source_id']]['notes']} for card in batch],
+        )
+        entries = result.get('checks')
+        if not isinstance(entries, list) or any(not isinstance(entry, dict) for entry in entries):
+            entries = []
+        by_id = {entry.get('id'): entry for entry in entries if isinstance(entry.get('id'), str)}
+        valid_ids = len(entries) == len(batch) and set(by_id) == {card['id'] for card in batch}
+        for check in checks[start:start + len(batch)]:
+            match = by_id.get(check['claim_id'], {}) if valid_ids else {}
+            reason = match.get('reason')
+            if match.get('status') in STATUSES and isinstance(reason, str) and reason.strip():
+                check.update(status=match['status'], reason=reason[:180])
+            else:
+                check.update(status=STATUSES[2], reason='自動照合の結果が不正なため、講師の確認が必要です。')
+    return checks
+
+
 def plan_cards(record: dict) -> list[dict]:
     return [dict(card, slide=index) for index, card in enumerate(record['cards'], start=3)]
 
@@ -150,7 +181,7 @@ def draft_from_record(record: dict, llm=None) -> tuple[list[dict], list[dict]]:
     saved = record.get('generated_draft')
     if llm is not None or saved is None:
         cards = compose_cards(planned, llm)
-        return cards, [check_card(card, record, llm) for card in cards]
+        return cards, check_cards(cards, record, llm)
 
     cards, checks = saved['cards'], saved['checks']
     if len(cards) != len(planned) or len(checks) != len(planned):
