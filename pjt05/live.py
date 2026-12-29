@@ -129,7 +129,7 @@ class Gemini:
                 with build_opener(SameSiteRedirect()).open(request, timeout=90) as response:
                     return json.load(response)
             except HTTPError as error:
-                if error.code != 429 or attempt == 2:
+                if error.code not in {429, 500, 502, 503, 504} or attempt == 2:
                     raise ValueError(f'Gemini APIがHTTP {error.code}を返しました') from None
                 try:
                     details = json.load(error).get('error', {}).get('details', [])
@@ -143,7 +143,7 @@ class Gemini:
                 hint = next((str(x)[:-1] for x in hints if re.fullmatch(r'[0-9.]+s', str(x))), None)
                 retry_after = error.headers.get('Retry-After') if error.headers else None
                 delay = float(retry_after) if str(retry_after).isdigit() else (
-                    float(hint) if hint is not None else 20 * (attempt + 1))
+                    float(hint) if hint is not None else (20 if error.code == 429 else 5) * (attempt + 1))
                 if delay > 75 or self.calls >= self.max_calls:
                     raise ValueError('Gemini APIの再試行条件が実行上限を超えました') from None
                 sleep(max(1.0, delay + 1.0))

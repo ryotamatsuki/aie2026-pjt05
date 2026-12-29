@@ -1,4 +1,7 @@
+from io import BytesIO
 from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request
 import os
 import subprocess
 import sys
@@ -11,7 +14,7 @@ from pptx import Presentation
 from pjt05.core import TOPICS, check_card, check_cards, compose_cards, draft_from_record, load_topic, plan_cards, read_json, write_json
 
 
-from pjt05.live import refresh_sources
+from pjt05.live import Gemini, refresh_sources
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,6 +114,20 @@ class PipelineTests(unittest.TestCase):
             record['generated_draft']['checks'][0]['claim'] = '別の主張'
             with self.assertRaisesRegex(ValueError, '一致しません'):
                 draft_from_record(record)
+
+
+    def test_temporary_gemini_errors_retry_within_request_budget(self):
+        endpoint = 'https://generativelanguage.googleapis.com'
+        unavailable = HTTPError(endpoint, 503, 'Unavailable', {}, BytesIO(b'{}'))
+        limited = HTTPError(endpoint, 429, 'Rate limit', {}, BytesIO(
+            b'{"error":{"details":[{"retryDelay":"2s"}]}}'))
+        with patch.dict(os.environ, {'GEMINI_API_KEY': 'test-placeholder'}):
+            client = Gemini('test-model', 3)
+        with patch('pjt05.live.build_opener') as opener, patch('pjt05.live.sleep') as pause:
+            opener.return_value.open.side_effect = [unavailable, limited, BytesIO(b'{"ok": true}')]
+            self.assertEqual(client._send(Request(endpoint)), {'ok': True})
+        self.assertEqual(client.calls, 3)
+        self.assertEqual([call.args[0] for call in pause.call_args_list], [6, 3])
 
 
     def test_partial_research_keeps_recorded_date_for_unavailable_source(self):
