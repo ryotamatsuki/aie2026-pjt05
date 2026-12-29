@@ -1,0 +1,5 @@
+# topic|source URL|section|evidence summary|2 support|2 contradiction|2 insufficient
+git|https://git-scm.com/docs/git-status|DESCRIPTION|git statusは作業ツリーとステージの変更状態を表示する。|git statusは作業ツリーとステージの変更状態を表示します。|git statusでは作業ツリーとステージの変更状態を表示する。|git statusは作業ツリーとステージの変更状態を表示しない。|git statusは作業ツリーとステージの変更状態を表示しません。|git statusは変更を送信する。|git statusは3秒で終了する。
+git|https://git-scm.com/docs/git-push|DESCRIPTION|git pushはリモート側の参照を更新する。|git pushはリモート側の参照を更新します。|git pushではリモート側の参照を書き換える。|git pushはリモート側の参照を更新しない。|git pushはリモート側の参照を書き換えない。|git pushの最大容量は100MBである。|git pushは2025年に追加された。
+agents|https://www.anthropic.com/research/building-effective-agents|Workflows|ワークフローは事前に定めた経路を使用する。|ワークフローでは事前に定めた経路を利用する。|ワークフローは事前に定めた経路を使う。|ワークフローは事前に定めた経路を使用しない。|ワークフローは事前に定めた経路を使わない。|ワークフローは毎回3秒で終了する。|ワークフローは料金が5円である。
+agents|https://example.invalid/synthetic-limit|fictional fixture|架空の実行環境のメモリの上限は256MBである。|架空の実行環境のメモリの上限は256 MBです。|架空の実行環境のメモリの最大容量は256MBである。|架空の実行環境のメモリの上限は128MBである。|架空の実行環境のメモリの上限は256GBである。|架空の実行環境の保存期間は10日である。|架空の実行環境の料金は月額100円である。
