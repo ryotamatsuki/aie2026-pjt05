@@ -5,6 +5,7 @@ on:
     paths: ['evaluation/rc3/roadmap/run-education.request']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: rc3-education-pilot
   cancel-in-progress: false
@@ -20,12 +21,18 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc3-education
+          run-id: 52635743055
+          github-token: ${{ github.token }}
+          path: /tmp/prior
       - name: Bounded content-only blind comparison
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY not configured"; exit 1; }
-          python -m evaluation.rc3_education --out /tmp/rc3-education --max-calls 12
+          python -m evaluation.rc3_education --out /tmp/rc3-education --max-calls 12 --candidate-dir /tmp/prior
       - uses: actions/upload-artifact@v4
         if: always()
         with:

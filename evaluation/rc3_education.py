@@ -51,14 +51,20 @@ def baseline_rows(record):
     return [{**{k:c[k] for k in ('id','title','section','claim','exercise','check')},
              'cue':cues.get(c['id'],{}).get('cue',''),'answer':''} for c in cards]
 
-def run_topic(topic, model, judge_model, out, max_calls):
+def run_topic(topic, model, judge_model, out, max_calls, candidate_dir=None):
     r=core.read_json(ROOT/f'evidence/replay/{topic}-research.json')
     config=core.read_json(PROTOCOL); b=baseline_rows(r)
     common=[dict(id=c['id'],title=c['title'],section=c['section'],
         notes=r['sources'][c['source_id']]['notes']) for c in r['cards']]
     gen=Gemini(model,max_calls); grader=Gemini(judge_model,max_calls)
     proposals={arm:[] for arm in ('A','C')}; scores=[]
-    for i in range(0,27,9):
+    if candidate_dir:
+        for arm, fields in [('A',A_FIELDS),('C',C_FIELDS)]:
+            saved=core.read_json(candidate_dir/f'{topic}-{arm}-record.json')
+            cards,_=core.draft_from_record(saved)
+            proposals[arm]=[dict(id=x['id'],**{k:x['learning_'+k] if k in ('cue','answer') else x[k] for k in fields}) for x in cards]
+            if candidate(r,proposals[arm],arm)!=saved:raise ValueError('candidate provenance mismatch')
+    for i in ([] if candidate_dir else range(0,27,9)):
         data=common[i:i+9];ids=[x['id'] for x in data]
         for arm, fields in [('A',A_FIELDS),('C',C_FIELDS)]:
             instruction=('初学者向け講義を一段で作成。与えた学習目標・題名・公開要点だけを使う。' if arm=='A' else
@@ -78,7 +84,10 @@ def run_topic(topic, model, judge_model, out, max_calls):
             samples[name]=batch if arm=='B' else [dict(old,**new) for old,new in zip(batch,proposals[arm][i:i+9])]
         # Text-focused rubric only. Visual quality and layout are not inferable.
         rubric=[x for x in config['education_rubric'] if x not in ('図表の説明力','情報密度')]
-        answer=grader.ask('匿名の講義候補3組を同じ採点基準で独立比較。入力資料のみに基づき評価し、見た目や未提供資料は採点しない。各項目1〜5、根拠不足の断定は減点。各候補の実例を挙げる。JSON形式: scores配列、各要素は label, ratings（ルーブリック順の整数配列）, reason。',{'goals':config['topics'][topic],'source_notes':common[i:i+9],'rubric':rubric,'candidates':samples}).get('scores')
+        answer=grader.ask('匿名の講義候補3組を同じ採点基準で独立比較。入力資料のみに基づき評価し、見た目や未提供資料は採点しない。各項目1〜5、根拠不足の断定は減点。各候補の実例を挙げる。JSON形式: scores配列、各要素は label, ratings（ルーブリック順の整数配列）, reason。',{'goals':config['topics'][topic],'source_notes':common[i:i+9],'rubric':rubric,'candidates':samples},schema=core.response_rows('scores',{
+            'label':{'type':'string','enum':names},
+            'ratings':{'type':'array','items':{'type':'integer','minimum':1,'maximum':5},'minItems':len(rubric),'maxItems':len(rubric)},
+            'reason':{'type':'string'}},3)).get('scores')
         if not isinstance(answer,list) or len(answer)!=3 or {x.get('label') for x in answer}!=set(names):
             raise ValueError('unusable blind assessment')
         for x in answer:
@@ -91,13 +100,15 @@ def run_topic(topic, model, judge_model, out, max_calls):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--model',default='gemini-3.1-flash-lite');p.add_argument('--judge-model',default='gemini-3.5-flash-lite');p.add_argument('--max-calls',type=int,default=12)
+    p.add_argument('--candidate-dir',type=Path);p.add_argument('--model',default='gemini-3.1-flash-lite');p.add_argument('--judge-model',default='gemini-3.5-flash-lite');p.add_argument('--max-calls',type=int,default=12)
     a=p.parse_args()
     if a.out.resolve().is_relative_to(ROOT) or a.out.exists() or not 1<=a.max_calls<=15:p.error('new private output; bounded calls')
     a.out.mkdir(parents=True);result={'topics':{},'errors':{},'models':[a.model,a.judge_model]}
     for topic in ('git','agents'):
-        try:result['topics'][topic]=run_topic(topic,a.model,a.judge_model,a.out,a.max_calls)
-        except (ValueError,OSError,KeyError,TypeError) as e:result['errors'][topic]=type(e).__name__
+        try:result['topics'][topic]=run_topic(topic,a.model,a.judge_model,a.out,a.max_calls,a.candidate_dir)
+        except (ValueError,OSError,KeyError,TypeError) as e:
+            safe={'invalid proposal ids/order','unexpected proposal fields','invalid or unsafe proposal','candidate provenance mismatch','unusable blind assessment','invalid ratings'}
+            result['errors'][topic]=str(e) if str(e) in safe else type(e).__name__
         core.write_json(a.out/'education-summary.json',result)
     return 2 if result['errors'] else 0
 if __name__=='__main__':raise SystemExit(main())

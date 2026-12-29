@@ -694,3 +694,5 @@ python -m pjt05 layout-check ../review/git-edited.pptx \
 - [P0 固定評価計画](evidence/rc3/roadmap/p0.md)／[評価プロトコル](evaluation/rc3/roadmap/protocol.json)
 - [P1 実資料の取得・版比較試行](evidence/rc3/roadmap/p1.md)：取得許可を確認した固定版6資料、歴史的事例6件、O-1の評価用部分更新4回。最新版・独立精度・講師時間は未測定。
 - [P2 講師確認の優先順位改善](evidence/rc3/roadmap/p2.md)：凍結記録の公開日本語60枚で必須確認表示271→123（54.6%減）。本文の必須確認15・全要素1,273・元判定を保持。時間短縮率や事実判定精度の改善とは異なる。日英・配布テンプレート版の比較も[保存](evidence/rc3/roadmap/p2-comparison.json)。
+- [P3 教育品質の比較実験](evidence/rc3/roadmap/p3.md)：一段生成、RC2、演習・解説改善候補。モデルによる匿名採点の試行で、実講師評価ではない。
+- [P4 講師用入口](evidence/rc3/roadmap/p4.md)：`python -m pjt05 workflow git --public-demo --output ../git-review`。配布テンプレート版は `--template`、能動検索は明示的に `--research`。既存資料の更新は別途候補確認と選択が必要。
