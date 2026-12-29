@@ -262,6 +262,10 @@ def seal(record):
 
 
 def verify_record(record):
+    if 'hybrid_policy' in record:
+        from .hybrid import POLICY
+        if record['hybrid_policy'] != POLICY or 'grounded_policy' not in record:
+            raise ValueError('ハイブリッド方式の版が一致しません')
     if 'grounded_policy' in record:
         from .grounded import POLICY
         if record['grounded_policy'] != POLICY or 'integrity' not in record:
@@ -299,6 +303,9 @@ def draft_from_record(record: dict, llm=None) -> tuple[list[dict], list[dict]]:
         if 'grounded_policy' in record:
             from .grounded import validate_saved
             validate_saved(card, record, check)
+        if 'hybrid_policy' in record:
+            from .hybrid import validate_saved as validate_hybrid
+            validate_hybrid(card, record, check)
     if 'integrity' not in record:
         checks = [dict(c, status=STATUSES[2], reason='旧記録・未検証。保存された判定は無効です。') for c in checks]
     return cards, checks
@@ -345,4 +352,6 @@ def build_claim_map(record: dict, cards: list[dict], checks: list[dict], locatio
         }
         if 'grounded' in check:
             claims[card['id']]['grounded'] = check['grounded']
+        if 'hybrid' in check:
+            claims[card['id']]['hybrid'] = check['hybrid']
     return {'schema_version': 1, 'topic': record['topic'], 'claims': claims}

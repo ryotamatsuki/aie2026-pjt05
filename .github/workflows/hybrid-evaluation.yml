@@ -1,0 +1,40 @@
+name: Hybrid Gemini evaluation
+on:
+  push:
+    branches: [feature/p1-hybrid-factcheck]
+    paths: ['evaluation/hybrid/run.request']
+permissions:
+  contents: read
+concurrency:
+  group: pjt05-hybrid-evaluation
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Frozen 120 and lecture 54, blind audit then comparisons
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY is not configured"; exit 1; }
+          python -u evaluation/hybrid_run.py --out /tmp/hybrid-results --model gemini-3.1-flash-lite --audit-model gemini-3.5-flash-lite --max-calls 115 --max-audit-calls 30
+      - name: Replay public-demo decks without API
+        run: |
+          for topic in git agents; do
+            python -m pjt05 "$topic" --record "/tmp/hybrid-results/$topic-hybrid-record.json" --public-demo --speaker-notes --output "/tmp/hybrid-results/$topic-deck"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hybrid-comparison
+          path: /tmp/hybrid-results
+          retention-days: 14
+          if-no-files-found: warn

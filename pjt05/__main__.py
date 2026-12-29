@@ -42,12 +42,13 @@ def main():
     models = parser.add_mutually_exclusive_group()
     models.add_argument('--model', help='本文と照合に使う Gemini のモデルID')
     models.add_argument('--grounded-model', help='保存本文を根拠選定・意味照合の二段階で再判定する Gemini モデルID')
+    models.add_argument('--hybrid-model', help='保存本文を単段＋要素別根拠照合で再判定する Gemini モデルID')
     parser.add_argument('--refresh', action='store_true', help='公式資料を再取得して調査記録を更新')
     parser.add_argument('--max-llm-calls', type=int, default=50)
     parser.add_argument('--recheck', action='store_true', help='保存本文を現在の意味照合で再判定（承認済み対訳とは別版）')
     args = parser.parse_args()
-    if args.grounded_model and (not args.record or args.refresh or args.recheck):
-        parser.error('--grounded-model は --record 専用です。--refresh / --recheck と併用できません')
+    if (args.grounded_model or args.hybrid_model) and (not args.record or args.refresh or args.recheck):
+        parser.error('--grounded-model / --hybrid-model は --record 専用です。--refresh / --recheck と併用できません')
     if args.recheck and (not args.record or args.model):
         parser.error('--recheck は --record と併用し、APIは使用しません')
     if args.refresh and (not args.model or args.record):
@@ -67,13 +68,21 @@ def main():
             refresh_sources(record, llm)
         cards, checks = draft_from_record(record, llm)
         from .core import SEMANTIC_POLICY, check_cards
-        if args.grounded_model:
+        if args.hybrid_model:
+            from . import hybrid, grounded
+            llm = Gemini(args.hybrid_model, args.max_llm_calls)
+            checks = hybrid.run(cards,record,llm)
+            record['grounded_policy'] = grounded.POLICY
+            record['hybrid_policy'] = hybrid.POLICY
+        elif args.grounded_model:
+            record.pop('hybrid_policy',None)
             from .grounded import POLICY, run
             llm = Gemini(args.grounded_model, args.max_llm_calls)
             checks = run(cards, record, llm)
             record['grounded_policy'] = POLICY
         elif args.model or args.recheck:
             record.pop('grounded_policy', None)
+            record.pop('hybrid_policy', None)
         if args.recheck:
             checks = check_cards(cards, record)
             record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': 'offline-semantic'}
@@ -130,7 +139,7 @@ def main():
         publish(target, claim_map, args.output / f"{stem}-review.html")
         write_json(args.output / f'{stem}-research.json', record)
         write_json(args.output / f'{stem}-run.json', {
-            'topic': stem, 'mode': 'gemini-grounded' if args.grounded_model else 'gemini' if llm else 'replay' if args.record else 'offline',
+            'topic': stem, 'mode': 'gemini-hybrid' if args.hybrid_model else 'gemini-grounded' if args.grounded_model else 'gemini' if llm else 'replay' if args.record else 'offline',
             'model': llm.model if llm else record.get('generated_draft', {}).get('model'),
             'template': 'course' if args.template else 'public-demo',
             'source_mode': 'live' if args.refresh else 'saved-record',

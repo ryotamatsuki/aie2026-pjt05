@@ -517,3 +517,21 @@ done
 ```
 
 全174件の判定・集計、両題材の再生成用JSONが実測と一致。実測記録で公開・配布テンプレート双方を再生成し、各27件の本文・照合・根拠・R-2、各30枚のノート、各4図表、Git8件・AI2件の隔離実行を確認した。単体・回帰テスト57/57（公開デモと配布テンプレートそれぞれ）に合格。O-1〜O-6の承認済み旧版の回帰は別に実施した。
+
+## P1-1 ハイブリッド意味照合（実験的オプション）
+
+単段の主張全体判定と、全保存要点から各主張要素を支持／明示反証／不足に分類する別呼出しを組み合わせる。前段判定を要素判定へ渡さない。反証には同一対象に関する明示的な対立根拠を要し、根拠不足を反証にしない。要素の元の主張内の位置・網羅性、根拠ID、対立文字列の実在、判定一致を検査し、欠落や不一致は保留する。確定判定の根拠は保存要点から復元し、R-2に各要素を表示する。原資料の逐語位置ではない。モデルの要素判定そのものの正確さまでは保証しない。
+
+```bash
+python -m pjt05 git --record evidence/replay/git-research.json --hybrid-model gemini-3.1-flash-lite --max-llm-calls 20 --public-demo --output ../hybrid-git
+```
+
+新規120件を事前固定し、既存データとはURL分離した。[評価プロトコル](evaluation/hybrid/PROTOCOL.md)。実教材54件も比較。正解を入力に含めず、ChatGPTによる一次資料確認・仮ラベルと別Geminiモデルによる独立判定の一致を確認。不一致は未確定として全件集計と合意セットを併記する。人間のラベル付けではない。
+
+実行前に既存のGemini APIキーを環境変数またはGitHub Actions Secretで設定する（課金があり得る）。Actionsは専用ブランチで `evaluation/hybrid/run.request` を変更したときだけ起動。単回の試行上限は採点30＋比較115、計145（再試行込み）。実費は請求画面で確認する。
+
+```bash
+python evaluation/hybrid_run.py --out ../hybrid-results --model gemini-3.1-flash-lite --audit-model gemini-3.5-flash-lite --max-calls 115 --max-audit-calls 30
+```
+
+実測結果は実行完了後に追記する。既定の判定方式は変更しない。

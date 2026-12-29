@@ -103,6 +103,12 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
             anchors = claim['grounded']['passages']
             items = ''.join(f'<li>保存要点 {p["note_index"]}（文字位置 {p["start"]}–{p["end"]}）: {escape(p["text"])}</li>' for p in anchors)
             grounded_detail = f'<dt>根拠箇所（保存要点）</dt><dd><ul>{items}</ul>原資料の逐語引用・ページ内位置ではありません。出典リンクで原資料を確認してください。</dd>'
+        hybrid_detail = ''
+        if 'hybrid' in claim:
+            h = claim['hybrid']
+            labels = {'supported':'支持','contradicted':'明示反証','missing':'根拠不足'}
+            items = ''.join(f'<li>{escape(a["part"])} — {escape(labels[a["relation"]])}：{escape(a["reason"])}（{escape(", ".join(a["passage_ids"]))}）</li>' for a in h['atoms'])
+            hybrid_detail = f'<dt>主張要素別の照合</dt><dd>単段判定：{escape(h["prior"])}<ul>{items}</ul></dd>'
         detail = f"""
         {badge(STATUSES[2] if conflict else verdict['status'])}
         {('<p>講師編集後の本文・出典は未照合です。以下は以前の記録です。</p>' if conflict else '')}
@@ -114,6 +120,7 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
           <dt>PPTXでの位置</dt><dd>主張ID <code>{escape(claim_id)}</code> ／
             選択ウィンドウ <code>{escape(pptx['elements']['claim']['shape_name'])}</code></dd>
           {grounded_detail}
+          {hybrid_detail}
           {visual_detail}
           {execution_detail}
         </dl>"""
