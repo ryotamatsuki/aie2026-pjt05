@@ -25,7 +25,7 @@ class StubGemini:
     def ask(self, instruction, data, *, schema=None):
         if isinstance(data, list):
             return {'cards': data}
-        return {'status': '支持される', 'reason': '入力要点を参照。'}
+        return {'status': '支持される', 'reason': '入力要点を参照。', 'note_index': 1}
 
 
 class PipelineTests(unittest.TestCase):
@@ -102,8 +102,8 @@ class PipelineTests(unittest.TestCase):
         class ReverseVerifier:
             def ask(self, instruction, data, *, schema=None):
                 return {'checks': [
-                    {'id': data[1]['id'], 'status': '支持されない', 'reason': '反証あり'},
-                    {'id': data[0]['id'], 'status': '支持される', 'reason': '根拠あり'},
+                    {'id': data[1]['id'], 'status': '支持されない', 'reason': '反証あり', 'note_index': 1},
+                    {'id': data[0]['id'], 'status': '支持される', 'reason': '根拠あり', 'note_index': 1},
                 ]}
         self.assertEqual([c['status'] for c in check_cards(cards, record, ReverseVerifier())],
                          ['支持される', '支持されない'])

@@ -36,6 +36,18 @@ class SemanticTests(unittest.TestCase):
         self.assertEqual(core.check_cards([c],rec,m)[0]['status'], U)
         rec['sources']['x']['notes']=['状態を表示しない。']
         self.assertEqual(core.check_cards([c],rec,m)[0]['status'], R)
+    def test_model_invalid_reference(self):
+        card={'id':'x','slide':1,'source_id':'x','claim':'異なる内容'}
+        rec={'sources':{'x':{'notes':['要点A','要点B'],'url':'https://example.invalid','locator':'example'}}}
+        m=Mock()
+        for idx in (0,3,-1,True,'1'):
+            m.ask.return_value={'checks':[dict(id='x',status=S,reason='mock',note_index=idx)]}
+            self.assertEqual(core.check_cards([card],rec,m)[0]['status'],U)
+        m.ask.return_value={'checks':[dict(id='x',status=S,reason='mock',note_index=2)]}
+        r=core.check_cards([card],rec,m)[0]
+        self.assertEqual((r['status'],r['matched_note_index']),(S,2))
+        self.assertIn('要点2',r['reason'])
+
     def test_note_position_and_policy(self):
         d=judge('作業状態を表示します。',{'notes':['別の説明','作業状態を表示する。']})
         self.assertEqual((d.status,d.note_index),(S,2))

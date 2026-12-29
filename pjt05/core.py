@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 import re
 from hashlib import sha256
-from .semantic import judge, VERSION as SEMANTIC_POLICY
+from .semantic import judge, VERSION
+
+SEMANTIC_POLICY = VERSION + ":indexed-model-v1"
 
 
 STATUSES = ('支持される', '支持されない', '確認できない')
@@ -12,9 +14,9 @@ TOPICS = ('git', 'agents')
 
 
 VERDICT_SCHEMA = {
-    'type': 'object', 'required': ['status', 'reason'],
+    'type': 'object', 'required': ['status', 'reason', 'note_index'],
     'properties': {'status': {'type': 'string', 'enum': list(STATUSES)},
-                   'reason': {'type': 'string'}},
+                   'reason': {'type': 'string'}, 'note_index': {'type': 'integer'}},
 }
 
 
@@ -116,9 +118,23 @@ def corrupted_command(claim, source):
     return False
 
 
+def valid_model_verdict(result, source):
+    index = result.get('note_index')
+    status, reason = result.get('status'), result.get('reason')
+    return (status in STATUSES and isinstance(reason, str) and bool(reason.strip())
+            and type(index) is int and (index == 0 if status == STATUSES[2]
+                                        else 1 <= index <= len(source.get('notes', []))))
+
+
+def indexed_notes(source):
+    return [{'index': i, 'note': note} for i, note in enumerate(source.get('notes', []), 1)]
+
+
 def check_card(card: dict, record: dict, llm=None) -> dict:
     source = record['sources'].get(card['source_id'])
     decision = None
+    selected = None
+    model_used = False
     if source is None:
         status, reason = STATUSES[2], '指定された出典IDが記録にありません。'
     else:
@@ -128,30 +144,36 @@ def check_card(card: dict, record: dict, llm=None) -> dict:
             status, reason = compare_exact(card['claim'], source)
         elif decision.note_index is not None:
             reason = f'要点{decision.note_index}：{reason}'
-        if llm is not None:
+        selected = decision.note_index
+        if llm is not None and decision.status != STATUSES[1] and decision.method not in ('conflict','injection') and not corrupted_command(card['claim'], source):
+            model_used = True
             result = llm.ask(
                 '引用可能な根拠要点だけから主張を判定してください。要点にない情報は'
                 '確認できないと判定してください。対象、単位、時期の差を確認してください。'
-                'JSONのキーは status と reason。status は 支持される、支持されない、'
+                '単一の根拠要点番号note_indexを示し、情報不足なら0とする。JSONのキーは status、reason、note_index。status は 支持される、支持されない、'
                 '確認できない のいずれか。reason は70字以内。原文引用は禁止です。',
-                {'claim': card['claim'], 'evidence_notes': source['notes']},
+                {'claim': card['claim'], 'evidence_notes': indexed_notes(source)},
                 schema=VERDICT_SCHEMA,
             )
-            if decision.status == STATUSES[1] or decision.method in ('conflict','injection'):
-                pass
-            elif result.get('status') in STATUSES and isinstance(result.get('reason'), str) and result['reason'].strip():
+            if valid_model_verdict(result, source):
                 status, reason = result['status'], result['reason'][:180]
+                selected = result['note_index'] or None
+                if selected:
+                    reason = f'要点{selected}（モデル判定）：{reason}'
             else:
                 status, reason = STATUSES[2], '自動照合の結果が不正なため、講師の確認が必要です。'
+    if status == STATUSES[2]:
+        selected = None
     if source and corrupted_command(card['claim'], source):
         status, reason = STATUSES[2], 'Gitコマンドの区切りを確認してください。'
+        selected = None
     return {
         'claim_id': card['id'], 'slide': card['slide'], 'claim': card['claim'],
         'source_id': card['source_id'], 'status': status, 'reason': reason,
         'url': source['url'] if source else None,
         'locator': source['locator'] if source else None,
-        'matched_note_index': decision.note_index if decision and llm is None and status == decision.status else None,
-        'method': decision.method if decision and (llm is None or decision.method in ('conflict','injection')) else 'model',
+        'matched_note_index': selected,
+        'method': 'model' if model_used else decision.method if decision else 'unknown',
     }
 
 
@@ -162,14 +184,19 @@ def check_cards(cards: list[dict], record: dict, llm=None) -> list[dict]:
 
     batch_size = 8
     for start in range(0, len(cards), batch_size):
-        batch = cards[start:start + batch_size]
+        batch = [card for card, check in zip(cards[start:start + batch_size], checks[start:start + batch_size])
+                 if card['source_id'] in record['sources'] and check['status'] != STATUSES[1]
+                 and check['method'] not in ('conflict','injection')
+                 and not corrupted_command(card['claim'], record['sources'][card['source_id']])]
+        if not batch:
+            continue
         result = llm.ask(
             '各主張を対応する根拠要点だけで個別に判定してください。'
             '支持される、支持されない、確認できないの三値を使い、別の主張の根拠は混ぜないでください。'
-            '根拠にない情報は確認できないと判定してください。原文引用は禁止です。'
-            'JSON形式は {"checks":[{"id":"入力ID","status":"判定","reason":"70字以内の判定根拠"}]} です。',
+            '根拠にない情報は確認できないと判定してください。原文引用は禁止です。要点番号note_index（情報不足は0）を必ず付けてください。'
+            'JSON形式は {"checks":[{"id":"入力ID","status":"判定","reason":"70字以内の判定根拠","note_index":1}]} です。',
             [{'id': card['id'], 'claim': card['claim'],
-              'evidence_notes': record['sources'][card['source_id']]['notes']} for card in batch],
+              'evidence_notes': indexed_notes(record['sources'][card['source_id']])} for card in batch],
             schema=response_rows('checks', {'id': {'type': 'string'}, **VERDICT_SCHEMA['properties']}, len(batch)),
         )
         entries = result.get('checks')
@@ -178,12 +205,13 @@ def check_cards(cards: list[dict], record: dict, llm=None) -> list[dict]:
         by_id = {entry.get('id'): entry for entry in entries if isinstance(entry.get('id'), str)}
         valid_ids = len(entries) == len(batch) and set(by_id) == {card['id'] for card in batch}
         for check in checks[start:start + len(batch)]:
-            if corrupted_command(check['claim'], record['sources'][check['source_id']]) or check['status'] == STATUSES[1] or check['method'] in ('conflict','injection'):
+            if check['claim_id'] not in {card['id'] for card in batch}:
                 continue
             match = by_id.get(check['claim_id'], {}) if valid_ids else {}
             reason = match.get('reason')
-            if match.get('status') in STATUSES and isinstance(reason, str) and reason.strip():
-                check.update(status=match['status'], reason=reason[:180], matched_note_index=None, method='model')
+            if valid_model_verdict(match, record['sources'][check['source_id']]):
+                index = match['note_index'] or None
+                check.update(status=match['status'], reason=(f'要点{index}（モデル判定）：' if index else '')+reason[:180], matched_note_index=index, method='model')
             else:
                 check.update(status=STATUSES[2], reason='自動照合の結果が不正なため、講師の確認が必要です。', matched_note_index=None, method='invalid-model')
     return checks

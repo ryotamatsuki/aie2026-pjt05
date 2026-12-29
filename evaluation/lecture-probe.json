@@ -1,0 +1,385 @@
+{
+  "git": {
+    "historical_model_replay": {
+      "支持される": 18,
+      "確認できない": 9
+    },
+    "p0_offline": {
+      "確認できない": 26,
+      "支持される": 1
+    },
+    "p1_offline": {
+      "確認できない": 26,
+      "支持される": 1
+    },
+    "default_replay_coverage_p0": {
+      "確認できない": 496,
+      "非事実": 112,
+      "支持される": 18
+    },
+    "default_replay_coverage_p1": {
+      "確認できない": 496,
+      "非事実": 112,
+      "支持される": 18
+    },
+    "recheck_coverage_p1": {
+      "確認できない": 510,
+      "非事実": 112,
+      "支持される": 1
+    },
+    "p1_recheck_details": [
+      {
+        "claim_id": "git-01",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-02",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-03",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-04",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-05",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-06",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-07",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-08",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-09",
+        "status": "支持される",
+        "reason": "保存した出典要点と一致しました。",
+        "note_index": 1
+      },
+      {
+        "claim_id": "git-10",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-11",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-12",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-13",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-14",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-15",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-16",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-17",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-18",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-19",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-20",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-21",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-22",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-23",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-24",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-25",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-26",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "git-27",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      }
+    ]
+  },
+  "agents": {
+    "historical_model_replay": {
+      "支持される": 21,
+      "確認できない": 6
+    },
+    "p0_offline": {
+      "確認できない": 27
+    },
+    "p1_offline": {
+      "確認できない": 27
+    },
+    "default_replay_coverage_p0": {
+      "確認できない": 456,
+      "非事実": 112,
+      "支持される": 21
+    },
+    "default_replay_coverage_p1": {
+      "確認できない": 456,
+      "非事実": 112,
+      "支持される": 21
+    },
+    "recheck_coverage_p1": {
+      "確認できない": 478,
+      "非事実": 112
+    },
+    "p1_recheck_details": [
+      {
+        "claim_id": "agents-01",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-02",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-03",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-04",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-05",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-06",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-07",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-08",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-09",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-10",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-11",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-12",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-13",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-14",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-15",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-16",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-17",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-18",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-19",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-20",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-21",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-22",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-23",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-24",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-25",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-26",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      },
+      {
+        "claim_id": "agents-27",
+        "status": "確認できない",
+        "reason": "対応する要点から確定できない",
+        "note_index": null
+      }
+    ]
+  }
+}
