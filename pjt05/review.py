@@ -35,6 +35,7 @@ nav a { margin-right: 1rem; }
 .priority li + li { border-top: 1px solid #e1e8eb; }
 article { margin: 0 0 .65rem; padding: .8rem 1.05rem; }
 article:target { outline: 2px solid #005d66; }
+li[id*="-evidence-"]:target { background: #fff0ce; outline: 2px solid #6b4700; }
 .badge { display: inline-block; padding: .1rem .6rem; border-radius: 1em; font-size: .87rem; }
 .supported { background: #e8f4ee; color: #175438; }
 .unsupported { background: #fbe9e6; color: #8b3022; }
@@ -70,6 +71,24 @@ def source_link(source: dict) -> str:
     return escape(source['title'])
 
 
+def section_link(source):
+    from .source_navigation import section
+
+    match = section(source)
+    if not match:
+        return ''
+    url, heading = match
+    return f'<br><a href="{escape(url, quote=True)}">原資料の節を開く：{escape(heading)}</a>'
+
+
+def passage_links(number, ids, available):
+    return ', '.join(
+        f'<a href="#slide-{number}-evidence-{escape(key, quote=True)}">{escape(key)}</a>'
+        if key in available else escape(key)
+        for key in ids
+    )
+
+
 def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflict=None, execution=None, note=None, note_result=None) -> str:
     heading = f'<h3>スライド {number}　{escape(title)}</h3>'
     if item is None:
@@ -99,15 +118,17 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
                                 f'期待：{escape(meta["expected"])}<ul>{obs}{logs}</ul>'
                                 '指定の実行例に限った検証であり、主張全体の照合とは別です。</dd>')
         grounded_detail = ''
+        available = set()
         if 'grounded' in claim:
             anchors = claim['grounded']['passages']
-            items = ''.join(f'<li>保存要点 {p["note_index"]}（文字位置 {p["start"]}–{p["end"]}）: {escape(p["text"])}</li>' for p in anchors)
+            available = {p['id'] for p in anchors}
+            items = ''.join(f'<li id="slide-{number}-evidence-{escape(p["id"], quote=True)}">保存要点 {p["note_index"]}（文字位置 {p["start"]}–{p["end"]}）: {escape(p["text"])}</li>' for p in anchors)
             grounded_detail = f'<dt>根拠箇所（保存要点）</dt><dd><ul>{items}</ul>原資料の逐語引用・ページ内位置ではありません。出典リンクで原資料を確認してください。</dd>'
         hybrid_detail = ''
         if 'hybrid' in claim:
             h = claim['hybrid']
             labels = {'supported':'支持','contradicted':'明示反証','missing':'根拠不足'}
-            items = ''.join(f'<li>{escape(a["part"])} — {escape(labels[a["relation"]])}：{escape(a["reason"])}（{escape(", ".join(a["passage_ids"]))}）</li>' for a in h['atoms'])
+            items = ''.join(f'<li>{escape(a["part"])} — {escape(labels[a["relation"]])}：{escape(a["reason"])}（{passage_links(number, a["passage_ids"], available)}）</li>' for a in h['atoms'])
             hybrid_detail = f'<dt>主張要素別の照合</dt><dd>単段判定：{escape(h["prior"])}<ul>{items}</ul></dd>'
         detail = f"""
         {badge(STATUSES[2] if conflict else verdict['status'])}
@@ -116,7 +137,7 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
           <dt>主張</dt><dd>{escape(claim['claim'])}</dd>
           <dt>根拠・確認理由</dt><dd>{escape(verdict['reason'])}</dd>
           <dt>出典</dt><dd>{source_link(source)}<br>
-            {escape(source['locator'])} <span class="muted">取得 {escape(source['retrieved_at'])}</span></dd>
+            {escape(source['locator'])} <span class="muted">取得 {escape(source['retrieved_at'])}</span>{section_link(source)}</dd>
           <dt>PPTXでの位置</dt><dd>主張ID <code>{escape(claim_id)}</code> ／
             選択ウィンドウ <code>{escape(pptx['elements']['claim']['shape_name'])}</code></dd>
           {grounded_detail}
