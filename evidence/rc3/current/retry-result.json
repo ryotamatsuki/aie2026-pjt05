@@ -1,0 +1,1249 @@
+{
+  "cases_sha256": "7d36a1d825e91b3babb41297559b91ef7aaed3b77ffc7e8d0e46e49c4fec9e30",
+  "sources_sha256": "8fbb2bc51bc03e2289245cce7866ffedf96cfbe6b7e194da8f21991647b52dca",
+  "metrics": {
+    "baseline": {
+      "n": 30,
+      "correct": 11,
+      "false_support": 0
+    },
+    "model_a": {
+      "n": 30,
+      "correct": 30,
+      "false_support": 0
+    },
+    "model_b": {
+      "n": 30,
+      "correct": 30,
+      "false_support": 0
+    },
+    "agreement": {
+      "n": 30,
+      "correct": 30,
+      "false_support": 0
+    }
+  },
+  "evaluation": [
+    {
+      "id": "cur-01",
+      "sources": [
+        "diff"
+      ],
+      "claim": "git diffの無指定実行で作業ツリーとステージの差を確認できる。",
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "diff:1"
+        ],
+        "reason": "引数なしのgit diffは作業ツリーとインデックス(ステージ)を比較すると記載されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "diff:1"
+        ],
+        "reason": "引数なしのgit diffは作業ツリーとインデックスを比較するという根拠があるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-02",
+      "sources": [
+        "diff"
+      ],
+      "claim": "git diff --stagedは--cachedと別の意味である。",
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "diff:2"
+        ],
+        "reason": "--stagedは--cachedと同義であると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "diff:2"
+        ],
+        "reason": "---stagedは--cachedと同義であると明記されており、別々の意味という主張は矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-03",
+      "sources": [
+        "diff"
+      ],
+      "claim": "git diffの最大表示行数は1000行である。",
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "最大表示行数に関する情報は提供された要点に含まれていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "最大表示行数に関する情報がノートに存在しないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-04",
+      "sources": [
+        "switch"
+      ],
+      "claim": "git switchは既存の指定ブランチへ切り替える操作である。",
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "switch:1"
+        ],
+        "reason": "指定されたブランチに移ると記載されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "switch:1"
+        ],
+        "reason": "git switchは指定されたブランチに移り作業ツリーとインデックスを合わせるという根拠があるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-05",
+      "sources": [
+        "switch"
+      ],
+      "claim": "git switchは変更の消失が起きる場合も既定で必ず切り替える。",
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "switch:2"
+        ],
+        "reason": "変更を失う場合は既定で操作を中止すると記載されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "switch:2"
+        ],
+        "reason": "変更を失う場合は既定で操作を中止すると記載されており、必ず切り替えるという主張に矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-06",
+      "sources": [
+        "switch"
+      ],
+      "claim": "git switchはWindowsで平均2秒以内に完了する。",
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "処理時間に関する情報は提供された要点に含まれていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "実行時間に関する情報がノートに存在しないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-07",
+      "sources": [
+        "fetch"
+      ],
+      "claim": "git fetchはオブジェクトと参照を外部リポジトリから取り込む。",
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "fetch:1"
+        ],
+        "reason": "別リポジトリの参照とオブジェクトを取得すると記載されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "fetch:1"
+        ],
+        "reason": "git fetchは別リポジトリの参照と必要なオブジェクトを取得しリモート追跡ブランチを更新するという根拠があるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-08",
+      "sources": [
+        "fetch"
+      ],
+      "claim": "git fetchはリモート追跡ブランチを一切更新しない。",
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "fetch:1"
+        ],
+        "reason": "リモート追跡ブランチを更新すると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "fetch:1"
+        ],
+        "reason": "リモート追跡ブランチを更新すると明記されているため、一切更新しないという主張と矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-09",
+      "sources": [
+        "fetch"
+      ],
+      "claim": "git fetchは毎回100MB以上を転送する。",
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "fetch:1"
+        ],
+        "reason": "データ転送量についての記述が存在しないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "100MB以上転送するという情報やデータ量に関する記述が根拠に存在しない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-10",
+      "sources": [
+        "remote"
+      ],
+      "claim": "git remoteの管理対象には追跡するリポジトリが含まれる。",
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "remote:1"
+        ],
+        "reason": "リモート追跡対象のリポジトリ群を管理することが明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "remote:1"
+        ],
+        "reason": "リモートリポジトリ群を追跡対象として管理していることが根拠に明記されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-11",
+      "sources": [
+        "remote"
+      ],
+      "claim": "git remoteはリモートリポジトリの設定そのものを書き換える。",
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "remote:1"
+        ],
+        "reason": "設定と参照を変更するのはローカルのみであり、リモートリポジトリそのものを書き換えるわけではないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "remote:1"
+        ],
+        "reason": "設定と参照を変更するのはローカルだけであると根拠に明記されており、リモート側の設定を書き換えるという記述に矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-12",
+      "sources": [
+        "remote"
+      ],
+      "claim": "登録できるリモートは最大10個である。",
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "remote:1"
+        ],
+        "reason": "リモート登録数の制限については記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "登録できるリモートの最大数に関する情報が根拠に存在しない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-13",
+      "sources": [
+        "branch"
+      ],
+      "claim": "git branchは指定コミットを指すブランチを作成できる。",
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "branch:1"
+        ],
+        "reason": "作成したブランチが指定したコミットを指すことが明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "branch:1"
+        ],
+        "reason": "新しいブランチの先端が指定コミットを指すことが根拠に明記されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-14",
+      "sources": [
+        "branch"
+      ],
+      "claim": "git branchで新規作成すると必ずその枝に切り替わる。",
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "branch:1"
+        ],
+        "reason": "新規作成と切替は別の操作であると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "branch:1"
+        ],
+        "reason": "新規ブランチへの切替は別の操作であると根拠に明記されており、必ず切り替わるという主張と矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-15",
+      "sources": [
+        "branch"
+      ],
+      "claim": "各ブランチ名の長さは最大64文字である。",
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "branch:1"
+        ],
+        "reason": "ブランチ名の文字数制限については記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "ブランチ名の文字数制限に関する情報が根拠に存在しない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-16",
+      "sources": [
+        "merge"
+      ],
+      "claim": "自動で解決できない競合に遭遇するとgit mergeは停止する。",
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "merge:1"
+        ],
+        "reason": "自動解決できない場合にgit mergeが停止することが明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "merge:1"
+        ],
+        "reason": "自動解決できない競合がある場合にgit mergeが停止することが根拠に明記されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-17",
+      "sources": [
+        "merge"
+      ],
+      "claim": "git mergeは解決不能な競合を検出しても停止しない。",
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "merge:1"
+        ],
+        "reason": "自動解決できない競合がある場合git mergeは停止すると明記されているため、矛盾します。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "merge:1"
+        ],
+        "reason": "自動解決できない競合がある場合、git mergeは停止すると記載されており、停止しないという主張は明示矛盾である。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-18",
+      "sources": [
+        "merge"
+      ],
+      "claim": "マージ競合は平均1分で解決できる。",
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "提示された情報の中にマージ競合の解決時間に関する記述が存在しません。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "merge:1"
+        ],
+        "reason": "解決時間に関する情報は根拠に含まれておらず、確認できない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-19",
+      "sources": [
+        "init"
+      ],
+      "claim": "git initは空のリポジトリを新規作成できる。",
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "init:1"
+        ],
+        "reason": "提示された情報の内容と一致します。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "init:1"
+        ],
+        "reason": "git initは空のGitリポジトリを作成できるという記載と主張が一致する。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-20",
+      "sources": [
+        "init"
+      ],
+      "claim": "git initでは空のGitリポジトリを作成できない。",
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "支持されない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "init:1"
+        ],
+        "reason": "git initは空のGitリポジトリを作成できると明記されているため、矛盾します。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "init:1"
+        ],
+        "reason": "git initは空のGitリポジトリを作成できると記載されており、作成できないという主張は明示矛盾である。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-21",
+      "sources": [
+        "init"
+      ],
+      "claim": "git initは最低500MBの空き容量が必要である。",
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "提示された情報の中に空き容量の要件に関する記述が存在しません。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "init:1"
+        ],
+        "reason": "容量に関する情報は根拠に含まれておらず、確認できない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-22",
+      "sources": [
+        "clone"
+      ],
+      "claim": "git cloneは別ディレクトリへリポジトリを複製する。",
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "clone:1"
+        ],
+        "reason": "提示された情報の内容と一致します。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "clone:1"
+        ],
+        "reason": "git cloneは新しく作成したディレクトリにリポジトリの複製を作るという記載と主張が一致する。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-23",
+      "sources": [
+        "clone"
+      ],
+      "claim": "git cloneはリポジトリの複製を作成できない。",
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "clone:1"
+        ],
+        "reason": "git cloneはリポジトリの複製を作ると明記されているため、矛盾します。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "clone:1"
+        ],
+        "reason": "git cloneはリポジトリの複製を作ると記載されており、複製を作成できないという主張は明示矛盾である。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-24",
+      "sources": [
+        "clone"
+      ],
+      "claim": "git cloneの最大同時接続数は5である。",
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "提示された情報の中に同時接続数に関する記述が存在しません。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "clone:1"
+        ],
+        "reason": "最大同時接続数に関する情報は根拠に含まれておらず、確認できない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-25",
+      "sources": [
+        "running"
+      ],
+      "claim": "Runnerは通常ツールの結果をモデルに返す。",
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "running:1"
+        ],
+        "reason": "Runnerは既定でツールの実行結果をモデルへ戻すと明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "running:1"
+        ],
+        "reason": "Runnerは既定でツールの実行結果をモデルへ戻すと記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-26",
+      "sources": [
+        "running"
+      ],
+      "claim": "max_turns=Noneでもターン上限は無効化できない。",
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "running:2"
+        ],
+        "reason": "Noneを指定することで上限を無効化できると明記されており、主張と矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "running:2"
+        ],
+        "reason": "Noneを指定して上限を無効化できると記載されており、無効化できないという主張は明示矛盾であるため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-27",
+      "sources": [
+        "running"
+      ],
+      "claim": "Runnerは必ず10ミリ秒以内にツールを実行する。",
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "running:1",
+          "running:2"
+        ],
+        "reason": "ツール実行時間に関する記述がなく、検証できないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "実行時間に関する記述がノートに含まれていないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-28",
+      "sources": [
+        "tracing"
+      ],
+      "claim": "Agents SDKではツール実行等をトレースとして記録できる。",
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "tracing:1"
+        ],
+        "reason": "ツール呼出しなどがトレースとして記録されると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "tracing:1"
+        ],
+        "reason": "トレースはツール呼出しなどのイベントを記録すると記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-29",
+      "sources": [
+        "tracing"
+      ],
+      "claim": "Agents SDKではトレースを無効にすることは不可能である。",
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "tracing:2"
+        ],
+        "reason": "トレースは無効化もできると明記されており、主張と矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "tracing:2"
+        ],
+        "reason": "トレースは無効化もできると記載されており、不可能であるという主張は明示矛盾であるため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    },
+    {
+      "id": "cur-30",
+      "sources": [
+        "tracing"
+      ],
+      "claim": "トレースのデータ保持は必ず90日である。",
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "tracing:1",
+          "tracing:2"
+        ],
+        "reason": "データ保持期間に関する記述がなく、検証できないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "データ保持期間に関する記述がノートに含まれていないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    }
+  ],
+  "lecture": [
+    {
+      "id": "git-03",
+      "claim": "git initコマンドで新規リポジトリを作成し、git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
+      "sources": [
+        "init",
+        "clone"
+      ],
+      "old_status": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "init:1",
+          "clone:1"
+        ],
+        "reason": "git initによるリポジトリ作成とgit cloneによる複製作成が明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "init:1",
+          "clone:1"
+        ],
+        "reason": "git initで空のリポジトリを作成でき、git cloneで複製を作るため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "git-06",
+      "claim": "git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。",
+      "sources": [
+        "diff"
+      ],
+      "old_status": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "diff:1",
+          "diff:2"
+        ],
+        "reason": "引数なしで作業ツリーとインデックスを比較し、--stagedでステージ済み変更が表示されるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "diff:1",
+          "diff:2"
+        ],
+        "reason": "引数なしのgit diffで作業ツリーとインデックスを比較し、--stagedでステージ済み変更の差分が表示されるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "git-10",
+      "claim": "Gitのブランチは特定のコミットを指し示すポインタであり、そこから独立した作業を可能にします。",
+      "sources": [
+        "branch"
+      ],
+      "old_status": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "branch:1"
+        ],
+        "reason": "ブランチの作成操作を通じて、特定のコミットを指し示すポインタが作成されることが確認できるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "branch:1"
+        ],
+        "reason": "コミットを指し示すポインタという点についてノートに記載がないため",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "git-12",
+      "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+      "sources": [
+        "switch"
+      ],
+      "old_status": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "switch:1"
+        ],
+        "reason": "git switchコマンドにより、既存のブランチへ作業対象を切り替えられると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "switch:1"
+        ],
+        "reason": "git switchによって既存のブランチへと作業を切り替えることがノートから支持されるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "git-13",
+      "claim": "リモートとは、共同開発を行う際にデータをやり取りするための、外部リポジトリを参照する設定のことです。",
+      "sources": [
+        "remote"
+      ],
+      "old_status": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "remote:1"
+        ],
+        "reason": "リモート設定が外部リポジトリの管理機能として説明されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "remote:1"
+        ],
+        "reason": "外部リポジトリを参照する設定という点についてノートに明記されていないため",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    },
+    {
+      "id": "git-14",
+      "claim": "git fetchコマンドを実行すると、リモートの最新情報を取得しますが、通常は現在のブランチには統合されません。",
+      "sources": [
+        "fetch"
+      ],
+      "old_status": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "fetch:1"
+        ],
+        "reason": "リモートの参照やオブジェクトを取得するが、現在のブランチ（作業ブランチ）への統合については言及がないため支持できる。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "fetch:1"
+        ],
+        "reason": "git fetchがリモートの情報を取得し現在のブランチには統合されないことがノートから支持されるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "git-16",
+      "claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+      "sources": [
+        "merge"
+      ],
+      "old_status": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "merge:1"
+        ],
+        "reason": "競合発生時に処理が停止し、手動での対応が必要になる仕組みが明示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "merge:1"
+        ],
+        "reason": "自動解決できない場合に停止し手動調整を求めることがノートから支持されるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "git-20",
+      "claim": "プルリクエストには、統合先の「base」ブランチと、変更が含まれる「head」ブランチがあります。",
+      "sources": [],
+      "old_status": "確認できない",
+      "available": false,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "valid": false,
+        "ids": []
+      },
+      "model_b": {
+        "status": "確認できない",
+        "valid": false,
+        "ids": []
+      },
+      "agreement": "確認できない",
+      "adjudicated": false
+    },
+    {
+      "id": "git-24",
+      "claim": "共有された変更内容は、該当するGitHubリポジトリと作業ブランチを開くことで確認可能です。",
+      "sources": [],
+      "old_status": "確認できない",
+      "available": false,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "valid": false,
+        "ids": []
+      },
+      "model_b": {
+        "status": "確認できない",
+        "valid": false,
+        "ids": []
+      },
+      "agreement": "確認できない",
+      "adjudicated": false
+    },
+    {
+      "id": "agents-03",
+      "claim": "Anthropicの設計指針では、まずは単純に組み合わせ可能な処理から構築し始めることが推奨されています。",
+      "sources": [],
+      "old_status": "確認できない",
+      "available": false,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "valid": false,
+        "ids": []
+      },
+      "model_b": {
+        "status": "確認できない",
+        "valid": false,
+        "ids": []
+      },
+      "agreement": "確認できない",
+      "adjudicated": false
+    },
+    {
+      "id": "agents-05",
+      "claim": "カスタム関数の実行結果は、アプリケーション側で適切に準備し、モデルへとフィードバックできます。",
+      "sources": [
+        "running"
+      ],
+      "old_status": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "running:1"
+        ],
+        "reason": "Runnerによって実行結果がモデルへ戻される仕組みが説明されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "running:1"
+        ],
+        "reason": "Runnerが結果をモデルへ戻す仕組みからアプリケーション側でのフィードバックが支持されるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "agents-19",
+      "claim": "構造化出力のスキーマでは、必須項目や取り得る値の制限を指定することができます。",
+      "sources": [],
+      "old_status": "確認できない",
+      "available": false,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "valid": false,
+        "ids": []
+      },
+      "model_b": {
+        "status": "確認できない",
+        "valid": false,
+        "ids": []
+      },
+      "agreement": "確認できない",
+      "adjudicated": false
+    },
+    {
+      "id": "agents-20",
+      "claim": "出力形式が正しくても、値の意味や妥当性はアプリケーション側での検証が必要です。",
+      "sources": [],
+      "old_status": "確認できない",
+      "available": false,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "valid": false,
+        "ids": []
+      },
+      "model_b": {
+        "status": "確認できない",
+        "valid": false,
+        "ids": []
+      },
+      "agreement": "確認できない",
+      "adjudicated": false
+    },
+    {
+      "id": "agents-24",
+      "claim": "エージェントの評価には、各行動と環境の変化を追跡できる設計が有効です。",
+      "sources": [
+        "tracing"
+      ],
+      "old_status": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "tracing:1"
+        ],
+        "reason": "各イベントを記録するトレース機能が評価設計に寄与するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "tracing:1",
+          "tracing:2"
+        ],
+        "reason": "行動やイベントを記録するトレース機能の存在から評価の設計に有効であることが支持されるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "agents-27",
+      "claim": "ツール、状態、観測結果、終了条件はエージェント動作の主要構成要素です。",
+      "sources": [
+        "agents",
+        "running"
+      ],
+      "old_status": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "agents:1",
+          "running:1",
+          "running:2"
+        ],
+        "reason": "提示された情報にはエージェントの構成要素としてツール、引継ぎ、ガードレールは挙げられているが、終了条件が具体的にどのように定義されるかについての情報が不足しているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "agents:1",
+          "running:1",
+          "running:2"
+        ],
+        "reason": "状態、観測結果、終了条件といった構成要素がノート全体に不足しているため",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true
+    }
+  ],
+  "llm_calls": [
+    5,
+    5
+  ],
+  "distribution_ready": false,
+  "limits": [
+    "source-limited, researcher provisional labels; distinct models, same provider; no human judge",
+    "not source-disjoint",
+    "current release pins not perpetual freshness"
+  ]
+}

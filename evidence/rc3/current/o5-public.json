@@ -1,0 +1,77 @@
+{
+  "mode": "saved replay; no new external API calls",
+  "template": "public-demo",
+  "topics": {
+    "git": {
+      "topic": "git",
+      "passed": true,
+      "checks": {
+        "japanese_pptx": true,
+        "japanese_claim_map": true,
+        "catalog": true,
+        "topic": true,
+        "deck_ids": true,
+        "english_file": true,
+        "editable_objects_text_links_and_workbook": true,
+        "bilingual_map": true,
+        "language": true,
+        "slide_order": true,
+        "shapes_geometry": true,
+        "source_links": true,
+        "executable_code": true,
+        "numeric_chart_values": true,
+        "workbook_cells": true,
+        "all_generated_text_english": true,
+        "template_master_layout_theme": true
+      },
+      "slides": 30,
+      "claims": 27,
+      "visuals": 4,
+      "examples": 8,
+      "notes": 30,
+      "unverified_claims": 9,
+      "english_sha256": "d59725c9789063c6355c59266767f88b5dc093b90e4c179d1e60dae543abdc78",
+      "original_unchanged": true,
+      "japanese_execution_passed": 8,
+      "api_calls": 0
+    },
+    "agents": {
+      "topic": "agents",
+      "passed": true,
+      "checks": {
+        "japanese_pptx": true,
+        "japanese_claim_map": true,
+        "catalog": true,
+        "topic": true,
+        "deck_ids": true,
+        "english_file": true,
+        "editable_objects_text_links_and_workbook": true,
+        "bilingual_map": true,
+        "language": true,
+        "slide_order": true,
+        "shapes_geometry": true,
+        "source_links": true,
+        "executable_code": true,
+        "numeric_chart_values": true,
+        "workbook_cells": true,
+        "all_generated_text_english": true,
+        "template_master_layout_theme": true
+      },
+      "slides": 30,
+      "claims": 27,
+      "visuals": 4,
+      "examples": 2,
+      "notes": 30,
+      "unverified_claims": 6,
+      "english_sha256": "3c19d03b86423ae8a51a8cfa33c4d858193e7ed4b2a4eccd48878821945bcd61",
+      "original_unchanged": true,
+      "japanese_execution_passed": 2,
+      "api_calls": 0
+    }
+  },
+  "negative": {
+    "edited_japanese": "blocked; no output",
+    "wrong_map": "blocked; no output",
+    "edited_english": "verification failed"
+  }
+}

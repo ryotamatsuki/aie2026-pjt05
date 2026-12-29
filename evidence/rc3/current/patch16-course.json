@@ -1,0 +1,19 @@
+{
+  "state": "applied-to-copy",
+  "id": "git-16",
+  "claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+  "source": "https://github.com/git/git/blob/v2.98.0/Documentation/git-merge.adoc",
+  "selected_explicitly": true,
+  "old_verdict": "確認できない",
+  "new_verdict": "支持される",
+  "body_unchanged": true,
+  "changed_parts": [
+    "ppt/slides/slide18.xml",
+    "ppt/slides/_rels/slide18.xml.rels",
+    "ppt/notesSlides/notesSlide18.xml",
+    "ppt/notesSlides/_rels/notesSlide18.xml.rels"
+  ],
+  "other_claims_changed": 0,
+  "manual_edit": "conflict",
+  "distribution_ready": false
+}

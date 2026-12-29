@@ -1,0 +1,19 @@
+{
+  "state": "applied-to-copy",
+  "id": "git-12",
+  "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+  "source": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
+  "selected_explicitly": true,
+  "old_verdict": "確認できない",
+  "new_verdict": "支持される",
+  "body_unchanged": true,
+  "changed_parts": [
+    "ppt/slides/slide14.xml",
+    "ppt/slides/_rels/slide14.xml.rels",
+    "ppt/notesSlides/notesSlide14.xml",
+    "ppt/notesSlides/_rels/notesSlide14.xml.rels"
+  ],
+  "other_claims_changed": 0,
+  "manual_edit": "conflict",
+  "distribution_ready": false
+}

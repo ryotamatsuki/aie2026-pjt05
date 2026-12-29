@@ -25,3 +25,13 @@ class CurrentTests(unittest.TestCase):
             self.assertEqual([x['claim'] for x in a],[x['claim'] for x in c])
             self.assertEqual(sum('learning_cue' in x for x in a),10)
             self.assertFalse(any('learning_answer' in x for x in a))
+
+    def test_actual_scope_gate_preserves_broad_claim_holds(self):
+        from evaluation.rc3_current_review import adjudicate
+        from copy import deepcopy
+        d=Path('evidence/rc3/current')
+        acq=core.read_json(d/'retry-acquisition.json');result=core.read_json(d/'retry-result.json')
+        r=adjudicate(acq,result);self.assertEqual(r['supported_candidates'],5)
+        self.assertEqual({x['id'] for x in r['rows'] if x['model_agreement']==S and x['candidate_status']==U},{'agents-05','agents-24'})
+        bad=deepcopy(acq);bad['sources']['switch']['retrieved_text_sha256']='0'*64
+        self.assertEqual(next(x for x in adjudicate(bad,result)['rows'] if x['id']=='git-12')['candidate_status'],U)

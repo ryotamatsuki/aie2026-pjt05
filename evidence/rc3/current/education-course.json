@@ -1,0 +1,38 @@
+{
+  "git": {
+    "selected": [
+      "git-01",
+      "git-02",
+      "git-04",
+      "git-05",
+      "git-07",
+      "git-09",
+      "git-13",
+      "git-14",
+      "git-16",
+      "git-17"
+    ],
+    "mandatory": 62,
+    "body_required": 9,
+    "elements": 636,
+    "distribution_ready": false
+  },
+  "agents": {
+    "selected": [
+      "agents-09",
+      "agents-12",
+      "agents-15",
+      "agents-17",
+      "agents-20",
+      "agents-21",
+      "agents-23",
+      "agents-24",
+      "agents-25",
+      "agents-26"
+    ],
+    "mandatory": 63,
+    "body_required": 6,
+    "elements": 599,
+    "distribution_ready": false
+  }
+}
