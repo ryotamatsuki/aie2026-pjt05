@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 from hashlib import sha256
+from .semantic import judge, VERSION as SEMANTIC_POLICY
 
 
 STATUSES = ('支持される', '支持されない', '確認できない')
@@ -117,10 +118,16 @@ def corrupted_command(claim, source):
 
 def check_card(card: dict, record: dict, llm=None) -> dict:
     source = record['sources'].get(card['source_id'])
+    decision = None
     if source is None:
         status, reason = STATUSES[2], '指定された出典IDが記録にありません。'
     else:
-        status, reason = compare_exact(card['claim'], source)
+        decision = judge(card['claim'], source)
+        status, reason = (decision.status, decision.reason)
+        if decision.method == 'literal':
+            status, reason = compare_exact(card['claim'], source)
+        elif decision.note_index is not None:
+            reason = f'要点{decision.note_index}：{reason}'
         if llm is not None:
             result = llm.ask(
                 '引用可能な根拠要点だけから主張を判定してください。要点にない情報は'
@@ -130,7 +137,9 @@ def check_card(card: dict, record: dict, llm=None) -> dict:
                 {'claim': card['claim'], 'evidence_notes': source['notes']},
                 schema=VERDICT_SCHEMA,
             )
-            if result.get('status') in STATUSES and isinstance(result.get('reason'), str) and result['reason'].strip():
+            if decision.status == STATUSES[1] or decision.method in ('conflict','injection'):
+                pass
+            elif result.get('status') in STATUSES and isinstance(result.get('reason'), str) and result['reason'].strip():
                 status, reason = result['status'], result['reason'][:180]
             else:
                 status, reason = STATUSES[2], '自動照合の結果が不正なため、講師の確認が必要です。'
@@ -141,6 +150,8 @@ def check_card(card: dict, record: dict, llm=None) -> dict:
         'source_id': card['source_id'], 'status': status, 'reason': reason,
         'url': source['url'] if source else None,
         'locator': source['locator'] if source else None,
+        'matched_note_index': decision.note_index if decision and llm is None and status == decision.status else None,
+        'method': decision.method if decision and (llm is None or decision.method in ('conflict','injection')) else 'model',
     }
 
 
@@ -167,14 +178,14 @@ def check_cards(cards: list[dict], record: dict, llm=None) -> list[dict]:
         by_id = {entry.get('id'): entry for entry in entries if isinstance(entry.get('id'), str)}
         valid_ids = len(entries) == len(batch) and set(by_id) == {card['id'] for card in batch}
         for check in checks[start:start + len(batch)]:
-            if corrupted_command(check['claim'], record['sources'][check['source_id']]):
+            if corrupted_command(check['claim'], record['sources'][check['source_id']]) or check['status'] == STATUSES[1] or check['method'] in ('conflict','injection'):
                 continue
             match = by_id.get(check['claim_id'], {}) if valid_ids else {}
             reason = match.get('reason')
             if match.get('status') in STATUSES and isinstance(reason, str) and reason.strip():
-                check.update(status=match['status'], reason=reason[:180])
+                check.update(status=match['status'], reason=reason[:180], matched_note_index=None, method='model')
             else:
-                check.update(status=STATUSES[2], reason='自動照合の結果が不正なため、講師の確認が必要です。')
+                check.update(status=STATUSES[2], reason='自動照合の結果が不正なため、講師の確認が必要です。', matched_note_index=None, method='invalid-model')
     return checks
 
 
@@ -223,6 +234,8 @@ def seal(record):
 
 
 def verify_record(record):
+    if 'semantic_policy' in record and record['semantic_policy'] != SEMANTIC_POLICY:
+        raise ValueError('意味照合ルール版が一致しません。再照合してください。')
     if 'integrity' in record and record['integrity'] != {'policy': CHECK_POLICY, 'sha256': digest(record)}:
         raise ValueError('調査記録の根拠・版・判定設定または内容が一致しません。原本から再生成してください。')
 

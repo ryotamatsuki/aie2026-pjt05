@@ -42,7 +42,10 @@ def main():
     parser.add_argument('--model', help='本文と照合に使う Gemini のモデルID')
     parser.add_argument('--refresh', action='store_true', help='公式資料を再取得して調査記録を更新')
     parser.add_argument('--max-llm-calls', type=int, default=50)
+    parser.add_argument('--recheck', action='store_true', help='保存本文を現在の意味照合で再判定（承認済み対訳とは別版）')
     args = parser.parse_args()
+    if args.recheck and (not args.record or args.model):
+        parser.error('--recheck は --record と併用し、APIは使用しません')
     if args.refresh and (not args.model or args.record):
         parser.error('--refresh は --model と併用し、--record とは併用しません')
     if args.max_llm_calls < 1:
@@ -59,10 +62,16 @@ def main():
         if args.refresh:
             refresh_sources(record, llm)
         cards, checks = draft_from_record(record, llm)
+        from .core import SEMANTIC_POLICY, check_cards
+        if args.recheck:
+            checks = check_cards(cards, record)
+            record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': 'offline-semantic'}
+        if llm is not None or args.recheck or 'generated_draft' not in record:
+            record['semantic_policy'] = SEMANTIC_POLICY
         if llm is not None:
             record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': llm.model}
         from .core import seal
-        if args.record and 'integrity' not in record and not llm:
+        if args.record and 'integrity' not in record and not llm and not args.recheck:
             checks = [dict(c, status='確認できない', reason='旧記録・未検証。保存された判定は無効です。') for c in checks]
             record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': 'unverified'}
         seal(record)

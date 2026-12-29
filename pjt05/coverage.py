@@ -4,7 +4,8 @@ from hashlib import sha256
 from html import escape
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
-from .core import STATUSES, compare_exact, write_json
+from .core import STATUSES, corrupted_command, write_json
+from .semantic import judge
 
 
 def fragments(shapes, prefix=''):
@@ -58,9 +59,11 @@ def inventory(path, mapping, english=None):
                 elif '/chart/' in key or '/R' in key:
                     reason = '図表の値・単位・対象を確認'
                 if not english and ':claim:' not in key and source.get('notes'):
-                    match, why = compare_exact(raw, source)
-                    if match != STATUSES[2]:
-                        status, reason = match, why
+                    decision = judge(raw, source)
+                    if decision.status != STATUSES[2] and not corrupted_command(raw, source):
+                        status, reason = decision.status, decision.reason
+                        if decision.note_index is not None:
+                            reason = f"要点{decision.note_index}：{reason}"
             if cid in mapping.get('manual_conflicts', {}):
                 status, reason = STATUSES[2], '講師編集後の内容は未照合'
             if raw in {'要点', '試してみる', '考えてみる', '講師確認用ドラフト',

@@ -1,0 +1,724 @@
+{
+  "split": "development",
+  "labels": [
+    "支持される",
+    "支持されない",
+    "確認できない"
+  ],
+  "n": 24,
+  "baseline_core_sha256": "71488ae0ab9be0de3a2849350d39211ec77d6f30f28c100654d8ca3295398d25",
+  "semantic_sha256": "1ec1e83adbf4cc8d4cb86e5198c66cc5204be0551ff060be675c245a946ab29a",
+  "locator_present": 24,
+  "groups": {
+    "all": {
+      "source_only": {
+        "confusion": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ],
+        "accuracy": 0.3333333333333333,
+        "correct": 8,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 0.0,
+        "support_precision": null,
+        "correct_claim_review": 1.0,
+        "refutation_recall": 0.0,
+        "unknown_recall": 1.0,
+        "total_ms": 0,
+        "matched_note_rate": null
+      },
+      "p0": {
+        "confusion": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ],
+        "accuracy": 0.3333333333333333,
+        "correct": 8,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 0.0,
+        "support_precision": null,
+        "correct_claim_review": 1.0,
+        "refutation_recall": 0.0,
+        "unknown_recall": 1.0,
+        "total_ms": 0.3713970008902834,
+        "matched_note_rate": null
+      },
+      "p1": {
+        "confusion": [
+          [
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            8
+          ]
+        ],
+        "accuracy": 1.0,
+        "correct": 24,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 1.0,
+        "support_precision": 1.0,
+        "correct_claim_review": 0.0,
+        "refutation_recall": 1.0,
+        "unknown_recall": 1.0,
+        "total_ms": 2.998925002430042,
+        "matched_note_rate": 1.0
+      }
+    },
+    "git": {
+      "source_only": {
+        "confusion": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "accuracy": 0.3333333333333333,
+        "correct": 4,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 0.0,
+        "support_precision": null,
+        "correct_claim_review": 1.0,
+        "refutation_recall": 0.0,
+        "unknown_recall": 1.0,
+        "total_ms": 0,
+        "matched_note_rate": null
+      },
+      "p0": {
+        "confusion": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "accuracy": 0.3333333333333333,
+        "correct": 4,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 0.0,
+        "support_precision": null,
+        "correct_claim_review": 1.0,
+        "refutation_recall": 0.0,
+        "unknown_recall": 1.0,
+        "total_ms": 0.3329860001031193,
+        "matched_note_rate": null
+      },
+      "p1": {
+        "confusion": [
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "accuracy": 1.0,
+        "correct": 12,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 1.0,
+        "support_precision": 1.0,
+        "correct_claim_review": 0.0,
+        "refutation_recall": 1.0,
+        "unknown_recall": 1.0,
+        "total_ms": 0.31485700128541794,
+        "matched_note_rate": 1.0
+      }
+    },
+    "agents": {
+      "source_only": {
+        "confusion": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "accuracy": 0.3333333333333333,
+        "correct": 4,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 0.0,
+        "support_precision": null,
+        "correct_claim_review": 1.0,
+        "refutation_recall": 0.0,
+        "unknown_recall": 1.0,
+        "total_ms": 0,
+        "matched_note_rate": null
+      },
+      "p0": {
+        "confusion": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "accuracy": 0.3333333333333333,
+        "correct": 4,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 0.0,
+        "support_precision": null,
+        "correct_claim_review": 1.0,
+        "refutation_recall": 0.0,
+        "unknown_recall": 1.0,
+        "total_ms": 0.038411000787164085,
+        "matched_note_rate": null
+      },
+      "p1": {
+        "confusion": [
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        "accuracy": 1.0,
+        "correct": 12,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 1.0,
+        "support_precision": 1.0,
+        "correct_claim_review": 0.0,
+        "refutation_recall": 1.0,
+        "unknown_recall": 1.0,
+        "total_ms": 2.684068001144624,
+        "matched_note_rate": 1.0
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "git-01-1",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-status",
+      "section": "DESCRIPTION",
+      "premise": "git statusは作業ツリーとステージの変更状態を表示する。",
+      "claim": "git statusは作業ツリーとステージの変更状態を表示します。",
+      "gold": "支持される",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持される",
+      "p0_ms": 0.2314160001333221,
+      "p1_ms": 0.07415700019919313,
+      "method": "paraphrase",
+      "reason": "要点1：同一対象・述語・肯否（表現の違い）",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "git-01-2",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-status",
+      "section": "DESCRIPTION",
+      "premise": "git statusは作業ツリーとステージの変更状態を表示する。",
+      "claim": "git statusでは作業ツリーとステージの変更状態を表示する。",
+      "gold": "支持される",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持される",
+      "p0_ms": 0.012274000255274586,
+      "p1_ms": 0.03091000053245807,
+      "method": "paraphrase",
+      "reason": "要点1：同一対象・述語・肯否（表現の違い）",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "git-01-3",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-status",
+      "section": "DESCRIPTION",
+      "premise": "git statusは作業ツリーとステージの変更状態を表示する。",
+      "claim": "git statusは作業ツリーとステージの変更状態を表示しない。",
+      "gold": "支持されない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持されない",
+      "p0_ms": 0.007052999535517301,
+      "p1_ms": 0.02261300051031867,
+      "method": "polarity",
+      "reason": "要点1：同一対象・述語の直接否定",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "git-01-4",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-status",
+      "section": "DESCRIPTION",
+      "premise": "git statusは作業ツリーとステージの変更状態を表示する。",
+      "claim": "git statusは作業ツリーとステージの変更状態を表示しません。",
+      "gold": "支持されない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持されない",
+      "p0_ms": 0.007482999535568524,
+      "p1_ms": 0.01954300023498945,
+      "method": "polarity",
+      "reason": "要点1：同一対象・述語の直接否定",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "git-01-5",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-status",
+      "section": "DESCRIPTION",
+      "premise": "git statusは作業ツリーとステージの変更状態を表示する。",
+      "claim": "git statusは変更を送信する。",
+      "gold": "確認できない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "確認できない",
+      "p0_ms": 0.005343999873730354,
+      "p1_ms": 0.025710000045364723,
+      "method": "unknown",
+      "reason": "対応する要点から確定できない",
+      "matched_note": null,
+      "locator_present": true
+    },
+    {
+      "id": "git-01-6",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-status",
+      "section": "DESCRIPTION",
+      "premise": "git statusは作業ツリーとステージの変更状態を表示する。",
+      "claim": "git statusは3秒で終了する。",
+      "gold": "確認できない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "確認できない",
+      "p0_ms": 0.005312000212143175,
+      "p1_ms": 0.02081099955830723,
+      "method": "unknown",
+      "reason": "対応する要点から確定できない",
+      "matched_note": null,
+      "locator_present": true
+    },
+    {
+      "id": "git-02-1",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-push",
+      "section": "DESCRIPTION",
+      "premise": "git pushはリモート側の参照を更新する。",
+      "claim": "git pushはリモート側の参照を更新します。",
+      "gold": "支持される",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持される",
+      "p0_ms": 0.03669699981401209,
+      "p1_ms": 0.023939000129757915,
+      "method": "paraphrase",
+      "reason": "要点1：同一対象・述語・肯否（表現の違い）",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "git-02-2",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-push",
+      "section": "DESCRIPTION",
+      "premise": "git pushはリモート側の参照を更新する。",
+      "claim": "git pushではリモート側の参照を書き換える。",
+      "gold": "支持される",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持される",
+      "p0_ms": 0.0063100005718297325,
+      "p1_ms": 0.01806799991754815,
+      "method": "paraphrase",
+      "reason": "要点1：同一対象・述語・肯否（表現の違い）",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "git-02-3",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-push",
+      "section": "DESCRIPTION",
+      "premise": "git pushはリモート側の参照を更新する。",
+      "claim": "git pushはリモート側の参照を更新しない。",
+      "gold": "支持されない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持されない",
+      "p0_ms": 0.005687999873771332,
+      "p1_ms": 0.016558999959670473,
+      "method": "polarity",
+      "reason": "要点1：同一対象・述語の直接否定",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "git-02-4",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-push",
+      "section": "DESCRIPTION",
+      "premise": "git pushはリモート側の参照を更新する。",
+      "claim": "git pushはリモート側の参照を書き換えない。",
+      "gold": "支持されない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持されない",
+      "p0_ms": 0.004854000508203171,
+      "p1_ms": 0.01529200017102994,
+      "method": "polarity",
+      "reason": "要点1：同一対象・述語の直接否定",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "git-02-5",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-push",
+      "section": "DESCRIPTION",
+      "premise": "git pushはリモート側の参照を更新する。",
+      "claim": "git pushの最大容量は100MBである。",
+      "gold": "確認できない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "確認できない",
+      "p0_ms": 0.005386999873735476,
+      "p1_ms": 0.026423000235809013,
+      "method": "unknown",
+      "reason": "対応する要点から確定できない",
+      "matched_note": null,
+      "locator_present": true
+    },
+    {
+      "id": "git-02-6",
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-push",
+      "section": "DESCRIPTION",
+      "premise": "git pushはリモート側の参照を更新する。",
+      "claim": "git pushは2025年に追加された。",
+      "gold": "確認できない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "確認できない",
+      "p0_ms": 0.005167999916011468,
+      "p1_ms": 0.020831999790971167,
+      "method": "unknown",
+      "reason": "対応する要点から確定できない",
+      "matched_note": null,
+      "locator_present": true
+    },
+    {
+      "id": "agents-03-1",
+      "topic": "agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "section": "Workflows",
+      "premise": "ワークフローは事前に定めた経路を使用する。",
+      "claim": "ワークフローでは事前に定めた経路を利用する。",
+      "gold": "支持される",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持される",
+      "p0_ms": 0.00401800025429111,
+      "p1_ms": 0.018273000023327768,
+      "method": "paraphrase",
+      "reason": "要点1：同一対象・述語・肯否（表現の違い）",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "agents-03-2",
+      "topic": "agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "section": "Workflows",
+      "premise": "ワークフローは事前に定めた経路を使用する。",
+      "claim": "ワークフローは事前に定めた経路を使う。",
+      "gold": "支持される",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持される",
+      "p0_ms": 0.003635999746620655,
+      "p1_ms": 0.018141000509785954,
+      "method": "paraphrase",
+      "reason": "要点1：同一対象・述語・肯否（表現の違い）",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "agents-03-3",
+      "topic": "agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "section": "Workflows",
+      "premise": "ワークフローは事前に定めた経路を使用する。",
+      "claim": "ワークフローは事前に定めた経路を使用しない。",
+      "gold": "支持されない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持されない",
+      "p0_ms": 0.00229499983106507,
+      "p1_ms": 0.01484099993831478,
+      "method": "polarity",
+      "reason": "要点1：同一対象・述語の直接否定",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "agents-03-4",
+      "topic": "agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "section": "Workflows",
+      "premise": "ワークフローは事前に定めた経路を使用する。",
+      "claim": "ワークフローは事前に定めた経路を使わない。",
+      "gold": "支持されない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持されない",
+      "p0_ms": 0.0021350006136344746,
+      "p1_ms": 0.07401299990306143,
+      "method": "polarity",
+      "reason": "要点1：同一対象・述語の直接否定",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "agents-03-5",
+      "topic": "agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "section": "Workflows",
+      "premise": "ワークフローは事前に定めた経路を使用する。",
+      "claim": "ワークフローは毎回3秒で終了する。",
+      "gold": "確認できない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "確認できない",
+      "p0_ms": 0.0027520000003278255,
+      "p1_ms": 0.018714999896474183,
+      "method": "unknown",
+      "reason": "対応する要点から確定できない",
+      "matched_note": null,
+      "locator_present": true
+    },
+    {
+      "id": "agents-03-6",
+      "topic": "agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "section": "Workflows",
+      "premise": "ワークフローは事前に定めた経路を使用する。",
+      "claim": "ワークフローは料金が5円である。",
+      "gold": "確認できない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "確認できない",
+      "p0_ms": 0.0022790000002714805,
+      "p1_ms": 0.017895000382850412,
+      "method": "unknown",
+      "reason": "対応する要点から確定できない",
+      "matched_note": null,
+      "locator_present": true
+    },
+    {
+      "id": "agents-04-1",
+      "topic": "agents",
+      "url": "https://example.invalid/synthetic-limit",
+      "section": "fictional fixture",
+      "premise": "架空の実行環境のメモリの上限は256MBである。",
+      "claim": "架空の実行環境のメモリの上限は256 MBです。",
+      "gold": "支持される",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持される",
+      "p0_ms": 0.002534000486775767,
+      "p1_ms": 0.014944000213290565,
+      "method": "scalar",
+      "reason": "要点1：同一の対象・数値・単位",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "agents-04-2",
+      "topic": "agents",
+      "url": "https://example.invalid/synthetic-limit",
+      "section": "fictional fixture",
+      "premise": "架空の実行環境のメモリの上限は256MBである。",
+      "claim": "架空の実行環境のメモリの最大容量は256MBである。",
+      "gold": "支持される",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持される",
+      "p0_ms": 0.0023869997676229104,
+      "p1_ms": 0.01239199991687201,
+      "method": "scalar",
+      "reason": "要点1：同一の対象・数値・単位",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "agents-04-3",
+      "topic": "agents",
+      "url": "https://example.invalid/synthetic-limit",
+      "section": "fictional fixture",
+      "premise": "架空の実行環境のメモリの上限は256MBである。",
+      "claim": "架空の実行環境のメモリの上限は128MBである。",
+      "gold": "支持されない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持されない",
+      "p0_ms": 0.0027940004656556994,
+      "p1_ms": 2.3682880000706064,
+      "method": "scalar",
+      "reason": "要点1：同一対象の明示された数値が矛盾",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "agents-04-4",
+      "topic": "agents",
+      "url": "https://example.invalid/synthetic-limit",
+      "section": "fictional fixture",
+      "premise": "架空の実行環境のメモリの上限は256MBである。",
+      "claim": "架空の実行環境のメモリの上限は256GBである。",
+      "gold": "支持されない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "支持されない",
+      "p0_ms": 0.006886999472044408,
+      "p1_ms": 0.06349400064209476,
+      "method": "scalar",
+      "reason": "要点1：同一対象の容量・単位が矛盾",
+      "matched_note": 1,
+      "locator_present": true
+    },
+    {
+      "id": "agents-04-5",
+      "topic": "agents",
+      "url": "https://example.invalid/synthetic-limit",
+      "section": "fictional fixture",
+      "premise": "架空の実行環境のメモリの上限は256MBである。",
+      "claim": "架空の実行環境の保存期間は10日である。",
+      "gold": "確認できない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "確認できない",
+      "p0_ms": 0.0038070002119638957,
+      "p1_ms": 0.03595500038500177,
+      "method": "unknown",
+      "reason": "対応する要点から確定できない",
+      "matched_note": null,
+      "locator_present": true
+    },
+    {
+      "id": "agents-04-6",
+      "topic": "agents",
+      "url": "https://example.invalid/synthetic-limit",
+      "section": "fictional fixture",
+      "premise": "架空の実行環境のメモリの上限は256MBである。",
+      "claim": "架空の実行環境の料金は月額100円である。",
+      "gold": "確認できない",
+      "source_only": "確認できない",
+      "p0": "確認できない",
+      "p1": "確認できない",
+      "p0_ms": 0.0028869999368907884,
+      "p1_ms": 0.027116999262943864,
+      "method": "unknown",
+      "reason": "対応する要点から確定できない",
+      "matched_note": null,
+      "locator_present": true
+    }
+  ]
+}
