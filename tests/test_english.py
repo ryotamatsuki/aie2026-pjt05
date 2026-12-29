@@ -40,7 +40,7 @@ class EnglishTests(unittest.TestCase):
                 self.assertTrue(r['passed'],r)
                 self.assertEqual((r['slides'],r['claims'],r['visuals'],r['notes']),(30,27,4,30))
                 self.assertEqual(r['examples'],8 if t=='git' else 2)
-                self.assertEqual(r['unverified_claims'],10 if t=='git' else 6)
+                self.assertEqual(r['unverified_claims'],9 if t=='git' else 6)
                 self.assertEqual(len(read_json(paths[3])['rows']),30)
 
     def test_unsupported_or_wrong_input_is_refused(self):

@@ -6,10 +6,51 @@ AIエンジニアリング実践講座 2026 Autumn 最終課題。GitとGitHub�
 
 題材ごとに構成と参考情報を設定し、一次資料の要点を保存します。本文は主張ごとに根拠と照合し、編集可能なテキスト・表・図形として配布テンプレートに配置します。照合結果の「支持されない」「確認できない」は講師確認用の欄と公開可能な照合結果に出します。各題材は30枚です。
 
+### P0改修版を使う前に
+
+本版は講師確認用ドラフトを作ります。本文27件の判定と、描画した全要素の確認は別集計です。最初に `*-review.html` の「配布保留」を開き、各ページの要確認要素を確認してください。配布の自動承認はありません。再生成は空の出力先で行い、処理が失敗した場合はその出力を使用しないでください。
+
+**P0-1　情報源と利用条件**
+
+[取得台帳](topics/access.json)は当初12件と追加の[Git公式 git-log](https://git-scm.com/docs/git-log)の計13件を管理します。取得先、参照する条件、判断日、方法、保留理由、代替手段を記録しました。全件が現在 `hold` です。これは自動アクセスの許可を確定できないためです。公開情報、原文のライセンス、取得頻度、robots.txtだけから自動取得の許可を推定しません。過去の取得記録は当時の処理の記録です。過去の適法性や第三者への再配布許可を保証しません。利用範囲を確認できない資料は再取得・外部送信せず、権利確認済みの自作要点に置き換えてください。
+
+- 既定のオフライン生成と同梱記録の再生ではWeb・API通信はありません。`--refresh` は全件保留ならモデル呼び出し前に停止します。単独の `--model` は要点を外部送信するため、別途利用条件と費用の確認が必要です。
+- 管理者が対象URLとGET取得を明示的に確認した場合のみ、リポジトリ内の該当行の `terms`、`reason`、`reviewed` を更新し、具体的な許容根拠 `permission_basis` と再確認期限 `expires`（日付はYYYY-MM-DD）を記入して `decision` を `allow` にします。入力カタログから許可を変更できません。
+- IDと完全一致URL、方法、有効期間、ホスト、robots.txtを順に検査します。リダイレクトは拒否します。一部だけ取得できた場合は残りの旧取得日と保留理由を `*-research.json` に残します。
+
+**P0-2　コマンドと説明の範囲**
+
+内部の空白、引数、大文字小文字、全角と半角を保持します。既知のGitサブコマンドで区切りを失った場合はモデルが支持しても保留します。git-09は公式文書の revision range を参照し、範囲指定を省略した場合にHEADから到達可能な履歴を表示すると説明します。未統合の別枝を含む計3件と現在の履歴2件を隔離環境で区別します。
+
+**P0-3　描画後の検査**
+
+保存後のPPTXを再読込し、テキスト、演習、質問、表セル、グループ内の図形、グラフのラベル・値、ノートの段落を位置付きで列挙します。`*-factcheck.json` の `rendered_review` が指す `*-coverage.json` に、ページ、要素、抽出文、関連主張と出典、判定、理由を出力します。O-1の更新結果と英語版にも対応する確認表を出力します。
+
+本文は位置・名前・文字列を照合し、欠落・変更時は検査を停止します。O-1の対象外の手編集は保持して未照合と表示します。固定見出し以外の補足は根拠と一致しなければ広めに保留するため、重複や非事実も含まれます。英語本文は承認対訳と日本語判定を継承します。画像内文字のOCR、図の矢印の意味、自由文すべての意味判定は行いません。`distribution_ready` は常に false です。手編集後の検査記録は編集前の版に対するもので、ファイルのSHA-256を照合してください。
+
+**P0-4　保存記録の整合性**
+
+`integrity` は記録全体（自身を除く）と照合ルール版をキー順で正規化し、SHA-256で結び付けます。要点・取得日時・版・本文・モデル・判定・理由の変更時は再生を停止します。照合ルールを変更した場合は `CHECK_POLICY` を更新してください。ハッシュは偶発的な変更の検知用で、発行者の署名ではありません。信頼できる原本を使用してください。旧記録は判定を未検証として扱います。値を手で再計算して承認せず、原本に戻すか根拠から再照合してください。
+
+### P0の再現と回帰試験
+
+```bash
+python -m unittest discover -s tests -p test_p0.py -v
+python -m unittest discover -s tests -v
+PJT05_TEST_TEMPLATE="$PWD/../private/course-template.pptx" python -m unittest discover -s tests -v
+python -m pjt05 git --record evidence/replay/git-research.json --public-demo --speaker-notes --verify-execution --output ../p0-git
+python scripts/verify_o5_demo.py ../p0-course --template ../private/course-template.pptx --render
+python scripts/verify_o6_demo.py ../p0-video
+```
+
+[独立査読への対応・検証記録](evidence/p0-verification.md)に改修前後の観測と限界を記載しています。リポジトリの既存動画・字幕、O-6以前の検証記録・出典一覧は改修前の履歴です。P0でgit-09を手動で再照合した結果、同梱記録の本文保留数はGit 9件、AI 6件です。新規APIによる再採点は行っていません。
+
+
+
 ### 生成モードと実装方針
 
 - **保存済み記録モード**。記録済みの公式資料の要点から再生成します。既知の表現を照合し、判断できない表現は講師へ回します。APIなしで動作し、提出資料の再生成に使用しました。
-- **Geminiモード**。公開資料から作成した要点を用い、Gemini APIで本文を整え、別の呼び出しで根拠と照合します。 `--refresh` は設定済みの公式ページを取得して要点を更新します。LLMへの入力と出力は処理用のデータとして扱い、モデルの提案でコマンドや任意URLを実行しません。
+- **Geminiモード**。公開資料から作成した要点を用い、Gemini APIで本文を整え、別の呼び出しで根拠と照合します。 `--refresh` は取得許可を確認した公式ページだけを取得して要点を更新します。LLMへの入力と出力は処理用のデータとして扱い、モデルの提案でコマンドや任意URLを実行しません。
 - 旧Colab版の、調査・構成データ・`python-pptx` 描画を分ける方式を参考にしました。公開版には当時の環境、認証情報、ノートブックの出力は含めていません。
 
 ### 再生成の手順
@@ -218,18 +259,18 @@ PJT05_TEST_TEMPLATE=../private/course-template.pptx python -m unittest discover 
 
 `notes/` のPPTX、`*-notes-readback.md`（実際のPPTXから読み直した全ノート）、`verification.json`、`negative/`、`partial-update/` を確認します。ノートの誤差や講師編集を検知して止める例、対象スライドとノートだけを部分更新する例も再現します。詳細は [O-4検証記録](evidence/o4-verification.md) を参照してください。
 
-### 提出時の調査記録から再生成する
+### P0版の調査記録から再生成する
 
-提出時に使った[Gitの調査記録](evidence/replay/git-research.json)と[AIエージェントの調査記録](evidence/replay/agents-research.json)を同梱しています。出典の書誌情報、公開一次資料を要約した記録、確定した本文、照合結果を収録しています。講座配布テンプレートはリポジトリ外の所定の場所に置いてください。
+P0で更新した[Gitの調査記録](evidence/replay/git-research.json)と[AIエージェントの調査記録](evidence/replay/agents-research.json)を同梱しています。出典の書誌情報、公開一次資料を要約した記録、確定した本文、照合結果を収録しています。講座配布テンプレートはリポジトリ外の所定の場所に置いてください。
 
 ```bash
 python -m pjt05 git --record evidence/replay/git-research.json --template ../private/course-template.pptx --output ../pjt05-replay
 python -m pjt05 agents --record evidence/replay/agents-research.json --template ../private/course-template.pptx --output ../pjt05-replay
 ```
 
-これらのコマンドはAPIキーやAPI呼び出しを必要としません。出力した本文・照合結果が通し実行時と一致することを確認済みです。
+これらのコマンドはAPIキーやAPI呼び出しを必要としません。git-09の根拠と判定は旧通し実行から更新しています。
 
-### 公式情報を再取得して生成する
+### 公式情報を再取得して生成する（取得許可の登録後のみ）
 
 Gemini APIを使う場合は、プロジェクトの課金・データ利用条件を確認し、`GEMINI_API_KEY` を環境変数で設定してください。実動作確認に使用したのは Gemini 3.1 Flash-Lite です。
 
@@ -238,7 +279,7 @@ python -m pjt05 git --model gemini-3.1-flash-lite --refresh --max-llm-calls 26 -
 python -m pjt05 agents --model gemini-3.1-flash-lite --refresh --max-llm-calls 26 --template ../private/course-template.pptx --output ../pjt05-live
 ```
 
-調査、本文生成、照合、配布テンプレートへのPPTX出力を各題材で１回ずつ通しました。成功した実行で記録されたトークンをGeminiの公開標準単価で換算した推計値です。実際の請求額は別途確認してください。
+以下はP0改修前の調査、本文生成、照合、配布テンプレートへのPPTX出力の実績です。成功した実行で記録されたトークンをGeminiの公開標準単価で換算した推計値です。実際の請求額は別途確認してください。
 
 | 題材 | 一次資料の再取得 | 保存要点 | 枚数 | API試行 | 所要時間 | 費用推計 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

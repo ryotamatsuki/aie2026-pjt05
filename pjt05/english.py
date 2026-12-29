@@ -310,6 +310,8 @@ def build(path,map_path,out):
               'english_sha256':sha(target.read_bytes()),'english_signature':signature(reopened),'rows':rows}
     write_json(out/'english-map.json',manifest)
     write_comparison(out/'comparison.html',manifest)
+    from .coverage import publish
+    publish(target, m, out / 'comparison.html', rows)
     return target
 
 

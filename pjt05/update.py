@@ -269,6 +269,8 @@ def cli(command, argv):
                 check_generated_note(reopened, result, result['claims'][cid])
             write_json(stage / 'claim-map.json', result)
             write_review(stage / 'review.html', result['title'], result)
+            from .coverage import publish
+            publish(target, result, stage / "review.html")
             lines = ['# O-1 差分レポート', '']
             for change in differences:
                 before, after = change['before'], change['after']

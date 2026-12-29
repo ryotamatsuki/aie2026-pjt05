@@ -48,7 +48,7 @@
   "コミット前に何を記録する予定かを確認し、コミット後の履歴と対応させる。": "Check what will be recorded before committing, then match it to history afterward.",
   "ステージング後にコミットで保存するという手順の説明から、ステージの内容が記録されると判断できる。": "The described stage-then-commit procedure supports recording what is staged.",
   "履歴を確認する": "Checking history",
-  "git logコマンドを使用することで、プロジェクトにおいて過去に行われたすべてのコミット履歴を一覧表示できます。": "git log lists all past commit history in a project.",
+  "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。": "With no revision range, git log shows commits reachable from HEAD.",
   "提出したい変更のメッセージを履歴から探す。": "Find the message for the change you want to submit.",
   "作業内容が記録されたとどう判断するか。": "How do you know your work was recorded?",
   "履歴を読む場面では新しい記録から目的の変更を探し、メッセージと内容を結び付ける練習をする。": "Read history from newer records; practice matching the desired change to its message.",
@@ -462,5 +462,7 @@
   "保存済みgitignore公式文書の追跡済み・未追跡の区別": "Tracked versus untracked distinction in saved official gitignore documentation",
   "保存済みAnthropic公式設計資料のエージェントループと停止条件": "Agent loop and stop conditions in saved official Anthropic design material",
   "保存済みGoogle公式関数呼び出し資料と当該主張のモデル・アプリの役割": "Saved official Google function-calling material and the claim's model and app roles",
-  "保存済みAnthropic公式資料の環境情報の取得と人による判断を踏まえた教育用設計例": "Educational design example based on environmental information and human judgment in saved official Anthropic material"
+  "保存済みAnthropic公式資料の環境情報の取得と人による判断を踏まえた教育用設計例": "Educational design example based on environmental information and human judgment in saved official Anthropic material",
+  "現在の履歴2件・未統合の別枝に1件": "2 commits on current history, 1 on an unmerged branch",
+  "Git公式の範囲指定の説明を確認。省略時はHEADから到達可能な履歴に限る。": "Git documentation defaults the range to commits reachable from HEAD."
 }

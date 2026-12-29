@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
+from pathlib import Path
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
@@ -20,18 +21,14 @@ ALLOWED_HOSTS = frozenset({
 })
 
 
-class SameSiteRedirect(HTTPRedirectHandler):
+class RejectRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        old = urlparse(req.full_url)
-        new = urlparse(newurl)
-        if new.scheme != 'https' or new.netloc != old.netloc:
-            raise ValueError('外部サイトへのリダイレクトを停止しました')
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        raise ValueError('未承認URLへのリダイレクトを停止しました')
 
 
 def download(url: str, limit: int) -> str:
     request = Request(url, headers={'User-Agent': USER_AGENT})
-    with build_opener(SameSiteRedirect()).open(request, timeout=20) as response:
+    with build_opener(RejectRedirect()).open(request, timeout=20) as response:
         data = response.read(limit + 1)
         if len(data) > limit:
             raise ValueError('資料が取得上限を超えました')
@@ -133,7 +130,7 @@ class Gemini:
                 raise ValueError('LLM呼び出しが設定上限に達しました')
             self.calls += 1
             try:
-                with build_opener(SameSiteRedirect()).open(request, timeout=90) as response:
+                with build_opener(RejectRedirect()).open(request, timeout=90) as response:
                     return json.load(response)
             except HTTPError as error:
                 if error.code not in {429, 500, 502, 503, 504} or attempt == 2:
@@ -163,10 +160,30 @@ class Gemini:
         raise RuntimeError('Gemini APIの再試行回数を超えました')
 
 
+def access_allowed(key, url):
+    # Only the installed ledger is authoritative, never a user-provided catalog.
+    ledger = json.loads((Path(__file__).resolve().parents[1] / 'topics/access.json').read_text(encoding='utf-8'))
+    rule = ledger.get(key, {})
+    if not isinstance(rule, dict):
+        return False
+    try:
+        reviewed = date.fromisoformat(rule['reviewed'])
+        expires = date.fromisoformat(rule['expires'])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return (rule.get('decision') == 'allow' and rule.get('method') == 'GET'
+            and rule.get('url') == url and reviewed <= date.today() <= expires
+            and all(isinstance(rule.get(k), str) and rule[k].strip()
+                    for k in ('terms', 'permission_basis', 'fallback'))
+            and rule['terms'].startswith('https://'))
+
+
 def refresh_sources(record: dict, llm: Gemini) -> None:
     refreshed = 0
     for key, source in record['sources'].items():
         try:
+            if not access_allowed(key, source['url']):
+                raise ValueError('取得台帳の許可なし。自動取得を保留')
             page = get_page(source['url'])
             if not page.strip():
                 raise ValueError('資料本文が取得できません')
@@ -197,5 +214,5 @@ def refresh_sources(record: dict, llm: Gemini) -> None:
         source.pop('refresh_problem', None)
         source['retrieved_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
     if not refreshed:
-        raise ValueError('公式資料を再取得できませんでした。保存済み記録モードで再実行してください')
+        raise ValueError('取得許可・通信状況を確認してください。公式資料を再取得できませんでした。保存済み記録モードで再実行してください')
     record['capture_method'] = f'公式資料を {refreshed} 件再取得。取得不可の出典は保存時点を明示'

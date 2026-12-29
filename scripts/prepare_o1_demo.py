@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pjt05.core import read_json, write_json
+from pjt05.core import seal, verify_record, read_json, write_json
 
 CID = 'git-03'
 OLD = 'Gitリポジトリを初期化するには「git push」コマンドを使用する。'
@@ -16,6 +16,9 @@ NEW = 'Gitリポジトリを初期化するには「git init」コマンドを�
 def prepare(directory):
     directory.mkdir(parents=True, exist_ok=True)
     record = read_json(ROOT / 'evidence/replay/git-research.json')
+    verify_record(record)
+    if 'integrity' not in record:
+        raise ValueError('未検証の記録からデモ用判定を作成できません')
     i = next(i for i, c in enumerate(record['cards']) if c['id'] == CID)
     old_source = record['sources']['push']
     for card in (record['cards'][i], record['generated_draft']['cards'][i]):
@@ -26,6 +29,7 @@ def prepare(directory):
     source = deepcopy(record['sources']['book'])
     assert NEW in source['notes']
     source.update(source_id='book')
+    seal(record)
     write_json(directory / 'old-research.json', record)
     write_json(directory / 'new-evidence.json', {'schema_version': 1, 'topic': 'git',
         'claims': {CID: {'claim': NEW, 'evidence': source, 'fact_slot': {

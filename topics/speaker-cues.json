@@ -57,9 +57,9 @@
   },
   "git-09": {
     "title": "履歴を確認する",
-    "claim": "git logコマンドを使用することで、プロジェクトにおいて過去に行われたすべてのコミット履歴を一覧表示できます。",
-    "source_id": "book",
-    "url": "https://git-scm.com/docs/gittutorial",
+    "claim": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
+    "source_id": "log",
+    "url": "https://git-scm.com/docs/git-log",
     "cue": "履歴を読む場面では新しい記録から目的の変更を探し、メッセージと内容を結び付ける練習をする。"
   },
   "git-10": {

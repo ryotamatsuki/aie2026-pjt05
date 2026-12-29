@@ -77,7 +77,7 @@ def main():
         run('verify-english',*common,'--english-pptx',en,'--english-map',em,'--output',d/f'verify-{t}')
         results=read_json(d/f'verify-{t}/english-verification.json')
         assert results['passed'] and results['claims']==27 and results['visuals']==4 and results['examples']==n
-        assert results['unverified_claims']==(10 if t=='git' else 6)
+        assert results['unverified_claims']==(9 if t=='git' else 6)
         assert read_json(ja/f'{t}-execution-report.json')['counts']['passed']==n
         assert read_json(ja/f'{t}-notes-report.json')['counts']=={'matched':30,'conflict':0}
         assert read_json(ja/f'{t}-run.json')['api_calls']==0

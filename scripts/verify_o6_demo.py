@@ -20,7 +20,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from pjt05.core import check_card, plan_cards, read_json, write_json
+from pjt05.core import seal, verify_record, check_card, plan_cards, read_json, write_json
 from pjt05.notes import body
 from pptx import Presentation
 
@@ -40,6 +40,9 @@ def year_fixture(dest):
     """
     dest.mkdir()
     r = read_json(ROOT/'evidence/replay/git-research.json')
+    verify_record(r)
+    if 'integrity' not in r:
+        raise ValueError('未検証の記録からデモ用判定を作成できません')
     source = deepcopy(r['sources']['book'])
     actual = source['retrieved_at'][:4]
     wrong = str(int(actual)-1)
@@ -55,6 +58,7 @@ def year_fixture(dest):
     check = check_card(dict(r['generated_draft']['cards'][i],slide=i+3),r)
     assert check['status']=='支持されない', check
     r['generated_draft']['checks'][i]=check
+    seal(r)
     write_json(dest/'record.json',r)
     write_json(dest/'new-evidence.json',{'schema_version':1,'topic':'git',
                'claims':{'git-03':{'claim':new,'evidence':dict(source,source_id='o6-year-fixture'),

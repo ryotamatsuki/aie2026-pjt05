@@ -227,7 +227,7 @@ def render_video(d,results):
         for xx,v in zip(xs,[name,x,y]):txt(dr,xx,ys,v,25,INK,xx!=60)
         ys+=69
     txt(dr,60,580,'要確認は未解決として残す。講師の実作業時間の削減率は今回未計測。',21,RED)
-    save(im,dr,'2題材の結果',16,'両題材の再生成結果を比較します。未確認の主張16件は講師レビューに残しています。')
+    save(im,dr,'2題材の結果',16,'両題材の再生成結果を比較します。未確認の本文は講師レビューに残しています。')
     # Fixed negative-control experiment, including the tradeoff.
     im,dr=base('照合の追加で意図的な誤りを要確認へ','効果 / 固定評価ケース')
     sc=results['warning_probe'];bad=sum(x['injected_errors'] for x in sc.values())

@@ -1,0 +1,119 @@
+{
+  "git": {
+    "url": "https://docs.github.com/en/get-started/using-git/about-git",
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "book": {
+    "url": "https://git-scm.com/docs/gittutorial",
+    "terms": "https://github.com/git/git/blob/master/COPYING",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "switch": {
+    "url": "https://git-scm.com/docs/git-switch",
+    "terms": "https://github.com/git/git/blob/master/COPYING",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "push": {
+    "url": "https://git-scm.com/docs/git-push",
+    "terms": "https://github.com/git/git/blob/master/COPYING",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "fork": {
+    "url": "https://docs.github.com/en/pull-requests/reference/forks",
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "pr": {
+    "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "flow": {
+    "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "ignore": {
+    "url": "https://git-scm.com/docs/gitignore",
+    "terms": "https://github.com/git/git/blob/master/COPYING",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "anth": {
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "terms": "https://www.anthropic.com/legal/consumer-terms",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "gemtool": {
+    "url": "https://aistudio.google.com/docs/function-calling.md",
+    "terms": "https://ai.google.dev/gemini-api/terms",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "state": {
+    "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+    "terms": "https://openai.com/policies/terms-of-use/",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "structured": {
+    "url": "https://aistudio.google.com/docs/structured-output.md",
+    "terms": "https://ai.google.dev/gemini-api/terms",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  },
+  "log": {
+    "url": "https://git-scm.com/docs/git-log",
+    "terms": "https://github.com/git/git/blob/master/COPYING",
+    "reviewed": "2026-12-29",
+    "method": "GET",
+    "decision": "hold",
+    "reason": "当該URLの機械取得の許容範囲を未確定。原文ライセンスとWebへのアクセス条件を区別する。",
+    "fallback": "講師確認用の保存要点を利用。再公開・外部送信前に利用範囲を点検。"
+  }
+}

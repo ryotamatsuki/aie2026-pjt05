@@ -69,6 +69,9 @@ def run():
             elif cid=='git-08':
                 file('new');git('add','note.txt')
             elif cid=='git-09':
+                git('switch','-c','unmerged')
+                file('other');git('add','note.txt');git('commit','-m','Other branch')
+                git('switch','main')
                 file('second');git('add','note.txt');git('commit','-m','Second note')
             elif cid in ('git-14','git-15'):
                 cwd=pre_remote()
@@ -102,6 +105,7 @@ def run():
                        [msg,content,out('status','--short')])
             elif cid=='git-09':
                 lines=steps[0]['stdout'].splitlines()
+                verify('別枝を含めると3件',out('rev-list','--count','--all')=='3', ['3 commits including unmerged'])
                 verify('履歴2件の順序と内容',len(lines)==2 and lines[0].endswith(' Second note') and lines[1].endswith(' Initial note'),lines)
             elif cid=='git-11':
                 branch=out('branch','--show-current')

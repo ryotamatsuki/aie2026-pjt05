@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
-import unicodedata
+from hashlib import sha256
 
 
 STATUSES = ('支持される', '支持されない', '確認できない')
@@ -73,6 +73,7 @@ def load_topic(directory: Path, topic: str) -> dict:
 
 
 def validate_record(record: dict, topic: str) -> None:
+    verify_record(record)
     if record.get('schema_version') != 1 or record.get('topic') != topic:
         raise ValueError('調査記録の版または題材が一致しません')
     cards = record['cards']
@@ -92,7 +93,8 @@ def validate_record(record: dict, topic: str) -> None:
 
 
 def normalize(text: str) -> str:
-    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', text)).rstrip('。.')
+    # Keep command boundaries, case, flags, quoted arguments and full-width variants.
+    return text.strip().removesuffix('。')
 
 
 def compare_exact(claim: str, source: dict) -> tuple[str, str]:
@@ -102,6 +104,15 @@ def compare_exact(claim: str, source: dict) -> tuple[str, str]:
     if any(assertion == normalize(note) for note in source.get('contradicts', [])):
         return STATUSES[1], '保存した反証例と一致しました。元資料の対象範囲と比較してください。'
     return STATUSES[2], '保存した要点だけでは一致・不一致を確定できません。'
+
+
+def corrupted_command(claim, source):
+    # A model cannot override loss of a Git command separator.
+    for note in source.get('notes', []):
+        for command in re.findall(r'\bgit ([a-z]+)', note, flags=re.ASCII):
+            if re.search(r'\bgit' + re.escape(command) + r'\b', claim, flags=re.ASCII | re.I):
+                return True
+    return False
 
 
 def check_card(card: dict, record: dict, llm=None) -> dict:
@@ -123,6 +134,8 @@ def check_card(card: dict, record: dict, llm=None) -> dict:
                 status, reason = result['status'], result['reason'][:180]
             else:
                 status, reason = STATUSES[2], '自動照合の結果が不正なため、講師の確認が必要です。'
+    if source and corrupted_command(card['claim'], source):
+        status, reason = STATUSES[2], 'Gitコマンドの区切りを確認してください。'
     return {
         'claim_id': card['id'], 'slide': card['slide'], 'claim': card['claim'],
         'source_id': card['source_id'], 'status': status, 'reason': reason,
@@ -154,6 +167,8 @@ def check_cards(cards: list[dict], record: dict, llm=None) -> list[dict]:
         by_id = {entry.get('id'): entry for entry in entries if isinstance(entry.get('id'), str)}
         valid_ids = len(entries) == len(batch) and set(by_id) == {card['id'] for card in batch}
         for check in checks[start:start + len(batch)]:
+            if corrupted_command(check['claim'], record['sources'][check['source_id']]):
+                continue
             match = by_id.get(check['claim_id'], {}) if valid_ids else {}
             reason = match.get('reason')
             if match.get('status') in STATUSES and isinstance(reason, str) and reason.strip():
@@ -192,8 +207,29 @@ def compose_cards(cards: list[dict], llm) -> list[dict]:
     return result
 
 
+CHECK_POLICY = 'p0-v1:literal-commands:three-way:batch8'
+
+
+def digest(record):
+    data = {k: v for k, v in record.items() if k != 'integrity'}
+    blob = json.dumps([CHECK_POLICY, data], ensure_ascii=False, sort_keys=True,
+                      separators=(',', ':'), allow_nan=False)
+    return sha256(blob.encode('utf-8')).hexdigest()
+
+
+def seal(record):
+    """Call only after fresh checks or a reviewed fixture migration."""
+    record['integrity'] = {'policy': CHECK_POLICY, 'sha256': digest(record)}
+
+
+def verify_record(record):
+    if 'integrity' in record and record['integrity'] != {'policy': CHECK_POLICY, 'sha256': digest(record)}:
+        raise ValueError('調査記録の根拠・版・判定設定または内容が一致しません。原本から再生成してください。')
+
+
 def draft_from_record(record: dict, llm=None) -> tuple[list[dict], list[dict]]:
     """Restore a saved draft without network calls, or generate a new draft."""
+    verify_record(record)
     planned = plan_cards(record)
     saved = record.get('generated_draft')
     if llm is not None or saved is None:
@@ -215,6 +251,8 @@ def draft_from_record(record: dict, llm=None) -> tuple[list[dict], list[dict]]:
             or check.get('status') not in STATUSES or not str(check.get('reason', '')).strip()
         ):
             raise ValueError(f'保存済みの照合結果が下書き・出典と一致しません: {plan["id"]}')
+    if 'integrity' not in record:
+        checks = [dict(c, status=STATUSES[2], reason='旧記録・未検証。保存された判定は無効です。') for c in checks]
     return cards, checks
 
 
@@ -230,6 +268,8 @@ def reports(output: Path, topic: str, record: dict, checks: list[dict]) -> None:
     write_json(output / f'{topic}-sources.json', bibliography)
     write_json(output / f'{topic}-factcheck.json', {
         'claims': checks,
+        'distribution_ready': False,
+        'rendered_review': f'{topic}-coverage.json',
         'needs_review': [c for c in checks if c['status'] != STATUSES[0]],
     })
 

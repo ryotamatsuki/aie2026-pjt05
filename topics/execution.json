@@ -42,12 +42,12 @@
   "git-09": {
     "kind": "git",
     "code": "git log --oneline",
-    "fixture": "2コミットを記録済み",
+    "fixture": "現在の履歴2件・未統合の別枝に1件",
     "expected": "2件のコミットメッセージを表示",
-    "claim": "git logコマンドを使用することで、プロジェクトにおいて過去に行われたすべてのコミット履歴を一覧表示できます。",
+    "claim": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
     "title": "履歴を確認する",
-    "source_id": "book",
-    "source_url": "https://git-scm.com/docs/gittutorial"
+    "source_id": "log",
+    "source_url": "https://git-scm.com/docs/git-log"
   },
   "git-11": {
     "kind": "git",

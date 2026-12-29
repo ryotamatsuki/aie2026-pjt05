@@ -61,6 +61,11 @@ def main():
         cards, checks = draft_from_record(record, llm)
         if llm is not None:
             record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': llm.model}
+        from .core import seal
+        if args.record and 'integrity' not in record and not llm:
+            checks = [dict(c, status='確認できない', reason='旧記録・未検証。保存された判定は無効です。') for c in checks]
+            record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': 'unverified'}
+        seal(record)
         specs = {} if args.no_visuals else load_visuals(args.visual_catalog, args.topic)
         visuals, visual_decisions = select_visuals(record, cards, checks, specs)
         examples = {}
@@ -101,6 +106,8 @@ def main():
             notes_report = verify_notes(target, claim_map)
             write_json(args.output / f'{stem}-notes-report.json', notes_report)
         write_review(args.output / f'{stem}-review.html', record['title'], claim_map, execution_report, notes_report)
+        from .coverage import publish
+        publish(target, claim_map, args.output / f"{stem}-review.html")
         write_json(args.output / f'{stem}-research.json', record)
         write_json(args.output / f'{stem}-run.json', {
             'topic': stem, 'mode': 'gemini' if llm else 'replay' if args.record else 'offline',

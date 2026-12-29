@@ -61,6 +61,11 @@
       "Structured outputs",
       "https://aistudio.google.com/docs/structured-output.md",
       "JSON Schemaと利用上の注意"
+    ],
+    "log": [
+      "git-log",
+      "https://git-scm.com/docs/git-log",
+      "revision range (HEAD)"
     ]
   }
 }

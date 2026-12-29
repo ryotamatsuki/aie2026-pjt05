@@ -82,8 +82,8 @@
       "id": "git-09",
       "section": "手元の作業を記録する",
       "title": "履歴を確認する",
-      "source_id": "book",
-      "claim": "git logでコミット履歴を確認できる。",
+      "source_id": "log",
+      "claim": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
       "exercise": "提出したい変更のメッセージを履歴から探す。",
       "check": "作業内容が記録されたとどう判断するか。"
     },
@@ -382,6 +382,17 @@
       ],
       "refresh_status": "再取得済み",
       "retrieved_text_sha256": "eaa444fdd3784b8d949a731cf2dbd1b28ed0d7c7ccc433c22f56123ec22d3a63"
+    },
+    "log": {
+      "title": "git-log",
+      "url": "https://git-scm.com/docs/git-log",
+      "locator": "revision range (HEAD)",
+      "primary": true,
+      "retrieved_at": "2026-12-29T22:30:27+09:00",
+      "notes": [
+        "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。"
+      ],
+      "refresh_status": "P0 個別確認・手動要約"
     }
   },
   "generated_draft": {
@@ -470,8 +481,8 @@
         "id": "git-09",
         "section": "手元の作業を記録する",
         "title": "履歴を確認する",
-        "source_id": "book",
-        "claim": "git logコマンドを使用することで、プロジェクトにおいて過去に行われたすべてのコミット履歴を一覧表示できます。",
+        "source_id": "log",
+        "claim": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
         "exercise": "提出したい変更のメッセージを履歴から探す。",
         "check": "作業内容が記録されたとどう判断するか。",
         "slide": 11
@@ -741,12 +752,12 @@
       {
         "claim_id": "git-09",
         "slide": 11,
-        "claim": "git logコマンドを使用することで、プロジェクトにおいて過去に行われたすべてのコミット履歴を一覧表示できます。",
-        "source_id": "book",
-        "status": "確認できない",
-        "reason": "提供された根拠には、git logコマンドに関する説明が存在しないため。",
-        "url": "https://git-scm.com/docs/gittutorial",
-        "locator": "Git公式チュートリアルの操作例"
+        "claim": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
+        "source_id": "log",
+        "status": "支持される",
+        "reason": "Git公式の範囲指定の説明を確認。省略時はHEADから到達可能な履歴に限る。",
+        "url": "https://git-scm.com/docs/git-log",
+        "locator": "revision range (HEAD)"
       },
       {
         "claim_id": "git-10",
@@ -930,5 +941,10 @@
       }
     ],
     "model": "gemini-3.1-flash-lite"
+  },
+  "review_revision": "P0-20261229 / git-09 manually reviewed and corrected using git-log. Other checks inherited.",
+  "integrity": {
+    "policy": "p0-v1:literal-commands:three-way:batch8",
+    "sha256": "6e1cb59274233c50ad0b391550dcc1e0690aaf3dd22d23d855618d6554cdf688"
   }
 }

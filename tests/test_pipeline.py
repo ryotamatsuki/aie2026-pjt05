@@ -126,6 +126,8 @@ class PipelineTests(unittest.TestCase):
         cards[0] = dict(cards[0], claim='モデルが書き換えた未確認の事実。 <script>')
         checks[0] = check_card(cards[0], record)
         record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': 'test'}
+        from pjt05.core import seal
+        seal(record)
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp)
             record_path = directory / 'record.json'
@@ -171,7 +173,7 @@ class PipelineTests(unittest.TestCase):
     def test_partial_research_keeps_recorded_date_for_unavailable_source(self):
         record = load_topic(ROOT / 'topics', 'git')
         captured = record['sources']['git']['retrieved_at']
-        with patch('pjt05.live.get_page', side_effect=[ValueError('robots blocked')] + ['public page'] * (len(record['sources']) - 1)):
+        with patch('pjt05.live.access_allowed', return_value=True), patch('pjt05.live.get_page', side_effect=[ValueError('robots blocked')] + ['public page'] * (len(record['sources']) - 1)):
             with patch.object(StubGemini, 'ask', return_value={'notes': ['公開一次資料の要点。']}):
                 refresh_sources(record, StubGemini())
         self.assertEqual(record['sources']['git']['retrieved_at'], captured)
