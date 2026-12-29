@@ -70,7 +70,7 @@ def source_link(source: dict) -> str:
     return escape(source['title'])
 
 
-def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflict=None, execution=None) -> str:
+def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflict=None, execution=None, note=None, note_result=None) -> str:
     heading = f'<h3>スライド {number}　{escape(title)}</h3>'
     if item is None:
         detail = '<p class="muted">このページのファクトチェック対象はありません。</p>'
@@ -111,10 +111,28 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
           {visual_detail}
           {execution_detail}
         </dl>"""
+    if note:
+        state = (note_result or {}).get('state')
+        if conflict or state == 'conflict':
+            note_state = '要確認：ノートまたは関連要素に講師編集との競合'
+        elif state == 'matched':
+            note_state = 'PPTX再読込で一致'
+        else:
+            note_state = '生成時の記録（編集後はverify-notesで再確認）'
+        cues = []
+        for e in note['paragraphs']:
+            if e['kind']=='heading' and e['text']!='話す要点':
+                break
+            if e['kind']=='bullet':
+                cues.append(e['text'])
+        refs = ''.join(f'<li>{source_link(src)} / {escape(src["locator"])}</li>' for src in note['sources'])
+        detail += ('<details><summary>O-4 講師ノート：'+escape(note_state)+'</summary><ul>'
+                   + ''.join('<li>'+escape(c)+'</li>' for c in cues)
+                   + '</ul><p>出典</p><ul>'+refs+'</ul></details>')
     return f'<li><article id="slide-{number}">{heading}{detail}</article></li>'
 
 
-def write_review(path: Path, title: str, claim_map: dict, execution_report=None) -> None:
+def write_review(path: Path, title: str, claim_map: dict, execution_report=None, notes_report=None) -> None:
     claims = claim_map['claims']
     executions = {r['claim_id']:r for r in (execution_report or {}).get('rows',[])}
     failures = [r for r in executions.values() if r['state'] in ('failed','blocked','unavailable')]
@@ -127,6 +145,18 @@ def write_review(path: Path, title: str, claim_map: dict, execution_report=None)
                             f'<p>一致 {counts_o3["passed"]} ／ 不一致 {counts_o3["failed"]} ／ 拒否 {counts_o3["blocked"]} ／ '
                             f'環境なし {counts_o3["unavailable"]} ／ 未実行 {counts_o3["not_requested"]} ／ 対象外 {counts_o3["not_applicable"]}</p></section>') + execution_notice
 
+    notes = claim_map.get('speaker_notes', {}).get('slides', {})
+    note_results = {str(r['slide_number']):r for r in (notes_report or {}).get('rows',[])}
+    notes_notice = ''
+    if notes:
+        notes_notice = f'<section><h2>O-4 講師ノート</h2><p>生成時の記録：{len(notes)} 枚。PowerPointのノート欄に話す要点・演習・発問・出典を収録しています。要確認の主張は判定を維持します。</p>'
+        if notes_report:
+            notes_notice += f'<p>再読込一致 {notes_report["counts"]["matched"]} ／ 競合 {notes_report["counts"]["conflict"]}</p>'
+            notes_notice += ''.join(f'<p><a href="#slide-{r["slide_number"]}">スライド {r["slide_number"]}</a>：{escape(r["reason"])}</p>'
+                                    for r in note_results.values() if r['state']=='conflict')
+        notes_notice += '</section>'
+    def note_args(number):
+        return {'note':notes.get(str(number)),'note_result':note_results.get(str(number))}
     by_slide = {item['pptx']['slide_number']: (claim_id, item) for claim_id, item in claims.items()}
     conflicts = claim_map.get('manual_conflicts', {})
     needs_review = sorted(
@@ -150,10 +180,10 @@ def write_review(path: Path, title: str, claim_map: dict, execution_report=None)
         for status in STATUSES
     )
     slides = [
-        render_slide(1, '表紙', None),
-        render_slide(2, 'この講義の進め方', None),
-        *(render_slide(number, item[1]['slide_title'], item, conflicts.get(item[0]), executions.get(item[0])) for number, item in sorted(by_slide.items())),
-        render_slide(max(by_slide) + 1, 'まとめと確認', None),
+        render_slide(1, '表紙', None, **note_args(1)),
+        render_slide(2, 'この講義の進め方', None, **note_args(2)),
+        *(render_slide(number, item[1]['slide_title'], item, conflicts.get(item[0]), executions.get(item[0]), **note_args(number)) for number, item in sorted(by_slide.items())),
+        render_slide(max(by_slide) + 1, 'まとめと確認', None, **note_args(max(by_slide)+1)),
     ]
     report = f"""<!doctype html>
 <html lang="ja">
@@ -175,6 +205,7 @@ def write_review(path: Path, title: str, claim_map: dict, execution_report=None)
     <a href="#slides">全スライド</a></nav>
   {conflict_notice}
   {execution_notice}
+  {notes_notice}
   <section id="needs-review">
     <h2>要確認の箇所</h2>
     {priority}

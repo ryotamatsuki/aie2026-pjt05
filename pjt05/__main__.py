@@ -19,6 +19,9 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == 'verify-execution':
         from .execution import cli
         return cli(sys.argv[2:])
+    if len(sys.argv) > 1 and sys.argv[1] == 'verify-notes':
+        from .notes import cli
+        return cli(sys.argv[2:])
     root = Path(__file__).resolve().parents[1]
     parser = ArgumentParser(description='調査記録を使って講義スライドを生成')
     parser.add_argument('topic', choices=TOPICS)
@@ -32,6 +35,7 @@ def main():
     parser.add_argument('--visual-catalog', type=Path, default=root / 'topics' / 'visuals.json')
     parser.add_argument('--execution-examples', action='store_true', help='O-3の編集可能な承認済み実行例を追加（実行しない）')
     parser.add_argument('--verify-execution', action='store_true', help='O-3実行例を追加し、隔離環境で検証')
+    parser.add_argument('--speaker-notes', action='store_true', help='O-4の編集可能な講師ノートを全ページに追加')
     parser.add_argument('--model', help='本文と照合に使う Gemini のモデルID')
     parser.add_argument('--refresh', action='store_true', help='公式資料を再取得して調査記録を更新')
     parser.add_argument('--max-llm-calls', type=int, default=50)
@@ -67,10 +71,13 @@ def main():
         target = args.output / f'{stem}.pptx'
         temp = args.output / f'{stem}.working.pptx'
         try:
-            locations = render_deck(record, cards, checks, args.template, temp, visuals, examples)
+            notes_manifest = {} if args.speaker_notes else None
+            locations = render_deck(record, cards, checks, args.template, temp, visuals, examples, notes_manifest)
             claim_map = build_claim_map(record, cards, checks, locations)
             claim_map['deck_id'] = Presentation(temp).core_properties.identifier
             claim_map['title'] = record['title']
+            if notes_manifest is not None:
+                claim_map['speaker_notes'] = notes_manifest
             temp.replace(target)
         finally:
             temp.unlink(missing_ok=True)
@@ -85,7 +92,12 @@ def main():
             from .execution import verify
             execution_report = verify(target,claim_map)
             write_json(args.output / f'{stem}-execution-report.json',execution_report)
-        write_review(args.output / f'{stem}-review.html', record['title'], claim_map, execution_report)
+        notes_report = None
+        if args.speaker_notes:
+            from .notes import verify as verify_notes
+            notes_report = verify_notes(target, claim_map)
+            write_json(args.output / f'{stem}-notes-report.json', notes_report)
+        write_review(args.output / f'{stem}-review.html', record['title'], claim_map, execution_report, notes_report)
         write_json(args.output / f'{stem}-research.json', record)
         write_json(args.output / f'{stem}-run.json', {
             'topic': stem, 'mode': 'gemini' if llm else 'replay' if args.record else 'offline',
@@ -96,6 +108,7 @@ def main():
             'visuals_generated': len(visuals), 'visuals_skipped': sum(d['state']=='skipped' for d in visual_decisions),
             'execution_examples': len(examples),
             'execution_results': execution_report['counts'] if execution_report else None,
+            'speaker_notes': notes_report['counts'] if notes_report else None,
             'seconds': round(perf_counter() - start, 3),
             'api_calls': llm.calls if llm else 0,
             'tokens': llm.usage if llm else {},
@@ -104,6 +117,8 @@ def main():
     except (KeyError, TypeError, ValueError, OSError) as error:
         parser.exit(1, f'生成できませんでした。{error}\n')
     print(target)
+    if notes_report and notes_report['counts']['conflict']:
+        return 2
     if execution_report and (execution_report['counts']['passed']==0 or any(execution_report['counts'][s] for s in ('failed','blocked','unavailable'))):
         return 2
 

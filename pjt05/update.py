@@ -52,6 +52,19 @@ def locate(deck, item, claim_id):
     return slide, found
 
 
+def check_generated_note(deck, mapping, item):
+    manifest = mapping.get('speaker_notes')
+    if manifest is None:
+        return None
+    from .notes import check_note
+    n = item['pptx']['slide_number']
+    row = manifest['slides'].get(str(n))
+    if not row:
+        raise ValueError('ノート対応表の対象ページが見つかりません')
+    check_note(deck.slides[n-1], row, item)
+    return row
+
+
 def evidence_for(entry):
     source = entry['evidence']
     required = ('source_id', 'title', 'url', 'locator', 'retrieved_at')
@@ -118,6 +131,7 @@ def plan(deck, mapping, updates):
             state, reason = 'ready', '新根拠の反証例と旧主張が一致し、新主張は保存要点に一致します。'
         try:
             locate(deck, old, cid)
+            check_generated_note(deck, mapping, old)
         except ValueError as error:
             state, reason = 'conflict', str(error)
         if state == 'ready' and old['pptx'].get('visual'):
@@ -158,6 +172,7 @@ def apply(deck, mapping, approved, selected):
         row = by_id[cid]
         item = result['claims'][cid]
         slide, shapes = locate(deck, item, cid)
+        prior_note = check_generated_note(deck, result, item)
         after = row['after']
         source = after['evidence']
         replace_run(shapes['claim'], after['claim'])
@@ -174,14 +189,27 @@ def apply(deck, mapping, approved, selected):
         changed_parts[name] = part.blob
         folder, filename = name.rsplit('/', 1)
         changed_parts[f'{folder}/_rels/{filename}.rels'] = part.rels.xml
+        if prior_note:
+            from .notes import lesson_row, install, check_note
+            next_note = lesson_row({'id':cid,'exercise':prior_note['exercise'],'check':prior_note['check']},
+                                   item,item['pptx'],after_update=True)
+            install(slide,next_note)
+            result['speaker_notes']['slides'][str(item['pptx']['slide_number'])] = next_note
+            check_note(slide,next_note,item)
+            note_part = slide.notes_slide.part
+            note_name = str(note_part.partname).lstrip('/')
+            changed_parts[note_name] = note_part.blob
+            note_folder,note_filename = note_name.rsplit('/',1)
+            changed_parts[f'{note_folder}/_rels/{note_filename}.rels'] = note_part.rels.xml
         differences.append({'claim_id': cid, 'reason': row['reason'], 'before': row['before'],
-                            'after': deepcopy(item), 'review_removed': 'review' in row['before']['pptx']['elements']})
+                            'after': deepcopy(item), 'speaker_note_updated': bool(prior_note), 'review_removed': 'review' in row['before']['pptx']['elements']})
     # Other lecturer changes are retained; explicitly flag stale map entries in R-2.
     conflicts = {}
     for cid, item in result['claims'].items():
         if cid not in selected:
             try:
                 locate(deck, item, cid)
+                check_generated_note(deck, result, item)
             except ValueError as error:
                 conflicts[cid] = str(error)
     result['manual_conflicts'] = conflicts
@@ -238,6 +266,7 @@ def cli(command, argv):
             reopened = open_deck(target, result)
             for cid in args.claim_id:
                 locate(reopened, result['claims'][cid], cid)
+                check_generated_note(reopened, result, result['claims'][cid])
             write_json(stage / 'claim-map.json', result)
             write_review(stage / 'review.html', result['title'], result)
             lines = ['# O-1 差分レポート', '']
@@ -251,7 +280,7 @@ def cli(command, argv):
                           f'- 新出典: {after["evidence"]["title"]} / {after["evidence"]["locator"]} / {after["evidence"]["url"]}',
                           f'- 判定: {before["verdict"]["status"]} → {after["verdict"]["status"]}',
                           f'- 対象: ' + ', '.join(e['shape_name'] for e in before['pptx']['elements'].values()),
-                          f'- 要確認表示の削除: {change["review_removed"]}', '']
+                          f'- 要確認表示の削除: {change["review_removed"]}', f'- 講師ノート更新: {change["speaker_note_updated"]}', '']
             (stage / 'diff.md').write_text('\n'.join(lines), encoding='utf-8')
             write_json(stage / 'diff.json', {'changes': differences, 'manual_conflicts': result['manual_conflicts'],
                                              'target_package_parts': sorted(parts)})

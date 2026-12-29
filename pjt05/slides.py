@@ -212,7 +212,7 @@ def conclusion(presentation, record, course):
         text(slide, .97, 3.10 + .77 * i, 11.33, .58, f'{i+1}　{line}', 18)
 
 
-def render_deck(record: dict, cards: list[dict], checks: list[dict], template: Path | None, target: Path, visuals=None, examples=None):
+def render_deck(record: dict, cards: list[dict], checks: list[dict], template: Path | None, target: Path, visuals=None, examples=None, notes_manifest=None):
     presentation = load_template(template)
     if template is None:
         presentation.slide_width, presentation.slide_height = Inches(13.333), Inches(7.5)
@@ -223,6 +223,9 @@ def render_deck(record: dict, cards: list[dict], checks: list[dict], template: P
         for card, check in zip(cards, checks, strict=True)
     ]
     conclusion(presentation, record, template is not None)
+    if notes_manifest is not None:
+        from .notes import generate
+        notes_manifest.update(generate(presentation, record, cards, checks, locations))
     presentation.core_properties.identifier = str(uuid4())
     presentation.core_properties.title = record['title']
     presentation.core_properties.subject = '講師確認用ドラフト'
