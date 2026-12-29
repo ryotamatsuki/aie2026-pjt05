@@ -13,6 +13,9 @@ from .visuals import load_visuals, select_visuals
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ('english-version', 'verify-english'):
+        from .english import cli
+        return cli(sys.argv[1],sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] in ('update-plan', 'update-apply'):
         from .update import cli
         return cli(sys.argv[1], sys.argv[2:])

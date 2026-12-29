@@ -274,3 +274,74 @@ python tests/evaluate.py ../output ../replay ../evaluation.json
 ## ライセンス
 
 [Apache License 2.0](LICENSE)
+
+## O-5: 同じ内容の英語版（英語圏の受講生向け）
+
+発注書 O-5 の「同じ内容の英語版スライドを生成する」に対応する。
+O-4の指定2題材、各30枚・27主張を対象に、保存済み調査結果に対してレビュー可能な英訳辞書
+`topics/english.json` を用意した。英語版は画像化せず、日本語版PPTXのテキスト、
+表、図解、グラフのラベルと埋め込みExcelの文字列、PowerPoint標準講師ノートを直接編集する。
+元の主張ID・スライドID、順序、配置、図表オブジェクト、グラフの数値・数式・
+ワークシート、実行コード、出典URL、取得日時、R-2判定を維持する。
+英語が長くなる場合はフォントサイズを調整し、ページ内で読めるようにする。
+コースロゴ等の配布テンプレート由来のマスター素材は翻訳せずそのまま残す。
+
+### 発注者向け再現（APIキー不要）
+
+配布テンプレートは講座から別途入手し、リポジトリ外に置く。
+出力先もリポジトリ外の未作成ディレクトリとする。
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/verify_o5_demo.py ../private/o5-demo --template ../private/course-template.pptx --render
+# 配布テンプレートがなくても公開版で機能を確認可能
+python scripts/verify_o5_demo.py ../private/o5-public --public-demo
+```
+
+`--render` は LibreOffice (soffice) と PyMuPDF が必要。なしでもPPTX内部の照合を行う。
+両題材の日本語版生成とO-3の隔離実行検証、O-4のノート検証、英語版生成・保存後再読込、
+バイリンガル対応表との照合、異常系（日本語ノート編集・別の対応表・英語編集）までを一括で実行する。
+外部APIへの新規アクセスはない。
+
+個別手順（gitの例。agentsに置換すると第3回も同様）：
+
+```bash
+python -m pjt05 git --record evidence/replay/git-research.json --template ../private/course-template.pptx --verify-execution --speaker-notes --output ../private/o5-ja
+python -m pjt05 english-version --pptx ../private/o5-ja/git.pptx --claim-map ../private/o5-ja/git-claim-map.json --output ../private/o5-git-en
+python -m pjt05 verify-english --pptx ../private/o5-ja/git.pptx --claim-map ../private/o5-ja/git-claim-map.json --english-pptx ../private/o5-git-en/git-en.pptx --english-map ../private/o5-git-en/english-map.json --output ../private/o5-git-verify
+```
+
+| 出力 | 確認する内容 |
+|---|---|
+| `japanese/{git,agents}.pptx` | O-4までの元の日本語版。各30枚 |
+| `{git,agents}/{git,agents}-en.pptx` | 英語版。本文・ノート・図表はPowerPoint上で編集可能 |
+| 各題材の `english-map.json` | 日英本文・演習・質問・判定理由・ノート・根拠・対象ID・コード・図表の追跡 |
+| 各題材の `comparison.html` | ブラウザでスライドごとの日英比較。見出しを展開して確認 |
+| 各題材の `notes-readback.md` | 保存した英語PPTXから読み直した講師ノート |
+| `verify-{git,agents}/english-verification.json` | passed=true、27主張／30ノート／4図表、コード8件または2件 |
+| `render/`・`notes-pages/` | --render時の全スライドPDF・全ノートページPDF |
+| `negative/`・`verification.json` | 異常系と全体検証結果 |
+
+英語版の確認例：git-03 は git init と git clone を説明するが、保存済み根拠には
+git clone の記述がないため、英語版にも **Not verified** と赤色の確認表示、
+ノートにも未確認の注意が残る。agents-14 は仮想例として上限4回、残り4→3→2→1→0を描画し、
+数値と仮想演習の注記を保持する。Gitの8例、AIエージェントの2例はコードを一字も変えず、
+日本語版生成時にO-3の承認済みコードを実際に実行して検証する。
+
+### 適用範囲・安全側の動作
+
+今回の英語版は、発注者指定2題材の保存済みO-4構成専用。
+任意のテーマや更新済み本文の翻訳をLLMに任せる機能ではない。
+`topics/english-baseline.json` は公開デモと配布テンプレート版双方で一致する
+教材本文・出典・判定・ノート・図表・実行例の正規化ハッシュで、追加・改変された教材を誤って
+古い英訳に置換しない。O-1で更新した日本語版、独自の講師編集、異なる調査記録、O-4ノート欠落、
+別のPPTX用claim-mapの入力は停止する。新しい根拠・教材を英訳するには、日本語版を検証した上で
+英訳辞書と基準ハッシュを再レビューする。O-1は日本語版に適用し、英語版は別ファイルとして生成し直す。
+英語版対応表はO-5専用で、既存日本語claim-mapを置き換えない。
+
+`verify-english` は、元日本語版から期待される英訳を再構成し、保存済み英語版と
+テキスト・ノート・リンク・ネイティブ図表・テンプレートマスター・数値・セル・コードを照合する。
+入力PPTXと対応表は書き換えない。PPTXを講師が意図的に編集した場合も
+生成時の検証結果は適用されず再照合で差異を示す。
+同等性は人が読み比べられる日英対応と機械的な保持検査で担保する。
+第三者ネイティブ講師による英訳校閲、Microsoft PowerPoint実機表示、新規外部APIによる根拠更新は未実施。
