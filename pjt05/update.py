@@ -270,7 +270,7 @@ def cli(command, argv):
                 locate(reopened, result['claims'][cid], cid)
                 check_generated_note(reopened, result, result['claims'][cid])
             write_json(stage / 'claim-map.json', result)
-            write_review(stage / 'review.html', result['title'], result)
+            write_review(stage / 'review.html', result['title'], result, coverage=True)
             from .coverage import publish
             publish(target, result, stage / "review.html")
             lines = ['# O-1 差分レポート', '']
