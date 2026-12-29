@@ -1,2 +1,2 @@
-mode=keyless
-request=rc3-discovery-smoke-1
+mode=keyed
+request=rc3-discovery-smoke-2
