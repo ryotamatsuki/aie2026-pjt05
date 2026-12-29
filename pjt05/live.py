@@ -133,6 +133,15 @@ class Gemini:
                 with build_opener(RejectRedirect()).open(request, timeout=90) as response:
                     return json.load(response)
             except HTTPError as error:
+                if error.code == 400:
+                    try:
+                        message = str(json.load(error).get('error', {}).get('message', '')).casefold()
+                    except (ValueError, OSError):
+                        message = ''
+                    if 'too many states' in message:
+                        raise ValueError('Gemini APIが応答スキーマの複雑さを理由に拒否しました (HTTP 400)') from None
+                    if 'schema' in message:
+                        raise ValueError('Gemini APIが応答スキーマを拒否しました (HTTP 400)') from None
                 if error.code not in {429, 500, 502, 503, 504} or attempt == 2:
                     raise ValueError(f'Gemini APIがHTTP {error.code}を返しました') from None
                 try:

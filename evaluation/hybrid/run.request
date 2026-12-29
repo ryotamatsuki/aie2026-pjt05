@@ -1,2 +1,2 @@
-Resume from the additional audit responses saved at the attempt limit.
-resume_run=52559030747
+Reuse completed blind audit and baseline responses; resume hybrid prediction with a simplified response schema.
+resume_run=52559981824

@@ -21,12 +21,14 @@ PROMPT=(
 RELATIONS=('supported','contradicted','missing')
 CONTRADICTIONS=('explicit_negation','exclusive_value','incompatible_condition')
 ATOM_SCHEMA={'type':'object','properties':{
- 'part':{'type':'string'},'relation':{'type':'string','enum':list(RELATIONS)},
- 'passage_ids':{'type':'array','items':{'type':'string'},'maxItems':4},
- 'type':{'type':'string','enum':['none',*CONTRADICTIONS]},'counterfact':{'type':'string'},
+ 'part':{'type':'string'},'relation':{'type':'string'},
+ 'passage_ids':{'type':'array','items':{'type':'string'}},
+ 'type':{'type':'string'},'counterfact':{'type':'string'},
  'reason':{'type':'string'}},
  'required':['part','relation','passage_ids','type','counterfact','reason']}
-PROPERTIES={'id':{'type':'string'},'atoms':{'type':'array','items':ATOM_SCHEMA,'minItems':1,'maxItems':8}}
+# Enforce the nested limits in validate_atoms. Constraining both array levels
+# and every enum in the response schema can overwhelm the model's decoder.
+PROPERTIES={'id':{'type':'string'},'atoms':{'type':'array','items':ATOM_SCHEMA}}
 
 def essential(c):
     return not c.isspace() and c not in '。、，！？'
