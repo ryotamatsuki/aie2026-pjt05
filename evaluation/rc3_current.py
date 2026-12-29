@@ -33,8 +33,14 @@ def match(url,rule):
             return True
     return False
 def acquire(rules,day,searchers,client):
-    sources={};audit={}
+    sources={};audit={};observed={}
+    for repo in sorted({r['repo'] for r in rules.values()}):
+        try: observed[repo]=client.observed_stable(repo)
+        except (ValueError,OSError,KeyError,TypeError): observed[repo]=None
     for k,rule in rules.items():
+        if observed[rule['repo']]!=rule['ref']:
+            audit[k]={'state':'version-review-required','observed_stable':observed[rule['repo']],'approved_ref':rule['ref'],'attempts':[]}
+            continue
         topic='git' if rule['repo']=='git/git' else 'agents'
         s=searchers[topic]; rows=[]; matched=[]
         for query in [rule['aliases'][0]+' official documentation',rule['title']+' '+('git-scm.com' if topic=='git' else 'OpenAI Agents SDK official docs')]:
@@ -48,7 +54,7 @@ def acquire(rules,day,searchers,client):
             except (ValueError,OSError) as exc:
                 rows.append({'query':query,'error':type(exc).__name__})
                 break
-        audit[k]={'attempts':rows,'state':'not-discovered','permission':rule['decision'],'expected_url':rule['url']}
+        audit[k]={'attempts':rows,'state':'not-discovered','permission':rule['decision'],'expected_url':rule['url'],'observed_stable':observed[rule['repo']]}
         if not matched:continue
         try:
             raw=client.fetch(rule,day)

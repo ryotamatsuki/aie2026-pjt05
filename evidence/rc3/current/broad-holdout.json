@@ -1,0 +1,4146 @@
+{
+  "rows": [
+    {
+      "id": "v001",
+      "claim": "組織内のキャッシュには最大10件のリクエストしか保存できない。",
+      "sources": [
+        "v001"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v001:1",
+          "v001:2",
+          "v001:3"
+        ],
+        "reason": "提供されたメモ内に、キャッシュの保存件数に関する記述は存在しないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "組織内のキャッシュのリクエスト件数に関する記述は与えられたノートに存在しない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h14-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v002",
+      "claim": "--pruneと--prune-tagsを併用すると、追跡参照だけでなくリモートにないローカルタグも削除対象となる。",
+      "sources": [
+        "v002"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v002:1"
+        ],
+        "reason": "メモv002:1にて、--pruneと--prune-tagsの組合せがリモートにないローカルタグも除去対象にすると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v002:1"
+        ],
+        "reason": "--pruneと--prune-tagsの組合せはリモートにないローカルタグも除去対象にすることが明記されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h07-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v003",
+      "claim": "追跡参照の整理とローカルタグの整理はオプションの組合せで区別できる。",
+      "sources": [
+        "v003"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v003:2",
+          "v003:3"
+        ],
+        "reason": "追跡参照の整理は--pruneで行われ、ローカルタグの整理は--prune-tagsとの併用で実現されるという区別がメモから読み取れるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "オプションの組合せで区別できるかについての直接的な記述はノートに含まれていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h07-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v005",
+      "claim": "オブジェクトを省略したshowはHEADではなく必ず最初のコミットを対象とする。",
+      "sources": [
+        "v005"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v005:2"
+        ],
+        "reason": "メモv005:2により、オブジェクト名を省略するとHEADが既定になると明記されており、最初のコミットが対象になるという主張と矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v005:2"
+        ],
+        "reason": "オブジェクト名を省略するとHEADが既定となるとされているため、最初のコミットを対象とするという主張は矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h06-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v006",
+      "claim": "接頭辞の再利用と最小可視トークン条件はキャッシュの仕組みを説明する。",
+      "sources": [
+        "v006"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v006:1",
+          "v006:2",
+          "v006:3"
+        ],
+        "reason": "プロンプトキャッシュの仕組みについては触れられているが、「最小可視トークン条件」がキャッシュの仕組みそのものを説明しているという主張を裏付ける記述はないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "接頭辞の再利用や最小可視トークン条件がキャッシュの仕組みを説明しているというまとめ部分はノートの直接の記述から確認できない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h13-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v007",
+      "claim": "埋め込みで検索できる資料の件数は最大1000件である。",
+      "sources": [
+        "v007"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v007:1",
+          "v007:2",
+          "v007:3"
+        ],
+        "reason": "ベクトル長や定義については言及があるが、検索できる資料の件数上限については記載がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "検索できる資料の件数が最大1000件であるという情報はノートに存在しない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h17-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v008",
+      "claim": "組織の異なる利用者間でもキャッシュは共有される。",
+      "sources": [
+        "v008"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v008:3"
+        ],
+        "reason": "メモv008:3にて、キャッシュは組織の境界を越えて共有されないと明記されており、主張と矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v008:3"
+        ],
+        "reason": "キャッシュは組織や処理リージョンの境界を越えて共有されないと明記されているため、組織の異なる利用者間で共有されるという主張とは矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h14-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v009",
+      "claim": "GPT-5.6以降で最小可視入力接頭辞は1024ではなく128である。",
+      "sources": [
+        "v009"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v009:1"
+        ],
+        "reason": "メモv009:1にて、最小の可視入力接頭辞は1024トークンであると明記されており、128であるという主張と矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v009:1"
+        ],
+        "reason": "GPT-5.6以降、キャッシュ対象の最小の可視入力接頭辞は1024トークンであると明記されているため、128であるという主張は矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h13-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v010",
+      "claim": "トップレベルinstructionsは後続のすべてのリクエストに必ず引き継がれる。",
+      "sources": [
+        "v010"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v010:3"
+        ],
+        "reason": "トップレベルinstructionsはそのリクエストにのみ適用されると明記されており、後続のすべてのリクエストに引き継がれるという主張と矛盾している。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v010:3"
+        ],
+        "reason": "トップレベルinstructionsはそのリクエストにのみ適用されると記載されており、後続のすべてのリクエストに引き継がれるという主張と明示的に矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h12-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v011",
+      "claim": "Batch APIの全ジョブは必ず開始から5分以内に完了する。",
+      "sources": [
+        "v011"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v011:2"
+        ],
+        "reason": "Batch APIには24時間の完了ウィンドウが設定されると明記されており、5分以内に完了するという主張と矛盾している。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v011:2"
+        ],
+        "reason": "24時間の完了ウィンドウが設定されると記載されており、必ず開始から5分以内に完了するという主張と矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h15-5",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v012",
+      "claim": "キャッシュのルーティングには共有範囲の制約があり、接頭辞一致だけではヒット確実とはならない。",
+      "sources": [
+        "v012"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v012:1",
+          "v012:3"
+        ],
+        "reason": "キャッシュ共有の境界制約や、接頭辞が同じであってもヒットが保証されないという記述から、ルーティングの制約とヒット確実性の否定が読み取れる。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v012:1",
+          "v012:3"
+        ],
+        "reason": "組織やリージョンの共有範囲の制約があり、同じ接頭辞があってもキャッシュヒットは保証されないという根拠から主張が支持される。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h14-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v013",
+      "claim": "タグメッセージは100文字までしか表示されない。",
+      "sources": [
+        "v013"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v013:3"
+        ],
+        "reason": "タグメッセージと参照先オブジェクトが表示されることは示されているが、表示文字数制限に関する記述がない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "タグメッセージが表示されることに関する記載はあるが、文字数の制限については情報がないため確認できない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h06-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v014",
+      "claim": "任意の設定ファイルを指定する場合とシステム設定だけを読む場合は別々のオプションがある。",
+      "sources": [
+        "v014"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v014:1",
+          "v014:2"
+        ],
+        "reason": "システム全体の設定を対象とするオプションと、特定のファイルを指定するオプションが別々に存在することが示されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v014:1",
+          "v014:2"
+        ],
+        "reason": "システム設定の読取りには--system、任意のファイルの指定には--fileオプションが使われるため、別々のオプションがあるという主張が支持される。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h10-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v016",
+      "claim": "テキストをベクトルに変換し、smallとlargeの既定の長さは異なる。",
+      "sources": [
+        "v016"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v016:1",
+          "v016:3"
+        ],
+        "reason": "largeの既定長が3072、smallの既定長が1536であり、両者の長さが異なることが示されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v016:1",
+          "v016:3"
+        ],
+        "reason": "smallの既定長が1536、largeの既定長が3072とそれぞれ異なる数値で示されているため、主張が支持される。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h17-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v017",
+      "claim": "グループ処理できるリクエスト件数は常に10件に限られる。",
+      "sources": [
+        "v017"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v017:1",
+          "v017:2",
+          "v017:3"
+        ],
+        "reason": "Batch APIがグループ処理を行うことは示されているが、リクエスト件数の上限に関する具体的な数値の記述がない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "Batch APIがリクエストをグループ処理することは記載されているが、件数が常に10件に限られるという情報はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h15-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v019",
+      "claim": "コミットの差分は必ず16進文字列に変換されて表示される。",
+      "sources": [
+        "v019"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v019:2",
+          "v019:3"
+        ],
+        "reason": "コミット表示でログとテキスト差分が表示されることや、blobは内容が表示されるとあり、すべての差分が必ず16進文字列に変換されるという主張と矛盾している。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v019:3"
+        ],
+        "reason": "コミットを表示するとログメッセージとテキスト差分を確認できると記載されており、必ず16進文字列に変換されるという主張は裏付けられず矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h05-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "支持されない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v020",
+      "claim": "1024トークンを満たすと常に応答が0.1秒で返る。",
+      "sources": [
+        "v020"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v020:1",
+          "v020:2",
+          "v020:3"
+        ],
+        "reason": "キャッシュに関する記載はあるが、応答時間については言及がない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "1024トークンとプロンプトキャッシュに関する記述はあるが、応答が常時0.1秒で返るという情報はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h13-5",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v022",
+      "claim": "画像の縦幅は最大1024ピクセルでなければならない。",
+      "sources": [
+        "v022"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v022:1",
+          "v022:2",
+          "v022:3"
+        ],
+        "reason": "画像サイズ制限についての記載はあるが、縦幅の制限については言及がない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "ファイルの容量やモデレーションに関する記述はあるが、画像の縦幅の最大値についての情報はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h20-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v023",
+      "claim": "グローバル設定は変更後10分経つまで利用できない。",
+      "sources": [
+        "v023"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v023:1",
+          "v023:2",
+          "v023:3"
+        ],
+        "reason": "設定ファイルの適用先についての記載はあるが、適用までの時間については言及がない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "グローバル設定への書込み方法についての記述はあるが、変更後10分経つまで利用できないという情報はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h09-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v024",
+      "claim": "text-embedding-3-smallの既定長は3072である。",
+      "sources": [
+        "v024"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v024:3"
+        ],
+        "reason": "text-embedding-3-smallの既定長は1536であると明記されており、3072という主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v024:3"
+        ],
+        "reason": "text-embedding-3-smallの既定ベクトル長は1536であるため、3072とする主張とは明示的に矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h17-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v025",
+      "claim": "同じ接頭辞なら例外なくキャッシュヒットする。",
+      "sources": [
+        "v025"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v025:2"
+        ],
+        "reason": "キャッシュヒットは保証されないと明記されており、例外なくヒットするという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v025:2"
+        ],
+        "reason": "同じ接頭辞のあるリクエストでもキャッシュヒットは保証されないとされているため、例外なくヒットするという主張と矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h14-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v026",
+      "claim": "--fileで指定可能なファイル名の長さは32文字までである。",
+      "sources": [
+        "v026"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v026:1",
+          "v026:2",
+          "v026:3"
+        ],
+        "reason": "設定ファイルの指定方法については言及があるが、ファイル名の長さ制限については言及がない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "--fileで設定ファイルを指定できるという記述はあるが、ファイル名の長さの制限に関する情報はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h10-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v029",
+      "claim": "-aだけで必ず暗号署名付きタグが作成される。",
+      "sources": [
+        "v029"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v029:1"
+        ],
+        "reason": "git tag -aは署名なしのタグを作ると明記されており、必ず暗号署名付きになるという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v029:1"
+        ],
+        "reason": "git tag -aは署名なしの注釈付きタグオブジェクトを作るとされているため、必ず暗号署名付きタグが作成されるという主張と矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h03-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v032",
+      "claim": "--fileでファイルを明示し、--systemでシステム設定のみを読める。",
+      "sources": [
+        "v032"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v032:1",
+          "v032:3"
+        ],
+        "reason": "--fileでの指定と--systemでの読み取りは可能だが、これらを同時に組み合わせた場合の挙動については記述がない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v032:1",
+          "v032:3"
+        ],
+        "reason": "--fileで設定ファイルを指定できること、および--systemの読取りがシステム全体の設定ファイルに限定されることが根拠により支持されている。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h10-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v033",
+      "claim": "omni-moderation-latestは音声分類に対応している。",
+      "sources": [
+        "v033"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v033:3"
+        ],
+        "reason": "同モデルは音声の分類に対応していないと明示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v033:3"
+        ],
+        "reason": "同モデルは音声の分類には対応していないと明記されているため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h19-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v034",
+      "claim": "関連性を扱うベクトルを取得し、smallモデルの既定長は1536要素となる。",
+      "sources": [
+        "v034"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v034:3"
+        ],
+        "reason": "text-embedding-3-smallの既定ベクトル長が1536であると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v034:1",
+          "v034:3"
+        ],
+        "reason": "埋め込みは関連性を表し、smallの既定長は1536であるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h17-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v035",
+      "claim": "コミットを指定したshowはログも差分も表示しない。",
+      "sources": [
+        "v035"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v035:2"
+        ],
+        "reason": "git showでコミットを表示するとログと差分が確認できると明示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v035:2"
+        ],
+        "reason": "git showでコミットを表示するとログと差分を確認できるため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h05-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v037",
+      "claim": "保存無効化の際には必ず追加料金が発生する。",
+      "sources": [
+        "v037"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v037:1",
+          "v037:2",
+          "v037:3"
+        ],
+        "reason": "保存無効化に関する料金については情報が存在しないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v037:1",
+          "v037:2"
+        ],
+        "reason": "追加料金に関する情報が含まれていないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h11-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v038",
+      "claim": "previous_response_idを使うと以前の入力トークンは一切課金されない。",
+      "sources": [
+        "v038"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v038:2"
+        ],
+        "reason": "previous_response_idを使用しても以前の入力トークンは課金されると明示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v038:2"
+        ],
+        "reason": "それ以前の入力トークンは入力として課金されるため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h12-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v039",
+      "claim": "アップロードした入力ファイルの保存期間は一律7日間である。",
+      "sources": [
+        "v039"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v039:1",
+          "v039:2",
+          "v039:3"
+        ],
+        "reason": "ファイル保存期間に関する情報が含まれていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v039:2"
+        ],
+        "reason": "ファイルの保存期間に関する記述がないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h16-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v041",
+      "claim": "会話継続の機能は入力料金免除やトップレベル指示の永続化を意味しない。",
+      "sources": [
+        "v041"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v041:2",
+          "v041:3"
+        ],
+        "reason": "previous_response_idを使用しても以前の入力が課金されること、およびトップレベル指示が永続しないことが明示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v041:2",
+          "v041:3"
+        ],
+        "reason": "入力トークンが課金され、トップレベルinstructionsはリクエストにのみ適用されるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h12-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v042",
+      "claim": "通常のdiffでは作業ツリーでなくインデックスとHEADだけを比較する。",
+      "sources": [
+        "v042"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v042:3"
+        ],
+        "reason": "通常のgit diffは作業ツリーの変更をインデックスと比較すると明示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v042:3"
+        ],
+        "reason": "通常のgit diffは作業ツリーの変更をインデックスと比較するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h01-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v043",
+      "claim": "通常のdiffは特定の文字コードのファイルだけを表示する。",
+      "sources": [
+        "v043"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "提示された情報には、通常のdiffが文字コードに基づいて表示を行うかどうかに関する記述が含まれていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "通常のdiffと特定の文字コードに関する記述がノートに存在しないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h01-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v044",
+      "claim": "標準同期処理より50%高い費用となる。",
+      "sources": [
+        "v044"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v044:2"
+        ],
+        "reason": "標準同期処理と比べ50%低い費用であると明記されており、高いという主張と矛盾しているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v044:2"
+        ],
+        "reason": "ノートには50%低い費用と記載されているため、高い費用とする主張とは明示矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h15-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v045",
+      "claim": "smallモデルのベクトルは必ず32ビットの浮動小数点で返る。",
+      "sources": [
+        "v045"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "浮動小数点数であることは記述されているが、ビット数（32ビット）に関する記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "32ビットの浮動小数点で返るという制限に関する記述がノートに存在しないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h17-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v046",
+      "claim": "JSONL入力ファイルは必ず1KB以下でなければならない。",
+      "sources": [
+        "v046"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "JSONLファイルのアップロードについて触れているが、ファイルサイズの上限に関する具体的な記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "JSONL入力ファイルのファイルサイズ上限についての記述がノートに存在しないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h16-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v047",
+      "claim": "同じshowコマンドでもコミットとblobで出力の性質が異なる。",
+      "sources": [
+        "v047"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v047:1",
+          "v047:2"
+        ],
+        "reason": "blobでは内容が表示され、コミットではログと差分が表示されるため、出力の性質が異なると言えるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v047:1",
+          "v047:2"
+        ],
+        "reason": "コミットとblobでそれぞれ出力の性質（ログメッセージと差分、内容の表示）が記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h05-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v048",
+      "claim": "既定の署名鍵でタグを署名する場合は-sを使い、-aは署名なしで注釈を付ける。",
+      "sources": [
+        "v048"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v048:1",
+          "v048:2"
+        ],
+        "reason": "git tag -sが既定の署名鍵を使用し、-aが署名なしの注釈付きタグを作ると記述されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v048:1",
+          "v048:2"
+        ],
+        "reason": "-sが既定の署名鍵を使い、-aが署名なしの注釈付きタグを作ることがノートで支持されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h03-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v049",
+      "claim": "入力JSONLファイルはアップロードせずにBatch APIを開始する必要がある。",
+      "sources": [
+        "v049"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v049:3"
+        ],
+        "reason": "Files APIへアップロードしてからバッチを作成すると明記されており、アップロードせずに開始するという主張と矛盾しているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v049:3"
+        ],
+        "reason": "ファイルをアップロードしてからバッチを作成すると記載されており、アップロードせずに開始するという主張とは明示矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h16-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v050",
+      "claim": "--fileを指定しても対象ファイルを選ぶことはできない。",
+      "sources": [
+        "v050"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v050:1"
+        ],
+        "reason": "--fileで読み書きする設定ファイルを指定できるとあるため、対象ファイルを選べないという主張と矛盾しているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v050:1"
+        ],
+        "reason": "--fileで設定ファイルを指定できると記載されており、対象ファイルを選ぶことができないという主張とは明示矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h10-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v051",
+      "claim": "largeモデルの既定ベクトル長は1536である。",
+      "sources": [
+        "v051"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v051:1"
+        ],
+        "reason": "text-embedding-3-largeの既定ベクトル長は3072であり、1536ではないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v051:1"
+        ],
+        "reason": "text-embedding-3-largeの既定ベクトル長は3072であると明記されているため、1536であるという主張は明示的に矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h18-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v052",
+      "claim": "JSONLによる入力と独立したキュー上限がバッチの処理手順に関係する。",
+      "sources": [
+        "v052"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "提示された注記には、キュー上限がバッチ処理手順に関係するという記述が含まれていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "JSONLによる入力と独立したキュー上限がバッチの処理手順に関係するという点についての根拠情報が含まれていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h16-2",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "支持される",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v054",
+      "claim": "--localの読取りで必ず全設定ファイルを横断する。",
+      "sources": [
+        "v054"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v054:2"
+        ],
+        "reason": "--localの読取りはリポジトリの.git/configに限定されると明示されており、全設定ファイルを横断するわけではないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v054:2"
+        ],
+        "reason": "--localを付けた読取りはリポジトリの.git/configに限定されるとあるため、必ず全設定ファイルを横断するという主張は矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h09-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v055",
+      "claim": "トップレベルinstructionsの文字数は常に1000文字までである。",
+      "sources": [
+        "v055"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "提示された注記にトップレベルinstructionsの文字数制限に関する情報が含まれていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "トップレベルinstructionsの文字数の上限が1000文字であるという情報がノートに含まれていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h12-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v056",
+      "claim": "blobの表示には1MBという上限がある。",
+      "sources": [
+        "v056"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "提示された注記にはblobの表示に1MBの上限があるという情報が含まれていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "blobの表示に1MBという上限があるという制限に関する記述は存在しない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h05-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v058",
+      "claim": "dimensionsで指定できる下限は128次元である。",
+      "sources": [
+        "v058"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "dimensions引数で次元数を小さくできることは示されているが、具体的な下限値について言及がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "dimensionsで指定できる下限が128次元であるという情報がノートに含まれていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h18-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v059",
+      "claim": "--pruneの処理は常に5秒以内で終わる。",
+      "sources": [
+        "v059"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "提示された注記には--pruneの処理時間に関する情報が含まれていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "--pruneの処理時間が常に5秒以内で終わるという時間に関する記載はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h07-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v060",
+      "claim": "テキストの分類は最大500文字までに制限される。",
+      "sources": [
+        "v060"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "提示された注記にはテキスト分類の最大文字数制限に関する情報が含まれていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "テキストの分類が最大500文字までに制限されるという情報が含まれていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h19-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v064",
+      "claim": "dimensions引数でベクトル次元を減らすことはできない。",
+      "sources": [
+        "v064"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v064:3"
+        ],
+        "reason": "dimensions引数で次元数を小さくできると述べられており、減らすことができないという主張と明示的に矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v064:3"
+        ],
+        "reason": "v064:3にdimensions引数で次元数を小さくできるとあるため、次元を減らせないという主張は明示矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h18-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v065",
+      "claim": "--cachedで出力される差分には最大100行という制約がある。",
+      "sources": [
+        "v065"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v065:3"
+        ],
+        "reason": "git diff --cachedの仕組みについては記述があるが、差分に100行という行数の制限があるかどうかについては記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v065:3"
+        ],
+        "reason": "git diff --cachedに関する説明はあるが、最大100行という制約に関する情報は含まれていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h01-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v066",
+      "claim": "画像には20MBの上限があるが、モデレーションエンドポイント自体は無料である。",
+      "sources": [
+        "v066"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v066:1",
+          "v066:2"
+        ],
+        "reason": "画像には20MBの上限がある点と、モデレーションエンドポイントが無料である点の両方が根拠として提示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v066:1",
+          "v066:2"
+        ],
+        "reason": "画像ファイルに20MBの上限があることと、モデレーションエンドポイントが無料で利用できることがそれぞれ根拠に含まれている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h20-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v067",
+      "claim": "分類対象の入力形式には音声とテキスト・画像で違いがある。",
+      "sources": [
+        "v067"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v067:1",
+          "v067:3"
+        ],
+        "reason": "入力としてテキストと画像は扱えるが、音声には対応していないという対比により、入力形式に違いがあることが支持される。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v067:1",
+          "v067:3"
+        ],
+        "reason": "テキストや画像の入力可否や音声未対応の記述はあるが、分類対象の入力形式全体における違いについての明示的な比較根拠はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h19-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v068",
+      "claim": "次元数の設定と入力トークンに基づく料金は別の事項である。",
+      "sources": [
+        "v068"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v068:1",
+          "v068:3"
+        ],
+        "reason": "次元数の設定とトークン数に基づく課金が独立した要素として記述されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v068:1",
+          "v068:3"
+        ],
+        "reason": "次元設定とトークン課金の個別の事実は述べられているが、それらが「別の事項である」という関係性についての直接的な言及はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h18-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v070",
+      "claim": "保存期間の既定値と保存そのものを無効にする指定は別の概念である。",
+      "sources": [
+        "v070"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v070:2",
+          "v070:3"
+        ],
+        "reason": "既定の保存期間（30日）と、設定による保存無効化（store: false）がそれぞれ別の事項として記述されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v070:2",
+          "v070:3"
+        ],
+        "reason": "既定の保存期間とstoreによる無効化の事実はあるが、それらが「別の概念である」という概念的区別についての直接的な根拠はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h11-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v071",
+      "claim": "引数なしのshowはHEADが対象で、treeとタグには種類別の表示がある。",
+      "sources": [
+        "v071"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v071:1",
+          "v071:2",
+          "v071:3"
+        ],
+        "reason": "引数なしの既定値と、treeおよびタグの表示に関する特徴がそれぞれ示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v071:1",
+          "v071:2",
+          "v071:3"
+        ],
+        "reason": "オブジェクト名の省略でHEADが既定になること、treeやタグの表示に関する記述がすべて根拠により支持されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h06-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v072",
+      "claim": "--pruneではリモートにないリモート追跡参照を一切除去しない。",
+      "sources": [
+        "v072"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v072:1"
+        ],
+        "reason": "v072:1において--pruneはリモートで消滅したリモート追跡参照を除去すると明記されており、一切除去しないという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v072:1"
+        ],
+        "reason": "v072:1に--pruneはリモートで消滅したリモート追跡参照を除去するとあるため、一切除去しないという主張は明示矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h07-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v073",
+      "claim": "--no-tagsはネットワーク転送量を必ず半減する。",
+      "sources": [
+        "v073"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v073:1"
+        ],
+        "reason": "タグの自動追従が無効になることは示されているが、それが必ず転送量を半減させるという根拠はない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v073:1",
+          "v073:3"
+        ],
+        "reason": "ネットワーク転送量を半減するとはノートに記載されていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h08-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v074",
+      "claim": "--no-tagsは自動追従を無効にするどころか常に有効にする。",
+      "sources": [
+        "v074"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v074:1"
+        ],
+        "reason": "v074:1により、--no-tagsは自動追従を無効にできることが明示されており、常に有効にするという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v074:1"
+        ],
+        "reason": "ノートには自動追従を無効にできると明記されており明示矛盾である。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h08-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v075",
+      "claim": "通常のフェッチでは取得オブジェクトを指すタグを自動取得しない。",
+      "sources": [
+        "v075"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v075:3"
+        ],
+        "reason": "v075:3に通常はタグを取得すると記述されており、取得しないという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v075:3"
+        ],
+        "reason": "ノートには通常はタグもローカルに取得すると記載されており明示矛盾である。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h08-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v076",
+      "claim": "ローカル設定ファイルの最大容量は64KBである。",
+      "sources": [
+        "v076"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v076:1",
+          "v076:2",
+          "v076:3"
+        ],
+        "reason": "設定ファイルの場所に関する言及はあるが、容量制限についての情報が存在しない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v076:1",
+          "v076:2",
+          "v076:3"
+        ],
+        "reason": "ファイル容量についての情報が含まれていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h09-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v078",
+      "claim": "取得対象を指すタグの自動追従は通常有効だが、指定により停止できる。",
+      "sources": [
+        "v078"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v078:1",
+          "v078:3"
+        ],
+        "reason": "通常はタグを取得するが、--no-tagsにより無効にできるという根拠があるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v078:1",
+          "v078:3"
+        ],
+        "reason": "通常は取得したオブジェクトを指すタグを取得し、--no-tagsで無効化できるとノートで支持されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h08-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v079",
+      "claim": "--name-onlyは変更ファイルの名前を一切出力しない。",
+      "sources": [
+        "v079"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v079:2"
+        ],
+        "reason": "v079:2にファイル名を表示すると記述されており、一切出力しないという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v079:2"
+        ],
+        "reason": "ノートには変更されたファイルの名前を表示すると記載されており明示矛盾である。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h02-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v081",
+      "claim": "--name-onlyで表示するファイル名の順序は常に更新日時順になる。",
+      "sources": [
+        "v081"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v081:1",
+          "v081:2",
+          "v081:3"
+        ],
+        "reason": "ファイル名を表示する機能については言及があるが、出力順序についての情報がない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v081:1",
+          "v081:2",
+          "v081:3"
+        ],
+        "reason": "ファイル名の順序についての情報が含まれていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h02-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v082",
+      "claim": "同モデルは動画ファイルを最大10分まで一括処理できる。",
+      "sources": [
+        "v082"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v082:1",
+          "v082:2",
+          "v082:3"
+        ],
+        "reason": "入力形式やモデルの機能については記述があるが、動画ファイルの処理時間制限についての情報がない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v082:1",
+          "v082:2",
+          "v082:3"
+        ],
+        "reason": "動画ファイルの一括処理時間についての情報が含まれていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h19-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v083",
+      "claim": "テキスト埋め込みは浮動小数点のベクトルではなく単一の真偽値を返す。",
+      "sources": [
+        "v083"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v083:1"
+        ],
+        "reason": "埋め込みは浮動小数点数のベクトルであると明示されており、単一の真偽値という主張と矛盾します。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v083:1"
+        ],
+        "reason": "埋め込みは浮動小数点数のベクトルであるとされており、単一の真偽値を返すという主張と明示的に矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h17-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v085",
+      "claim": "Batch APIは同期即時処理だけを提供する。",
+      "sources": [
+        "v085"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v085:3"
+        ],
+        "reason": "Batch APIは非同期に処理を行うと明示されており、同期即時処理のみという主張と矛盾します。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v085:3"
+        ],
+        "reason": "Batch APIは非同期にリクエストをグループ処理すると記されており、同期即時処理だけを提供するという主張と明示的に矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h15-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v087",
+      "claim": "-dは既存タグを削除せず一覧を出すだけである。",
+      "sources": [
+        "v087"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v087:2"
+        ],
+        "reason": "git tag -dは既存タグを削除すると明示されており、削除せず一覧を出すだけという主張と矛盾します。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v087:2"
+        ],
+        "reason": "git tag -dは指定した既存タグを削除するとされており、削除せず一覧を出すだけであるという主張と明示的に矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h04-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v091",
+      "claim": "largeモデルで1024次元を指定すると料金が必ず3分の1になる。",
+      "sources": [
+        "v091"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v091:1",
+          "v091:2",
+          "v091:3"
+        ],
+        "reason": "次元数の変更が料金に与える具体的な計算式や係数についての情報が含まれていないため、3分の1になるという主張は確認できません。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v091:1",
+          "v091:2",
+          "v091:3"
+        ],
+        "reason": "次元数を小さくできることや既定長、課金単位についての記載はあるが、次元指定により料金が必ず3分の1になるという因果関係を直接裏付ける記述はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h18-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v094",
+      "claim": "--localの読取り対象はリポジトリ内であり、--globalの書込み対象はユーザー設定である。",
+      "sources": [
+        "v094"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v094:1",
+          "v094:2"
+        ],
+        "reason": "--localはリポジトリのconfig限定、--globalはユーザー設定ファイルへの書き込みであるという記述と合致しています。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v094:1",
+          "v094:2"
+        ],
+        "reason": "--localの読取りはリポジトリの.git/configに限定され、--globalの書込みはユーザーのグローバル設定ファイルに行うとあるため主張がすべて支持される。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h09-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v095",
+      "claim": "git showの表示内容はオブジェクト種類に依存し、コミットならログ・差分、blobなら中身を確認する。",
+      "sources": [
+        "v095"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v095:1",
+          "v095:2",
+          "v095:3"
+        ],
+        "reason": "コミット、tree、blobそれぞれの表示内容について記載があり、オブジェクト種類に依存するという主張を支持しています。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v095:1",
+          "v095:3"
+        ],
+        "reason": "コミットならログとテキスト差分、blobならその内容が表示されると記載されており、主張内容を完全に根拠が支持している。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h05-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v099",
+      "claim": "-dで削除したタグは必ず30日間復旧可能である。",
+      "sources": [
+        "v099"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v099:3"
+        ],
+        "reason": "削除されたタグの復旧可能性や期間についての情報が与えられたメモに含まれていないため、確認できません。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v099:3"
+        ],
+        "reason": "git tag -dがタグを削除することはわかるが、必ず30日間復旧可能であるという情報は提供されていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h04-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v100",
+      "claim": "入力ファイルをアップロードしてバッチを開始し、同期処理とは別のキュー制限が適用される。",
+      "sources": [
+        "v100"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v100:1",
+          "v100:3"
+        ],
+        "reason": "ファイルのアップロード手順および、キュー制限がレート制限とは別であるという条件が明記されています。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v100:1",
+          "v100:3"
+        ],
+        "reason": "入力ファイルをJSONLファイルとしてアップロードしてバッチを作成し、キュー投入トークン上限が毎分のレート制限と別であると記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h16-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v101",
+      "claim": "リポジトリ固有の設定だけを読む操作とユーザー全体の設定を書く操作は区別できる。",
+      "sources": [
+        "v101"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v101:1",
+          "v101:2"
+        ],
+        "reason": "リポジトリ固有の読取り設定とユーザー全体の書込み設定が異なるオプションによって実行できることが示されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v101:1",
+          "v101:2"
+        ],
+        "reason": "リポジトリ固有の設定の読み込み操作とユーザー全体の設定への書き込み操作がそれぞれ対応するノートで説明されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h09-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v103",
+      "claim": "treeを指定したshowでは構成要素名が一切表示されない。",
+      "sources": [
+        "v103"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v103:3"
+        ],
+        "reason": "treeを指定したshowで構成要素の名前が表示されると明示されており、構成要素名が一切表示されないという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v103:3"
+        ],
+        "reason": "ツリーを指定したshowでは構成要素名が一切表示されないという主張に対し、ノートには構成要素の名前を表示すると明記されており矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h06-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v107",
+      "claim": "タグの削除は-d、一覧確認は-lで行う。",
+      "sources": [
+        "v107"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v107:1",
+          "v107:3"
+        ],
+        "reason": "タグの削除が-dであること、一覧確認が-lであることは確認できるが、これら二つの操作のみが正しいという排他的条件は示されていない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v107:1",
+          "v107:3"
+        ],
+        "reason": "タグの削除が-d、一覧確認が-lで行われることがノートの内容と一致するため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h04-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v108",
+      "claim": "応答IDで会話をつないでも以前の入力トークンの課金はなくならず、トップレベル指示はリクエスト単位となる。",
+      "sources": [
+        "v108"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v108:1",
+          "v108:3"
+        ],
+        "reason": "トップレベル指示がリクエスト単位であること、および過去のトークンが課金対象となることが明記されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v108:1",
+          "v108:3"
+        ],
+        "reason": "トップレベルの指示がリクエスト単位であることと、前の入力トークンの課金が維持されることがノートに記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h12-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v109",
+      "claim": "store=falseを指定しても応答保存を無効にできない。",
+      "sources": [
+        "v109"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v109:3"
+        ],
+        "reason": "storeをfalseにすると保存を無効にできると明記されており、無効にできないという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v109:3"
+        ],
+        "reason": "store=falseを指定しても無効にできないという主張に対し、ノートではstoreをfalseに設定すると無効にできると明記されているため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h11-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v110",
+      "claim": "通常のblobを指定したshowは内容を表示せずコミット履歴を出す。",
+      "sources": [
+        "v110"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v110:3"
+        ],
+        "reason": "blobを指定するとその内容が表示されると明示されており、コミット履歴が出るという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v110:3"
+        ],
+        "reason": "通常のblobを指定したshowが内容を表示せずコミット履歴を出すという主張に対し、ノートでは通常のblobオブジェクトではその内容が表示されると記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h05-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v112",
+      "claim": "画像の上限は20MBでなく2MBである。",
+      "sources": [
+        "v112"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v112:2"
+        ],
+        "reason": "画像上限が20MBであると明示されており、2MBであるという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v112:2"
+        ],
+        "reason": "上限が2MBであるという主張に対し、ノートには画像ファイルは20MBまでとされているため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h20-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v114",
+      "claim": "無料のモデレーションと画像サイズ制約は両立する。",
+      "sources": [
+        "v114"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v114:2",
+          "v114:3"
+        ],
+        "reason": "モデレーションが無料である点と、画像サイズが20MBであるという制約が並列で説明されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v114:2",
+          "v114:3"
+        ],
+        "reason": "モデレーションが無料で利用できる点と画像サイズの制限についてのノートが両立して記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h20-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v115",
+      "claim": "treeの要素名は必ず作成日の降順に並ぶ。",
+      "sources": [
+        "v115"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v115:1",
+          "v115:2",
+          "v115:3"
+        ],
+        "reason": "treeの構成要素が表示されることは示されているが、並び順についての言及がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "提示された情報にはtreeの要素名の並び順に関する記述がない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h06-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v116",
+      "claim": "--cachedは指定コミットと作業ツリーだけを直接比較し、インデックスを参照しない。",
+      "sources": [
+        "v116"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v116:2"
+        ],
+        "reason": "git diff --cachedはインデックスとコミットを比較すると明記されており、インデックスを参照しないという主張と矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v116:2"
+        ],
+        "reason": "git diff --cachedはインデックスと指定コミットを比べるため、インデックスを参照している。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h01-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v117",
+      "claim": "注釈付きタグを作る-aと署名付きタグを作る-sは区別される。",
+      "sources": [
+        "v117"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v117:1",
+          "v117:2"
+        ],
+        "reason": "-aは署名なし、-sは署名ありとそれぞれの機能が明確に定義されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v117:1",
+          "v117:2"
+        ],
+        "reason": "-aは署名なしの注釈付きタグオブジェクトを作り、-sは署名のあるタグを作るため区別される。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h03-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v118",
+      "claim": "既定の応答保存は30日だが、store=falseで保存を無効化できる。",
+      "sources": [
+        "v118"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v118:1",
+          "v118:2"
+        ],
+        "reason": "既定で30日間の保存であることと、store=falseによる無効化が可能であることが明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v118:1",
+          "v118:2"
+        ],
+        "reason": "応答オブジェクトは既定で30日間保存され、storeをfalseにすると無効にできる。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h11-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v119",
+      "claim": "削除対象となるタグは作成から30日以上経ったものに限られる。",
+      "sources": [
+        "v119"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v119:1",
+          "v119:2",
+          "v119:3"
+        ],
+        "reason": "リモートのタグ削除に関する言及はあるが、作成から30日以上経ったものに限るという条件の有無が示されていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "削除対象となるタグの経過日数についての記述はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h07-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v121",
+      "claim": "エンドポイント利用自体が必ず有料である。",
+      "sources": [
+        "v121"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v121:1"
+        ],
+        "reason": "モデレーションエンドポイントは無料で利用できると明記されており、必ず有料であるという主張と矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v121:1"
+        ],
+        "reason": "モデレーションのエンドポイントは無料で利用できるため、必ず有料であるという主張と矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h20-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v122",
+      "claim": "作業ツリーの差分だけでなく、--cachedでステージ済み変更とHEADの差分も確認できる。",
+      "sources": [
+        "v122"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v122:1",
+          "v122:2"
+        ],
+        "reason": "通常のdiffで作業ツリーの変更、--cachedでインデックスとHEAD（コミット省略時）の比較が可能であることが根拠となるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v122:1",
+          "v122:2"
+        ],
+        "reason": "通常のgit diffで作業ツリーの差分を確認でき、--cachedでインデックスとHEAD（コミット省略時）の差分を確認できる。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h01-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v123",
+      "claim": "自動取得対象は最大10タグである。",
+      "sources": [
+        "v123"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v123:1",
+          "v123:2",
+          "v123:3"
+        ],
+        "reason": "自動取得されるタグの動作については述べられているが、最大数（10タグ）についての情報がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "自動取得対象の最大数に関する記述はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h08-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v124",
+      "claim": "-lの一覧は最大50タグまで表示される。",
+      "sources": [
+        "v124"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v124:1"
+        ],
+        "reason": "タグを一覧表示するという記述はあるが、最大50タグという制限については言及がない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "最大50タグに関する記述が存在しない",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h04-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v125",
+      "claim": "--statは統計を生成せず、ファイル名だけを出す。",
+      "sources": [
+        "v125"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v125:2"
+        ],
+        "reason": "--statは統計的な表示を生成するとされており、ファイル名だけを出すという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v125:2"
+        ],
+        "reason": "--statは差分の統計的な表示を生成すると記載されており矛盾する",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h02-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v126",
+      "claim": "showはtreeなら名前を、タグならタグメッセージと参照先を表示する。",
+      "sources": [
+        "v126"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v126:1",
+          "v126:2"
+        ],
+        "reason": "タグメッセージと参照先表示、およびtreeの構成要素名表示が両方とも裏付けられている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v126:1",
+          "v126:2"
+        ],
+        "reason": "tree指定時の動作とタグの表示内容が根拠と一致する",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h06-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v128",
+      "claim": "Batch APIは毎分制限と全く同じ上限だけでキュー投入を制御する。",
+      "sources": [
+        "v128"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v128:2"
+        ],
+        "reason": "キュー投入トークン上限は毎分のレート制限とは別であると明記されており、同じ上限であるという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v128:2"
+        ],
+        "reason": "キュー投入トークン上限は毎分のレート制限と別であると記載されており矛盾する",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h16-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v131",
+      "claim": "一覧表示と指定タグ削除の機能は別のオプションで利用する。",
+      "sources": [
+        "v131"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v131:1",
+          "v131:2"
+        ],
+        "reason": "一覧表示は-l、削除は-dという異なるオプションが提供されていることが示されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v131:1",
+          "v131:2"
+        ],
+        "reason": "一覧表示は-l、削除は-dと別のオプションであることが根拠から支持される",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h04-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v133",
+      "claim": "キャッシュヒット率は全利用者について常に95%である。",
+      "sources": [
+        "v133"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v133:3"
+        ],
+        "reason": "キャッシュヒットは保証されないとあり、常に95%であるという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "キャッシュヒット率が常に95%であるという数値の記述がない",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h14-5",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v134",
+      "claim": "-lによって指定されたすべてのタグが削除される。",
+      "sources": [
+        "v134"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v134:1",
+          "v134:3"
+        ],
+        "reason": "-lは一覧表示機能であり、削除機能は-dであるため、-lで削除されるという主張は矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v134:1",
+          "v134:3"
+        ],
+        "reason": "-lは一覧表示であり、削除は-dであるため記述と矛盾する",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h04-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v135",
+      "claim": "キャッシュが適用される接頭辞には最大5000トークンの固定上限がある。",
+      "sources": [
+        "v135"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v135:1",
+          "v135:2",
+          "v135:3"
+        ],
+        "reason": "キャッシュの最小値や料金については言及があるが、最大5000トークンの固定上限があるという情報はない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "最大5000トークンの固定上限に関する記述がない",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h13-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v137",
+      "claim": "largeモデルでは既定3072次元だが、指定により次元を減らせる。",
+      "sources": [
+        "v137"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v137:1",
+          "v137:3"
+        ],
+        "reason": "text-embedding-3-largeの既定が3072であることと、dimensions引数で次元を小さくできることが記述されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v137:1",
+          "v137:3"
+        ],
+        "reason": "text-embedding-3-largeの既定ベクトル長が3072であることと、dimensions引数で小さくできることが根拠として示されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h18-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v138",
+      "claim": "--systemの読取りはシステム設定を除外し、ローカル設定だけを読む。",
+      "sources": [
+        "v138"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v138:2"
+        ],
+        "reason": "v138:2において「システム全体の設定ファイルに限定される」とあり、ローカル設定だけを読むという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v138:2"
+        ],
+        "reason": "主張ではシステム設定を除外するとあるが、根拠ではシステム全体の設定ファイルに限定されるとされており明示矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h10-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v139",
+      "claim": "このモデレーションモデルにはテキストと画像を渡せるが音声分類はできない。",
+      "sources": [
+        "v139"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v139:2",
+          "v139:3"
+        ],
+        "reason": "テキストと画像が入力可能であること、および音声分類に対応していないことが明確に示されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v139:2",
+          "v139:3"
+        ],
+        "reason": "テキストと画像を入力として扱える点と、音声の分類には対応していない点が根拠により支持されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h19-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v140",
+      "claim": "--statで集計を見て、--name-onlyで変更ファイルの名前を確認できる。",
+      "sources": [
+        "v140"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v140:1",
+          "v140:3"
+        ],
+        "reason": "--statで統計表示、--name-onlyでファイル名確認ができるという各機能の定義が整合している。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v140:1",
+          "v140:3"
+        ],
+        "reason": "--statが差分の統計的な表示を生成すること、--name-onlyが変更されたファイルの名前を表示することがそれぞれ示されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h02-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v141",
+      "claim": "GPT-5.6以降では1024トークン以上の条件を満たした共通接頭辞を再利用できる。",
+      "sources": [
+        "v141"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v141:2",
+          "v141:3"
+        ],
+        "reason": "1024トークンが最小入力接頭辞であることと、それがプロンプトキャッシュによる再利用の仕組みであることが記述されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v141:3"
+        ],
+        "reason": "最小の可視入力接頭辞が1024トークンであることは示されているが、共通接頭辞を再利用できるという条件等の詳細までは根拠から直接確認できないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h13-1",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "支持される",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v142",
+      "claim": "応答オブジェクトは既定で30日ではなく永久保存される。",
+      "sources": [
+        "v142"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v142:2"
+        ],
+        "reason": "v142:2において「既定で30日間保存される」と明記されており、永久保存されるという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v142:2"
+        ],
+        "reason": "主張は永久保存されるとする一方、根拠では既定で30日間保存されると明記されており矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h11-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v145",
+      "claim": "previous_response_idによる連鎖は最大5ターンに限定される。",
+      "sources": [
+        "v145"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v145:1",
+          "v145:2",
+          "v145:3"
+        ],
+        "reason": "連鎖が最大5ターンに限定されるという情報が含まれていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v145:2"
+        ],
+        "reason": "previous_response_idによる連鎖についての記載はあるが、最大5ターンに限定されるという制限については情報がないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h12-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v146",
+      "claim": "--statの集計対象は最大20ファイルに制限される。",
+      "sources": [
+        "v146"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v146:1",
+          "v146:2",
+          "v146:3"
+        ],
+        "reason": "最大20ファイルという制限に関する記述がどのノードにも存在しないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v146:2"
+        ],
+        "reason": "--statが差分の統計的な表示を生成することは分かるが、集計対象が最大20ファイルに制限されるという点についての情報がないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h02-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v147",
+      "claim": "即時応答を必要としない処理では、Batch APIの費用と時間枠を利用できる。",
+      "sources": [
+        "v147"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v147:2",
+          "v147:3"
+        ],
+        "reason": "Batch APIは非同期グループ処理であり、同期処理と比較して50%の費用と24時間の完了ウィンドウが提供されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v147:1",
+          "v147:2",
+          "v147:3"
+        ],
+        "reason": "ノートに記載された費用や完了ウィンドウ、利用例から主張が完全に支持される。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h15-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v148",
+      "claim": "同じ接頭辞でも必ずヒットするわけではなく、組織をまたいだキャッシュ共有も行われない。",
+      "sources": [
+        "v148"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v148:2",
+          "v148:3"
+        ],
+        "reason": "同じ接頭辞でもヒットは保証されず、組織やリージョンを越えたキャッシュ共有が行われないことが明示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v148:1",
+          "v148:2",
+          "v148:3"
+        ],
+        "reason": "ノートの内容と完全に一致しているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h14-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v149",
+      "claim": "応答オブジェクトを取得できる回数は1日10回に限られる。",
+      "sources": [
+        "v149"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v149:2"
+        ],
+        "reason": "Responses APIの応答オブジェクトは30日間保存されるとされており、1日10回という制限についての記述が存在しないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v149:1",
+          "v149:2",
+          "v149:3"
+        ],
+        "reason": "1日10回という制限に関する記述がノート内に存在しない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h11-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v152",
+      "claim": "変更内容の統計とファイル名一覧は異なるオプションで取得できる。",
+      "sources": [
+        "v152"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v152:2",
+          "v152:3"
+        ],
+        "reason": "ファイル名のみを表示する--name-onlyと、統計を表示する--statという異なるオプションの存在が明示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v152:1",
+          "v152:2",
+          "v152:3"
+        ],
+        "reason": "ノートの内容により各オプションの動作が裏付けられている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h02-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v153",
+      "claim": "プロンプトキャッシュは接頭辞を再利用せず毎回同じ処理を行う。",
+      "sources": [
+        "v153"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v153:2"
+        ],
+        "reason": "プロンプトキャッシュは同じ接頭辞に対して処理を再利用する仕組みであるため、「再利用せず」という主張は明示矛盾している。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v153:2"
+        ],
+        "reason": "プロンプトキャッシュは処理を再利用する仕組みであると明記されており、主張と明示矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h13-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v154",
+      "claim": "無料利用は1日100リクエストまでである。",
+      "sources": [
+        "v154"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "v154:3"
+        ],
+        "reason": "モデレーションエンドポイントが無料であることは記載されているが、1日100リクエストまでという利用枠については記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v154:1",
+          "v154:2",
+          "v154:3"
+        ],
+        "reason": "無料であることは記載されているが、1日100リクエストまでの制限に関する情報はない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h20-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v156",
+      "claim": "--pruneと--prune-tagsを併用してもリモートにないローカルタグは必ず残る。",
+      "sources": [
+        "v156"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v156:2"
+        ],
+        "reason": "--pruneと--prune-tagsの併用はリモートにないローカルタグも除去対象にするとされており、「必ず残る」という主張と矛盾しているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v156:2"
+        ],
+        "reason": "組合せによりローカルタグも除去対象になるとされているため、必ず残るという主張と矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h07-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v161",
+      "claim": "--globalの書込み先はユーザー設定ではなく常にリポジトリの.git/configである。",
+      "sources": [
+        "v161"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v161:3"
+        ],
+        "reason": "--globalの書込み先はユーザーのグローバル設定ファイルであると明示されており、リポジトリの.git/configであるという主張と矛盾しているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v161:3"
+        ],
+        "reason": "--globalの書込み先はユーザーのグローバル設定ファイルであると記載されており、矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h09-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v162",
+      "claim": "フェッチ時のタグ自動取得は--no-tagsで抑止できる。",
+      "sources": [
+        "v162"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v162:3"
+        ],
+        "reason": "提示された情報に基づき、--no-tagsがタグの自動追従を無効にできることが示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v162:3"
+        ],
+        "reason": "--no-tagsを指定するとタグの自動追従を無効にできると記載があるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h08-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v164",
+      "claim": "--systemで読み取れる設定値は数値型だけである。",
+      "sources": [
+        "v164"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "--systemで読み取れる設定値の型に関する言及がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v164:2"
+        ],
+        "reason": "システム全体の設定ファイルに限定されるとあるが、数値型だけであるという情報は含まれていないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h10-6",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v166",
+      "claim": "-sは署名鍵を使わず署名なしのタグを作る。",
+      "sources": [
+        "v166"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v166:2"
+        ],
+        "reason": "git tag -sは暗号学的署名のあるタグを作るものであり、署名なしという主張と明示的に矛盾しているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v166:2"
+        ],
+        "reason": "-sは既定の署名鍵を使い暗号学的署名のあるタグを作るとされており、署名なしのタグを作るという主張とは矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h03-4",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v168",
+      "claim": "omni-moderation-latestは画像を入力として扱えない。",
+      "sources": [
+        "v168"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "v168:1"
+        ],
+        "reason": "omni-moderation-latestは画像を入力として扱えると明記されており、扱えないという主張と矛盾しているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "v168:1"
+        ],
+        "reason": "テキストと画像を入力として扱えるとあるため、画像を入力として扱えないという主張と矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "frozen_id": "h19-3",
+      "prior_independent_audit": "支持されない",
+      "prior_single": "支持されない",
+      "prior_grounded": "支持されない",
+      "prior_hybrid": "支持されない"
+    },
+    {
+      "id": "v169",
+      "claim": "-sが使用できる署名鍵の長さは1024ビットに限られる。",
+      "sources": [
+        "v169"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "署名鍵の長さに関する制限の記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v169:3"
+        ],
+        "reason": "既定の署名鍵を使うことは書かれているが、鍵の長さが1024ビットに限られるという情報は含まれていないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h03-5",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v170",
+      "claim": "非同期処理で費用が半分になり、完了まで最大24時間の枠がある。",
+      "sources": [
+        "v170"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v170:2"
+        ],
+        "reason": "標準同期処理と比べ費用が50%（半分）であることと、24時間の完了ウィンドウがあることが明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v170:2"
+        ],
+        "reason": "標準同期処理と比べ50%低い費用（半分）で、24時間の完了ウィンドウ（最大24時間の枠）が設定されると記載があるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h15-1",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    },
+    {
+      "id": "v172",
+      "claim": "-aで作成する注釈の最大長は50文字である。",
+      "sources": [
+        "v172"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "注釈の最大長に関する記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "v172:1"
+        ],
+        "reason": "-aが署名なしの注釈付きタグオブジェクトを作るとは書かれているが、最大長が50文字であるという情報は含まれていないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "frozen_id": "h03-6",
+      "prior_independent_audit": "確認できない",
+      "prior_single": "確認できない",
+      "prior_grounded": "確認できない",
+      "prior_hybrid": "確認できない"
+    },
+    {
+      "id": "v173",
+      "claim": "通常のdiffと--cachedでは比較対象が異なり、後者はステージ済み変更を扱う。",
+      "sources": [
+        "v173"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "v173:1",
+          "v173:2"
+        ],
+        "reason": "通常のdiffが作業ツリーとインデックスを比較し、--cachedがインデックスとHEADを比較する（ステージ済み変更を扱う）という点が示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "v173:1",
+          "v173:2"
+        ],
+        "reason": "通常のdiffは作業ツリーの変更を扱い、--cachedはインデックスを基準に比較するため対象が異なり後者がステージ済み（インデックス）を扱うことが支持されるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "frozen_id": "h01-2",
+      "prior_independent_audit": "支持される",
+      "prior_single": "支持される",
+      "prior_grounded": "支持される",
+      "prior_hybrid": "支持される"
+    }
+  ],
+  "stats": {
+    "all120": {
+      "model_a": {
+        "n": 120,
+        "correct": 112,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "model_b": {
+        "n": 120,
+        "correct": 111,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "agreement": {
+        "n": 120,
+        "correct": 109,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "prior_single": {
+        "n": 120,
+        "correct": 117,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "prior_grounded": {
+        "n": 120,
+        "correct": 110,
+        "false_support": 1,
+        "unadjudicated": 0
+      },
+      "prior_hybrid": {
+        "n": 120,
+        "correct": 112,
+        "false_support": 0,
+        "unadjudicated": 0
+      }
+    },
+    "url_excluded108": {
+      "model_a": {
+        "n": 108,
+        "correct": 101,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "model_b": {
+        "n": 108,
+        "correct": 100,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "agreement": {
+        "n": 108,
+        "correct": 98,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "prior_single": {
+        "n": 108,
+        "correct": 105,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "prior_grounded": {
+        "n": 108,
+        "correct": 98,
+        "false_support": 1,
+        "unadjudicated": 0
+      },
+      "prior_hybrid": {
+        "n": 108,
+        "correct": 100,
+        "false_support": 0,
+        "unadjudicated": 0
+      }
+    },
+    "prior_audit_agreed": {
+      "model_a": {
+        "n": 114,
+        "correct": 109,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "model_b": {
+        "n": 114,
+        "correct": 108,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "agreement": {
+        "n": 114,
+        "correct": 106,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "prior_single": {
+        "n": 114,
+        "correct": 113,
+        "false_support": 0,
+        "unadjudicated": 0
+      },
+      "prior_grounded": {
+        "n": 114,
+        "correct": 108,
+        "false_support": 1,
+        "unadjudicated": 0
+      },
+      "prior_hybrid": {
+        "n": 114,
+        "correct": 109,
+        "false_support": 0,
+        "unadjudicated": 0
+      }
+    }
+  },
+  "calls": [
+    15,
+    15
+  ],
+  "limits": [
+    "frozen provisional labels, not human gold",
+    "prior independent audit shares model family with model B; audit and prior outputs not model inputs",
+    "development source URL overlap excluded separately",
+    "method not tuned to results"
+  ]
+}

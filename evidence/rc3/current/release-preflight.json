@@ -1,0 +1,8 @@
+{
+  "observed_stable": {
+    "git/git": "v2.98.0",
+    "openai/openai-agents-python": "v0.30.0"
+  },
+  "calls": 3,
+  "scope": "actual direct API pre-flight; new or missing tag blocks acquisition until reviewed"
+}

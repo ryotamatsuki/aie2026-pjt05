@@ -35,3 +35,14 @@ class CurrentTests(unittest.TestCase):
         self.assertEqual({x['id'] for x in r['rows'] if x['model_agreement']==S and x['candidate_status']==U},{'agents-05','agents-24'})
         bad=deepcopy(acq);bad['sources']['switch']['retrieved_text_sha256']='0'*64
         self.assertEqual(next(x for x in adjudicate(bad,result)['rows'] if x['id']=='git-12')['candidate_status'],U)
+
+    def test_version_preflight_fail_closed(self):
+        from pjt05.versioned import stable_tag
+        from evaluation.rc3_current import acquire
+        from datetime import date
+        self.assertEqual(stable_tag([{'name':'v1.0.0-alpha.7'},{'name':'v0.30.0'},{'name':'v0.9.0'}]),'v0.30.0')
+        class NewRelease:
+            def observed_stable(self,repo):return 'v99.0.0'
+        rules={'switch':core.read_json(BASE/'sources.json')['switch']}
+        ev,audit=acquire(rules,date(2026,12,30),{},NewRelease())
+        self.assertFalse(ev);self.assertEqual(audit['switch']['state'],'version-review-required')

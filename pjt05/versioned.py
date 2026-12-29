@@ -45,6 +45,13 @@ def validate_rule(rule, today):
         raise ValueError('missing or expired exact-source approval')
     return url
 
+def stable_tag(rows):
+    if not isinstance(rows,list) or len(rows)>12: raise ValueError('invalid tag list')
+    tags=[x.get('name','') for x in rows if isinstance(x,dict)]
+    tags=[x for x in tags if isinstance(x,str) and re.fullmatch(r'v[0-9]+(?:\.[0-9]+){1,3}',x)]
+    if not tags: raise ValueError('no stable tag in returned page')
+    return max(tags,key=lambda x:tuple(map(int,x[1:].split('.'))))
+
 class Contents:
     def __init__(self, max_calls=16):
         if not 1<=max_calls<=16: raise ValueError('source call budget')
@@ -61,9 +68,7 @@ class Contents:
             raise
         if len(b)>max_bytes: raise ValueError('source response too large')
         return b
-    def fetch(self,rule,today):
-        validate_rule(rule,today)
-        url=f"{API}/repos/{rule['repo']}/contents/{quote(rule['path'],safe='/')}?"+urlencode({'ref':rule['ref']})
+    def _check_robots(self,url):
         if self.robots is None:
             self.robots=RobotFileParser()
             try:
@@ -73,6 +78,17 @@ class Contents:
                 if e.code not in (404,410): raise
                 self.robots.parse([])
         if not self.robots.can_fetch(UA,url): raise ValueError('robots prohibits requested API resource')
+    def observed_stable(self,repo):
+        # A new stable version is a re-review trigger, never auto-permission.
+        if repo not in ALLOWED: raise ValueError('unapproved repository')
+        url=f'{API}/repos/{repo}/tags?per_page=12'
+        self._check_robots(url)
+        rows=json.loads(self._get(url,300_000))
+        return stable_tag(rows)
+    def fetch(self,rule,today):
+        validate_rule(rule,today)
+        url=f"{API}/repos/{rule['repo']}/contents/{quote(rule['path'],safe='/')}?"+urlencode({'ref':rule['ref']})
+        self._check_robots(url)
         obj=json.loads(self._get(url,300_000))
         if obj.get('type')!='file' or obj.get('path')!=rule['path'] or obj.get('encoding')!='base64' or obj.get('sha')!=rule['blob_sha']:
             raise ValueError('unexpected source version or file type')
