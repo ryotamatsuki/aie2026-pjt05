@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 from pptx import Presentation
 from pjt05 import core, research as r, update
 from evaluation.rc3_compare import compare, fixture_for, AS_OF, CASE
@@ -75,6 +76,14 @@ class RC3Tests(unittest.TestCase):
         with patch.dict(os.environ,{'TAVILY_API_KEY':''}):
             with self.assertRaises(ValueError):r.Tavily(1)
             self.assertTrue(r.Tavily(1,keyless=True).keyless)
+        with patch.dict(os.environ,{'TAVILY_API_KEY':'ignored-in-keyless'}),patch.object(r,'build_opener') as op:
+            op.return_value.open.side_effect=HTTPError('https://api.tavily.com/search',429,'rate',{},None)
+            a=r.Tavily(5,keyless=True)
+            self.assertTrue(a.keyless)
+            for _ in range(2):
+                with self.assertRaisesRegex(ValueError,'HTTP 429'):a.search('query',[])
+            self.assertEqual(a.calls,1)
+            self.assertEqual(op.return_value.open.call_count,1)
 
     def test_conflict_and_o1_connectivity(self):
         record=self.record()
@@ -127,6 +136,33 @@ class RC3Tests(unittest.TestCase):
         self.assertEqual(next(x for x in a['claims'] if x['claim_id']==cid)['proposed_status'],r.U)
         self.assertNotIn(cid,u['claims'])
 
+    def test_new_primary_support_candidate_replay_and_audit(self):
+        for topic in ('git','agents'):
+            source=self.record(topic)
+            f=fixture_for(source);cid=CASE[topic][0]
+            a,c,u=r.research(source,r.FixtureSearch(f,40),f['policy'],
+                lambda url,_:f['extracted'][url],now=AS_OF,mode='live')
+            cards,checks=core.draft_from_record(c)
+            k=next(x for x in checks if x['claim_id']==cid)
+            self.assertEqual(k['status'],r.S)
+            self.assertEqual(k['url'],CASE[topic][1])
+            self.assertEqual(k['matched_note_index'],1)
+            self.assertNotEqual(k['source_id'],next(x for x in core.draft_from_record(source)[1] if x['claim_id']==cid)['source_id'])
+            self.assertIn(k['source_id'],c['sources'])
+            self.assertFalse(a['distribution_ready'])
+            self.assertIn('検索スニペットは根拠ではありません',r.html_report(a))
+            with tempfile.TemporaryDirectory() as td:
+                d=Path(td);core.write_json(d/'candidate.json',c)
+                opt=['--template',os.environ['PJT05_TEST_TEMPLATE']] if os.getenv('PJT05_TEST_TEMPLATE') else ['--public-demo']
+                proc=subprocess.run([sys.executable,'-m','pjt05',topic,*opt,'--record',str(d/'candidate.json'),
+                      '--output',str(d/'deck')],cwd=ROOT,capture_output=True)
+                self.assertEqual(proc.returncode,0,proc.stderr)
+                m=core.read_json(d/f'deck/{topic}-claim-map.json')
+                self.assertEqual(m['claims'][cid]['evidence']['url'],k['url'])
+                self.assertEqual(len(Presentation(d/f'deck/{topic}.pptx').slides),30)
+            tampered=copy.deepcopy(c);tampered['sources'][k['source_id']]['notes']=['tamper']
+            with self.assertRaises(ValueError):core.validate_record(tampered,topic)
+
     def test_fixture_cli_no_production_record(self):
         with tempfile.TemporaryDirectory() as td:
             d=Path(td);core.write_json(d/'fixture.json',fixture_for(self.record()))
@@ -134,5 +170,6 @@ class RC3Tests(unittest.TestCase):
                '--as-of',str(AS_OF),'--output',str(d/'out'),'--max-search-calls','40'],cwd=ROOT,capture_output=True)
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertTrue((d/'out/research-audit.json').exists())
+            self.assertTrue((d/'out/research-audit.html').exists())
             self.assertFalse((d/'out/candidate-research.json').exists())
             self.assertFalse((d/'out/update-evidence.json').exists())

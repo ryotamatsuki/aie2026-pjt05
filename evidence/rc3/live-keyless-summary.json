@@ -1,0 +1,47 @@
+{
+  "mode": "keyless",
+  "scope": "live Tavily discovery metadata only; no publisher permission or semantic evaluation",
+  "topics": [
+    {
+      "topic": "git",
+      "returncode": 2,
+      "claims": 27,
+      "search_attempts": 4,
+      "successful_searches": 0,
+      "errors": {
+        "Tavily HTTP 429": 4
+      },
+      "initial_success": 0,
+      "additional_success": 0,
+      "candidate_urls": 0,
+      "permission_pending": 0,
+      "fetches": 0,
+      "llm_calls": 0,
+      "status_changes": 0,
+      "audit_sha256": "91b522038a044587397d7a45017f089716fc85c3fab96454ddc202dae19bb3c9"
+    },
+    {
+      "topic": "agents",
+      "returncode": 2,
+      "claims": 27,
+      "search_attempts": 4,
+      "successful_searches": 0,
+      "errors": {
+        "Tavily HTTP 429": 4
+      },
+      "initial_success": 0,
+      "additional_success": 0,
+      "candidate_urls": 0,
+      "permission_pending": 0,
+      "fetches": 0,
+      "llm_calls": 0,
+      "status_changes": 0,
+      "audit_sha256": "0b68afdc203e54a761035f03170eb2527baa842f7d067edaacc6ec801a91bbea"
+    }
+  ],
+  "workflow_run_id": 52581998040,
+  "job_id": 162701033922,
+  "commit": "aa2f47b1e34cc54cdb379c9306beaf95653c934a",
+  "conclusion": "failure",
+  "observed": "HTTP 429 from provider on all eight attempts; no new source claims verified."
+}

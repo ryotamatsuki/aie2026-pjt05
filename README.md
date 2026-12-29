@@ -26,7 +26,7 @@ python -m pjt05 research git --live --max-search-calls 12 --max-source-fetches 0
 python -m pjt05 research agents --live --keyless --max-search-calls 4 --max-source-fetches 0 --output ../rc3-agents-discovery
 ```
 
-候補のURL・検索日時・状態・未実施理由は `research-audit.json` に出力。検索失敗は終了コード2、上限到達・許可なしを監査明細で区別する。実行環境によっては外部通信できないため、GitHub Codespaces等で実行。任意の記録を外部送信する場合は `--public-input` が必要（公開可能であることを確認した場合のみ）。模擬応答は合成データであり、実検索や正確性の実証ではない。模擬モードは製品用候補記録を出力しない。
+候補のURL・検索開始日時・状態・未実施理由は `research-audit.json` と `research-audit.html` に出力。検索失敗は終了コード2、上限到達・許可なしを監査明細で区別する。401/403/429後は同一調査内の残る検索を停止。実行環境によっては外部通信できないため、GitHub Codespaces等で実行。任意の記録を外部送信する場合は `--public-input` が必要（公開可能であることを確認した場合のみ）。模擬応答は合成データであり、実検索や正確性の実証ではない。模擬モードは製品用候補記録を出力しない。
 
 #### 直接根拠の追加・講師による部分更新
 
@@ -63,7 +63,9 @@ python -m pjt05 update-plan --pptx ../rc2-public/japanese/git.pptx --claim-map .
 
 #### 効果検証と制約
 
-[evidence/rc3/synthetic-comparison.json](evidence/rc3/synthetic-comparison.json) は同じRC2本文54件・同じ保存判定に対する模擬実験。新規根拠が存在する想定の2件だけを意図的に供給（Git 18→19支持、AI 21→22支持）、模擬許可なしURLは各1件拒否、第三者URLは各1件除外、期間経過した場合の全54件保留を確認。検索結果が実在・有効であることや正解率改善は示していない。実通信の検証は別記録。過去の凍結120/108件のデータ・評価結果は更新しない。上記候補探索は固定2題材向けで、未知題材・任意のWebサイトを無制限に探索するものではない。LLM要約の意味的妥当性は最終確認が必要、検索の網羅性・真の公開日の確認や実講師の作業時間は未測定。
+[evidence/rc3/synthetic-comparison.json](evidence/rc3/synthetic-comparison.json) は同じRC2本文54件・同じ保存判定に対する模擬実験。新規根拠が存在する想定の2件だけを意図的に供給（Git 18→19支持、AI 21→22支持）、模擬許可なしURLは各1件拒否、第三者URLは各1件除外、期間経過した場合の全54件保留を確認。検索結果が実在・有効であることや正解率改善は示していない。[実通信の記録](evidence/rc3/live-keyless-summary.json)：GitHub Actionsのkeyless試行は8/8がHTTP 429、成功0。キー付き再試験は未実施。過去の凍結120/108件のデータ・評価結果は更新しない。上記候補探索は固定2題材向けで、未知題材・任意のWebサイトを無制限に探索するものではない。LLM要約の意味的妥当性は最終確認が必要、検索の網羅性・真の公開日の確認や実講師の作業時間は未測定。
+
+全回帰は公開デモ・講座配布テンプレートのそれぞれ78/78件成功（APIなし）。[検証記録](evidence/rc3/verification.md) を参照。
 
 Tavilyの [API利用ドキュメント](https://docs.tavily.com/)・[検索のベストプラクティス](https://docs.tavily.com/documentation/best-practices/best-practices-search)・[keyless](https://docs.tavily.com/documentation/keyless)・[利用規約](https://www.tavily.com/terms)・[第三者コンテンツ権利](https://help.tavily.com/articles/4716869118-attribution-third-party-content-rights) を参照（2026-12-30確認）。basic検索の試行回数をクレジット上界として記録し、実課金は別確認。Tavilyキーを第三者に共有せず再生成者が自分のアカウントを利用する。GitHub ActionsのRC3 smokeは `evaluation/rc3/run.request` の明示pushでのみ実行、2題材×4検索、直接取得・LLMなし。keyedの場合はリポジトリのActions Secret `TAVILY_API_KEY` を使用。公開artifactは集計JSONのみ。
 

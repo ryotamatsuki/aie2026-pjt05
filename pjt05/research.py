@@ -11,6 +11,7 @@ from copy import deepcopy
 from datetime import date, datetime, timezone
 from hashlib import sha256
 import json
+from html import escape
 import math
 import os
 from pathlib import Path
@@ -112,8 +113,11 @@ class Tavily:
         self.keyless = not self.key
         self.max_calls = max_calls
         self.calls = 0
+        self.stopped_reason = None
 
     def search(self, query, domains):
+        if self.stopped_reason:
+            raise ValueError(self.stopped_reason)
         if self.calls >= self.max_calls:
             raise ValueError('search budget exhausted')
         self.calls += 1
@@ -135,6 +139,8 @@ class Tavily:
                 # Never save the raw provider response.
                 obj=json.loads(data)
         except HTTPError as e:
+            if e.code in (401,403,429):
+                self.stopped_reason=f'Tavily HTTP {e.code}'
             raise ValueError(f'Tavily HTTP {e.code}') from None
         except (URLError, OSError, TimeoutError, UnicodeError, ValueError):
             raise ValueError('Tavily connection or response error') from None
@@ -249,6 +255,7 @@ def research(record, searcher, policy, extract, *, now, max_age=30,
     cards, original=draft_from_record(record)
     if not 0<=max_sources<=30 or not 1<=max_age<=3650:
         raise ValueError('invalid research bounds')
+    started_at=(datetime.now(timezone.utc).isoformat(timespec='seconds') if mode=='live' else str(now)+'T00:00:00+00:00')
     source_cache={}
     attempts=[]
     sections={}
@@ -258,6 +265,10 @@ def research(record, searcher, policy, extract, *, now, max_age=30,
         nonlocal rejected
         if not SAFE.fullmatch(q) or SECRET.search(q) or INJECTION.search(q):
             attempts.append({'stage':stage,'claim_id':cid,'state':'blocked-query'})
+            return []
+        stop=getattr(searcher,'stopped_reason',None)
+        if stop:
+            attempts.append({'stage':stage,'claim_id':cid,'state':'provider-stopped','reason':stop})
             return []
         if searcher.calls>=searcher.max_calls:
             attempts.append({'stage':stage,'claim_id':cid,'state':'budget-exhausted'})
@@ -300,6 +311,9 @@ def research(record, searcher, policy, extract, *, now, max_age=30,
         fresh=freshness(src['retrieved_at'],now,max_age)
         needs=old['status']!=S or fresh['state']!='recent'
         found={r['url']:r for r in sections.get(card['section'],[])}
+        old_url=clean_url(src['url'])
+        if needs and old_url and primary(old_url,topic) and approved(old_url,policy,now):
+            found.setdefault(old_url,{'url':old_url,'score':0.0,'search_published_date':None,'origin':'approved-baseline'})
         if needs and (claim_limit is None or ci<claim_limit):
             for r in query(make_query(topic,card,'additional'),'additional',cid):
                 found[r['url']]=r
@@ -382,7 +396,7 @@ def research(record, searcher, policy, extract, *, now, max_age=30,
     seal(next_record)
     # Replay candidate from real material must pass the original RC2 validation.
     validate_record(next_record,topic);draft_from_record(next_record)
-    report={'policy':POLICY,'topic':topic,'mode':mode,'as_of':str(now),
+    report={'policy':POLICY,'topic':topic,'mode':mode,'as_of':str(now),'started_at':started_at,
             'baseline_record_sha256':record.get('integrity',{}).get('sha256'),
             'max_search_calls':searcher.max_calls,'search_calls':searcher.calls,
             'max_source_fetches':max_sources,'source_fetches':fetches,
@@ -395,6 +409,37 @@ def research(record, searcher, policy, extract, *, now, max_age=30,
     return report,next_record,{'schema_version':1,'topic':topic,'claims':updates,
                               'research_mode':mode,'distribution_ready':False}
 
+
+
+def html_report(report):
+    rows=[]
+    for row in report['claims']:
+        evidence=[]
+        for c in row['candidate_sources']:
+            url=c['url']
+            label=f"{c['state']} / {c['status']} / {c['content_change']}"
+            evidence.append(f'<li><a href="{escape(url,quote=True)}" rel="noreferrer">{escape(url)}</a> — {escape(label)}</li>')
+        text=''.join(evidence) or '<li>候補なし</li>'
+        rows.append(f"<tr><td>{escape(row['claim_id'])}</td><td>{escape(row['claim'])}</td>"
+                    f"<td>{escape(row['baseline_status'])}</td><td>{escape(row['proposed_status'])}</td>"
+                    f"<td>{escape(row['freshness']['state'])}</td><td>{escape(row['reason'])}"
+                    f"<ul>{text}</ul></td></tr>")
+    counts={state:sum(a['state']==state for a in report['attempts']) for state in
+            ('ok','search-error','budget-exhausted','blocked-query','provider-stopped')}
+    table=''.join(rows)
+    return ('<!doctype html><html lang="ja"><meta charset="utf-8"><title>RC3 調査監査</title>'
+            '<style>body{font:16px system-ui;margin:2rem;max-width:1200px}table{border-collapse:collapse;width:100%}'
+            'td,th{padding:8px;border:1px solid #aaa;vertical-align:top;overflow-wrap:anywhere}'
+            'th{background:#eef4f6}ul{padding-left:1.2em}</style>'
+            '<h1>RC3 調査監査 — 配布保留</h1>'
+            f"<p>モード: {escape(report['mode'])} / 時点: {escape(report['started_at'])} / "
+            f"検索: {report['search_calls']} / 直接根拠取得試行: {report['source_fetches']}</p>"
+            f"<p>検索結果: {escape(str(counts))}。検索スニペットは根拠ではありません。"
+            '鮮度は取得日時の目安であり、公開日・最新性は未確認です。</p>'
+            '<p><a href="research-audit.json">全監査明細</a></p>'
+            '<table><thead><tr><th>主張ID</th><th>本文</th><th>RC2判定</th><th>候補判定</th>'
+            '<th>鮮度</th><th>理由・出典候補</th></tr></thead>'
+            f'<tbody>{table}</tbody></table></html>')
 
 def cli(argv):
     p=ArgumentParser(description='RC3能動調査：候補発見、追加調査、鮮度、O-1候補')
@@ -460,6 +505,7 @@ def cli(argv):
         updates['audit_sha256']=fingerprint
         a.output.mkdir(parents=True)
         write_json(a.output/'research-audit.json',report)
+        (a.output/'research-audit.html').write_text(html_report(report),encoding='utf-8')
         if mode=='live':
             write_json(a.output/'candidate-research.json',next_record)
             write_json(a.output/'update-evidence.json',updates)
