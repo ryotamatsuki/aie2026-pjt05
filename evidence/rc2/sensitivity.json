@@ -1,0 +1,201 @@
+{
+  "normalization": "lowercase scheme/authority; remove fragment; preserve path/query/version",
+  "overlapping_urls": [
+    "https://developers.openai.com/api/docs/guides/conversation-state"
+  ],
+  "excluded_ids": [
+    "h11-1",
+    "h11-2",
+    "h11-3",
+    "h11-4",
+    "h11-5",
+    "h11-6",
+    "h12-1",
+    "h12-2",
+    "h12-3",
+    "h12-4",
+    "h12-5",
+    "h12-6"
+  ],
+  "excluded_groups": [
+    "h11",
+    "h12"
+  ],
+  "full": {
+    "single": {
+      "n": 120,
+      "correct": 117,
+      "accuracy": 0.975,
+      "confusion": [
+        [
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          3,
+          37
+        ]
+      ],
+      "false_support": 0,
+      "support_recall": 1.0,
+      "refutation_recall": 1.0,
+      "unknown_recall": 0.925,
+      "support_review": 0.0
+    },
+    "grounded": {
+      "n": 120,
+      "correct": 110,
+      "accuracy": 0.9166666666666666,
+      "confusion": [
+        [
+          36,
+          0,
+          4
+        ],
+        [
+          1,
+          38,
+          1
+        ],
+        [
+          0,
+          4,
+          36
+        ]
+      ],
+      "false_support": 1,
+      "support_recall": 0.9,
+      "refutation_recall": 0.95,
+      "unknown_recall": 0.9,
+      "support_review": 0.1
+    },
+    "hybrid": {
+      "n": 120,
+      "correct": 112,
+      "accuracy": 0.9333333333333333,
+      "confusion": [
+        [
+          33,
+          0,
+          7
+        ],
+        [
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          1,
+          39
+        ]
+      ],
+      "false_support": 0,
+      "support_recall": 0.825,
+      "refutation_recall": 1.0,
+      "unknown_recall": 0.975,
+      "support_review": 0.175
+    }
+  },
+  "excluded": {
+    "single": {
+      "n": 108,
+      "correct": 105,
+      "accuracy": 0.9722222222222222,
+      "confusion": [
+        [
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          3,
+          33
+        ]
+      ],
+      "false_support": 0,
+      "support_recall": 1.0,
+      "refutation_recall": 1.0,
+      "unknown_recall": 0.9166666666666666,
+      "support_review": 0.0
+    },
+    "grounded": {
+      "n": 108,
+      "correct": 98,
+      "accuracy": 0.9074074074074074,
+      "confusion": [
+        [
+          32,
+          0,
+          4
+        ],
+        [
+          1,
+          34,
+          1
+        ],
+        [
+          0,
+          4,
+          32
+        ]
+      ],
+      "false_support": 1,
+      "support_recall": 0.8888888888888888,
+      "refutation_recall": 0.9444444444444444,
+      "unknown_recall": 0.8888888888888888,
+      "support_review": 0.1111111111111111
+    },
+    "hybrid": {
+      "n": 108,
+      "correct": 100,
+      "accuracy": 0.9259259259259259,
+      "confusion": [
+        [
+          29,
+          0,
+          7
+        ],
+        [
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          1,
+          35
+        ]
+      ],
+      "false_support": 0,
+      "support_recall": 0.8055555555555556,
+      "refutation_recall": 1.0,
+      "unknown_recall": 0.9722222222222222,
+      "support_review": 0.19444444444444445
+    }
+  },
+  "input_sha256": {
+    "evaluation/hybrid/live/live-holdout.tsv": "7c80ba321966e86fde05c3ad055d8dfaf41b33f254580030dbe9138cf9b91bca",
+    "evaluation/hybrid/holdout.txt": "457a563d8be18372f2f37487f2fb73e27fb5ed4997557b1a09a034598754d9e6",
+    "evaluation/hybrid/frozen.sha256": "c6dd2a0f4e9ff4ac66a3091255c668e9adaf46fb02a9c2815964e537a8cf97e7",
+    "evaluation/hybrid/live/live-lecture.tsv": "29aacdfeec96909a8c291c2e3c0d4ac750a1832769f1754aa3e351cff3cb3448",
+    "evidence/replay/git-research.json": "85de026a47d431ca1b6368751c9a797ae1a42b20b2f77dfc974b11ddb88b21d7",
+    "evidence/replay/agents-research.json": "372653d834b2afd8ac1e4927be36af1be160700052a25b9764da268fbb9f3b08"
+  },
+  "lecture_scope": "54 claim sources in frozen replay records",
+  "api_calls": 0,
+  "anchors_note": "74/74 measures attached/traceable evidence IDs, not semantic correctness"
+}
