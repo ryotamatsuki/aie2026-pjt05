@@ -324,7 +324,7 @@ def write_comparison(path, manifest):
            '<p>Saved O-4 replay • Japanese and English are paired by the original claim ID. '
            'Not verified remains not verified. Source URLs and data values are unchanged.</p>']
     for row in manifest['rows']:
-        parts.append('<details><summary>'+esc(f'{row["slide_number"]}. {row["title_en"]} ({row["claim_id"] or "overview"})')+'</summary>')
+        parts.append(f'<details id="slide-{row['slide_number']}"><summary>'+esc(f'{row["slide_number"]}. {row["title_en"]} ({row["claim_id"] or "overview"})')+'</summary>')
         parts.append('<table><thead><tr><th>Japanese</th><th>English</th></tr></thead><tbody>')
         fields=[('title_ja','title_en'),('claim_ja','claim_en'),('exercise_ja','exercise_en'),('question_ja','question_en')]
         for ja,en in fields:
