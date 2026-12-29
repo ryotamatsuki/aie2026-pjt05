@@ -443,3 +443,44 @@ python scripts/verify_o6_demo.py ../o6-check --collect-only
 O-6は動画提出に限定し、R-1（見た目の検査修正の自動化）や最終課題の提出には着手していません。
 動画で使う素材はこのリポジトリの自作生成デッキ、要点、照合結果と自作の動画UIのみです。
 追加依存の利用条件：Pillow（HPND）、PyMuPDF（AGPL-3.0または商用ライセンス。再生成用に独立したツールとして利用し、ライブラリを同梱しない）、lxml（BSD系）、Playwright（Apache 2.0、任意）、LibreOffice（MPL 2.0等）、FFmpeg（ビルドによってLGPL/GPL等）、Noto Sans CJK（OFL 1.1）。各自の環境でライセンス条件を確認してください。
+
+## P1-1 続編：根拠箇所の特定＋LLM意味照合
+
+P1のオフライン意味照合に、保存要点から根拠を選ぶモデルと、その選択済み要点だけで主張を照合するモデル呼び出しを追加しました。**Geminiの新規実測はAPIキー設定待ちです。** モックを用いた回帰検証と実測の精度は混同しません。
+
+- 保存済みの教材本文を変更せず、複数要点がある場合は最大4件をIDで選定。要点が1件の場合はその1件を候補として渡します。照合担当への入力には前段の判定や正解ラベルを含めません。
+- 主張全体の対象・数値・単位・時期・条件・否定・量化を照合し、すべて成立なら支持、明示的矛盾なら反証、それ以外は要確認。既存の明確な反証、矛盾、注入検知、コマンド区切り検知はモデルで上書きしません。
+- 確定判定の根拠IDは選択された要点からのみ許可し、モデル生成の引用を信頼しません。根拠テキスト・文字位置・SHA-256・出典URLと節名を保存し、R-2確認レポートに表示します。再生時に入力・選択・根拠の整合性を検査します。O-1で変更した主張の旧根拠位置は破棄します。
+- 文字位置は**保存済みの独自要約内**の位置（Unicode文字単位、0始まりの半開区間）であり、一次資料原文のページ内位置ではありません。要約の正確さや選定から漏れた反証、意味判断の誤りを完全に保証するものではありません。確定判定は講師による原資料確認の代替ではありません。
+- P1のモデルバッチで保護された主張を除外すると末尾の有効な応答が反映されない不具合も修正しました。同一モデルで旧方式を比較する場合は、この集計不具合を修正した単段方式を使用します。
+
+### 固定評価（キー不要の改修前再計測）
+
+```bash
+python evaluation/grounded_run.py baseline --out ../grounded-baseline
+```
+
+[基準計測](evaluation/grounded-baseline-summary.json)：固定holdout 120件、旧P1は100/120 (83.3%)、誤支持0件、正例の保留率22.5%。実教材は日本語27件×2＝54件の保存済み本文。歴史的なモデル記録では39件支持・15件保留、P1オフライン再照合では1件支持・53件保留。実教材には独立した正解ラベルがないため、支持件数の増加を精度改善とはみなしません。holdoutは各ケースが単一の要点で、根拠選定能力の評価は複数要点を含む実教材と開発テストに依存します。固定データの分離・限界は [評価プロトコル](evaluation/PROTOCOL.md) を参照してください。
+
+### Geminiによる改修前後の比較・教材再生成（有料APIになり得る）
+
+キーはシェル環境変数 `GEMINI_API_KEY` またはリポジトリの GitHub Actions Secret に設定し、チャット、Git、README、コマンド引数、ログに書かないでください。公開済み要点・主張だけ送信し、講座限定資料やテンプレートは送信しません。モデルは従来の実績モデルを指定。利用規約・課金条件を確認してから明示的に実行してください。試行上限100回（通常はそれ未満、再試行を含む）は金額上限ではありません。実際のトークン数・モデル・呼び出し回数・時間を記録し、実費は利用者の請求画面で確認します。
+
+```bash
+# GEMINI_API_KEY を安全に環境変数に設定した後に実行
+python evaluation/grounded_run.py live --out ../grounded-comparison \
+  --model gemini-3.1-flash-lite --compare-model --max-calls 100
+# 同じ評価で得た各題材の判定を再利用：新規API料金なし
+for topic in git agents; do
+  python -m pjt05 "$topic" --record "../grounded-comparison/$topic-grounded-record.json" \
+    --template ../private/course-template.pptx --speaker-notes --output ../grounded-decks
+done
+# 単独で新たに再照合するときだけ（別途API呼び出しあり）
+python -m pjt05 git --record evidence/replay/git-research.json \
+  --grounded-model gemini-3.1-flash-lite --max-llm-calls 20 \
+  --public-demo --output ../grounded-git
+```
+
+比較は同一174件・同一保存根拠・同一モデルで、P1オフライン、P1単段モデル、新方式を分けて集計します。入力は固定シードで並べ替え、正解を送信しません。結果は `live-result.json`（混同行列・誤支持・各クラス再現率・要確認率・根拠提示率・教材判定分布）、`live-transcript.json`（応答・トークン・中断時の部分記録）、`p1-model-result.json`、各題材の再生成用JSONです。中断時は部分記録のみで、成功を報告しません。目標は重大な誤支持0、正例の保留/否定20%以下、確定判定の根拠提示率95%以上。モデル応答は揺らぐため一回の計測だけで一般化しません。
+
+GitHub Actionsを使う場合はリポジトリの **Settings → Secrets and variables → Actions → New repository secret** で名前を `GEMINI_API_KEY` として登録します。専用ブランチ `feature/p1-grounded-llm` で `evaluation/run-gemini.request` を新規作成または更新したコミットのみが評価のトリガーです。キー登録まではトリガーファイルを作成しません。mainへのマージ不要。結果はActionsの `grounded-comparison` 成果物から取得します。

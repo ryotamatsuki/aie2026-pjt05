@@ -98,6 +98,11 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
                                 f'{escape(result["reason"])}<br>{escape(meta["fixture"])}<pre>{escape(meta["code"])}</pre>'
                                 f'期待：{escape(meta["expected"])}<ul>{obs}{logs}</ul>'
                                 '指定の実行例に限った検証であり、主張全体の照合とは別です。</dd>')
+        grounded_detail = ''
+        if 'grounded' in claim:
+            anchors = claim['grounded']['passages']
+            items = ''.join(f'<li>保存要点 {p["note_index"]}（文字位置 {p["start"]}–{p["end"]}）: {escape(p["text"])}</li>' for p in anchors)
+            grounded_detail = f'<dt>根拠箇所（保存要点）</dt><dd><ul>{items}</ul>原資料の逐語引用・ページ内位置ではありません。出典リンクで原資料を確認してください。</dd>'
         detail = f"""
         {badge(STATUSES[2] if conflict else verdict['status'])}
         {('<p>講師編集後の本文・出典は未照合です。以下は以前の記録です。</p>' if conflict else '')}
@@ -108,6 +113,7 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
             {escape(source['locator'])} <span class="muted">取得 {escape(source['retrieved_at'])}</span></dd>
           <dt>PPTXでの位置</dt><dd>主張ID <code>{escape(claim_id)}</code> ／
             選択ウィンドウ <code>{escape(pptx['elements']['claim']['shape_name'])}</code></dd>
+          {grounded_detail}
           {visual_detail}
           {execution_detail}
         </dl>"""

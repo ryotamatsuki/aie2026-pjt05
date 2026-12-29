@@ -1,0 +1,40 @@
+name: Grounded Gemini evaluation
+on:
+  push:
+    branches: [feature/p1-grounded-llm]
+    paths: ['evaluation/run-gemini.request']
+permissions:
+  contents: read
+concurrency:
+  group: pjt05-grounded-gemini
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Run fixed 174-claim comparison
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY is not configured"; exit 1; }
+          python evaluation/grounded_run.py live --out /tmp/grounded-results --model gemini-3.1-flash-lite --compare-model --max-calls 100
+      - name: Generate both public-demo decks from new adjudications
+        run: |
+          for topic in git agents; do
+            python -m pjt05 "$topic" --record "/tmp/grounded-results/$topic-grounded-record.json" --public-demo --speaker-notes --output "/tmp/grounded-results/$topic-deck"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grounded-comparison
+          path: /tmp/grounded-results
+          retention-days: 14
+          if-no-files-found: warn

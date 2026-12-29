@@ -1,0 +1,123 @@
+{
+  "policy": "grounded-v1:locator+verifier:exact-spans",
+  "input_sha256": "482ffa6d23c2e21051d78ae8ffd9c687af63aece4e4ee5df343215514be9d1dc",
+  "n_evaluation": 120,
+  "n_lecture": 54,
+  "results": {
+    "all": {
+      "p1": {
+        "confusion": [
+          [
+            31,
+            0,
+            9
+          ],
+          [
+            0,
+            29,
+            11
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "accuracy": 0.8333333333333334,
+        "correct": 100,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 0.775,
+        "support_precision": 1.0,
+        "correct_claim_review": 0.225,
+        "refutation_recall": 0.725,
+        "unknown_recall": 1.0,
+        "matched_note_rate": 1.0
+      }
+    },
+    "git": {
+      "p1": {
+        "confusion": [
+          [
+            16,
+            0,
+            4
+          ],
+          [
+            0,
+            17,
+            3
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "accuracy": 0.8833333333333333,
+        "correct": 53,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 0.8,
+        "support_precision": 1.0,
+        "correct_claim_review": 0.2,
+        "refutation_recall": 0.85,
+        "unknown_recall": 1.0,
+        "matched_note_rate": 1.0
+      }
+    },
+    "agents": {
+      "p1": {
+        "confusion": [
+          [
+            15,
+            0,
+            5
+          ],
+          [
+            0,
+            12,
+            8
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "accuracy": 0.7833333333333333,
+        "correct": 47,
+        "false_support": 0,
+        "contradiction_as_support": 0,
+        "support_recall": 0.75,
+        "support_precision": 1.0,
+        "correct_claim_review": 0.25,
+        "refutation_recall": 0.6,
+        "unknown_recall": 1.0,
+        "matched_note_rate": 1.0
+      }
+    }
+  },
+  "lecture": {
+    "git": {
+      "historical": {
+        "支持される": 18,
+        "確認できない": 9
+      },
+      "p1": {
+        "確認できない": 26,
+        "支持される": 1
+      }
+    },
+    "agents": {
+      "historical": {
+        "支持される": 21,
+        "確認できない": 6
+      },
+      "p1": {
+        "確認できない": 27
+      }
+    }
+  },
+  "mode": "P1 offline / historical lecture replay"
+}

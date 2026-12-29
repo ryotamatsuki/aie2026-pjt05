@@ -183,6 +183,7 @@ def apply(deck, mapping, approved, selected):
             item['pptx']['elements'].pop('review')
         for role, shape in shapes.items():
             item['pptx']['elements'][role]['text_sha256'] = digest(shape.text)
+        item.pop('grounded', None)  # prior claim/source anchors are no longer valid
         item.update(deepcopy(after))
         part = slide.part
         name = str(part.partname).lstrip('/')

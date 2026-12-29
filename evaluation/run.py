@@ -17,7 +17,8 @@ from pjt05.semantic import judge
 LABELS = core.STATUSES
 
 def read(path):
-    groups = list(csv.reader(path.open(encoding='utf-8'), delimiter='|'))[1:]
+    with path.open(encoding='utf-8') as stream:
+        groups = list(csv.reader(stream, delimiter='|'))[1:]
     assert all(len(g)==10 for g in groups) and all(g[0] in core.TOPICS for g in groups)
     rows = []
     for i, (topic, url, section, premise, *claims) in enumerate(groups, 1):

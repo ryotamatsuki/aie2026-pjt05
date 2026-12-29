@@ -204,7 +204,7 @@ def check_cards(cards: list[dict], record: dict, llm=None) -> list[dict]:
             entries = []
         by_id = {entry.get('id'): entry for entry in entries if isinstance(entry.get('id'), str)}
         valid_ids = len(entries) == len(batch) and set(by_id) == {card['id'] for card in batch}
-        for check in checks[start:start + len(batch)]:
+        for check in checks[start:start + batch_size]:
             if check['claim_id'] not in {card['id'] for card in batch}:
                 continue
             match = by_id.get(check['claim_id'], {}) if valid_ids else {}
@@ -262,6 +262,10 @@ def seal(record):
 
 
 def verify_record(record):
+    if 'grounded_policy' in record:
+        from .grounded import POLICY
+        if record['grounded_policy'] != POLICY or 'integrity' not in record:
+            raise ValueError('根拠特定方式の版または検証記録が不正です')
     if 'semantic_policy' in record and record['semantic_policy'] != SEMANTIC_POLICY:
         raise ValueError('意味照合ルール版が一致しません。再照合してください。')
     if 'integrity' in record and record['integrity'] != {'policy': CHECK_POLICY, 'sha256': digest(record)}:
@@ -292,6 +296,9 @@ def draft_from_record(record: dict, llm=None) -> tuple[list[dict], list[dict]]:
             or check.get('status') not in STATUSES or not str(check.get('reason', '')).strip()
         ):
             raise ValueError(f'保存済みの照合結果が下書き・出典と一致しません: {plan["id"]}')
+        if 'grounded_policy' in record:
+            from .grounded import validate_saved
+            validate_saved(card, record, check)
     if 'integrity' not in record:
         checks = [dict(c, status=STATUSES[2], reason='旧記録・未検証。保存された判定は無効です。') for c in checks]
     return cards, checks
@@ -336,4 +343,6 @@ def build_claim_map(record: dict, cards: list[dict], checks: list[dict], locatio
             'verdict': {'status': check['status'], 'reason': check['reason']},
             'pptx': location,
         }
+        if 'grounded' in check:
+            claims[card['id']]['grounded'] = check['grounded']
     return {'schema_version': 1, 'topic': record['topic'], 'claims': claims}

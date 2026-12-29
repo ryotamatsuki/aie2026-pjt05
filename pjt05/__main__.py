@@ -39,11 +39,15 @@ def main():
     parser.add_argument('--execution-examples', action='store_true', help='O-3の編集可能な承認済み実行例を追加（実行しない）')
     parser.add_argument('--verify-execution', action='store_true', help='O-3実行例を追加し、隔離環境で検証')
     parser.add_argument('--speaker-notes', action='store_true', help='O-4の編集可能な講師ノートを全ページに追加')
-    parser.add_argument('--model', help='本文と照合に使う Gemini のモデルID')
+    models = parser.add_mutually_exclusive_group()
+    models.add_argument('--model', help='本文と照合に使う Gemini のモデルID')
+    models.add_argument('--grounded-model', help='保存本文を根拠選定・意味照合の二段階で再判定する Gemini モデルID')
     parser.add_argument('--refresh', action='store_true', help='公式資料を再取得して調査記録を更新')
     parser.add_argument('--max-llm-calls', type=int, default=50)
     parser.add_argument('--recheck', action='store_true', help='保存本文を現在の意味照合で再判定（承認済み対訳とは別版）')
     args = parser.parse_args()
+    if args.grounded_model and (not args.record or args.refresh or args.recheck):
+        parser.error('--grounded-model は --record 専用です。--refresh / --recheck と併用できません')
     if args.recheck and (not args.record or args.model):
         parser.error('--recheck は --record と併用し、APIは使用しません')
     if args.refresh and (not args.model or args.record):
@@ -63,6 +67,13 @@ def main():
             refresh_sources(record, llm)
         cards, checks = draft_from_record(record, llm)
         from .core import SEMANTIC_POLICY, check_cards
+        if args.grounded_model:
+            from .grounded import POLICY, run
+            llm = Gemini(args.grounded_model, args.max_llm_calls)
+            checks = run(cards, record, llm)
+            record['grounded_policy'] = POLICY
+        elif args.model or args.recheck:
+            record.pop('grounded_policy', None)
         if args.recheck:
             checks = check_cards(cards, record)
             record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': 'offline-semantic'}
@@ -119,7 +130,7 @@ def main():
         publish(target, claim_map, args.output / f"{stem}-review.html")
         write_json(args.output / f'{stem}-research.json', record)
         write_json(args.output / f'{stem}-run.json', {
-            'topic': stem, 'mode': 'gemini' if llm else 'replay' if args.record else 'offline',
+            'topic': stem, 'mode': 'gemini-grounded' if args.grounded_model else 'gemini' if llm else 'replay' if args.record else 'offline',
             'model': llm.model if llm else record.get('generated_draft', {}).get('model'),
             'template': 'course' if args.template else 'public-demo',
             'source_mode': 'live' if args.refresh else 'saved-record',
