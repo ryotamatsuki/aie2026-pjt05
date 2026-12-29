@@ -348,7 +348,7 @@ git clone の記述がないため、英語版にも **Not verified** と赤色�
 
 ### O-6：使い方と効果を示すデモ動画
 
-**[デモ動画（MP4・3分20秒）](demo/pjt05-demo.mp4)** ｜ [字幕・章構成](demo/transcript.md) ｜ [実行・評価結果](evidence/o6-demo-results.json) ｜ [動画検証](demo/video-verification.json)
+**[デモ動画（MP4・3分20秒）](demo/pjt05-demo.mp4)** ｜ [字幕・章構成](demo/transcript.md) ｜ [実行・評価結果](evidence/o6-demo-results.json) ｜ [動画検証](demo/video-verification.json) ｜ [回帰・再現検証記録](evidence/o6-verification.md)
 
 公開可能な自作テンプレートによる実行記録を編集した字幕付き・無音の動画です。配布テンプレート、そのテンプレートを用いたPPTX、講座内限定資料、認証情報は動画にもリポジトリにも含めません。公開版での再生成、講師確認レポートの該当箇所、年度誤記（検証専用メタデータ）から部分更新、Gitコマンド誤記の修正、編集可能な図表、隔離実行、講師ノート、英語版、2題材の実測結果を収録しています。
 
