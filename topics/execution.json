@@ -1,0 +1,102 @@
+{
+  "git-03": {
+    "kind": "git",
+    "code": "git init -b main repo\ngit clone repo copy",
+    "fixture": "空の練習用ディレクトリ",
+    "expected": "repo と copy に .git ができる",
+    "claim": "git initコマンドで新規リポジトリを作成し、git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
+    "title": "スタート方法を選ぶ",
+    "source_id": "book",
+    "source_url": "https://git-scm.com/docs/gittutorial"
+  },
+  "git-05": {
+    "kind": "git",
+    "code": "git status --short",
+    "fixture": "追跡済み note.txt を編集済み",
+    "expected": " M note.txt が表示される",
+    "claim": "git statusコマンドを使用することで、作業中のファイルやステージングエリアにおける現在の状態を確認できます。",
+    "title": "状態を確認する",
+    "source_id": "book",
+    "source_url": "https://git-scm.com/docs/gittutorial"
+  },
+  "git-06": {
+    "kind": "git",
+    "code": "git diff\ngit diff --staged",
+    "fixture": "note.txt の変更を追加後、再編集",
+    "expected": "作業ツリーとステージで異なる差分",
+    "claim": "git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。",
+    "title": "変更の差を読む",
+    "source_id": "book",
+    "source_url": "https://git-scm.com/docs/gittutorial"
+  },
+  "git-08": {
+    "kind": "git",
+    "code": "git commit -m \"Add note\"",
+    "fixture": "note.txt をステージ済み",
+    "expected": "新しいコミットに note.txt が記録される",
+    "claim": "git commitコマンドを実行すると、ステージングエリアに準備された変更内容が新たなコミット履歴として記録されます。",
+    "title": "コミットを作る",
+    "source_id": "book",
+    "source_url": "https://git-scm.com/docs/gittutorial"
+  },
+  "git-09": {
+    "kind": "git",
+    "code": "git log --oneline",
+    "fixture": "2コミットを記録済み",
+    "expected": "2件のコミットメッセージを表示",
+    "claim": "git logコマンドを使用することで、プロジェクトにおいて過去に行われたすべてのコミット履歴を一覧表示できます。",
+    "title": "履歴を確認する",
+    "source_id": "book",
+    "source_url": "https://git-scm.com/docs/gittutorial"
+  },
+  "git-11": {
+    "kind": "git",
+    "code": "git switch -c fix-readme",
+    "fixture": "main に初期コミットあり",
+    "expected": "fix-readme に切り替わる",
+    "claim": "git switch -cコマンドを使用することで、新規にブランチを作成し、即座に切り替えることができます。",
+    "title": "新しい枝を作る",
+    "source_id": "switch",
+    "source_url": "https://git-scm.com/docs/git-switch"
+  },
+  "git-14": {
+    "kind": "git",
+    "code": "git fetch origin",
+    "fixture": "ローカルの模擬リモートに更新あり",
+    "expected": "origin/main は進み、手元のHEADは不変",
+    "claim": "git fetchコマンドを実行すると、リモートの最新情報を取得しますが、通常は現在のブランチには統合されません。",
+    "title": "取得と統合の違い",
+    "source_id": "book",
+    "source_url": "https://git-scm.com/docs/gittutorial"
+  },
+  "git-15": {
+    "kind": "git",
+    "code": "git push origin main",
+    "fixture": "同一隔離環境の模擬リモート",
+    "expected": "リモートmainがローカルHEADと一致",
+    "claim": "git pushコマンドは、ローカルで作成したGitオブジェクトを送信し、リモート側の参照先を更新します。",
+    "title": "ブランチを送る",
+    "source_id": "push",
+    "source_url": "https://git-scm.com/docs/git-push"
+  },
+  "agents-13": {
+    "kind": "python",
+    "code": "for step in range(3):\n    print(step + 1)",
+    "fixture": "最大3回の仮想処理",
+    "expected": "1、2、3を出力して停止",
+    "claim": "目標の達成状況や設定した上限値に基づいて、エージェントの動作を停止させる設計が可能です。",
+    "title": "終了の判定",
+    "source_id": "anth",
+    "source_url": "https://www.anthropic.com/research/building-effective-agents"
+  },
+  "agents-20": {
+    "kind": "python",
+    "code": "known = {\"source-1\"}\nresult = {\"source_id\": \"unknown\"}\nprint(result[\"source_id\"] in known)",
+    "fixture": "取得結果を模擬した辞書",
+    "expected": "False（登録されていない出典ID）",
+    "claim": "出力形式が正しくても、値の意味や妥当性はアプリケーション側での検証が必要です。",
+    "title": "値の意味を検証する",
+    "source_id": "structured",
+    "source_url": "https://aistudio.google.com/docs/structured-output.md"
+  }
+}

@@ -5,7 +5,7 @@ from uuid import uuid4
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_AUTO_SHAPE_TYPE
-from pptx.enum.text import MSO_ANCHOR
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
 
@@ -114,10 +114,49 @@ def overview(presentation, record, cards, course):
     text(slide, .74, 5.88, 11.7, .45, '各スライドの問いで、同じ操作や考え方を自分の例に当てはめます。', 15, color=MUTED)
 
 
-def lesson(presentation, card, check, source, course, visual=None):
+def lesson(presentation, card, check, source, course, visual=None, execution=None):
     slide = content_slide(presentation, card['title'], card['slide'], course)
     text(slide, .74, .86, 11.8, .34, card['section'], 13, color=ACCENT, bold=True)
-    if visual:
+    execution_meta = None
+    if execution:
+        # O-3 examples get their own editable textbox; no overlap with O-2 visuals.
+        visual_meta = None
+        panel(slide, .72, 1.33, 11.85, 1.10, PALE)
+        text(slide, .95, 1.40, 11.34, .25, '要点', 13, color=ACCENT, bold=True)
+        claim = text(slide, .95, 1.68, 11.32, .63, card['claim'], 22 if len(card['claim']) < 76 else 19, bold=True)
+        text(slide, .74, 2.56, 7.54, .35, '実行例（練習用）', 17, color=ACCENT, bold=True)
+        fixture = text(slide, .74, 2.99, 7.54, .37, execution['fixture'], 15, color=MUTED)
+        fixture.name = f'execution-fixture:{card["id"]}'
+        code = panel(slide, .74, 3.43, 7.54, 1.48, GRAY)
+        frame = code.text_frame
+        frame.clear()
+        frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+        frame.margin_left = Inches(.18)
+        frame.margin_right = Inches(.12)
+        frame.word_wrap = False
+        for i, line in enumerate(execution['code'].splitlines()):
+            para = frame.paragraphs[0] if i == 0 else frame.add_paragraph()
+            para.alignment = PP_ALIGN.LEFT
+            run = para.add_run()
+            run.text = line
+            run.font.name = FONT
+            run.font.size = Pt(18)
+            run.font.color.rgb = INK
+        code.name = f'execution:{card["id"]}'
+        expected = text(slide, .74, 5.03, 7.54, .65, '期待する結果：'+execution['expected'], 15, color=MUTED)
+        expected.name = f'execution-expected:{card["id"]}'
+        execution_meta = {'kind': execution['kind'], 'code': execution['code'],
+                          'fixture': execution['fixture'], 'expected': execution['expected'],
+                          'shape_id': code.shape_id, 'shape_name': code.name,
+                          'text_sha256': sha256(code.text.encode('utf-8')).hexdigest(),
+                          'context': {role: {'shape_id': shape.shape_id, 'shape_name': shape.name,
+                                             'text_sha256': sha256(shape.text.encode()).hexdigest()}
+                                      for role,shape in [('fixture',fixture),('expected',expected)]}}
+        panel(slide, 8.54, 2.56, 4.03, 3.18, GRAY)
+        for y, label, value in ((2.72, '試してみる', card['exercise']), (4.20, '考えてみる', card['check'])):
+            text(slide, 8.75, y, 3.60, .29, label, 14, color=ACCENT, bold=True)
+            text(slide, 8.75, y+.37, 3.60, .82, value, 16)
+    elif visual:
         from .visuals import render_visual
         panel(slide, .72, 1.33, 11.85, 1.10, PALE)
         text(slide, .95, 1.40, 11.34, .25, '要点', 13, color=ACCENT, bold=True)
@@ -152,6 +191,7 @@ def lesson(presentation, card, check, source, course, visual=None):
         'slide_id': slide.slide_id,
         'slide_number': card['slide'],
         **({'visual': visual_meta} if visual_meta else {}),
+        **({'execution': execution_meta} if execution_meta else {}),
         'elements': {
             role: {'shape_id': shape.shape_id, 'shape_name': shape.name,
                    'text_sha256': sha256(shape.text.encode('utf-8')).hexdigest()}
@@ -172,14 +212,14 @@ def conclusion(presentation, record, course):
         text(slide, .97, 3.10 + .77 * i, 11.33, .58, f'{i+1}　{line}', 18)
 
 
-def render_deck(record: dict, cards: list[dict], checks: list[dict], template: Path | None, target: Path, visuals=None):
+def render_deck(record: dict, cards: list[dict], checks: list[dict], template: Path | None, target: Path, visuals=None, examples=None):
     presentation = load_template(template)
     if template is None:
         presentation.slide_width, presentation.slide_height = Inches(13.333), Inches(7.5)
     cover(presentation, record, template is not None)
     overview(presentation, record, cards, template is not None)
     locations = [
-        lesson(presentation, card, check, record['sources'][card['source_id']], template is not None, (visuals or {}).get(card['id']))
+        lesson(presentation, card, check, record['sources'][card['source_id']], template is not None, (visuals or {}).get(card['id']), (examples or {}).get(card['id']))
         for card, check in zip(cards, checks, strict=True)
     ]
     conclusion(presentation, record, template is not None)

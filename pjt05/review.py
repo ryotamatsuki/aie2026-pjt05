@@ -43,6 +43,7 @@ dl { margin: .65rem 0 0; display: grid; grid-template-columns: 7.2em 1fr; gap: .
 dt { font-weight: 650; }
 dd { margin: 0; }
 code { font-size: .95em; }
+pre { white-space: pre-wrap; background: #f2f6f7; padding: .5rem; }
 @media (max-width: 540px) { dl { grid-template-columns: 1fr; gap: .2rem; } dd { margin-bottom: .35rem; } }
 @media print {
   :root { background: white; }
@@ -69,7 +70,7 @@ def source_link(source: dict) -> str:
     return escape(source['title'])
 
 
-def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflict=None) -> str:
+def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflict=None, execution=None) -> str:
     heading = f'<h3>スライド {number}　{escape(title)}</h3>'
     if item is None:
         detail = '<p class="muted">このページのファクトチェック対象はありません。</p>'
@@ -83,6 +84,20 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
         if visual:
             objects = ', '.join(obj['shape_name'] for obj in visual['objects'])
             visual_detail = f'<dt>編集可能な図表</dt><dd>{escape(visual["heading"])}<br>{escape(visual["basis"])}<br>図表は独立した意味照合の対象外です。講師が確認してください。<br><code>{escape(objects)}</code></dd>'
+        execution_detail = ''
+        meta = pptx.get('execution')
+        if meta:
+            result = execution or {'state':'not_requested','reason':'未実行。O-3検証コマンドで再確認してください。'}
+            if conflict:
+                result = {'state':'blocked','reason':'講師編集との競合。以前の実行結果は無効です。'}
+            labels = {'passed':'一致','failed':'不一致・実行失敗','blocked':'実行拒否',
+                      'unavailable':'隔離環境なし','not_requested':'未実行'}
+            obs = ''.join(f'<li>{escape(c["check"])}：{escape(c["observed"])}</li>' for c in result.get('checks',[]))
+            logs = ''.join(f'<li>終了コード {s["exit_code"]}<pre>{escape(s["stdout"]+s["stderr"])}</pre></li>' for s in result.get('steps',[]))
+            execution_detail = (f'<dt>O-3実行検証</dt><dd><strong>{escape(labels.get(result["state"],result["state"]))}</strong>：'
+                                f'{escape(result["reason"])}<br>{escape(meta["fixture"])}<pre>{escape(meta["code"])}</pre>'
+                                f'期待：{escape(meta["expected"])}<ul>{obs}{logs}</ul>'
+                                '指定の実行例に限った検証であり、主張全体の照合とは別です。</dd>')
         detail = f"""
         {badge(STATUSES[2] if conflict else verdict['status'])}
         {('<p>講師編集後の本文・出典は未照合です。以下は以前の記録です。</p>' if conflict else '')}
@@ -94,12 +109,24 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
           <dt>PPTXでの位置</dt><dd>主張ID <code>{escape(claim_id)}</code> ／
             選択ウィンドウ <code>{escape(pptx['elements']['claim']['shape_name'])}</code></dd>
           {visual_detail}
+          {execution_detail}
         </dl>"""
     return f'<li><article id="slide-{number}">{heading}{detail}</article></li>'
 
 
-def write_review(path: Path, title: str, claim_map: dict) -> None:
+def write_review(path: Path, title: str, claim_map: dict, execution_report=None) -> None:
     claims = claim_map['claims']
+    executions = {r['claim_id']:r for r in (execution_report or {}).get('rows',[])}
+    failures = [r for r in executions.values() if r['state'] in ('failed','blocked','unavailable')]
+    execution_notice = ('<section><h2>O-3 実行検証の要確認</h2><ul>' + ''.join(
+        f'<li><a href="#slide-{r["slide_number"]}">スライド {r["slide_number"]}</a> {escape(r["state"])}: {escape(r["reason"])}</li>'
+        for r in failures) + '</ul></section>') if failures else ''
+    if execution_report:
+        counts_o3 = execution_report['counts']
+        execution_notice = ('<section><h2>O-3 実行検証（ファクトチェックとは別）</h2>'
+                            f'<p>一致 {counts_o3["passed"]} ／ 不一致 {counts_o3["failed"]} ／ 拒否 {counts_o3["blocked"]} ／ '
+                            f'環境なし {counts_o3["unavailable"]} ／ 未実行 {counts_o3["not_requested"]} ／ 対象外 {counts_o3["not_applicable"]}</p></section>') + execution_notice
+
     by_slide = {item['pptx']['slide_number']: (claim_id, item) for claim_id, item in claims.items()}
     conflicts = claim_map.get('manual_conflicts', {})
     needs_review = sorted(
@@ -125,7 +152,7 @@ def write_review(path: Path, title: str, claim_map: dict) -> None:
     slides = [
         render_slide(1, '表紙', None),
         render_slide(2, 'この講義の進め方', None),
-        *(render_slide(number, item[1]['slide_title'], item, conflicts.get(item[0])) for number, item in sorted(by_slide.items())),
+        *(render_slide(number, item[1]['slide_title'], item, conflicts.get(item[0]), executions.get(item[0])) for number, item in sorted(by_slide.items())),
         render_slide(max(by_slide) + 1, 'まとめと確認', None),
     ]
     report = f"""<!doctype html>
@@ -147,6 +174,7 @@ def write_review(path: Path, title: str, claim_map: dict) -> None:
   <nav aria-label="レポート内の移動"><a href="#needs-review">要確認 {len(needs_review)} 件</a>
     <a href="#slides">全スライド</a></nav>
   {conflict_notice}
+  {execution_notice}
   <section id="needs-review">
     <h2>要確認の箇所</h2>
     {priority}

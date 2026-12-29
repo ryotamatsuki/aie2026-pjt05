@@ -16,6 +16,9 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] in ('update-plan', 'update-apply'):
         from .update import cli
         return cli(sys.argv[1], sys.argv[2:])
+    if len(sys.argv) > 1 and sys.argv[1] == 'verify-execution':
+        from .execution import cli
+        return cli(sys.argv[2:])
     root = Path(__file__).resolve().parents[1]
     parser = ArgumentParser(description='調査記録を使って講義スライドを生成')
     parser.add_argument('topic', choices=TOPICS)
@@ -27,6 +30,8 @@ def main():
     templates.add_argument('--public-demo', action='store_true', help='配布テンプレートを使わない動作確認')
     parser.add_argument('--no-visuals', action='store_true', help='O-2の追加図表を生成せず従来レイアウトで出力')
     parser.add_argument('--visual-catalog', type=Path, default=root / 'topics' / 'visuals.json')
+    parser.add_argument('--execution-examples', action='store_true', help='O-3の編集可能な承認済み実行例を追加（実行しない）')
+    parser.add_argument('--verify-execution', action='store_true', help='O-3実行例を追加し、隔離環境で検証')
     parser.add_argument('--model', help='本文と照合に使う Gemini のモデルID')
     parser.add_argument('--refresh', action='store_true', help='公式資料を再取得して調査記録を更新')
     parser.add_argument('--max-llm-calls', type=int, default=50)
@@ -51,12 +56,18 @@ def main():
             record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': llm.model}
         specs = {} if args.no_visuals else load_visuals(args.visual_catalog, args.topic)
         visuals, visual_decisions = select_visuals(record, cards, checks, specs)
+        examples = {}
+        if args.execution_examples or args.verify_execution:
+            from .execution import select_examples
+            examples = select_examples(record,cards,checks)
+            if set(examples) & set(visuals):
+                raise ValueError('O-2図表とO-3実行例の配置が競合しています')
         args.output.mkdir(parents=True, exist_ok=True)
         stem = args.topic
         target = args.output / f'{stem}.pptx'
         temp = args.output / f'{stem}.working.pptx'
         try:
-            locations = render_deck(record, cards, checks, args.template, temp, visuals)
+            locations = render_deck(record, cards, checks, args.template, temp, visuals, examples)
             claim_map = build_claim_map(record, cards, checks, locations)
             claim_map['deck_id'] = Presentation(temp).core_properties.identifier
             claim_map['title'] = record['title']
@@ -69,7 +80,12 @@ def main():
             'topic': stem, 'schema_version': 1, 'enabled': not args.no_visuals,
             'decisions': visual_decisions, 'visuals': {cid: item['pptx']['visual']
                 for cid, item in claim_map['claims'].items() if 'visual' in item['pptx']}})
-        write_review(args.output / f'{stem}-review.html', record['title'], claim_map)
+        execution_report = None
+        if args.verify_execution:
+            from .execution import verify
+            execution_report = verify(target,claim_map)
+            write_json(args.output / f'{stem}-execution-report.json',execution_report)
+        write_review(args.output / f'{stem}-review.html', record['title'], claim_map, execution_report)
         write_json(args.output / f'{stem}-research.json', record)
         write_json(args.output / f'{stem}-run.json', {
             'topic': stem, 'mode': 'gemini' if llm else 'replay' if args.record else 'offline',
@@ -78,6 +94,8 @@ def main():
             'source_mode': 'live' if args.refresh else 'saved-record',
             'slides': len(cards) + 3, 'claims_checked': len(checks),
             'visuals_generated': len(visuals), 'visuals_skipped': sum(d['state']=='skipped' for d in visual_decisions),
+            'execution_examples': len(examples),
+            'execution_results': execution_report['counts'] if execution_report else None,
             'seconds': round(perf_counter() - start, 3),
             'api_calls': llm.calls if llm else 0,
             'tokens': llm.usage if llm else {},
@@ -86,7 +104,9 @@ def main():
     except (KeyError, TypeError, ValueError, OSError) as error:
         parser.exit(1, f'生成できませんでした。{error}\n')
     print(target)
+    if execution_report and (execution_report['counts']['passed']==0 or any(execution_report['counts'][s] for s in ('failed','blocked','unavailable'))):
+        return 2
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())
