@@ -1,0 +1,13 @@
+{
+  "dataset":"source-version-independent-candidate-v1",
+  "purpose":"評価用の歴史的主張（実教材の旧スライドに入っていたという主張ではない）。公式配布元の版履歴で検証し、原資料で裁定できなければ未裁定。",
+  "cases":[
+    {"id":"git-change","topic":"git","kind":"historical-change","claim":"Gitにはブランチ切り替え専用のサブコマンドがありません。","old_version":"2.22.0","new_version":"2.23.0","source_repo":"git/git","source_path":"Documentation/RelNotes/2.23.0.txt","expected_new":"支持されない","expected_old":"確認できない","correction":"Git 2.23ではブランチ切り替え専用のgit switchが導入されました。"},
+    {"id":"agents-change","topic":"agents","kind":"historical-change","claim":"OpenAI Agents SDKはセッションによる会話履歴管理機能を備えていません。","old_version":"0.0.x","new_version":"0.2.0","source_repo":"openai/openai-agents-python","source_path":"docs/sessions.md","expected_new":"支持されない","expected_old":"確認できない","correction":"OpenAI Agents SDKではセッションを使って会話履歴を管理できます。"},
+    {"id":"git-stable","topic":"git","kind":"stable","claim":"Gitのステージングではファイルを指定して変更を追加できます。","source_repo":"git/git","source_path":"Documentation/git-add.txt","expected_new":"支持される"},
+    {"id":"agents-stable","topic":"agents","kind":"stable","claim":"OpenAI Agents SDKの実行ループは最大ターン数で制限できます。","source_repo":"openai/openai-agents-python","source_path":"docs/running_agents.md","expected_new":"支持される"},
+    {"id":"git-insufficient","topic":"git","kind":"insufficient","claim":"Git 2.23ではすべてのリポジトリ操作が必ず5ミリ秒で完了します。","source_repo":"git/git","source_path":"Documentation/RelNotes/2.23.0.txt","expected_new":"確認できない"},
+    {"id":"agents-insufficient","topic":"agents","kind":"insufficient","claim":"OpenAI Agents SDKの全エージェントは必ず5ミリ秒以内に完了します。","source_repo":"openai/openai-agents-python","source_path":"docs/running_agents.md","expected_new":"確認できない"}
+  ],
+  "notes":"各ケースの期待値は実験設計上の仮説であり、最終裁定ではない。旧版に記載がないことだけでは否定を証明しない。source_pathは探索対象であり、取得不能なら未裁定を保持。異なる版・資料に変える場合は監査上別記録。"
+}

@@ -1,0 +1,20 @@
+{
+  "protocol": "pjt05-client-outcome-v1",
+  "frozen_date_jst": "2026-12-30",
+  "baseline": "eb7f4323530ba9b349e82d6234fe022d5fa9f308",
+  "rc3_start": "9a850b801802ea06d03fcbb797a7d8aef50107cc",
+  "topics": {
+    "git": {"audience":"受講前の初学者","required":["リポジトリ","コミット","ブランチ","プルリクエスト","フォーク","GitHub上の提出"]},
+    "agents": {"audience":"第1・2回履修済み","required":["ループ","ツール","メモリ","構造化出力","停止条件"]}
+  },
+  "limits": {"tavily_basic_per_topic":12,"github_api_total_per_run":16,"gemini_calls_per_topic":30,"repeat_live_max":3,"no_automatic_distribution":true},
+  "comparators": {"A":"同じ公開可能な題材・学習目標・資料要点・モデルで一段生成（照合なし）","B":"RC2凍結記録","C":"RC3調査・照合・更新候補を使用","ablation":"同じ本文・保存要点で方式のみ比較"},
+  "targets": {"critical_injected_detection":1.0,"critical_false_support":0,"mandatory_review_baseline":271,"mandatory_review_reduction_goal":0.30,"traceability":1.0,"permission_logged":1.0,"unapproved_fetch":0,"out_of_scope_changes":0,"automatic_conflict_apply":0,"critical_layout_defects":0},
+  "education_rubric": ["必須論点網羅","前提知識との接続","段階的説明","具体例","演習と解説","図表の説明力","情報密度","講師ノート","誤解を招かない表現"],
+  "rubric_scale": {"1":"欠落または重大な問題","2":"大幅修正が必要","3":"要件の最低限を満たす","4":"小修正で利用可能","5":"具体的根拠により十分"},
+  "evaluation_sets": {"historical_rc2":"120/108件は凍結済み・独立性の制約あり","development":"RC2の本文54件と公開版60枚; RC2/RC3既存テストは回帰","holdout":"new source-separated versioned cases in cases.json; correction targets and expected semantics frozen before implementation; adjudication is independent of predictions, not human consensus"},
+  "review_metrics":["全必須確認数","重大疑義の見逃し","確認群と出現位置","根拠到達手順数","修正操作数","対象外差分","残存誤り"],
+  "teacher_time":"未測定; 代替指標から実時間短縮率を推定しない",
+  "unavailable":"取得拒否、API失敗、予算超過、採点不能を失敗または未裁定として明示し、母数から除外しない",
+  "gates":["P0 freeze","P1 actual rights and evidence; version comparison","P2 safety and lower unnecessary review","P3 educational comparison","P4 integrated review workflow","P5 public/course regression and repeated live comparison","P6 evidence and integration decision; no merge without approval"]
+}
