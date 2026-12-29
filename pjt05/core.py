@@ -232,3 +232,26 @@ def reports(output: Path, topic: str, record: dict, checks: list[dict]) -> None:
         'claims': checks,
         'needs_review': [c for c in checks if c['status'] != STATUSES[0]],
     })
+
+def build_claim_map(record: dict, cards: list[dict], checks: list[dict], locations: list[dict]) -> dict:
+    claims = {}
+    for card, check, location in zip(cards, checks, locations, strict=True):
+        source_id = card['source_id']
+        if (
+            check['claim_id'] != card['id'] or check['source_id'] != source_id
+            or check['claim'] != card['claim'] or check['slide'] != location['slide_number']
+        ):
+            raise ValueError(f'主張、照合結果、PPTXの位置が一致しません: {card["id"]}')
+        source = record['sources'][source_id]
+        claims[card['id']] = {
+            'slide_title': card['title'],
+            'claim': card['claim'],
+            'evidence': {
+                'source_id': source_id,
+                **{field: source[field] for field in ('title', 'url', 'locator', 'retrieved_at')},
+                'retrieved_text_sha256': source.get('retrieved_text_sha256'),
+            },
+            'verdict': {'status': check['status'], 'reason': check['reason']},
+            'pptx': location,
+        }
+    return {'schema_version': 1, 'topic': record['topic'], 'claims': claims}

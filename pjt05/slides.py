@@ -1,3 +1,4 @@
+from hashlib import sha256
 from pathlib import Path
 
 from pptx import Presentation
@@ -123,10 +124,25 @@ def lesson(presentation, card, check, source, course):
         panel(slide, x, 3.18, 5.80, 2.55, GRAY)
         text(slide, x + .23, 3.42, 5.35, .36, label, 15, color=ACCENT, bold=True)
         text(slide, x + .23, 4.04, 5.35, 1.10, value, 19)
+    elements = {'claim': claim}
     if check['status'] != '支持される':
-        text(slide, .74, 5.92, 11.8, .54, f'講師確認　{check["status"]}　{check["reason"][:95]}', 11, color=WARN)
-    text(slide, .74, 6.64, 11.15, .44, f'出典　{source["title"]}　｜　{source["locator"]}', 10,
-         color=MUTED, url=source['url'])
+        warning = text(slide, .74, 5.92, 11.8, .54,
+                       f'講師確認　{check["status"]}　{check["reason"][:95]}', 11, color=WARN)
+        warning.name = f'review:{card["id"]}'
+        elements['review'] = warning
+    citation = text(slide, .74, 6.64, 11.15, .44, f'出典　{source["title"]}　｜　{source["locator"]}', 10,
+                    color=MUTED, url=source['url'])
+    citation.name = f'source:{card["id"]}'
+    elements['source'] = citation
+    return {
+        'slide_id': slide.slide_id,
+        'slide_number': card['slide'],
+        'elements': {
+            role: {'shape_id': shape.shape_id, 'shape_name': shape.name,
+                   'text_sha256': sha256(shape.text.encode('utf-8')).hexdigest()}
+            for role, shape in elements.items()
+        },
+    }
 
 
 def conclusion(presentation, record, course):
@@ -147,9 +163,12 @@ def render_deck(record: dict, cards: list[dict], checks: list[dict], template: P
         presentation.slide_width, presentation.slide_height = Inches(13.333), Inches(7.5)
     cover(presentation, record, template is not None)
     overview(presentation, record, cards, template is not None)
-    for card, check in zip(cards, checks, strict=True):
+    locations = [
         lesson(presentation, card, check, record['sources'][card['source_id']], template is not None)
+        for card, check in zip(cards, checks, strict=True)
+    ]
     conclusion(presentation, record, template is not None)
     presentation.core_properties.title = record['title']
     presentation.core_properties.subject = '講師確認用ドラフト'
     presentation.save(target)
+    return locations

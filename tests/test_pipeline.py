@@ -1,3 +1,4 @@
+from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError
@@ -48,9 +49,28 @@ class PipelineTests(unittest.TestCase):
                     self.assertTrue(any(run.hyperlink.address for shape in slide.shapes
                                         if shape.has_text_frame for para in shape.text_frame.paragraphs
                                         for run in para.runs))
-                for kind in ('sources', 'factcheck', 'research'):
+                for kind in ('sources', 'factcheck', 'research', 'claim-map'):
                     self.assertEqual(read_json(output / f'{topic}-{kind}.json'),
                                      read_json(later / f'{topic}-{kind}.json'))
+                claim_map = read_json(output / f'{topic}-claim-map.json')
+                facts = read_json(output / f'{topic}-factcheck.json')['claims']
+                self.assertEqual(claim_map['schema_version'], 1)
+                self.assertEqual(len(claim_map['claims']), len(facts))
+                for fact in facts:
+                    item = claim_map['claims'][fact['claim_id']]
+                    ref = item['pptx']
+                    slide = p.slides[ref['slide_number'] - 1]
+                    self.assertEqual(ref['slide_id'], slide.slide_id)
+                    self.assertEqual(item['evidence']['url'], fact['url'])
+                    self.assertEqual(item['evidence']['locator'], fact['locator'])
+                    for role, element in ref['elements'].items():
+                        found = next(s for s in slide.shapes if s.shape_id == element['shape_id'])
+                        self.assertEqual(found.name, element['shape_name'])
+                        self.assertEqual(sha256(found.text.encode()).hexdigest(), element['text_sha256'])
+                        if role == 'claim':
+                            self.assertEqual(found.text, fact['claim'])
+                        elif role == 'source':
+                            self.assertEqual(found.text_frame.paragraphs[0].runs[0].hyperlink.address, fact['url'])
                 for first, second in zip(p.slides, Presentation(later / f'{topic}.pptx').slides, strict=True):
                     self.assertEqual(first.slide_layout.name, second.slide_layout.name)
                     self.assertEqual([s.text for s in first.shapes if s.has_text_frame],
@@ -108,6 +128,8 @@ class PipelineTests(unittest.TestCase):
                            cwd=ROOT, check=True, capture_output=True)
             result = read_json(output / 'git-factcheck.json')
             self.assertEqual(result['needs_review'][0], checks[0])
+            claim_map = read_json(output / 'git-claim-map.json')
+            self.assertIn('review', claim_map['claims'][cards[0]['id']]['pptx']['elements'])
             self.assertEqual(read_json(output / 'git-run.json')['api_calls'], 0)
             self.assertIn(cards[0]['claim'], [shape.text for shape in
                           Presentation(output / 'git.pptx').slides[2].shapes if shape.has_text_frame])

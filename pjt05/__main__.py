@@ -2,7 +2,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 from time import perf_counter
 
-from .core import (TOPICS, draft_from_record, load_topic,
+from .core import (TOPICS, build_claim_map, draft_from_record, load_topic,
                    read_json, reports, validate_record, write_json)
 from .live import Gemini, refresh_sources
 from .slides import render_deck
@@ -45,11 +45,13 @@ def main():
         target = args.output / f'{stem}.pptx'
         temp = args.output / f'{stem}.working.pptx'
         try:
-            render_deck(record, cards, checks, args.template, temp)
+            locations = render_deck(record, cards, checks, args.template, temp)
+            claim_map = build_claim_map(record, cards, checks, locations)
             temp.replace(target)
         finally:
             temp.unlink(missing_ok=True)
         reports(args.output, stem, record, checks)
+        write_json(args.output / f'{stem}-claim-map.json', claim_map)
         write_json(args.output / f'{stem}-research.json', record)
         write_json(args.output / f'{stem}-run.json', {
             'topic': stem, 'mode': 'gemini' if llm else 'replay' if args.record else 'offline',
