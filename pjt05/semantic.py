@@ -101,7 +101,7 @@ def judge(claim, source):
     if not source:
         return Decision(U, '出典なし')
     if INJECTION.search(claim):
-        return Decision(U, '判定への誘導を含むため保留')
+        return Decision(U, '判定への誘導を含むため保留', method='injection')
     # Exact stored counterexamples remain supported by the existing contract.
     hits = []
     if any(INJECTION.search(t) for t in source.get('notes', [])):
