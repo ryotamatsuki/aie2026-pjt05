@@ -3,6 +3,7 @@ import argparse,csv,hashlib,json,random,sys
 from collections import Counter
 from pathlib import Path
 from time import perf_counter
+from urllib.parse import urlsplit, urlunsplit
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from pjt05 import core,grounded,hybrid
@@ -138,6 +139,45 @@ def count_metrics(rows,key):
         refutation_recall=div(m[1][1],sum(m[1])),unknown_recall=div(m[2][2],sum(m[2])),
         support_review=div(m[0][1]+m[0][2],sum(m[0])))
 
+def normalize_url(url):
+    """Keep scheme, path, query and version; only normalize host case and fragment."""
+    p=urlsplit(url)
+    return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path,p.query,''))
+
+
+def sensitivity(rows, hold_urls, lecture_urls):
+    overlap=sorted(set(map(normalize_url,hold_urls.values())) & set(map(normalize_url,lecture_urls)))
+    excluded=sorted(cid for cid,url in hold_urls.items() if normalize_url(url) in overlap)
+    if set(hold_urls)!={r['id'] for r in rows} or len(rows)!=len(hold_urls):
+        raise ValueError('holdout ID mismatch')
+    filtered=[r for r in rows if r['id'] not in excluded]
+    return dict(normalization='lowercase scheme/authority; remove fragment; preserve path/query/version',
+                overlapping_urls=overlap,excluded_ids=excluded,
+                excluded_groups=sorted({cid.rsplit('-',1)[0] for cid in excluded}),
+                full={k:count_metrics(rows,k) for k in ('single','grounded','hybrid')},
+                excluded={k:count_metrics(filtered,k) for k in ('single','grounded','hybrid')})
+
+
+def replay_sensitivity():
+    # dataset verifies frozen SHA first; derive URLs from the same source records used for prediction.
+    inputs=dataset()
+    hold={m['id']:r['sources'][c['source_id']]['url'] for m,_,c,r in inputs if m['split']=='holdout'}
+    lecture=[r['sources'][c['source_id']]['url'] for m,_,c,r in inputs if m['split']=='lecture']
+    path=ROOT/'evaluation/hybrid/live/live-holdout.tsv'
+    with path.open(encoding='utf8') as f:
+        rows=list(csv.DictReader(f,delimiter='\t'))
+    gold={m['id']:m['gold'] for m,_,_,_ in inputs if m['split']=='holdout'}
+    if any(gold.get(r['id'])!=r['gold'] for r in rows):
+        raise ValueError('frozen labels mismatch')
+    result=sensitivity(rows,hold,lecture)
+    paths=[path,ROOT/'evaluation/hybrid/holdout.txt',ROOT/'evaluation/hybrid/frozen.sha256',
+           ROOT/'evaluation/hybrid/live/live-lecture.tsv',*(ROOT/'evidence/replay'/f'{t}-research.json' for t in core.TOPICS)]
+    result.update(input_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
+                  lecture_scope='54 claim sources in frozen replay records',api_calls=0,
+                  anchors_note='74/74 measures attached/traceable evidence IDs, not semantic correctness')
+    return result
+
+
 def summarize(rows,audit,single,ground,hyb):
     rr=[]
     for (meta,r,_,_),a,s,g,h in zip(rows,audit,single,ground,hyb,strict=True):
@@ -156,14 +196,19 @@ def summarize(rows,audit,single,ground,hyb):
         topic={t:{k:count_metrics([x for x in hold if x['topic']==t],k) for k in keys} for t in core.TOPICS},
         lecture={k:dict(Counter(x[k] for x in lect)) for k in ['historical','audit',*keys]},
         anchors={k:{'definite':sum(x[k]!=U for x in hold),'located':sum(x[k]!=U and bool(x[k+'_ids']) for x in hold)} for k in ('grounded','hybrid')},
-        rows=rr)
+        rows=rr, sensitivity=sensitivity(hold,
+            {m["id"]:r["sources"][c["source_id"]]["url"] for m,_,c,r in rows if m["split"]=="holdout"},
+            [r["sources"][c["source_id"]]["url"] for m,_,c,r in rows if m["split"]=="lecture"]))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--replay-sensitivity',action='store_true')
     p.add_argument('--model',default='gemini-3.1-flash-lite')
     p.add_argument('--audit-model',default='gemini-3.5-flash-lite')
     p.add_argument('--max-calls',type=int,default=115);p.add_argument('--max-audit-calls',type=int,default=30)
     a=p.parse_args();out=a.out;out.mkdir(parents=True,exist_ok=True)
+    if a.replay_sensitivity:
+        result=replay_sensitivity();core.write_json(out/'sensitivity.json',result);return
     rows=dataset();combined={'sources':{}};cards=[]
     for _,r,c,rec in rows:
         combined['sources'][c['id']]=rec['sources'][c['source_id']]
