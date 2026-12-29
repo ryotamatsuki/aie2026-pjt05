@@ -1,0 +1,275 @@
+{
+  "claims": [
+    {
+      "claim_id": "git-01",
+      "slide": 3,
+      "claim": "Gitは変更履歴を管理し、GitHubはGitリポジトリを共有できる場所を提供する。",
+      "source_id": "git",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/get-started/using-git/about-git",
+      "locator": "GitとGitHubの役割"
+    },
+    {
+      "claim_id": "git-02",
+      "slide": 4,
+      "claim": "Gitリポジトリにはファイルの履歴が記録される。",
+      "source_id": "git",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/get-started/using-git/about-git",
+      "locator": "GitとGitHubの役割"
+    },
+    {
+      "claim_id": "git-03",
+      "slide": 5,
+      "claim": "git initは新しいリポジトリを初期化し、git cloneは既存リポジトリのコピーを作る。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-04",
+      "slide": 6,
+      "claim": "Gitのステージは次のコミットに含める内容を選ぶために使う。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-05",
+      "slide": 7,
+      "claim": "git statusは、作業ツリーやステージの変更状態を表示する。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-06",
+      "slide": 8,
+      "claim": "git diffは通常、作業ツリーとステージの差を表示し、--stagedはステージ済みの差を表示する。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-07",
+      "slide": 9,
+      "claim": "git addにパスを渡すと、そのパスの変更をステージできる。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-08",
+      "slide": 10,
+      "claim": "git commitは通常、ステージされた内容を新しい履歴として記録する。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-09",
+      "slide": 11,
+      "claim": "git logでコミット履歴を確認できる。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-10",
+      "slide": 12,
+      "claim": "Gitのブランチは特定のコミットを指し、そこから独立して作業を進められる。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-11",
+      "slide": 13,
+      "claim": "git switch -cは新しいブランチを作成して切り替える。",
+      "source_id": "switch",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/docs/git-switch",
+      "locator": "DESCRIPTION・OPTIONS"
+    },
+    {
+      "claim_id": "git-12",
+      "slide": 14,
+      "claim": "git switchは指定した既存ブランチへ切り替えられる。",
+      "source_id": "switch",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/docs/git-switch",
+      "locator": "DESCRIPTION・OPTIONS"
+    },
+    {
+      "claim_id": "git-13",
+      "slide": 15,
+      "claim": "リモートは、共同作業でやりとりする別のリポジトリを参照する設定である。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-14",
+      "slide": 16,
+      "claim": "git fetchはリモートの情報を取得し、通常は現在の作業ブランチに統合しない。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-15",
+      "slide": 17,
+      "claim": "git pushはリモート側の参照を更新し、対応するGitオブジェクトを送る。",
+      "source_id": "push",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/docs/git-push",
+      "locator": "DESCRIPTION"
+    },
+    {
+      "claim_id": "git-16",
+      "slide": 18,
+      "claim": "Gitは競合を自動解決できない場合、利用者に調整を求める。",
+      "source_id": "book",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/book/en/v2",
+      "locator": "Git Basics・Git Branching"
+    },
+    {
+      "claim_id": "git-17",
+      "slide": 19,
+      "claim": "フォークは元と関連づけられた別のリポジトリである。",
+      "source_id": "fork",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/pull-requests/reference/forks",
+      "locator": "What makes forks distinct from branches"
+    },
+    {
+      "claim_id": "git-18",
+      "slide": 20,
+      "claim": "フォークには独自の権限と設定がある。",
+      "source_id": "fork",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/pull-requests/reference/forks",
+      "locator": "What makes forks distinct from branches"
+    },
+    {
+      "claim_id": "git-19",
+      "slide": 21,
+      "claim": "プルリクエストは、あるブランチの変更を別のブランチへ取り込む提案である。",
+      "source_id": "pr",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+      "locator": "概要と比較ブランチ"
+    },
+    {
+      "claim_id": "git-20",
+      "slide": 22,
+      "claim": "PRには取り込み先のbaseと、変更を持つheadがある。",
+      "source_id": "pr",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+      "locator": "概要と比較ブランチ"
+    },
+    {
+      "claim_id": "git-21",
+      "slide": 23,
+      "claim": "GitHubのPRで変更差分やコミットを確認できる。",
+      "source_id": "pr",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+      "locator": "概要と比較ブランチ"
+    },
+    {
+      "claim_id": "git-22",
+      "slide": 24,
+      "claim": "GitHub flowでは、同じ作業ブランチへの追加コミットが対応するPRに反映される。",
+      "source_id": "flow",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "GitHub flowの手順"
+    },
+    {
+      "claim_id": "git-23",
+      "slide": 25,
+      "claim": "GitHub flowでは、合意した変更はPRから取り込める。",
+      "source_id": "flow",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "GitHub flowの手順"
+    },
+    {
+      "claim_id": "git-24",
+      "slide": 26,
+      "claim": "GitHub Classroomでは課題の招待を受け入れると課題用リポジトリが作成される。",
+      "source_id": "class",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/education/manage-coursework-with-github-classroom/participate-in-an-assignment-from-github-classroom/complete-an-assignment-in-github-classroom",
+      "locator": "課題の受け入れ"
+    },
+    {
+      "claim_id": "git-25",
+      "slide": 27,
+      "claim": "作業ブランチの変更をGitHub上で見るには、対応する変更をリモートに送る必要がある。",
+      "source_id": "flow",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "GitHub flowの手順"
+    },
+    {
+      "claim_id": "git-26",
+      "slide": 28,
+      "claim": ".gitignoreは未追跡のファイルを除外できるが、すでに追跡されているファイルにはそのまま効かない。",
+      "source_id": "ignore",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://git-scm.com/docs/gitignore",
+      "locator": "DESCRIPTION"
+    },
+    {
+      "claim_id": "git-27",
+      "slide": 29,
+      "claim": "GitHub flowでは、ブランチ、コミット、PRを使って変更を共有・確認する。",
+      "source_id": "flow",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "GitHub flowの手順"
+    }
+  ],
+  "needs_review": []
+}

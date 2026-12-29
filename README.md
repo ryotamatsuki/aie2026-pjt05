@@ -1,15 +1,68 @@
 # PJT05 講義資料作成支援ツール
 
-AIエンジニアリング実践講座 2026 Autumn 最終課題。
+AIエンジニアリング実践講座 2026 Autumn 最終課題。GitとGitHubの使い方、AIエージェントの２題材を、共通の処理で講師確認用のPowerPointにします。
 
 ## 最終課題での取り組み
 
-講義の題材と参考資料をもとに、調査、出典の記録、事実確認、編集可能な PowerPoint の生成を支援するツールを開発します。現在は初期設定の段階です。
+題材ごとに構成と参考情報を設定し、一次資料の要点を保存します。本文は主張ごとに根拠と照合し、編集可能なテキスト・表・図形として配布テンプレートに配置します。照合結果の「支持されない」「確認できない」は講師確認用の欄と公開可能な照合結果に出します。各題材は30枚です。
 
-## 開発時のファイル管理
+### 生成モードと実装方針
 
-講座の配布資料、配布テンプレートで生成した PPTX、取得した原文は、リポジトリ外に置きます。API キーは環境変数で管理します。
+- **保存済み記録モード**。記録済みの公式資料の要点から再生成します。既知の表現を照合し、判断できない表現は講師へ回します。APIなしで動作し、提出資料の再生成に使用しました。
+- **Geminiモード**。公開資料から作成した要点を用い、Gemini APIで本文を整え、別の呼び出しで根拠と照合します。 `--refresh` は設定済みの公式ページを取得して要点を更新します。LLMへの入力と出力は処理用のデータとして扱い、モデルの提案でコマンドや任意URLを実行しません。
+- 旧Colab版の、調査・構成データ・`python-pptx` 描画を分ける方式を参考にしました。公開版には当時の環境、認証情報、ノートブックの出力は含めていません。
+
+### 再生成の手順
+
+Python 3.12、Git、PowerPointまたはLibreOfficeを利用します。日本語の表示には Noto Sans CJK JP を推奨します。発注者配布のPPTXは、たとえばリポジトリの隣の `../private/course-template.pptx` に置きます。配布条件を確認した参考資料を追加する場合は、公開可能な要点を独自に作成し、別ディレクトリに置いた調査設定を `--catalog` で渡します。講座内限定の資料本文は、Gitや外部APIに渡しません。
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+
+python -m pjt05 git --template ../private/course-template.pptx --output ../output
+python -m pjt05 agents --template ../private/course-template.pptx --output ../output
+
+python -m pjt05 git --record ../output/git-research.json --template ../private/course-template.pptx --output ../replay
+python -m pjt05 agents --record ../output/agents-research.json --template ../private/course-template.pptx --output ../replay
+```
+
+各実行でPPTX、出典一覧、照合結果、保存用調査記録、実行条件を出力します。配布物のない公開環境では `--template ...` の代わりに `--public-demo` を使ってください。
+
+Gemini APIの利用設定と課金条件を確認してから、`GEMINI_API_KEY` を環境変数に設定し、次を実行します。実際に利用可能なモデルIDを指定してください。
+
+```bash
+python -m pjt05 git --template ../private/course-template.pptx --output ../live \
+  --model YOUR_GEMINI_MODEL --max-llm-calls 50
+```
+
+最新の公開情報から要点を取り直すときは、上のコマンドに `--refresh` を追加します。取得先と利用規約を確認したうえで使います。実行記録には呼び出し数と取得できたトークン数が残ります。API料金の見積もりは利用モデルの入力・出力単価と使用量で算出してください。**保存済み記録モードのAPI費用は０円**で、実測時間は [evidence/evaluation.json](evidence/evaluation.json) にあります。Geminiについては有効なキーがない環境で実行契約のみ模擬検証しており、実APIの時間・料金・品質は未実測です。講座提供のBedrockは使いません。
+
+### 情報源・利用条件
+
+出典元と取得日時は [Git出典一覧](evidence/git-sources.json) と [AIエージェント出典一覧](evidence/agents-sources.json) に収録しています。Git公式文書とPro Git、GitHub Docs、Anthropic、Google AI、OpenAIの公式資料を参照し、原文や画像の転載を避け、独自に言い換えた要点を使っています。別の用途で資料を取得する場合は、各サイトの利用規約と robots.txt を確認してください。
+
+- [Pro Gitのライセンス情報](https://git-scm.com/book/en/v2)
+- [GitHubの利用規約](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
+- [Anthropicの利用規約](https://www.anthropic.com/legal/consumer-terms)
+- [Gemini APIの追加利用規約](https://ai.google.dev/gemini-api/terms) と [料金](https://ai.google.dev/gemini-api/docs/pricing)
+- [OpenAIの利用規約](https://openai.com/policies/terms-of-use/)
+- [python-pptx とライセンス](https://github.com/scanny/python-pptx)。テンプレートと編集可能なPPTX要素を扱うために採用しました。
+
+講座のテンプレートと参考資料、およびテンプレートを使った生成物は、リポジトリ外に置きます。外部APIにキーや講座内限定資料を送らず、事前にデータ利用に関する設定を確認します。
+
+### 評価してほしい点
+
+主張IDと出典を編集可能なスライド要素まで結び、講師が確認箇所を特定できる点です。照合前の出典リンクだけの状態と、照合を加えた場合で警告の有無を比較しました。警告対象の増加を、誤りの完全な見分けや講師の時間短縮と同一視しません。詳細は [評価記録](evidence/README.md) にあります。
+
+```bash
+python -m unittest discover -s tests -v
+python tests/evaluate.py ../output ../replay ../evaluation.json
+```
+
+配布テンプレートを使うテストでは `PJT05_TEST_TEMPLATE` にそのファイルパスを設定してください。
 
 ## ライセンス
 
-ソースコードは [Apache License 2.0](LICENSE) で提供します。
+[Apache License 2.0](LICENSE)

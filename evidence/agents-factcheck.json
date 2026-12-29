@@ -1,0 +1,275 @@
+{
+  "claims": [
+    {
+      "claim_id": "agents-01",
+      "slide": 3,
+      "claim": "エージェントでは、モデルが手順やツール利用を動的に選びながらタスクを進める。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-02",
+      "slide": 4,
+      "claim": "ワークフローでは、モデルやツールをあらかじめ定めた経路に沿って組み合わせる。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-03",
+      "slide": 5,
+      "claim": "Anthropicの設計例では、単純に組み合わせられる処理を出発点にすることが推奨される。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-04",
+      "slide": 6,
+      "claim": "モデルの関数呼び出しは、アプリ側の操作に使う関数名と引数を提案できる。",
+      "source_id": "gemtool",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://aistudio.google.com/docs/function-calling",
+      "locator": "カスタム関数の呼び出しと結果"
+    },
+    {
+      "claim_id": "agents-05",
+      "slide": 7,
+      "claim": "カスタム関数呼び出しの実行結果は、アプリ側で用意してモデルへ返せる。",
+      "source_id": "gemtool",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://aistudio.google.com/docs/function-calling",
+      "locator": "カスタム関数の呼び出しと結果"
+    },
+    {
+      "claim_id": "agents-06",
+      "slide": 8,
+      "claim": "モデルがツールを選べるよう、入出力と利用上の条件を明確に記述する設計が推奨される。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-07",
+      "slide": 9,
+      "claim": "エージェントは環境から得た結果を次の判断に利用できる。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-08",
+      "slide": 10,
+      "claim": "エージェントは行動し、結果を観測し、次の行動を決める処理を繰り返せる。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-09",
+      "slide": 11,
+      "claim": "アプリはツール呼び出しの結果を返し、モデルに続きの応答を生成させられる。",
+      "source_id": "gemtool",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://aistudio.google.com/docs/function-calling",
+      "locator": "カスタム関数の呼び出しと結果"
+    },
+    {
+      "claim_id": "agents-10",
+      "slide": 12,
+      "claim": "複数ターンの文脈は、アプリが履歴を渡す方法でも維持できる。",
+      "source_id": "state",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://platform.openai.com/docs/guides/conversation-state",
+      "locator": "会話状態の管理"
+    },
+    {
+      "claim_id": "agents-11",
+      "slide": 13,
+      "claim": "会話の文脈は、APIやアプリ側で管理できる。",
+      "source_id": "state",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://platform.openai.com/docs/guides/conversation-state",
+      "locator": "会話状態の管理"
+    },
+    {
+      "claim_id": "agents-12",
+      "slide": 14,
+      "claim": "エージェントの設計には、必要な情報を参照する検索・取得機能を組み合わせられる。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-13",
+      "slide": 15,
+      "claim": "エージェントを目標到達や上限に基づいて停止させる設計が可能である。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-14",
+      "slide": 16,
+      "claim": "エージェントのループには最大繰り返し回数のような停止条件を設けられる。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-15",
+      "slide": 17,
+      "claim": "エージェントが人の確認を求める段階を設計に含められる。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-16",
+      "slide": 18,
+      "claim": "環境から返るエラーや未達の結果も、次の行動を決める情報になる。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-17",
+      "slide": 19,
+      "claim": "Gemini APIではJSON Schemaに沿う出力形式を指定できる。",
+      "source_id": "structured",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://aistudio.google.com/docs/structured-output",
+      "locator": "JSON Schemaと利用上の注意"
+    },
+    {
+      "claim_id": "agents-18",
+      "slide": 20,
+      "claim": "関数呼び出しはツールを選ぶために使い、結果の形式指定は応答の構造を決める。",
+      "source_id": "gemtool",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://aistudio.google.com/docs/function-calling",
+      "locator": "カスタム関数の呼び出しと結果"
+    },
+    {
+      "claim_id": "agents-19",
+      "slide": 21,
+      "claim": "構造化出力のスキーマでは、必須項目や取り得る値を指定できる。",
+      "source_id": "structured",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://aistudio.google.com/docs/structured-output",
+      "locator": "JSON Schemaと利用上の注意"
+    },
+    {
+      "claim_id": "agents-20",
+      "slide": 22,
+      "claim": "構造化出力の形式が合っていても、値の意味や正しさはアプリで検証する必要がある。",
+      "source_id": "structured",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://aistudio.google.com/docs/structured-output",
+      "locator": "JSON Schemaと利用上の注意"
+    },
+    {
+      "claim_id": "agents-21",
+      "slide": 23,
+      "claim": "プロンプトチェーンは、前の処理結果を後の処理の入力として渡す方式である。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-22",
+      "slide": 24,
+      "claim": "ルーティングでは入力を分類し、分類に応じた処理へ送る。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-23",
+      "slide": 25,
+      "claim": "評価者・改善者のパターンでは、生成と評価を別の段階として組み合わせる。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-24",
+      "slide": 26,
+      "claim": "エージェントを評価するために、各行動と環境の結果を確認できる設計が役立つ。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-25",
+      "slide": 27,
+      "claim": "ツール利用の設計では、外部環境から返った情報を読みながら次の行動を制御する。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-26",
+      "slide": 28,
+      "claim": "利用者の承認を組み込んだ自動化では、途中で人の確認を挟める。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-27",
+      "slide": 29,
+      "claim": "ツール、状態、環境の観測、終了条件は、エージェントの動作を構成する要素になる。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "保存した出典要点と一致しました。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    }
+  ],
+  "needs_review": []
+}

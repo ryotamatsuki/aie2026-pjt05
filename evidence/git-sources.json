@@ -1,0 +1,74 @@
+[
+  {
+    "source_id": "git",
+    "title": "About Git",
+    "url": "https://docs.github.com/en/get-started/using-git/about-git",
+    "locator": "GitとGitHubの役割",
+    "retrieved_at": "2026-12-29T18:43:23+09:00",
+    "primary": true
+  },
+  {
+    "source_id": "book",
+    "title": "Pro Git",
+    "url": "https://git-scm.com/book/en/v2",
+    "locator": "Git Basics・Git Branching",
+    "retrieved_at": "2026-12-29T18:43:23+09:00",
+    "primary": true
+  },
+  {
+    "source_id": "switch",
+    "title": "git-switch",
+    "url": "https://git-scm.com/docs/git-switch",
+    "locator": "DESCRIPTION・OPTIONS",
+    "retrieved_at": "2026-12-29T18:43:23+09:00",
+    "primary": true
+  },
+  {
+    "source_id": "push",
+    "title": "git-push",
+    "url": "https://git-scm.com/docs/git-push",
+    "locator": "DESCRIPTION",
+    "retrieved_at": "2026-12-29T18:43:23+09:00",
+    "primary": true
+  },
+  {
+    "source_id": "fork",
+    "title": "Forks",
+    "url": "https://docs.github.com/en/pull-requests/reference/forks",
+    "locator": "What makes forks distinct from branches",
+    "retrieved_at": "2026-12-29T18:43:23+09:00",
+    "primary": true
+  },
+  {
+    "source_id": "pr",
+    "title": "About pull requests",
+    "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+    "locator": "概要と比較ブランチ",
+    "retrieved_at": "2026-12-29T18:43:23+09:00",
+    "primary": true
+  },
+  {
+    "source_id": "flow",
+    "title": "GitHub flow",
+    "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+    "locator": "GitHub flowの手順",
+    "retrieved_at": "2026-12-29T18:43:23+09:00",
+    "primary": true
+  },
+  {
+    "source_id": "class",
+    "title": "Complete an assignment in GitHub Classroom",
+    "url": "https://docs.github.com/en/education/manage-coursework-with-github-classroom/participate-in-an-assignment-from-github-classroom/complete-an-assignment-in-github-classroom",
+    "locator": "課題の受け入れ",
+    "retrieved_at": "2026-12-29T18:43:23+09:00",
+    "primary": true
+  },
+  {
+    "source_id": "ignore",
+    "title": "gitignore",
+    "url": "https://git-scm.com/docs/gitignore",
+    "locator": "DESCRIPTION",
+    "retrieved_at": "2026-12-29T18:43:23+09:00",
+    "primary": true
+  }
+]
