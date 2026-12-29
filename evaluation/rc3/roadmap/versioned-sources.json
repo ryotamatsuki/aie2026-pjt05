@@ -1,0 +1,189 @@
+{
+  "git-new": {
+    "repo": "git/git",
+    "ref": "v2.23.0",
+    "path": "Documentation/RelNotes/2.23.0.txt",
+    "url": "https://github.com/git/git/blob/v2.23.0/Documentation/RelNotes/2.23.0.txt",
+    "title": "Git 2.23リリースノート",
+    "spans": [
+      [
+        61,
+        65
+      ]
+    ],
+    "notes": [
+      "Git 2.23ではブランチ切り替え専用のgit switchが導入されました。"
+    ],
+    "contradicts": [
+      "Gitにはブランチ切り替え専用のサブコマンドがありません。"
+    ],
+    "blob_sha": "e3c4e7826510da28d0a60b6d278077e68ac1d528",
+    "content_sha256": "cf375745764bd60e6d6b8ab09dccc782687ba64b87b9f30fa320dda9ef026ca3",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.23.0/COPYING",
+    "permission_basis": "公式公開リポジトリのContents APIの読取のみ。ライセンスとAPI利用条件を確認。独立した短い日本語事実要点のみ保存、原文の転載・外部LLM送信なし。APIのrobotsはライブ取得時に検査。"
+  },
+  "git-add": {
+    "repo": "git/git",
+    "ref": "v2.23.0",
+    "path": "Documentation/git-add.txt",
+    "url": "https://github.com/git/git/blob/v2.23.0/Documentation/git-add.txt",
+    "title": "Git 2.23 git-add",
+    "spans": [
+      [
+        18,
+        29
+      ],
+      [
+        52,
+        63
+      ]
+    ],
+    "notes": [
+      "Gitのステージングではファイルを指定して変更を追加できます。",
+      "git addコマンドにファイルパスを指定して実行することで、特定のファイルの変更内容をステージングエリアへ追加できます。"
+    ],
+    "contradicts": [],
+    "blob_sha": "8b0e4c7fa8c5922801164a7f847a7baecc456402",
+    "content_sha256": "51fe396468329fd55fb135b55d61182c3cb0b02d8c561cc3bf249850b97e80d4",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.23.0/COPYING",
+    "permission_basis": "公式公開リポジトリのContents APIの読取のみ。ライセンスとAPI利用条件を確認。独立した短い日本語事実要点のみ保存、原文の転載・外部LLM送信なし。APIのrobotsはライブ取得時に検査。"
+  },
+  "git-old": {
+    "repo": "git/git",
+    "ref": "v2.22.0",
+    "path": "command-list.txt",
+    "url": "https://github.com/git/git/blob/v2.22.0/command-list.txt",
+    "title": "Git 2.22 コマンド一覧",
+    "spans": [
+      [
+        57,
+        66
+      ]
+    ],
+    "notes": [
+      "Git 2.22のコマンド一覧にはgit checkoutが記録されています。"
+    ],
+    "contradicts": [],
+    "blob_sha": "3a9af104b55c9e2de4bc82390f4d1c48e6c407c3",
+    "content_sha256": "eff98dcc2ec6490976743462afa7f2f9b59a7df927defe144f074fb9c205add3",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.23.0/COPYING",
+    "permission_basis": "公式公開リポジトリのContents APIの読取のみ。ライセンスとAPI利用条件を確認。独立した短い日本語事実要点のみ保存、原文の転載・外部LLM送信なし。APIのrobotsはライブ取得時に検査。"
+  },
+  "agents-new": {
+    "repo": "openai/openai-agents-python",
+    "ref": "v0.2.0",
+    "path": "docs/sessions.md",
+    "url": "https://github.com/openai/openai-agents-python/blob/v0.2.0/docs/sessions.md",
+    "title": "Agents SDK 0.2.0 Sessions",
+    "spans": [
+      [
+        1,
+        5
+      ],
+      [
+        46,
+        52
+      ]
+    ],
+    "notes": [
+      "OpenAI Agents SDKではセッションを使って会話履歴を管理できます。"
+    ],
+    "contradicts": [
+      "OpenAI Agents SDKはセッションによる会話履歴管理機能を備えていません。"
+    ],
+    "blob_sha": "956712438c1df70ff7be3230204073bda4492809",
+    "content_sha256": "546aae3f95b8ede653af736f22b9337bd6c97b6d41b3bc5a4dfad4d95efe660e",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "MIT",
+    "license_url": "https://github.com/openai/openai-agents-python/blob/v0.2.0/LICENSE",
+    "permission_basis": "公式公開リポジトリのContents APIの読取のみ。ライセンスとAPI利用条件を確認。独立した短い日本語事実要点のみ保存、原文の転載・外部LLM送信なし。APIのrobotsはライブ取得時に検査。"
+  },
+  "agents-loop": {
+    "repo": "openai/openai-agents-python",
+    "ref": "v0.2.0",
+    "path": "docs/running_agents.md",
+    "url": "https://github.com/openai/openai-agents-python/blob/v0.2.0/docs/running_agents.md",
+    "title": "Agents SDK 0.2.0 Run loop",
+    "spans": [
+      [
+        24,
+        35
+      ]
+    ],
+    "notes": [
+      "OpenAI Agents SDKの実行ループは最大ターン数で制限できます。"
+    ],
+    "contradicts": [],
+    "blob_sha": "6898f5101682cf9a9edd04abbdd98994bae01011",
+    "content_sha256": "9b0e4b2028b15a3810752ff183868749e5adca5920466435ca6f5557a9b06b37",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "MIT",
+    "license_url": "https://github.com/openai/openai-agents-python/blob/v0.2.0/LICENSE",
+    "permission_basis": "公式公開リポジトリのContents APIの読取のみ。ライセンスとAPI利用条件を確認。独立した短い日本語事実要点のみ保存、原文の転載・外部LLM送信なし。APIのrobotsはライブ取得時に検査。"
+  },
+  "agents-old": {
+    "repo": "openai/openai-agents-python",
+    "ref": "v0.0.19",
+    "path": "docs/running_agents.md",
+    "url": "https://github.com/openai/openai-agents-python/blob/v0.0.19/docs/running_agents.md",
+    "title": "Agents SDK 0.0.19 Run loop",
+    "spans": [
+      [
+        75,
+        85
+      ]
+    ],
+    "notes": [
+      "Agents SDK 0.0.19の会話例では前回結果から履歴を組み立てて次の呼出しに渡します。"
+    ],
+    "contradicts": [],
+    "blob_sha": "f631cf46f9e93dc66f5c78098f8a4f3c4a81204a",
+    "content_sha256": "60212bd778a68dcd03241e257f0029fce3b4fffe0511b2372bb30078a010d6ee",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "MIT",
+    "license_url": "https://github.com/openai/openai-agents-python/blob/v0.2.0/LICENSE",
+    "permission_basis": "公式公開リポジトリのContents APIの読取のみ。ライセンスとAPI利用条件を確認。独立した短い日本語事実要点のみ保存、原文の転載・外部LLM送信なし。APIのrobotsはライブ取得時に検査。"
+  }
+}

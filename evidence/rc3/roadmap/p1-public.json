@@ -1,0 +1,313 @@
+{
+  "protocol_sha256": "c3dcb5cf5a43c7cd6aef9d4c3d8cc66db6787e0b7b734390c2fc33694d5e3f1e",
+  "cases_sha256": "56854df0ed022ef97b22e8202b659cb93dd0bfe0e4d04bdc4fdb6326c77dfe35",
+  "source_count": 6,
+  "verified_sources": 6,
+  "source_failures": {},
+  "api_calls_in_process": 0,
+  "raw_source_saved_publicly": false,
+  "llm_calls": 0,
+  "rows": [
+    {
+      "id": "git-change",
+      "topic": "git",
+      "kind": "historical-change",
+      "claim": "Gitにはブランチ切り替え専用のサブコマンドがありません。",
+      "old_status": "確認できない",
+      "new_status": "支持されない",
+      "reason": "保存反証例と一致",
+      "source": {
+        "source_id": "versioned-807501869dee",
+        "url": "https://github.com/git/git/blob/v2.23.0/Documentation/RelNotes/2.23.0.txt",
+        "title": "Git 2.23リリースノート",
+        "locator": "L61–65",
+        "retrieved_at": "2026-12-29T23:14:36+00:00",
+        "version": "v2.23.0",
+        "blob_sha": "e3c4e7826510da28d0a60b6d278077e68ac1d528",
+        "retrieved_text_sha256": "cf375745764bd60e6d6b8ab09dccc782687ba64b87b9f30fa320dda9ef026ca3",
+        "primary": true,
+        "notes": [
+          "Git 2.23ではブランチ切り替え専用のgit switchが導入されました。"
+        ],
+        "contradicts": [
+          "Gitにはブランチ切り替え専用のサブコマンドがありません。"
+        ],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "GitHub connector Contents API; verified downloaded bytes",
+        "mode": "live",
+        "currentness": "fixed historical version; not latest-version proof"
+      },
+      "old_source": {
+        "source_id": "versioned-615a34e60c38",
+        "url": "https://github.com/git/git/blob/v2.22.0/command-list.txt",
+        "title": "Git 2.22 コマンド一覧",
+        "locator": "L57–66",
+        "retrieved_at": "2026-12-29T23:14:36+00:00",
+        "version": "v2.22.0",
+        "blob_sha": "3a9af104b55c9e2de4bc82390f4d1c48e6c407c3",
+        "retrieved_text_sha256": "eff98dcc2ec6490976743462afa7f2f9b59a7df927defe144f074fb9c205add3",
+        "primary": true,
+        "notes": [
+          "Git 2.22のコマンド一覧にはgit checkoutが記録されています。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "GitHub connector Contents API; verified downloaded bytes",
+        "mode": "live",
+        "currentness": "fixed historical version; not latest-version proof"
+      },
+      "expected_hypothesis": "支持されない",
+      "matches_hypothesis": true,
+      "adjudication_scope": "curated notes at pinned releases, not independent general accuracy"
+    },
+    {
+      "id": "agents-change",
+      "topic": "agents",
+      "kind": "historical-change",
+      "claim": "OpenAI Agents SDKはセッションによる会話履歴管理機能を備えていません。",
+      "old_status": "確認できない",
+      "new_status": "支持されない",
+      "reason": "保存反証例と一致",
+      "source": {
+        "source_id": "versioned-9201af2a6b39",
+        "url": "https://github.com/openai/openai-agents-python/blob/v0.2.0/docs/sessions.md",
+        "title": "Agents SDK 0.2.0 Sessions",
+        "locator": "L1–5; L46–52",
+        "retrieved_at": "2026-12-29T23:14:36+00:00",
+        "version": "v0.2.0",
+        "blob_sha": "956712438c1df70ff7be3230204073bda4492809",
+        "retrieved_text_sha256": "546aae3f95b8ede653af736f22b9337bd6c97b6d41b3bc5a4dfad4d95efe660e",
+        "primary": true,
+        "notes": [
+          "OpenAI Agents SDKではセッションを使って会話履歴を管理できます。"
+        ],
+        "contradicts": [
+          "OpenAI Agents SDKはセッションによる会話履歴管理機能を備えていません。"
+        ],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "MIT",
+        "acquisition_method": "GitHub connector Contents API; verified downloaded bytes",
+        "mode": "live",
+        "currentness": "fixed historical version; not latest-version proof"
+      },
+      "old_source": {
+        "source_id": "versioned-1690eb76a287",
+        "url": "https://github.com/openai/openai-agents-python/blob/v0.0.19/docs/running_agents.md",
+        "title": "Agents SDK 0.0.19 Run loop",
+        "locator": "L75–85",
+        "retrieved_at": "2026-12-29T23:14:36+00:00",
+        "version": "v0.0.19",
+        "blob_sha": "f631cf46f9e93dc66f5c78098f8a4f3c4a81204a",
+        "retrieved_text_sha256": "60212bd778a68dcd03241e257f0029fce3b4fffe0511b2372bb30078a010d6ee",
+        "primary": true,
+        "notes": [
+          "Agents SDK 0.0.19の会話例では前回結果から履歴を組み立てて次の呼出しに渡します。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "MIT",
+        "acquisition_method": "GitHub connector Contents API; verified downloaded bytes",
+        "mode": "live",
+        "currentness": "fixed historical version; not latest-version proof"
+      },
+      "expected_hypothesis": "支持されない",
+      "matches_hypothesis": true,
+      "adjudication_scope": "curated notes at pinned releases, not independent general accuracy"
+    },
+    {
+      "id": "git-stable",
+      "topic": "git",
+      "kind": "stable",
+      "claim": "Gitのステージングではファイルを指定して変更を追加できます。",
+      "old_status": "確認できない",
+      "new_status": "支持される",
+      "reason": "要点本文が一致",
+      "source": {
+        "source_id": "versioned-b8a77397f54d",
+        "url": "https://github.com/git/git/blob/v2.23.0/Documentation/git-add.txt",
+        "title": "Git 2.23 git-add",
+        "locator": "L18–29; L52–63",
+        "retrieved_at": "2026-12-29T23:14:36+00:00",
+        "version": "v2.23.0",
+        "blob_sha": "8b0e4c7fa8c5922801164a7f847a7baecc456402",
+        "retrieved_text_sha256": "51fe396468329fd55fb135b55d61182c3cb0b02d8c561cc3bf249850b97e80d4",
+        "primary": true,
+        "notes": [
+          "Gitのステージングではファイルを指定して変更を追加できます。",
+          "git addコマンドにファイルパスを指定して実行することで、特定のファイルの変更内容をステージングエリアへ追加できます。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "GitHub connector Contents API; verified downloaded bytes",
+        "mode": "live",
+        "currentness": "fixed historical version; not latest-version proof"
+      },
+      "old_source": null,
+      "expected_hypothesis": "支持される",
+      "matches_hypothesis": true,
+      "adjudication_scope": "curated notes at pinned releases, not independent general accuracy"
+    },
+    {
+      "id": "agents-stable",
+      "topic": "agents",
+      "kind": "stable",
+      "claim": "OpenAI Agents SDKの実行ループは最大ターン数で制限できます。",
+      "old_status": "確認できない",
+      "new_status": "支持される",
+      "reason": "要点本文が一致",
+      "source": {
+        "source_id": "versioned-116e2a3edfdb",
+        "url": "https://github.com/openai/openai-agents-python/blob/v0.2.0/docs/running_agents.md",
+        "title": "Agents SDK 0.2.0 Run loop",
+        "locator": "L24–35",
+        "retrieved_at": "2026-12-29T23:14:36+00:00",
+        "version": "v0.2.0",
+        "blob_sha": "6898f5101682cf9a9edd04abbdd98994bae01011",
+        "retrieved_text_sha256": "9b0e4b2028b15a3810752ff183868749e5adca5920466435ca6f5557a9b06b37",
+        "primary": true,
+        "notes": [
+          "OpenAI Agents SDKの実行ループは最大ターン数で制限できます。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "MIT",
+        "acquisition_method": "GitHub connector Contents API; verified downloaded bytes",
+        "mode": "live",
+        "currentness": "fixed historical version; not latest-version proof"
+      },
+      "old_source": null,
+      "expected_hypothesis": "支持される",
+      "matches_hypothesis": true,
+      "adjudication_scope": "curated notes at pinned releases, not independent general accuracy"
+    },
+    {
+      "id": "git-insufficient",
+      "topic": "git",
+      "kind": "insufficient",
+      "claim": "Git 2.23ではすべてのリポジトリ操作が必ず5ミリ秒で完了します。",
+      "old_status": "確認できない",
+      "new_status": "確認できない",
+      "reason": "対応する要点から確定できない",
+      "source": {
+        "source_id": "versioned-807501869dee",
+        "url": "https://github.com/git/git/blob/v2.23.0/Documentation/RelNotes/2.23.0.txt",
+        "title": "Git 2.23リリースノート",
+        "locator": "L61–65",
+        "retrieved_at": "2026-12-29T23:14:36+00:00",
+        "version": "v2.23.0",
+        "blob_sha": "e3c4e7826510da28d0a60b6d278077e68ac1d528",
+        "retrieved_text_sha256": "cf375745764bd60e6d6b8ab09dccc782687ba64b87b9f30fa320dda9ef026ca3",
+        "primary": true,
+        "notes": [
+          "Git 2.23ではブランチ切り替え専用のgit switchが導入されました。"
+        ],
+        "contradicts": [
+          "Gitにはブランチ切り替え専用のサブコマンドがありません。"
+        ],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "GitHub connector Contents API; verified downloaded bytes",
+        "mode": "live",
+        "currentness": "fixed historical version; not latest-version proof"
+      },
+      "old_source": null,
+      "expected_hypothesis": "確認できない",
+      "matches_hypothesis": true,
+      "adjudication_scope": "curated notes at pinned releases, not independent general accuracy"
+    },
+    {
+      "id": "agents-insufficient",
+      "topic": "agents",
+      "kind": "insufficient",
+      "claim": "OpenAI Agents SDKの全エージェントは必ず5ミリ秒以内に完了します。",
+      "old_status": "確認できない",
+      "new_status": "確認できない",
+      "reason": "対応する要点から確定できない",
+      "source": {
+        "source_id": "versioned-116e2a3edfdb",
+        "url": "https://github.com/openai/openai-agents-python/blob/v0.2.0/docs/running_agents.md",
+        "title": "Agents SDK 0.2.0 Run loop",
+        "locator": "L24–35",
+        "retrieved_at": "2026-12-29T23:14:36+00:00",
+        "version": "v0.2.0",
+        "blob_sha": "6898f5101682cf9a9edd04abbdd98994bae01011",
+        "retrieved_text_sha256": "9b0e4b2028b15a3810752ff183868749e5adca5920466435ca6f5557a9b06b37",
+        "primary": true,
+        "notes": [
+          "OpenAI Agents SDKの実行ループは最大ターン数で制限できます。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "MIT",
+        "acquisition_method": "GitHub connector Contents API; verified downloaded bytes",
+        "mode": "live",
+        "currentness": "fixed historical version; not latest-version proof"
+      },
+      "old_source": null,
+      "expected_hypothesis": "確認できない",
+      "matches_hypothesis": true,
+      "adjudication_scope": "curated notes at pinned releases, not independent general accuracy"
+    }
+  ],
+  "patches": [
+    {
+      "topic": "git",
+      "state": "applied-to-test-deck",
+      "target": "git-12",
+      "slide": 14,
+      "before": "Gitにはブランチ切り替え専用のサブコマンドがありません。",
+      "after": "Git 2.23ではブランチ切り替え専用のgit switchが導入されました。",
+      "source": "https://github.com/git/git/blob/v2.23.0/Documentation/RelNotes/2.23.0.txt",
+      "unrelated_claims_changed": 0,
+      "unexpected_parts_changed": [],
+      "parts_changed": [
+        "ppt/slides/_rels/slide14.xml.rels",
+        "ppt/slides/slide14.xml"
+      ],
+      "patch_count": 1,
+      "lecturer_edit": "conflict",
+      "distribution_ready": false,
+      "old_reference": "https://github.com/git/git/blob/v2.22.0/command-list.txt",
+      "scope": "historical evaluation deck generated with actual source versions, not a previous real course deck"
+    },
+    {
+      "topic": "agents",
+      "state": "applied-to-test-deck",
+      "target": "agents-11",
+      "slide": 13,
+      "before": "OpenAI Agents SDKはセッションによる会話履歴管理機能を備えていません。",
+      "after": "OpenAI Agents SDKではセッションを使って会話履歴を管理できます。",
+      "source": "https://github.com/openai/openai-agents-python/blob/v0.2.0/docs/sessions.md",
+      "unrelated_claims_changed": 0,
+      "unexpected_parts_changed": [],
+      "parts_changed": [
+        "ppt/slides/_rels/slide13.xml.rels",
+        "ppt/slides/slide13.xml"
+      ],
+      "patch_count": 1,
+      "lecturer_edit": "conflict",
+      "distribution_ready": false,
+      "old_reference": "https://github.com/openai/openai-agents-python/blob/v0.0.19/docs/running_agents.md",
+      "scope": "historical evaluation deck generated with actual source versions, not a previous real course deck"
+    }
+  ],
+  "distribution_ready": false,
+  "mode": "actual connector-retrieved source bytes; checked replay",
+  "limits": [
+    "curated notes and case-specific contradictions; not independent predictive accuracy",
+    "old absence not proof",
+    "no latest-version claim",
+    "no actual instructor time"
+  ]
+}
