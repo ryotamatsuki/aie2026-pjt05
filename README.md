@@ -34,10 +34,10 @@ Gemini APIの利用設定と課金条件を確認してから、`GEMINI_API_KEY`
 
 ```bash
 python -m pjt05 git --template ../private/course-template.pptx --output ../live \
-  --model YOUR_GEMINI_MODEL --max-llm-calls 50
+  --model gemini-3.1-flash-lite --max-llm-calls 50
 ```
 
-最新の公開情報から要点を取り直すときは、上のコマンドに `--refresh` を追加します。取得先と利用規約を確認したうえで使います。実行記録には呼び出し数と取得できたトークン数が残ります。API料金の見積もりは利用モデルの入力・出力単価と使用量で算出してください。**保存済み記録モードのAPI費用は０円**で、実測時間は [evidence/evaluation.json](evidence/evaluation.json) にあります。Geminiについては有効なキーがない環境で実行契約のみ模擬検証しており、実APIの時間・料金・品質は未実測です。講座提供のBedrockは使いません。
+最新の公開情報から要点を取り直すときは、上のコマンドに `--refresh` を追加します。取得先と利用規約を確認したうえで使います。実行記録には呼び出し数と取得できたトークン数が残ります。API料金の見積もりは利用モデルの入力・出力単価と使用量で算出してください。**保存済み記録モードのAPI費用は０円**で、実測時間は [evidence/evaluation.json](evidence/evaluation.json) にあります。Gemini 3.1 Flash-Liteで両題材を検証しました。成功した２回の本生成は各７回で、Gitは23.61秒、AIエージェントは22.24秒でした。成功した本生成の利用量を標準単価で換算すると２題材合計で約0.011米ドルです。実際の請求額とは区別します。講座提供のBedrockは使いません。
 
 ### 情報源・利用条件
 
@@ -54,7 +54,7 @@ python -m pjt05 git --template ../private/course-template.pptx --output ../live 
 
 ### 評価してほしい点
 
-主張IDと出典を編集可能なスライド要素まで結び、講師が確認箇所を特定できる点です。照合前の出典リンクだけの状態と、照合を加えた場合で警告の有無を比較しました。警告対象の増加を、誤りの完全な見分けや講師の時間短縮と同一視しません。詳細は [評価記録](evidence/README.md) にあります。
+主張IDと出典を編集可能なスライド要素まで結び、講師が確認箇所を特定できる点です。照合前の出典リンクだけの状態と、照合を加えた場合で警告の有無を比較しました。警告対象の増加を、誤りの完全な見分けや講師の時間短縮と同一視しません。詳細は [評価記録](evidence/README.md) と [必須要件の検証結果](evidence/mandatory-verification.md) にあります。
 
 ```bash
 python -m unittest discover -s tests -v

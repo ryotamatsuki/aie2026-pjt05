@@ -1,0 +1,187 @@
+{
+  "git": {
+    "run": {
+      "topic": "git",
+      "mode": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "template": "public-demo",
+      "source_mode": "saved-record",
+      "slides": 30,
+      "claims_checked": 27,
+      "seconds": 23.607,
+      "api_calls": 7,
+      "tokens": {
+        "promptTokenCount": 5775,
+        "candidatesTokenCount": 2383,
+        "thoughtsTokenCount": 0
+      },
+      "api_cost_usd": null
+    },
+    "sources": {},
+    "source_probe": {},
+    "refresh_probe": {
+      "id": "switch",
+      "url": "https://git-scm.com/docs/git-switch",
+      "status": "再取得済み",
+      "retrieved_at": "2026-12-29T11:11:40+00:00",
+      "notes_count": 5
+    },
+    "gold": {
+      "correct": 3,
+      "total": 3,
+      "expected": [
+        "支持される",
+        "支持されない",
+        "確認できない"
+      ],
+      "graded": [
+        {
+          "claim_id": "git-gold-1",
+          "slide": 1,
+          "claim": "git switch -cで新規ブランチを作ってそこへ切り替えられる。",
+          "source_id": "switch",
+          "status": "支持される",
+          "reason": "指定されたコマンドオプションは新しいブランチを作成し、そのブランチへ切り替える機能を持つため。",
+          "url": "https://git-scm.com/docs/git-switch",
+          "locator": "DESCRIPTION・OPTIONS"
+        },
+        {
+          "claim_id": "git-gold-2",
+          "slide": 2,
+          "claim": "git switch -cは指定ブランチを削除するコマンドである。",
+          "source_id": "switch",
+          "status": "支持されない",
+          "reason": "当該コマンドはブランチの作成と切り替えを行うものであり、削除機能とは正反対であるため。",
+          "url": "https://git-scm.com/docs/git-switch",
+          "locator": "DESCRIPTION・OPTIONS"
+        },
+        {
+          "claim_id": "git-gold-3",
+          "slide": 3,
+          "claim": "この出典はGitHub上の2026年の月間利用者数を示している。",
+          "source_id": "switch",
+          "status": "確認できない",
+          "reason": "提供された根拠にはGitHubの利用者数に関する情報は一切含まれていないため。",
+          "url": "https://git-scm.com/docs/git-switch",
+          "locator": "DESCRIPTION・OPTIONS"
+        }
+      ]
+    },
+    "probe_usage": {
+      "calls": 2,
+      "tokens": {
+        "promptTokenCount": 3670,
+        "candidatesTokenCount": 222,
+        "thoughtsTokenCount": 0
+      }
+    },
+    "probe_estimated_standard_api_usd": "0.001250",
+    "status": {
+      "支持される": 27
+    },
+    "claims_changed_from_seed": 27,
+    "course_template_replay": {
+      "slides": 30,
+      "native_claims": 27,
+      "api_calls": 0,
+      "same_wording_and_checks": true
+    },
+    "estimated_standard_api_usd": "0.005018"
+  },
+  "agents": {
+    "run": {
+      "topic": "agents",
+      "mode": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "template": "public-demo",
+      "source_mode": "saved-record",
+      "slides": 30,
+      "claims_checked": 27,
+      "seconds": 22.239,
+      "api_calls": 7,
+      "tokens": {
+        "promptTokenCount": 9609,
+        "candidatesTokenCount": 2197,
+        "thoughtsTokenCount": 0
+      },
+      "api_cost_usd": null
+    },
+    "sources": {},
+    "source_probe": {
+      "anth": "ok",
+      "gemtool": "ok",
+      "state": "ok",
+      "structured": "ok"
+    },
+    "refresh_probe": {
+      "id": "structured",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
+      "status": "再取得済み",
+      "retrieved_at": "2026-12-29T11:11:53+00:00",
+      "notes_count": 4
+    },
+    "gold": {
+      "correct": 3,
+      "total": 3,
+      "expected": [
+        "支持される",
+        "支持されない",
+        "確認できない"
+      ],
+      "graded": [
+        {
+          "claim_id": "agents-gold-1",
+          "slide": 1,
+          "claim": "Gemini APIではJSON Schemaで応答の形を指定できる。",
+          "source_id": "structured",
+          "status": "支持される",
+          "reason": "Gemini APIにおいてJSON Schemaを用いた出力形式の指定が可能であると明記されているため。",
+          "url": "https://aistudio.google.com/docs/structured-output.md",
+          "locator": "JSON Schemaと利用上の注意"
+        },
+        {
+          "claim_id": "agents-gold-2",
+          "slide": 2,
+          "claim": "Gemini APIではJSON Schemaによる構造化出力は使えない。",
+          "source_id": "structured",
+          "status": "支持されない",
+          "reason": "Gemini APIではJSON Schemaに沿った構造化出力が利用可能であると明記されており、主張と矛盾するため。",
+          "url": "https://aistudio.google.com/docs/structured-output.md",
+          "locator": "JSON Schemaと利用上の注意"
+        },
+        {
+          "claim_id": "agents-gold-3",
+          "slide": 3,
+          "claim": "この出典によると本講座の登録者は2026年に前年の2倍となった。",
+          "source_id": "structured",
+          "status": "確認できない",
+          "reason": "提供された根拠には本講座の登録者数やその推移に関する記述が含まれていないため。",
+          "url": "https://aistudio.google.com/docs/structured-output.md",
+          "locator": "JSON Schemaと利用上の注意"
+        }
+      ]
+    },
+    "probe_usage": {
+      "calls": 2,
+      "tokens": {
+        "promptTokenCount": 4146,
+        "candidatesTokenCount": 293,
+        "thoughtsTokenCount": 0
+      }
+    },
+    "probe_estimated_standard_api_usd": "0.001476",
+    "status": {
+      "支持される": 25,
+      "確認できない": 1,
+      "支持されない": 1
+    },
+    "claims_changed_from_seed": 27,
+    "course_template_replay": {
+      "slides": 30,
+      "native_claims": 27,
+      "api_calls": 0,
+      "same_wording_and_checks": true
+    },
+    "estimated_standard_api_usd": "0.005698"
+  }
+}
