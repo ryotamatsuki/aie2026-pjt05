@@ -1,1 +1,2 @@
-Re-run frozen holdout and lecture comparisons with per-request checkpoints.
+Resume the frozen comparison using successful audit responses.
+resume_run=52558183011
