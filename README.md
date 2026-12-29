@@ -143,6 +143,44 @@ python scripts/verify_o2_demo.py ../o2-public --public-demo
 
 実行ログ、件数および制約は [O-2検証記録](evidence/o2-verification.md) を参照してください。配布テンプレートおよびその生成成果物は講座内限定のため公開GitHubには置きません。
 
+### O-3：スライドのコマンド・コードの隔離実行検証
+
+発注書の任意要件 O-3 に対応します。既定の生成経路（O-2含む）を変えず、明示的な指定で配布テンプレート上に編集可能な実行例と前提・期待結果を追加し、実際のPPTXを読み直して照合・実行します。出典のファクトチェック（M-4）とは別判定です。
+
+| 題材 | 実行例（ページ） | 検証する挙動 |
+| --- | --- | --- |
+| GitとGitHub | 5・7・8・10・11・13・16・17 | init/clone、status、diff、commit、log、switch、fetch、push |
+| AIエージェント | 15・22 | 反復停止条件、出典ID許可リスト（Pythonによる模擬例） |
+
+**必要環境**：Python仮想環境と依存ライブラリに加え、Linuxのユーザー／ネットワーク名前空間を利用できる環境、システムの Git、Python 3、util-linux (unshare)、bubblewrap (bwrap。--size と --disable-userns に対応した版)。例えば Debian/Ubuntu ではパッケージを導入します。実行時は管理者権限不要です。名前空間を制限したホストでは隔離起動に失敗する場合があります。その場合は安全設定を緩めず、対応したLinux VM等で再実行してください。Windows/macOSネイティブ環境は未検証です。
+
+```bash
+sudo apt-get install bubblewrap util-linux git python3
+python -m pip install -r requirements.txt
+python -m pjt05 git --record evidence/replay/git-research.json --template ../private/course-template.pptx --verify-execution --output ../o3-output
+python -m pjt05 agents --record evidence/replay/agents-research.json --template ../private/course-template.pptx --verify-execution --output ../o3-output
+python -m pjt05 verify-execution --pptx ../o3-output/git.pptx --claim-map ../o3-output/git-claim-map.json --output ../o3-recheck
+```
+
+- `--execution-examples` は実行例の生成のみ、`--verify-execution` は実行例生成と隔離検証。既存PPTXに対しては `verify-execution` サブコマンドを使用します。
+- `*-execution-report.json` / `execution-report.json` は、入力PPTXのSHA-256、主張ID、ページ、掲載コード、前提、期待結果、実際の終了コード・標準出力・標準エラー・観測値、判定、時間を収録します。
+- `*-review.html` / `review.html` のO-3欄から結果を確認できます。R-2の要確認判定は、実行が成功しても自動で解除しません。
+- `passed` は終了コードと期待する挙動の両方が一致、`failed` は不一致または時間超過、`blocked` は主張・出典・PPTX要素等の競合、`unavailable` は隔離起動不可、`not_requested` は例未掲載または適合しない主張、`not_applicable` は登録対象外です。失敗・拒否・隔離不可または再検証で成功0件の場合は終了コード2です。検証は元PPTXに書き込みません。
+
+安全設計：承認カタログ [topics/execution.json](topics/execution.json) と主張・出典・実行例・前提・期待結果・要素IDおよびハッシュを厳密に照合し、固定例だけを許可します。各例はネットワーク名前空間・別のファイルシステム・空の環境変数から開始し、ホストの作業リポジトリ、ホーム、認証情報をマウントせず、実行ランタイムは読み取り専用とします。Gitのfetch/pushは隔離内のローカルbareリポジトリのみを使い、実際のGitHubには接続しません。Python例もLLM/APIを呼ばない模擬例です。CPU・メモリ・ファイルサイズ・時間を制限し、隔離不能時にホスト実行へフォールバックしません。汎用の未信頼コード実行基盤ではありません。カタログとワーカーは信頼済みのプログラムとしてレビューする必要があります。O-1は実行例付き主張の自動適用を保留します（コード・期待値の同期が必要なため）。
+
+**発注者向け一括検証（API不要）**：
+
+```bash
+python scripts/verify_o3_demo.py ../o3-demo --template ../private/course-template.pptx
+# LibreOffice と PyMuPDF がある場合、全60枚をPDF化し、変更10枚のPNGも保存
+python scripts/verify_o3_demo.py ../o3-render-check --template ../private/course-template.pptx --render
+python scripts/verify_o3_demo.py ../o3-public --public-demo
+PJT05_TEST_TEMPLATE=../private/course-template.pptx python -m unittest discover -s tests -v
+```
+
+`verification.json`、`baseline/`、`examples/`、`*-recheck/`、`negative/` を確認してください。意図的に編集した例と偽装ハッシュでも適用拒否されること、終了コード0でも挙動が違えば不合格になること、無効なコマンドが不合格になることを再現します。詳細は [O-3検証記録](evidence/o3-verification.md) へ。配布テンプレートと講座内生成物は公開GitHubに置きません。
+
 ### 提出時の調査記録から再生成する
 
 提出時に使った[Gitの調査記録](evidence/replay/git-research.json)と[AIエージェントの調査記録](evidence/replay/agents-research.json)を同梱しています。出典の書誌情報、公開一次資料を要約した記録、確定した本文、照合結果を収録しています。講座配布テンプレートはリポジトリ外の所定の場所に置いてください。
