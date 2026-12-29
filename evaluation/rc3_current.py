@@ -20,7 +20,18 @@ def match(url,rule):
     u=clean_url(url)
     if not u:return False
     # Only approved canonical page or exact versioned source. No suffix/prefix ambiguity.
-    return u.rstrip('/') in {x.rstrip('/') for x in [rule['url'],*rule['aliases']]} or u.endswith('.html') and u[:-5].rstrip('/') in {x.rstrip('/') for x in rule['aliases']}
+    if u.rstrip('/') in {x.rstrip('/') for x in [rule['url'],*rule['aliases']]} or u.endswith('.html') and u[:-5].rstrip('/') in {x.rstrip('/') for x in rule['aliases']}:
+        return True
+    # A historical result identifies the document family, never its current
+    # content. We still fetch only the preapproved current upstream tag/path.
+    for alias in rule['aliases']:
+        if rule['repo']=='git/git' and re.fullmatch(re.escape(alias.rstrip('/'))+r'/[0-9]+(?:\.[0-9]+){1,3}(?:\.html)?/?',u):
+            return True
+    if rule['repo']=='openai/openai-agents-python':
+        prefix='https://github.com/'+rule['repo']+'/blob/'
+        if re.fullmatch(re.escape(prefix)+r'(?:main|v[0-9]+(?:\.[0-9]+){1,3}|[a-f0-9]{7,40})/'+re.escape(rule['path']),u):
+            return True
+    return False
 def acquire(rules,day,searchers,client):
     sources={};audit={}
     for k,rule in rules.items():
@@ -44,6 +55,7 @@ def acquire(rules,day,searchers,client):
             ev=versioned.checked_evidence(rule,raw,day,method='Tavily canonical discovery -> official Contents REST')
             ev['currentness']='release pinned to observed tags on 2026-12-30; not future/latest proof'
             ev['discovered_url']=matched[0]
+            ev['discovery_scope']='document family only; discovered version is not used as current evidence'
             sources[k]=ev;audit[k].update(state='retrieved',evidence=ev)
         except (ValueError,OSError,TypeError,KeyError) as e:
             audit[k].update(state='fetch-failed',error=type(e).__name__)

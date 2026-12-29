@@ -67,9 +67,10 @@ def lesson_row(card, item, position, *, after_update=False):
         cues.insert(0,'この本文は要確認。元資料を確認するまでは事実として断定しない。')
     review = [f'主張ID {card["id"]} ／ 判定：{status} ／ {reason}',
               ('本文案（未確認）：' if status != STATUSES[0] else '照合した本文：')+item['claim']]
-    if card.get('learning_cue') and card.get('learning_answer'):
-        review.extend(['追加説明案（要講師確認）：'+card['learning_cue'],
-                       '発問の解説案（要講師確認）：'+card['learning_answer']])
+    if card.get('learning_cue'):
+        review.append('追加説明案（要講師確認）：'+card['learning_cue'])
+    if card.get('learning_answer'):
+        review.append('発問の解説案（要講師確認）：'+card['learning_answer'])
     if after_update:
         review.append('部分更新後の本文と出典です。演習・発問の適合性は講師が再確認してください。')
     sources = [source_ref(source['source_id'],source)]

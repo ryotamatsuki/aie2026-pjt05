@@ -1,0 +1,533 @@
+{
+  "sources": {
+    "switch": {
+      "source_id": "versioned-eb3bbbd7602f",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
+      "title": "Git git-switch",
+      "locator": "L18–30",
+      "retrieved_at": "2026-12-29T23:50:27+00:00",
+      "version": "v2.98.0",
+      "blob_sha": "d6c4f229a5984d043381689c342062ae5340cf71",
+      "retrieved_text_sha256": "85cc2b0ac4705f8b67a5e7662e641c515f4d34da2105c8ccd622642b2e5567e8",
+      "primary": true,
+      "notes": [
+        "git switchは指定されたブランチに移り、作業ツリーとインデックスをそのブランチに合わせる。",
+        "変更を失う場合は既定で操作を中止するが、--discard-changesや--mergeで動作を変えられる。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "GPL-2.0-only",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://git-scm.com/docs/git-switch"
+    },
+    "remote": {
+      "source_id": "versioned-965a79aaf595",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-remote.adoc",
+      "title": "Git git-remote",
+      "locator": "L26–32; L36–41",
+      "retrieved_at": "2026-12-29T23:50:30+00:00",
+      "version": "v2.98.0",
+      "blob_sha": "315100409d363d0f5da612d46271ca3554ffcafe",
+      "retrieved_text_sha256": "7a1d52d6bc738ea116cdcb6332092c8a3ccc0970ef71e2a2118bcf205cfedcf2",
+      "primary": true,
+      "notes": [
+        "git remoteは追跡対象のリポジトリ群を管理する。設定と参照を変更するのはローカルだけである。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "GPL-2.0-only",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://git-scm.com/docs/git-remote.html"
+    },
+    "branch": {
+      "source_id": "versioned-a351d3d7ba71",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-branch.adoc",
+      "title": "Git git-branch",
+      "locator": "L59–69; L375–381",
+      "retrieved_at": "2026-12-29T23:50:30+00:00",
+      "version": "v2.98.0",
+      "blob_sha": "a803c24858885f45c87c97d3e979d51cab206a96",
+      "retrieved_text_sha256": "e089f45fff63ded9689ecd080df5aa247ad5d403a3d7ab333ca5207d80952abf",
+      "primary": true,
+      "notes": [
+        "git branchによる作成では新しいブランチの先端が指定コミットを指す。新規ブランチへの切替は別の操作である。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "GPL-2.0-only",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://git-scm.com/docs/git-branch.html"
+    },
+    "init": {
+      "source_id": "versioned-e0e51abcc55c",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-init.adoc",
+      "title": "Git git-init",
+      "locator": "L19–26",
+      "retrieved_at": "2026-12-29T23:50:32+00:00",
+      "version": "v2.98.0",
+      "blob_sha": "9e022a7ba8bde6b5af1f42fee8193881526543ee",
+      "retrieved_text_sha256": "4d1a19bddcc85c8c7a8f8bc3748b297226fa71de9b1e26006cb839f37488ea35",
+      "primary": true,
+      "notes": [
+        "git initは空のGitリポジトリを作成できる。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "GPL-2.0-only",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://git-scm.com/docs/git-init.html"
+    },
+    "running": {
+      "source_id": "versioned-91c412836f67",
+      "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md",
+      "title": "OpenAI Agents SDK running",
+      "locator": "L27–45",
+      "retrieved_at": "2026-12-29T23:50:35+00:00",
+      "version": "v0.30.0",
+      "blob_sha": "e847155be0f48c27674d6c2d8246bb50338af9f0",
+      "retrieved_text_sha256": "d384ee1f68c6f7fb38fdb952330bf388dcfedaf3f240ae8e91d722482b9d5641",
+      "primary": true,
+      "notes": [
+        "Agents SDKのRunnerは既定でツールの実行結果をモデルへ戻す。最終出力なら実行結果を返し、引継ぎなら別エージェントを呼ぶ。",
+        "max_turnsを超える場合は既定で例外が発生し、Noneを指定して上限を無効化できる。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "MIT",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://openai.github.io/openai-agents-python/running_agents"
+    },
+    "tracing": {
+      "source_id": "versioned-a500381b234d",
+      "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/tracing.md",
+      "title": "OpenAI Agents SDK tracing",
+      "locator": "L1–11; L31–39",
+      "retrieved_at": "2026-12-29T23:50:35+00:00",
+      "version": "v0.30.0",
+      "blob_sha": "850672d36658be15f64f3c5b34d9953a615d5476",
+      "retrieved_text_sha256": "ec1cc756352fec766bcfc07e28131fdbca9ea391e0a85c11aa2056d62c2b9b57",
+      "primary": true,
+      "notes": [
+        "Agents SDKのトレースはモデル生成、ツール呼出し、引継ぎ、ガードレールなどのイベントを記録する。",
+        "トレースは既定で有効だが無効化もできる。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "MIT",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://openai.github.io/openai-agents-python/tracing"
+    }
+  },
+  "audit": {
+    "diff": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-diff official documentation",
+          "urls": [
+            "https://git-scm.com/docs/git-diff/2.23.0",
+            "https://git-scm.com/docs/git-diff/2.14.6",
+            "https://git-scm.com/docs/git-diff/2.56.1",
+            "https://git-scm.com/docs/git-diff/2.28.0",
+            "https://git-scm.com/docs/git-diff/2.36.0"
+          ],
+          "matched": []
+        },
+        {
+          "query": "Git git-diff git-scm.com",
+          "urls": [
+            "https://git-scm.com/docs/git-diff/2.14.6",
+            "https://git-scm.com/docs/git-diff/2.36.0",
+            "https://git-scm.com/docs/git-diff/2.28.0",
+            "https://git-scm.com/docs/git-diff/2.56.1",
+            "https://git-scm.com/docs/git-diff/2.23.0"
+          ],
+          "matched": []
+        }
+      ],
+      "state": "not-discovered",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-diff.adoc"
+    },
+    "switch": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-switch official documentation",
+          "urls": [
+            "https://git-scm.com/docs/git-switch/2.38.0",
+            "https://git-scm.com/docs/git-switch/2.56.0",
+            "https://git-scm.com/docs/git-switch/zh_HANT",
+            "https://git-scm.com/docs/git-switch",
+            "https://git-scm.com/docs/git-switch/zh_HANS-CN.html"
+          ],
+          "matched": [
+            "https://git-scm.com/docs/git-switch"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
+      "evidence": {
+        "source_id": "versioned-eb3bbbd7602f",
+        "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
+        "title": "Git git-switch",
+        "locator": "L18–30",
+        "retrieved_at": "2026-12-29T23:50:27+00:00",
+        "version": "v2.98.0",
+        "blob_sha": "d6c4f229a5984d043381689c342062ae5340cf71",
+        "retrieved_text_sha256": "85cc2b0ac4705f8b67a5e7662e641c515f4d34da2105c8ccd622642b2e5567e8",
+        "primary": true,
+        "notes": [
+          "git switchは指定されたブランチに移り、作業ツリーとインデックスをそのブランチに合わせる。",
+          "変更を失う場合は既定で操作を中止するが、--discard-changesや--mergeで動作を変えられる。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://git-scm.com/docs/git-switch"
+      }
+    },
+    "fetch": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-fetch official documentation",
+          "urls": [
+            "https://git-scm.com/docs/git-fetch/2.47.3"
+          ],
+          "matched": []
+        },
+        {
+          "query": "Git git-fetch git-scm.com",
+          "urls": [
+            "https://git-scm.com/docs/git-fetch/2.33.0",
+            "https://git-scm.com/docs/git-fetch/2.47.3",
+            "https://www.git-scm.com/docs/git-fetch/2.25.1"
+          ],
+          "matched": []
+        }
+      ],
+      "state": "not-discovered",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-fetch.adoc"
+    },
+    "remote": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-remote official documentation",
+          "urls": [
+            "https://git-scm.com/docs/git-remote/zh_HANS-CN"
+          ],
+          "matched": []
+        },
+        {
+          "query": "Git git-remote git-scm.com",
+          "urls": [
+            "https://git-scm.com/docs/git-remote/zh_HANT",
+            "https://git-scm.com/docs/git-remote/fr",
+            "https://git-scm.com/docs/git-remote.html",
+            "https://git-scm.com/docs/git-remote/sv",
+            "https://git-scm.com/docs/git-remote/2.3.10"
+          ],
+          "matched": [
+            "https://git-scm.com/docs/git-remote.html"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-remote.adoc",
+      "evidence": {
+        "source_id": "versioned-965a79aaf595",
+        "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-remote.adoc",
+        "title": "Git git-remote",
+        "locator": "L26–32; L36–41",
+        "retrieved_at": "2026-12-29T23:50:30+00:00",
+        "version": "v2.98.0",
+        "blob_sha": "315100409d363d0f5da612d46271ca3554ffcafe",
+        "retrieved_text_sha256": "7a1d52d6bc738ea116cdcb6332092c8a3ccc0970ef71e2a2118bcf205cfedcf2",
+        "primary": true,
+        "notes": [
+          "git remoteは追跡対象のリポジトリ群を管理する。設定と参照を変更するのはローカルだけである。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://git-scm.com/docs/git-remote.html"
+      }
+    },
+    "branch": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-branch official documentation",
+          "urls": [
+            "https://git-scm.com/docs/git-branch/2.13.7",
+            "https://git-scm.com/docs/git-branch/2.54.0",
+            "https://git-scm.com/docs/git-branch.html",
+            "https://git-scm.com/docs/git-branch/2.4.12"
+          ],
+          "matched": [
+            "https://git-scm.com/docs/git-branch.html"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-branch.adoc",
+      "evidence": {
+        "source_id": "versioned-a351d3d7ba71",
+        "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-branch.adoc",
+        "title": "Git git-branch",
+        "locator": "L59–69; L375–381",
+        "retrieved_at": "2026-12-29T23:50:30+00:00",
+        "version": "v2.98.0",
+        "blob_sha": "a803c24858885f45c87c97d3e979d51cab206a96",
+        "retrieved_text_sha256": "e089f45fff63ded9689ecd080df5aa247ad5d403a3d7ab333ca5207d80952abf",
+        "primary": true,
+        "notes": [
+          "git branchによる作成では新しいブランチの先端が指定コミットを指す。新規ブランチへの切替は別の操作である。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://git-scm.com/docs/git-branch.html"
+      }
+    },
+    "merge": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-merge official documentation",
+          "urls": [
+            "https://git-scm.com/docs/git-merge/2.48.0",
+            "https://git-scm.com/docs/git-merge/2.56.1",
+            "https://git-scm.com/docs/git-merge/2.22.1",
+            "https://git-scm.com/docs/git-merge/2.50.0",
+            "https://git-scm.com/docs/git-merge/sv"
+          ],
+          "matched": []
+        },
+        {
+          "query": "Git git-merge git-scm.com",
+          "urls": [
+            "https://git-scm.com/docs/git-merge/2.33.0",
+            "https://git-scm.com/docs/git-merge/2.22.1",
+            "https://git-scm.com/docs/git-merge/2.56.1",
+            "https://git-scm.com/docs/git-merge/2.48.0",
+            "https://git-scm.com/docs/git-merge-file/pt_BR"
+          ],
+          "matched": []
+        }
+      ],
+      "state": "not-discovered",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-merge.adoc"
+    },
+    "init": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-init official documentation",
+          "urls": [
+            "https://www.git-scm.com/docs/git-init/2.45.0",
+            "https://git-scm.com/docs/git-init/2.47.0",
+            "https://git-scm.com/docs/git-init/is",
+            "https://git-scm.com/docs/git-init/zh_HANS-CN",
+            "https://git-scm.com/docs/git-init.html"
+          ],
+          "matched": [
+            "https://git-scm.com/docs/git-init.html"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-init.adoc",
+      "evidence": {
+        "source_id": "versioned-e0e51abcc55c",
+        "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-init.adoc",
+        "title": "Git git-init",
+        "locator": "L19–26",
+        "retrieved_at": "2026-12-29T23:50:32+00:00",
+        "version": "v2.98.0",
+        "blob_sha": "9e022a7ba8bde6b5af1f42fee8193881526543ee",
+        "retrieved_text_sha256": "4d1a19bddcc85c8c7a8f8bc3748b297226fa71de9b1e26006cb839f37488ea35",
+        "primary": true,
+        "notes": [
+          "git initは空のGitリポジトリを作成できる。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://git-scm.com/docs/git-init.html"
+      }
+    },
+    "clone": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-clone official documentation",
+          "urls": [
+            "https://git-scm.com/docs/git-clone/2.50.0",
+            "https://git-scm.com/docs/git-clone/2.30.0",
+            "https://git-scm.com/docs/git-clone/2.21.0.html"
+          ],
+          "matched": []
+        }
+      ],
+      "state": "not-discovered",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-clone.adoc"
+    },
+    "agents": {
+      "attempts": [
+        {
+          "query": "https://openai.github.io/openai-agents-python/agents official documentation",
+          "urls": [
+            "https://github.com/openai/openai-agents-python/blob/main/docs/agents.md",
+            "https://github.com/openai/openai-agents-python/blob/main/docs/index.md",
+            "https://github.com/openai/openai-agents-python/blob/cae28f06/docs/agents.md",
+            "https://github.com/openai/openai-agents-python/blob/main/docs/ko/agents.md",
+            "https://github.com/openai/openai-agents-python/blob/v0.17.5/docs/agents.md"
+          ],
+          "matched": []
+        },
+        {
+          "query": "OpenAI Agents SDK agents OpenAI Agents SDK official docs",
+          "urls": [
+            "https://github.com/agentdevhub/OpenAI-Agent-SDK",
+            "https://openai.github.io/openai-agents-python/ja",
+            "https://github.com/openai/openai-agents-python/blob/v0.26.1/docs/index.md",
+            "https://openai.github.io/openai-agents-python/ko",
+            "https://openai.github.io/openai-agents-python"
+          ],
+          "matched": []
+        }
+      ],
+      "state": "not-discovered",
+      "permission": "allow",
+      "expected_url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/agents.md"
+    },
+    "running": {
+      "attempts": [
+        {
+          "query": "https://openai.github.io/openai-agents-python/running_agents official documentation",
+          "urls": [
+            "https://github.com/openai/openai-agents-python/blob/v0.18.0/docs/running_agents.md",
+            "https://openai.github.io/openai-agents-python/running_agents",
+            "https://openai.github.io/openai-agents-js/guides/running-agents",
+            "https://github.com/openai/openai-agents-python/blob/main/docs/running_agents.md",
+            "https://github.com/openai/openai-agents-python/blob/v0.19.1/docs/running_agents.md"
+          ],
+          "matched": [
+            "https://openai.github.io/openai-agents-python/running_agents"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md",
+      "evidence": {
+        "source_id": "versioned-91c412836f67",
+        "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md",
+        "title": "OpenAI Agents SDK running",
+        "locator": "L27–45",
+        "retrieved_at": "2026-12-29T23:50:35+00:00",
+        "version": "v0.30.0",
+        "blob_sha": "e847155be0f48c27674d6c2d8246bb50338af9f0",
+        "retrieved_text_sha256": "d384ee1f68c6f7fb38fdb952330bf388dcfedaf3f240ae8e91d722482b9d5641",
+        "primary": true,
+        "notes": [
+          "Agents SDKのRunnerは既定でツールの実行結果をモデルへ戻す。最終出力なら実行結果を返し、引継ぎなら別エージェントを呼ぶ。",
+          "max_turnsを超える場合は既定で例外が発生し、Noneを指定して上限を無効化できる。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "MIT",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://openai.github.io/openai-agents-python/running_agents"
+      }
+    },
+    "tracing": {
+      "attempts": [
+        {
+          "query": "https://openai.github.io/openai-agents-python/tracing official documentation",
+          "urls": [
+            "https://github.com/openai/openai-agents-python/blob/main/docs/tracing.md",
+            "https://openai.github.io/openai-agents-python/tracing",
+            "https://github.com/openai/openai-agents-python/blob/main/docs/zh/tracing.md",
+            "https://github.com/openai/openai-agents-python/blob/main/.agents/references/tracing-lifecycle.md",
+            "https://openai.github.io/openai-agents-python/ref/tracing"
+          ],
+          "matched": [
+            "https://openai.github.io/openai-agents-python/tracing"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/tracing.md",
+      "evidence": {
+        "source_id": "versioned-a500381b234d",
+        "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/tracing.md",
+        "title": "OpenAI Agents SDK tracing",
+        "locator": "L1–11; L31–39",
+        "retrieved_at": "2026-12-29T23:50:35+00:00",
+        "version": "v0.30.0",
+        "blob_sha": "850672d36658be15f64f3c5b34d9953a615d5476",
+        "retrieved_text_sha256": "ec1cc756352fec766bcfc07e28131fdbca9ea391e0a85c11aa2056d62c2b9b57",
+        "primary": true,
+        "notes": [
+          "Agents SDKのトレースはモデル生成、ツール呼出し、引継ぎ、ガードレールなどのイベントを記録する。",
+          "トレースは既定で有効だが無効化もできる。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "MIT",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://openai.github.io/openai-agents-python/tracing"
+      }
+    }
+  },
+  "search_calls": {
+    "git": 12,
+    "agents": 4
+  },
+  "github_calls": 7
+}

@@ -1,6 +1,7 @@
 """O-1: conservative, evidence-driven review followed by an explicit patch."""
 from argparse import ArgumentParser
 from copy import deepcopy
+import re
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -125,6 +126,13 @@ def plan(deck, mapping, updates):
         # A paraphrase or missing evidence alone does not prove the old claim wrong.
         if source.get('primary') is not True or not notes or new_status != STATUSES[0]:
             state, reason = 'review', '新主張を支持する一次資料の要点が不足しています。'
+        elif (entry.get('refresh_evidence') is True and old_status == STATUSES[0]
+                and old['claim'] == proposed and old['verdict']['status'] == STATUSES[2]
+                and source.get('mode') == 'live' and source.get('url') != old['evidence']['url']
+                and source.get('operator_reviewed_claim') == proposed
+                and source.get('permission_reviewed') and source.get('permission_expires')
+                and re.fullmatch(r'[0-9a-f]{64}', source.get('retrieved_text_sha256',''))):
+            state, reason = 'ready', '本文は変更せず、独立確認済みの新根拠と保留判定の更新を候補にします。講師が選択して適用します。'
         elif old_status == STATUSES[0] and normalize(old['claim']) == normalize(proposed):
             state, reason = 'unchanged', '新根拠でも現本文が支持されます。'
         elif slot and old_status != STATUSES[0]:
