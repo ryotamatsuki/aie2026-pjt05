@@ -1,0 +1,628 @@
+{
+  "public": {
+    "generation": {
+      "mode": "saved replay; no new external API calls",
+      "template": "public-demo",
+      "topics": {
+        "git": {
+          "topic": "git",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 8,
+          "notes": 30,
+          "unverified_claims": 9,
+          "english_sha256": "b3b74b1a76423ab1fcdfff75eb719c43dfaccdfe0bb8274057012ba92cb85deb",
+          "original_unchanged": true,
+          "japanese_execution_passed": 8,
+          "api_calls": 0
+        },
+        "agents": {
+          "topic": "agents",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 2,
+          "notes": 30,
+          "unverified_claims": 6,
+          "english_sha256": "2fca9dc397f966583a5a8b5c5dd5739d6df94e857d6b8cb060906b6b36eb20d8",
+          "original_unchanged": true,
+          "japanese_execution_passed": 2,
+          "api_calls": 0
+        }
+      },
+      "negative": {
+        "edited_japanese": "blocked; no output",
+        "wrong_map": "blocked; no output",
+        "edited_english": "verification failed"
+      }
+    },
+    "coverage": {
+      "git": {
+        "counts": {
+          "確認できない": 525,
+          "非事実": 112,
+          "支持される": 18
+        },
+        "priority_counts": {
+          "other_required": 140,
+          "recommended": 219,
+          "reference": 269,
+          "body_checked": 18,
+          "body_required": 9
+        },
+        "display_counts": {
+          "other_required": 140,
+          "recommended": 200,
+          "reference": 112,
+          "body_checked": 18,
+          "body_required": 9
+        },
+        "distribution_ready": false,
+        "rc1_original_fields_identical": true,
+        "groups_cover_all_original_rows_once": true,
+        "original_elements": 655,
+        "execution_events": [],
+        "run": {
+          "topic": "git",
+          "mode": "replay",
+          "model": "gemini-3.1-flash-lite",
+          "template": "public-demo",
+          "source_mode": "saved-record",
+          "slides": 30,
+          "claims_checked": 27,
+          "visuals_generated": 4,
+          "visuals_skipped": 0,
+          "execution_examples": 8,
+          "execution_results": {
+            "passed": 8,
+            "failed": 0,
+            "blocked": 0,
+            "unavailable": 0,
+            "not_requested": 0,
+            "not_applicable": 19
+          },
+          "speaker_notes": {
+            "matched": 30,
+            "conflict": 0
+          },
+          "seconds": 1.911,
+          "api_calls": 0,
+          "tokens": {},
+          "api_cost_usd": 0
+        }
+      },
+      "agents": {
+        "counts": {
+          "確認できない": 485,
+          "非事実": 112,
+          "支持される": 21
+        },
+        "priority_counts": {
+          "other_required": 116,
+          "recommended": 217,
+          "reference": 258,
+          "body_checked": 21,
+          "body_required": 6
+        },
+        "display_counts": {
+          "other_required": 116,
+          "recommended": 198,
+          "reference": 68,
+          "body_checked": 21,
+          "body_required": 6
+        },
+        "distribution_ready": false,
+        "rc1_original_fields_identical": true,
+        "groups_cover_all_original_rows_once": true,
+        "original_elements": 618,
+        "execution_events": [],
+        "run": {
+          "topic": "agents",
+          "mode": "replay",
+          "model": "gemini-3.1-flash-lite",
+          "template": "public-demo",
+          "source_mode": "saved-record",
+          "slides": 30,
+          "claims_checked": 27,
+          "visuals_generated": 4,
+          "visuals_skipped": 0,
+          "execution_examples": 2,
+          "execution_results": {
+            "passed": 2,
+            "failed": 0,
+            "blocked": 0,
+            "unavailable": 0,
+            "not_requested": 0,
+            "not_applicable": 25
+          },
+          "speaker_notes": {
+            "matched": 30,
+            "conflict": 0
+          },
+          "seconds": 1.108,
+          "api_calls": 0,
+          "tokens": {},
+          "api_cost_usd": 0
+        }
+      }
+    },
+    "tests_passed": 71,
+    "layout": {
+      "git": {
+        "slides": 30,
+        "seeded": [
+          {
+            "slide": 6,
+            "kind": "overflow",
+            "shape_id": 7,
+            "shape": "claim:git-04"
+          },
+          {
+            "slide": 22,
+            "kind": "overlap",
+            "shape_id": 7,
+            "shape": "claim:git-20"
+          },
+          {
+            "slide": 7,
+            "kind": "blank_space",
+            "shape_id": 17,
+            "shape": "source:git-05"
+          },
+          {
+            "slide": 13,
+            "kind": "template_deviation",
+            "shape_id": 7,
+            "shape": "claim:git-11"
+          }
+        ],
+        "findings": {
+          "overflow": 1,
+          "template_deviation": 4,
+          "blank_space": 2,
+          "overlap": 2
+        },
+        "repair_count": 4,
+        "remaining": 0,
+        "source_unchanged": true,
+        "slide_content_and_notes_preserved": true,
+        "raster_matches_reference_on_all_slides": true,
+        "machine_seconds": 22.354
+      },
+      "agents": {
+        "slides": 30,
+        "seeded": [
+          {
+            "slide": 19,
+            "kind": "overflow",
+            "shape_id": 7,
+            "shape": "claim:agents-17"
+          },
+          {
+            "slide": 5,
+            "kind": "overlap",
+            "shape_id": 7,
+            "shape": "claim:agents-03"
+          },
+          {
+            "slide": 14,
+            "kind": "blank_space",
+            "shape_id": 14,
+            "shape": "source:agents-12"
+          },
+          {
+            "slide": 13,
+            "kind": "template_deviation",
+            "shape_id": 7,
+            "shape": "claim:agents-11"
+          }
+        ],
+        "findings": {
+          "template_deviation": 4,
+          "blank_space": 2,
+          "overlap": 2,
+          "overflow": 1
+        },
+        "repair_count": 4,
+        "remaining": 0,
+        "source_unchanged": true,
+        "slide_content_and_notes_preserved": true,
+        "raster_matches_reference_on_all_slides": true,
+        "machine_seconds": 17.281
+      }
+    },
+    "partial_update": {
+      "mode": "saved-record replay; no new API calls",
+      "template": "public-demo",
+      "intentional_error": true,
+      "claim_id": "git-03",
+      "slide_number": 5,
+      "slides": 30,
+      "unchanged_other_slides": 29,
+      "unchanged_other_claims": 26,
+      "unchanged_target_slide_other_shapes": 12,
+      "package_entries": 99,
+      "unchanged_package_entries": 97,
+      "changed_package_entries": [
+        "ppt/slides/_rels/slide5.xml.rels",
+        "ppt/slides/slide5.xml"
+      ],
+      "lecturer_notes_preserved": [
+        "lecturer-note-5",
+        "lecturer-note-9"
+      ],
+      "original_unchanged": true,
+      "before_claim": "Gitリポジトリを初期化するには「git push」コマンドを使用する。",
+      "after_claim": "Gitリポジトリを初期化するには「git init」コマンドを使用する。",
+      "before_source": "出典　git-push　｜　DESCRIPTION",
+      "after_source": "出典　gittutorial　｜　Git公式チュートリアルの操作例",
+      "before_review": "講師確認　支持されない　保存済みgit-pushの要点はリモート参照の更新を説明し、初期化ではありません。",
+      "after_review": "removed",
+      "before_sha256": "5f1022d152d914267b42a6ec9c14e7af03a3630d93dc944c1d91bea608a80840",
+      "after_sha256": "d646f9b56e9a7fd5832874446b3fa26f43a62e74fa1d25fef3d3df1a927dea65",
+      "before_status": "支持されない",
+      "after_status": "支持される"
+    }
+  },
+  "course": {
+    "generation": {
+      "mode": "saved replay; no new external API calls",
+      "template": "course",
+      "topics": {
+        "git": {
+          "topic": "git",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 8,
+          "notes": 30,
+          "unverified_claims": 9,
+          "english_sha256": "836b07239e88ef595b2533321129308eed27b69ee5ba0e4424d17821512984dc",
+          "original_unchanged": true,
+          "japanese_execution_passed": 8,
+          "api_calls": 0,
+          "slides_rendered": 30,
+          "notes_pages_rendered": 30,
+          "text_boxes_and_table_cells_readback": 327,
+          "chart_labels_readback": 6,
+          "note_paragraphs_readback": 289
+        },
+        "agents": {
+          "topic": "agents",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 2,
+          "notes": 30,
+          "unverified_claims": 6,
+          "english_sha256": "858d4798e818b06da6d4fcd171221657314d67990de6ce9cb656757691988d42",
+          "original_unchanged": true,
+          "japanese_execution_passed": 2,
+          "api_calls": 0,
+          "slides_rendered": 30,
+          "notes_pages_rendered": 30,
+          "text_boxes_and_table_cells_readback": 303,
+          "chart_labels_readback": 6,
+          "note_paragraphs_readback": 275
+        }
+      },
+      "negative": {
+        "edited_japanese": "blocked; no output",
+        "wrong_map": "blocked; no output",
+        "edited_english": "verification failed"
+      }
+    },
+    "coverage": {
+      "git": {
+        "counts": {
+          "確認できない": 496,
+          "非事実": 112,
+          "支持される": 18
+        },
+        "priority_counts": {
+          "other_required": 140,
+          "recommended": 219,
+          "reference": 240,
+          "body_checked": 18,
+          "body_required": 9
+        },
+        "display_counts": {
+          "other_required": 140,
+          "recommended": 200,
+          "reference": 83,
+          "body_checked": 18,
+          "body_required": 9
+        },
+        "distribution_ready": false,
+        "rc1_original_fields_identical": true,
+        "groups_cover_all_original_rows_once": true,
+        "original_elements": 626,
+        "execution_events": [],
+        "run": {
+          "topic": "git",
+          "mode": "replay",
+          "model": "gemini-3.1-flash-lite",
+          "template": "course",
+          "source_mode": "saved-record",
+          "slides": 30,
+          "claims_checked": 27,
+          "visuals_generated": 4,
+          "visuals_skipped": 0,
+          "execution_examples": 8,
+          "execution_results": {
+            "passed": 8,
+            "failed": 0,
+            "blocked": 0,
+            "unavailable": 0,
+            "not_requested": 0,
+            "not_applicable": 19
+          },
+          "speaker_notes": {
+            "matched": 30,
+            "conflict": 0
+          },
+          "seconds": 2.396,
+          "api_calls": 0,
+          "tokens": {},
+          "api_cost_usd": 0
+        }
+      },
+      "agents": {
+        "counts": {
+          "確認できない": 456,
+          "非事実": 112,
+          "支持される": 21
+        },
+        "priority_counts": {
+          "other_required": 116,
+          "recommended": 217,
+          "reference": 229,
+          "body_checked": 21,
+          "body_required": 6
+        },
+        "display_counts": {
+          "other_required": 116,
+          "recommended": 198,
+          "reference": 39,
+          "body_checked": 21,
+          "body_required": 6
+        },
+        "distribution_ready": false,
+        "rc1_original_fields_identical": true,
+        "groups_cover_all_original_rows_once": true,
+        "original_elements": 589,
+        "execution_events": [],
+        "run": {
+          "topic": "agents",
+          "mode": "replay",
+          "model": "gemini-3.1-flash-lite",
+          "template": "course",
+          "source_mode": "saved-record",
+          "slides": 30,
+          "claims_checked": 27,
+          "visuals_generated": 4,
+          "visuals_skipped": 0,
+          "execution_examples": 2,
+          "execution_results": {
+            "passed": 2,
+            "failed": 0,
+            "blocked": 0,
+            "unavailable": 0,
+            "not_requested": 0,
+            "not_applicable": 25
+          },
+          "speaker_notes": {
+            "matched": 30,
+            "conflict": 0
+          },
+          "seconds": 1.749,
+          "api_calls": 0,
+          "tokens": {},
+          "api_cost_usd": 0
+        }
+      }
+    },
+    "tests_passed": 71,
+    "layout": {
+      "git": {
+        "slides": 30,
+        "seeded": [
+          {
+            "slide": 6,
+            "kind": "overflow",
+            "shape_id": 6,
+            "shape": "claim:git-04"
+          },
+          {
+            "slide": 22,
+            "kind": "overlap",
+            "shape_id": 6,
+            "shape": "claim:git-20"
+          },
+          {
+            "slide": 7,
+            "kind": "blank_space",
+            "shape_id": 16,
+            "shape": "source:git-05"
+          },
+          {
+            "slide": 13,
+            "kind": "template_deviation",
+            "shape_id": 6,
+            "shape": "claim:git-11"
+          }
+        ],
+        "findings": {
+          "overflow": 1,
+          "template_deviation": 4,
+          "blank_space": 2,
+          "overlap": 2
+        },
+        "repair_count": 4,
+        "remaining": 0,
+        "source_unchanged": true,
+        "slide_content_and_notes_preserved": true,
+        "raster_matches_reference_on_all_slides": true,
+        "machine_seconds": 47.8
+      },
+      "agents": {
+        "slides": 30,
+        "seeded": [
+          {
+            "slide": 19,
+            "kind": "overflow",
+            "shape_id": 6,
+            "shape": "claim:agents-17"
+          },
+          {
+            "slide": 5,
+            "kind": "overlap",
+            "shape_id": 6,
+            "shape": "claim:agents-03"
+          },
+          {
+            "slide": 14,
+            "kind": "blank_space",
+            "shape_id": 13,
+            "shape": "source:agents-12"
+          },
+          {
+            "slide": 13,
+            "kind": "template_deviation",
+            "shape_id": 6,
+            "shape": "claim:agents-11"
+          }
+        ],
+        "findings": {
+          "template_deviation": 4,
+          "blank_space": 2,
+          "overlap": 2,
+          "overflow": 1
+        },
+        "repair_count": 4,
+        "remaining": 0,
+        "source_unchanged": true,
+        "slide_content_and_notes_preserved": true,
+        "raster_matches_reference_on_all_slides": true,
+        "machine_seconds": 50.11
+      }
+    },
+    "partial_update": {
+      "mode": "saved-record replay; no new API calls",
+      "template": "course",
+      "intentional_error": true,
+      "claim_id": "git-03",
+      "slide_number": 5,
+      "slides": 30,
+      "unchanged_other_slides": 29,
+      "unchanged_other_claims": 26,
+      "unchanged_target_slide_other_shapes": 11,
+      "package_entries": 105,
+      "unchanged_package_entries": 103,
+      "changed_package_entries": [
+        "ppt/slides/_rels/slide5.xml.rels",
+        "ppt/slides/slide5.xml"
+      ],
+      "lecturer_notes_preserved": [
+        "lecturer-note-5",
+        "lecturer-note-9"
+      ],
+      "original_unchanged": true,
+      "before_claim": "Gitリポジトリを初期化するには「git push」コマンドを使用する。",
+      "after_claim": "Gitリポジトリを初期化するには「git init」コマンドを使用する。",
+      "before_source": "出典　git-push　｜　DESCRIPTION",
+      "after_source": "出典　gittutorial　｜　Git公式チュートリアルの操作例",
+      "before_review": "講師確認　支持されない　保存済みgit-pushの要点はリモート参照の更新を説明し、初期化ではありません。",
+      "after_review": "removed",
+      "before_sha256": "cf2abcb7a1c8f4f52d64a2eb7b3e518607a54fc7302bda5ad06badd7e4c32754",
+      "after_sha256": "357e7b1a271247a8006ddb073521fd9a0d457456cd0f321ab7c2c5b50e7fffc3",
+      "before_status": "支持されない",
+      "after_status": "支持される"
+    }
+  },
+  "base_commit": "f6ccb5deb19f117540b181a696ccb5cfc5ada3ff",
+  "api_calls": 0,
+  "teacher_time_measured": false,
+  "video": "RC1 video retained; decode no error (not a new RC2 video)"
+}
