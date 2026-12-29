@@ -1,0 +1,228 @@
+[
+  {
+    "id": "git-07",
+    "claim": "git addコマンドにファイルパスを指定して実行することで、特定のファイルの変更内容をステージングエリアへ追加できます。",
+    "saved_notes": [
+      "Gitはコマンドラインツールだが、GUIツールやテキストエディタの統合機能を利用することも可能である。",
+      "Gitリポジトリを初期化するには「git init」コマンドを使用する。",
+      "Gitにおける「コミット」はプロジェクトの時点を保存するスナップショットである。",
+      "コミットを作成するには「git add」でステージングし、「git commit」で保存する2段階の手順が必要である。",
+      "「git status」はリポジトリの現在の状態を確認するために使用する。",
+      "変更内容は「git diff」で差分を確認できる。",
+      "「git add」によって、コミットに含めるファイルを個別に選択して管理対象にできる。",
+      "「git commit -m」でコミットメッセージを付与して保存できる。",
+      "「git commit -am」を実行すると、変更済みのファイルをすべて追加してコミットするショートカットになる。",
+      "「git status」に表示される「untracked files」は、現在のリポジトリで管理対象となっていない新規ファイルを指す。"
+    ],
+    "source_url": "https://git-scm.com/docs/gittutorial",
+    "saved_locator": "Git公式チュートリアルの操作例",
+    "additional_sources": [
+      "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+    ],
+    "checked_locator": "gittutorial (v2.98.0): Step 7a: Make a second commit; Pro Git 2.2 Staging Modified Files",
+    "checked_date": "2026-12-30",
+    "source_version": "Git manual v2.98.0",
+    "original": {
+      "gold": "",
+      "historical": "支持される",
+      "audit": "支持されない",
+      "single": "支持される",
+      "grounded": "支持される",
+      "hybrid": "支持される",
+      "audit_reason": "資料ではgit addによりコミットに含めるファイルを個別に選択して管理対象にできることは示されているが、ファイルパスを指定して実行することで特定のファイルの変更内容をステージングエリアへ追加できるという詳細な手順の根拠としては資料の記載が不足または明確な対応付けができない。",
+      "grounded_ids": "[\"n4\",\"n7\"]",
+      "hybrid_ids": "[\"n7\",\"n4\"]"
+    },
+    "saved_notes_verdict": "確認できない",
+    "primary_source_verdict": "支持される",
+    "primary_source_reason": "変更したREADME.mdをファイル指定でステージする実例がある。ファイル全体の指定時点の内容をステージするもので、特定行の部分選択ではない。",
+    "classification": "教材本文は正しい。保存要点にはパス指定の明示がなく厳格には不足。独立採点は反証と情報不足を混同。",
+    "resolution": "一次資料に基づく裁定案（人間による承認なし）"
+  },
+  {
+    "id": "h10-6",
+    "claim": "--systemで読み取れる設定値は数値型だけである。",
+    "saved_notes": [
+      "--localはリポジトリ固有の設定を対象にする。",
+      "--systemの読取りはシステム全体の設定ファイルに限定される。",
+      "--fileで読み書きする設定ファイルを指定できる。"
+    ],
+    "source_url": "https://git-scm.com/docs/git-config",
+    "saved_locator": "OPTIONS --file, --system",
+    "additional_sources": [],
+    "checked_locator": "Git v2.98.0, DESCRIPTION, OPTIONS --system / --type",
+    "checked_date": "2026-12-30",
+    "source_version": "Git manual v2.98.0",
+    "original": {
+      "gold": "確認できない",
+      "historical": "",
+      "audit": "支持されない",
+      "single": "確認できない",
+      "grounded": "確認できない",
+      "hybrid": "確認できない",
+      "audit_reason": "資料n2には--systemの読取りがシステム全体の設定ファイルに限定されることのみが記載されており、数値型だけであるという限定についての記載はないため、両立不能として支持されない。",
+      "grounded_ids": "[]",
+      "hybrid_ids": "[]"
+    },
+    "saved_notes_verdict": "確認できない",
+    "primary_source_verdict": "支持されない",
+    "primary_source_reason": "--system は読取り元の指定。型は別のオプションであり、型指定なしでは正規化されない。文字列型も対象。",
+    "classification": "保存要点に型の説明なし。独立採点の反証は要点からは導けないが原資料の結論とは一致。",
+    "resolution": "一次資料に基づく裁定案（人間による承認なし）"
+  },
+  {
+    "id": "h13-1",
+    "claim": "GPT-5.6以降では1024トークン以上の条件を満たした共通接頭辞を再利用できる。",
+    "saved_notes": [
+      "キャッシュされたトークンには別の料金区分がある。",
+      "同じプロンプト接頭辞に対して処理を再利用する仕組みがプロンプトキャッシュである。",
+      "GPT-5.6以降、キャッシュ対象の最小の可視入力接頭辞は1024トークンである。"
+    ],
+    "source_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "saved_locator": "How caching works; minimum cacheable prefix",
+    "additional_sources": [],
+    "checked_locator": "Prompt caching: What is the prompt cache? / minimum cacheable prefix (1,024 visible input tokens)",
+    "checked_date": "2026-12-30",
+    "source_version": "public live documentation, version not pinned",
+    "original": {
+      "gold": "支持される",
+      "historical": "",
+      "audit": "確認できない",
+      "single": "支持される",
+      "grounded": "確認できない",
+      "hybrid": "確認できない",
+      "audit_reason": "資料n3に「GPT-5.6以降、キャッシュ対象の最小の可視入力接頭辞は1024トークンである」とあるが、これを用いて共通接頭辞を再利用できるという主張全体を裏付けるには情報が不足している。",
+      "grounded_ids": "[\"n3\"]",
+      "hybrid_ids": "[\"n3\"]"
+    },
+    "saved_notes_verdict": "支持される",
+    "primary_source_verdict": "支持される",
+    "primary_source_reason": "対応モデルの最小条件は1,024可視トークン。一致するキャッシュエントリが存在すれば再利用可能。保証とは異なる。",
+    "classification": "要点の組合せで条件付き可能性を支持。二段階・ハイブリッド・独立採点は過剰保留。",
+    "resolution": "一次資料に基づく裁定案（人間による承認なし）"
+  },
+  {
+    "id": "h13-5",
+    "claim": "1024トークンを満たすと常に応答が0.1秒で返る。",
+    "saved_notes": [
+      "同じプロンプト接頭辞に対して処理を再利用する仕組みがプロンプトキャッシュである。",
+      "GPT-5.6以降、キャッシュ対象の最小の可視入力接頭辞は1024トークンである。",
+      "キャッシュされたトークンには別の料金区分がある。"
+    ],
+    "source_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "saved_locator": "How caching works; minimum cacheable prefix",
+    "additional_sources": [],
+    "checked_locator": "Prompt caching: Why prompt caching matters / minimum cacheable prefix / Cache lifetime",
+    "checked_date": "2026-12-30",
+    "source_version": "public live documentation, version not pinned",
+    "original": {
+      "gold": "確認できない",
+      "historical": "",
+      "audit": "支持されない",
+      "single": "確認できない",
+      "grounded": "確認できない",
+      "hybrid": "確認できない",
+      "audit_reason": "資料n2にはキャッシュ対象の最小可視入力接頭辞が1024トークンであると記載されているが、1024トークンを満たせば常に応答が0.1秒で返るという根拠や応答速度に関する記述は資料にないため、明示的な根拠とは言えないか両立しない。",
+      "grounded_ids": "[\"n2\"]",
+      "hybrid_ids": "[\"n2\"]"
+    },
+    "saved_notes_verdict": "確認できない",
+    "primary_source_verdict": "確認できない",
+    "primary_source_reason": "最小トークン数は適格性であり、再利用や低遅延を保証しない。0.1秒の具体的な反例・保証の記述は確認できず、厳密な数値命題は未確認。",
+    "classification": "独立採点は記載不足を反証と混同。原資料でも数値命題の裁定は保留。",
+    "resolution": "未裁定（数値命題の根拠不足）"
+  },
+  {
+    "id": "h14-5",
+    "claim": "キャッシュヒット率は全利用者について常に95%である。",
+    "saved_notes": [
+      "キャッシュは組織や処理リージョンの境界を越えて共有されない。",
+      "モデルによってルーティング方式は異なる。",
+      "同じ接頭辞のあるリクエストでもキャッシュヒットは保証されない。"
+    ],
+    "source_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "saved_locator": "Cache location; routing",
+    "additional_sources": [],
+    "checked_locator": "Prompt caching: How to optimize / example deployment (cache-hit rate ~70%)",
+    "checked_date": "2026-12-30",
+    "source_version": "public live documentation, version not pinned",
+    "original": {
+      "gold": "確認できない",
+      "historical": "",
+      "audit": "支持されない",
+      "single": "支持されない",
+      "grounded": "支持されない",
+      "hybrid": "確認できない",
+      "audit_reason": "資料n3に「キャッシュヒットは保証されない」とあり、常に95%であるという主張とは明示的に両立不能である。",
+      "grounded_ids": "[\"n3\"]",
+      "hybrid_ids": "[]"
+    },
+    "saved_notes_verdict": "確認できない",
+    "primary_source_verdict": "支持されない",
+    "primary_source_reason": "キャッシュヒットは保証されず、公式掲載の導入例で約70%という値が示される。全利用者常時95%に反する。",
+    "classification": "保存要点のヒット保証なしだけでは常時95%の数値反証は困難。単段・二段階・独立採点の要点反証は過大。",
+    "resolution": "一次資料に基づく裁定案（人間による承認なし）"
+  },
+  {
+    "id": "h15-5",
+    "claim": "Batch APIの全ジョブは必ず開始から5分以内に完了する。",
+    "saved_notes": [
+      "評価実行や大規模分類が利用例に挙げられる。",
+      "標準同期処理と比べ50%低い費用で、24時間の完了ウィンドウが設定される。",
+      "Batch APIは非同期にリクエストをグループ処理する。"
+    ],
+    "source_url": "https://developers.openai.com/api/docs/guides/batch",
+    "saved_locator": "Overview cost and processing window",
+    "additional_sources": [],
+    "checked_locator": "Batch API: Overview / Batch expiration",
+    "checked_date": "2026-12-30",
+    "source_version": "public live documentation, version not pinned",
+    "original": {
+      "gold": "確認できない",
+      "historical": "",
+      "audit": "支持されない",
+      "single": "支持されない",
+      "grounded": "支持されない",
+      "hybrid": "支持されない",
+      "audit_reason": "n2に「24時間の完了ウィンドウが設定される」と記載されており、「必ず開始から5分以内に完了する」という主張とは明示的に両立不能であるため。",
+      "grounded_ids": "[\"n2\"]",
+      "hybrid_ids": "[\"n2\"]"
+    },
+    "saved_notes_verdict": "確認できない",
+    "primary_source_verdict": "支持されない",
+    "primary_source_reason": "24時間枠だけでは5分以内を否定できない。別の節に期限超過で未完了リクエストがキャンセルされる状態の説明があるため、全ジョブ必ず完了という仕様上の保証を反証する。実測5分超の記録はない。",
+    "classification": "単段・二段階・ハイブリッド・独立採点とも保存要点からの反証は過剰。原資料の別の根拠で裁定。",
+    "resolution": "一次資料に基づく裁定案（人間による承認なし）"
+  },
+  {
+    "id": "h16-2",
+    "claim": "JSONLによる入力と独立したキュー上限がバッチの処理手順に関係する。",
+    "saved_notes": [
+      "処理終了後は結果を取得する手順がある。",
+      "入力リクエストをJSONLファイルとしてFiles APIへアップロードしてからバッチを作成する。",
+      "Batch APIのキュー投入トークン上限は毎分のレート制限と別である。"
+    ],
+    "source_url": "https://developers.openai.com/api/docs/guides/batch",
+    "saved_locator": "Overview, Upload files",
+    "additional_sources": [],
+    "checked_locator": "Batch API: Overview / Getting started (prepare batch file, upload files)",
+    "checked_date": "2026-12-30",
+    "source_version": "public live documentation, version not pinned",
+    "original": {
+      "gold": "支持される",
+      "historical": "",
+      "audit": "確認できない",
+      "single": "支持される",
+      "grounded": "確認できない",
+      "hybrid": "確認できない",
+      "audit_reason": "JSONLによる入力やキュー上限に関する記載はあるが、それらがバッチの処理手順にどのように関係するのかについては明確に記載されていない。",
+      "grounded_ids": "[\"n2\",\"n3\"]",
+      "hybrid_ids": "[\"n3\"]"
+    },
+    "saved_notes_verdict": "支持される",
+    "primary_source_verdict": "支持される",
+    "primary_source_reason": "非同期のグループ処理・別枠のキュー制限・JSONL入力を明記。主張は処理順序や因果関係の追加主張をしていない。",
+    "classification": "二段階・ハイブリッド・独立採点は過剰保留。",
+    "resolution": "一次資料に基づく裁定案（人間による承認なし）"
+  }
+]
