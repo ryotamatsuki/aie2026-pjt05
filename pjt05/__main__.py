@@ -137,9 +137,9 @@ def main():
             from .notes import verify as verify_notes
             notes_report = verify_notes(target, claim_map)
             write_json(args.output / f'{stem}-notes-report.json', notes_report)
-        write_review(args.output / f'{stem}-review.html', record['title'], claim_map, execution_report, notes_report)
+        write_review(args.output / f'{stem}-review.html', record['title'], claim_map, execution_report, notes_report, coverage=True)
         from .coverage import publish
-        publish(target, claim_map, args.output / f"{stem}-review.html")
+        publish(target, claim_map, args.output / f"{stem}-review.html", execution_report=execution_report, notes_report=notes_report)
         write_json(args.output / f'{stem}-research.json', record)
         write_json(args.output / f'{stem}-run.json', {
             'topic': stem, 'mode': 'gemini-hybrid' if args.hybrid_model else 'gemini-grounded' if args.grounded_model else 'gemini' if llm else 'replay' if args.record else 'offline',
