@@ -3,8 +3,8 @@
     "slides": 30,
     "editable_claim_shapes": 27,
     "claims_with_sources": 27,
-    "primary_dated_sources": 9,
-    "source_count": 9,
+    "primary_dated_sources": 8,
+    "source_count": 8,
     "canonical_supported": 27,
     "injected_erroneous_claims": 12,
     "warnings_without_check": 0,
@@ -21,7 +21,7 @@
       "source_mode": "saved-record",
       "slides": 30,
       "claims_checked": 27,
-      "seconds": 0.233,
+      "seconds": 0.234,
       "api_calls": 0,
       "tokens": {},
       "api_cost_usd": 0
@@ -34,7 +34,7 @@
       "source_mode": "saved-record",
       "slides": 30,
       "claims_checked": 27,
-      "seconds": 0.229,
+      "seconds": 0.219,
       "api_calls": 0,
       "tokens": {},
       "api_cost_usd": 0
@@ -62,7 +62,7 @@
       "source_mode": "saved-record",
       "slides": 30,
       "claims_checked": 27,
-      "seconds": 0.219,
+      "seconds": 0.216,
       "api_calls": 0,
       "tokens": {},
       "api_cost_usd": 0
@@ -75,7 +75,7 @@
       "source_mode": "saved-record",
       "slides": 30,
       "claims_checked": 27,
-      "seconds": 0.196,
+      "seconds": 0.191,
       "api_calls": 0,
       "tokens": {},
       "api_cost_usd": 0

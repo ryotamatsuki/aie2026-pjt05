@@ -233,12 +233,12 @@
     {
       "claim_id": "git-24",
       "slide": 26,
-      "claim": "GitHub Classroomでは課題の招待を受け入れると課題用リポジトリが作成される。",
-      "source_id": "class",
+      "claim": "GitHubで共有した変更は、対象のリポジトリと作業ブランチを開いて確認できる。",
+      "source_id": "flow",
       "status": "支持される",
       "reason": "保存した出典要点と一致しました。",
-      "url": "https://docs.github.com/en/education/manage-coursework-with-github-classroom/participate-in-an-assignment-from-github-classroom/complete-an-assignment-in-github-classroom",
-      "locator": "課題の受け入れ"
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "GitHub flowの手順"
     },
     {
       "claim_id": "git-25",

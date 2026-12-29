@@ -37,7 +37,7 @@
       "source_id": "gemtool",
       "status": "支持される",
       "reason": "保存した出典要点と一致しました。",
-      "url": "https://aistudio.google.com/docs/function-calling",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
       "locator": "カスタム関数の呼び出しと結果"
     },
     {
@@ -47,7 +47,7 @@
       "source_id": "gemtool",
       "status": "支持される",
       "reason": "保存した出典要点と一致しました。",
-      "url": "https://aistudio.google.com/docs/function-calling",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
       "locator": "カスタム関数の呼び出しと結果"
     },
     {
@@ -87,7 +87,7 @@
       "source_id": "gemtool",
       "status": "支持される",
       "reason": "保存した出典要点と一致しました。",
-      "url": "https://aistudio.google.com/docs/function-calling",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
       "locator": "カスタム関数の呼び出しと結果"
     },
     {
@@ -97,7 +97,7 @@
       "source_id": "state",
       "status": "支持される",
       "reason": "保存した出典要点と一致しました。",
-      "url": "https://platform.openai.com/docs/guides/conversation-state",
+      "url": "https://developers.openai.com/api/docs/guides/conversation-state",
       "locator": "会話状態の管理"
     },
     {
@@ -107,7 +107,7 @@
       "source_id": "state",
       "status": "支持される",
       "reason": "保存した出典要点と一致しました。",
-      "url": "https://platform.openai.com/docs/guides/conversation-state",
+      "url": "https://developers.openai.com/api/docs/guides/conversation-state",
       "locator": "会話状態の管理"
     },
     {
@@ -167,7 +167,7 @@
       "source_id": "structured",
       "status": "支持される",
       "reason": "保存した出典要点と一致しました。",
-      "url": "https://aistudio.google.com/docs/structured-output",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
       "locator": "JSON Schemaと利用上の注意"
     },
     {
@@ -177,7 +177,7 @@
       "source_id": "gemtool",
       "status": "支持される",
       "reason": "保存した出典要点と一致しました。",
-      "url": "https://aistudio.google.com/docs/function-calling",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
       "locator": "カスタム関数の呼び出しと結果"
     },
     {
@@ -187,7 +187,7 @@
       "source_id": "structured",
       "status": "支持される",
       "reason": "保存した出典要点と一致しました。",
-      "url": "https://aistudio.google.com/docs/structured-output",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
       "locator": "JSON Schemaと利用上の注意"
     },
     {
@@ -197,7 +197,7 @@
       "source_id": "structured",
       "status": "支持される",
       "reason": "保存した出典要点と一致しました。",
-      "url": "https://aistudio.google.com/docs/structured-output",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
       "locator": "JSON Schemaと利用上の注意"
     },
     {

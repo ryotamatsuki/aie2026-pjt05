@@ -149,6 +149,10 @@ def reports(output: Path, topic: str, record: dict, checks: list[dict]) -> None:
         dict(source_id=key, **{k: value[k] for k in ('title', 'url', 'locator', 'retrieved_at', 'primary')})
         for key, value in record['sources'].items()
     ]
+    for entry in bibliography:
+        refresh = record['sources'][entry['source_id']].get('refresh_status')
+        if refresh:
+            entry['refresh_status'] = refresh
     write_json(output / f'{topic}-sources.json', bibliography)
     write_json(output / f'{topic}-factcheck.json', {
         'claims': checks,

@@ -10,7 +10,7 @@
   {
     "source_id": "gemtool",
     "title": "Function calling",
-    "url": "https://aistudio.google.com/docs/function-calling",
+    "url": "https://aistudio.google.com/docs/function-calling.md",
     "locator": "カスタム関数の呼び出しと結果",
     "retrieved_at": "2026-12-29T18:43:23+09:00",
     "primary": true
@@ -18,7 +18,7 @@
   {
     "source_id": "state",
     "title": "Conversation state",
-    "url": "https://platform.openai.com/docs/guides/conversation-state",
+    "url": "https://developers.openai.com/api/docs/guides/conversation-state",
     "locator": "会話状態の管理",
     "retrieved_at": "2026-12-29T18:43:23+09:00",
     "primary": true
@@ -26,7 +26,7 @@
   {
     "source_id": "structured",
     "title": "Structured outputs",
-    "url": "https://aistudio.google.com/docs/structured-output",
+    "url": "https://aistudio.google.com/docs/structured-output.md",
     "locator": "JSON Schemaと利用上の注意",
     "retrieved_at": "2026-12-29T18:43:23+09:00",
     "primary": true

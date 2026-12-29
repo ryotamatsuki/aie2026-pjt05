@@ -2,18 +2,65 @@
   "captured_at": "2026-12-29T18:43:23+09:00",
   "capture_method": "公式資料を参照して作成した日本語要点。原文は収録しない",
   "sources": {
-    "git": ["About Git", "https://docs.github.com/en/get-started/using-git/about-git", "GitとGitHubの役割"],
-    "book": ["Pro Git", "https://git-scm.com/book/en/v2", "Git Basics・Git Branching"],
-    "switch": ["git-switch", "https://git-scm.com/docs/git-switch", "DESCRIPTION・OPTIONS"],
-    "push": ["git-push", "https://git-scm.com/docs/git-push", "DESCRIPTION"],
-    "fork": ["Forks", "https://docs.github.com/en/pull-requests/reference/forks", "What makes forks distinct from branches"],
-    "pr": ["About pull requests", "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests", "概要と比較ブランチ"],
-    "flow": ["GitHub flow", "https://docs.github.com/en/get-started/using-github/github-flow", "GitHub flowの手順"],
-    "class": ["Complete an assignment in GitHub Classroom", "https://docs.github.com/en/education/manage-coursework-with-github-classroom/participate-in-an-assignment-from-github-classroom/complete-an-assignment-in-github-classroom", "課題の受け入れ"],
-    "ignore": ["gitignore", "https://git-scm.com/docs/gitignore", "DESCRIPTION"],
-    "anth": ["Building effective agents", "https://www.anthropic.com/research/building-effective-agents", "Building blocks, workflows, and agents"],
-    "gemtool": ["Function calling", "https://aistudio.google.com/docs/function-calling", "カスタム関数の呼び出しと結果"],
-    "state": ["Conversation state", "https://platform.openai.com/docs/guides/conversation-state", "会話状態の管理"],
-    "structured": ["Structured outputs", "https://aistudio.google.com/docs/structured-output", "JSON Schemaと利用上の注意"]
+    "git": [
+      "About Git",
+      "https://docs.github.com/en/get-started/using-git/about-git",
+      "GitとGitHubの役割"
+    ],
+    "book": [
+      "Pro Git",
+      "https://git-scm.com/book/en/v2",
+      "Git Basics・Git Branching"
+    ],
+    "switch": [
+      "git-switch",
+      "https://git-scm.com/docs/git-switch",
+      "DESCRIPTION・OPTIONS"
+    ],
+    "push": [
+      "git-push",
+      "https://git-scm.com/docs/git-push",
+      "DESCRIPTION"
+    ],
+    "fork": [
+      "Forks",
+      "https://docs.github.com/en/pull-requests/reference/forks",
+      "What makes forks distinct from branches"
+    ],
+    "pr": [
+      "About pull requests",
+      "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+      "概要と比較ブランチ"
+    ],
+    "flow": [
+      "GitHub flow",
+      "https://docs.github.com/en/get-started/using-github/github-flow",
+      "GitHub flowの手順"
+    ],
+    "ignore": [
+      "gitignore",
+      "https://git-scm.com/docs/gitignore",
+      "DESCRIPTION"
+    ],
+    "anth": [
+      "Building effective agents",
+      "https://www.anthropic.com/research/building-effective-agents",
+      "Building blocks, workflows, and agents"
+    ],
+    "gemtool": [
+      "Function calling",
+      "https://aistudio.google.com/docs/function-calling.md",
+      "カスタム関数の呼び出しと結果"
+    ],
+    "state": [
+      "Conversation state",
+      "https://developers.openai.com/api/docs/guides/conversation-state",
+      "会話状態の管理"
+    ],
+    "structured": [
+      "Structured outputs",
+      "https://aistudio.google.com/docs/structured-output.md",
+      "JSON Schemaと利用上の注意"
+    ]
   }
 }

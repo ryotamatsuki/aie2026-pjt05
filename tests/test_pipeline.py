@@ -4,10 +4,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from pptx import Presentation
 
 from pjt05.core import TOPICS, check_card, compose_cards, load_topic, plan_cards, read_json
+
+
+from pjt05.live import refresh_sources
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +72,17 @@ class PipelineTests(unittest.TestCase):
         result = check_card(cards[0], record, llm)
         self.assertEqual(result['status'], '支持される')
         self.assertTrue(result['url'].startswith('https://'))
+
+
+    def test_partial_research_keeps_recorded_date_for_unavailable_source(self):
+        record = load_topic(ROOT / 'topics', 'git')
+        captured = record['sources']['git']['retrieved_at']
+        with patch('pjt05.live.get_page', side_effect=[ValueError('robots blocked')] + ['public page'] * (len(record['sources']) - 1)):
+            with patch.object(StubGemini, 'ask', return_value={'notes': ['公開一次資料の要点。']}):
+                refresh_sources(record, StubGemini())
+        self.assertEqual(record['sources']['git']['retrieved_at'], captured)
+        self.assertEqual(record['sources']['git']['refresh_status'], '保存済み要点を利用')
+        self.assertEqual(record['sources']['book']['refresh_status'], '再取得済み')
 
 
 if __name__ == '__main__':

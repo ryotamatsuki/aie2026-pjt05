@@ -14,7 +14,7 @@ from urllib.robotparser import RobotFileParser
 USER_AGENT = 'AIE2026PJT05'
 ALLOWED_HOSTS = frozenset({
     'docs.github.com', 'git-scm.com', 'www.anthropic.com', 'aistudio.google.com',
-    'platform.openai.com',
+    'developers.openai.com',
 })
 
 
@@ -127,13 +127,16 @@ class Gemini:
 
 
 def refresh_sources(record: dict, llm: Gemini) -> None:
+    refreshed = 0
     for key, source in record['sources'].items():
         try:
             page = get_page(source['url'])
+            if not page.strip():
+                raise ValueError('資料本文が取得できません')
         except (OSError, ValueError) as error:
-            raise ValueError(f'出典 {key} の更新に失敗しました: {error}') from None
-        if not page.strip():
-            raise ValueError(f'出典 {key} の本文が取得できません')
+            source['refresh_status'] = '保存済み要点を利用'
+            source['refresh_problem'] = str(error)
+            continue
         result = llm.ask(
             '読んだ公開資料から現在確認できる事実を、対象論点に沿った日本語の'
             '短い要点にしてください。原文を転載せず言い換えてください。'
@@ -145,6 +148,11 @@ def refresh_sources(record: dict, llm: Gemini) -> None:
             not isinstance(note, str) or not note.strip() or len(note) > 250 for note in notes
         ):
             raise ValueError(f'出典 {key} から有効な要点を取得できません')
+        refreshed += 1
         source['notes'] = notes
+        source['refresh_status'] = '再取得済み'
+        source.pop('refresh_problem', None)
         source['retrieved_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    record['capture_method'] = '公式公開資料を取得して要点を再調査'
+    if not refreshed:
+        raise ValueError('公式資料を再取得できませんでした。保存済み記録モードで再実行してください')
+    record['capture_method'] = f'公式資料を {refreshed} 件再取得。取得不可の出典は保存時点を明示'

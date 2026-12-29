@@ -56,14 +56,6 @@
     "primary": true
   },
   {
-    "source_id": "class",
-    "title": "Complete an assignment in GitHub Classroom",
-    "url": "https://docs.github.com/en/education/manage-coursework-with-github-classroom/participate-in-an-assignment-from-github-classroom/complete-an-assignment-in-github-classroom",
-    "locator": "課題の受け入れ",
-    "retrieved_at": "2026-12-29T18:43:23+09:00",
-    "primary": true
-  },
-  {
     "source_id": "ignore",
     "title": "gitignore",
     "url": "https://git-scm.com/docs/gitignore",
