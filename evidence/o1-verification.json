@@ -1,0 +1,126 @@
+{
+  "mode": "saved-record replay; no new API calls",
+  "template": "course",
+  "intentional_error": true,
+  "claim_id": "git-03",
+  "slide_number": 5,
+  "slides": 30,
+  "unchanged_other_slides": 29,
+  "unchanged_other_claims": 26,
+  "unchanged_target_slide_other_shapes": 11,
+  "package_entries": 102,
+  "unchanged_package_entries": 100,
+  "changed_package_entries": [
+    "ppt/slides/_rels/slide5.xml.rels",
+    "ppt/slides/slide5.xml"
+  ],
+  "lecturer_notes_preserved": [
+    "lecturer-note-5",
+    "lecturer-note-9"
+  ],
+  "original_unchanged": true,
+  "before_claim": "Gitリポジトリを初期化するには「git push」コマンドを使用する。",
+  "after_claim": "Gitリポジトリを初期化するには「git init」コマンドを使用する。",
+  "before_source": "出典　git-push　｜　DESCRIPTION",
+  "after_source": "出典　gittutorial　｜　Git公式チュートリアルの操作例",
+  "before_review": "講師確認　支持されない　保存済みgit-pushの要点はリモート参照の更新を説明し、初期化ではありません。",
+  "after_review": "removed",
+  "before_status": "支持されない",
+  "after_status": "支持される",
+  "render": {
+    "renderer": "LibreOffice Impress PDF + pdftoppm 90 dpi",
+    "slides": 30,
+    "pixel_identical_other_pages": 24,
+    "other_pages_pdf_text_identical": 29,
+    "pixel_differences": [
+      {
+        "slide": 5,
+        "pixels_changed": 11450,
+        "percent": 1.4124,
+        "pixels_delta_gt30": 9682,
+        "pdf_text_identical": false
+      },
+      {
+        "slide": 20,
+        "pixels_changed": 281,
+        "percent": 0.03466,
+        "pixels_delta_gt30": 209,
+        "pdf_text_identical": true
+      },
+      {
+        "slide": 21,
+        "pixels_changed": 301,
+        "percent": 0.03713,
+        "pixels_delta_gt30": 235,
+        "pdf_text_identical": true
+      },
+      {
+        "slide": 22,
+        "pixels_changed": 293,
+        "percent": 0.03614,
+        "pixels_delta_gt30": 163,
+        "pdf_text_identical": true
+      },
+      {
+        "slide": 25,
+        "pixels_changed": 301,
+        "percent": 0.03713,
+        "pixels_delta_gt30": 235,
+        "pdf_text_identical": true
+      },
+      {
+        "slide": 26,
+        "pixels_changed": 746,
+        "percent": 0.09202,
+        "pixels_delta_gt30": 384,
+        "pdf_text_identical": true
+      }
+    ],
+    "note": "Other slide package XML and relationships remain byte-identical; renderer produced small pixel differences on five other pages. No claim of exact pixel equality for those."
+  },
+  "regression": {
+    "git": {
+      "slides": 30,
+      "claims": 27,
+      "source_and_factcheck_identical_to_baseline": true,
+      "R2_slide_articles": 30,
+      "run": {
+        "topic": "git",
+        "mode": "replay",
+        "model": "gemini-3.1-flash-lite",
+        "template": "course",
+        "source_mode": "saved-record",
+        "slides": 30,
+        "claims_checked": 27,
+        "seconds": 0.359,
+        "api_calls": 0,
+        "tokens": {},
+        "api_cost_usd": 0
+      }
+    },
+    "agents": {
+      "slides": 30,
+      "claims": 27,
+      "source_and_factcheck_identical_to_baseline": true,
+      "R2_slide_articles": 30,
+      "run": {
+        "topic": "agents",
+        "mode": "replay",
+        "model": "gemini-3.1-flash-lite",
+        "template": "course",
+        "source_mode": "saved-record",
+        "slides": 30,
+        "claims_checked": 27,
+        "seconds": 0.538,
+        "api_calls": 0,
+        "tokens": {},
+        "api_cost_usd": 0
+      }
+    }
+  },
+  "tests": {
+    "course": 13,
+    "public_demo": 13,
+    "failed": 0
+  }
+}

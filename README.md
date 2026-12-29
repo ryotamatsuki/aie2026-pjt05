@@ -34,7 +34,74 @@ python -m pjt05 agents --record ../output/agents-research.json --template ../pri
 
 - `<題材>-review.html` をブラウザで開きます。要確認一覧から該当スライドの詳細へ移動し、判定理由と一次資料へのリンクを確認できます。PowerPointの選択ウィンドウでは、レポートに表示された `claim:<主張ID>` で本文要素を特定できます。HTMLは単体で閲覧できます。
 - `<題材>-claim-map.json` は、主張IDをキーとして、照合の判定・理由、出典ID・資料名・URL・該当箇所・取得日時を記録します。PPTX側はスライドID・表示ページと、本文・出典・該当する場合は要確認表示の要素ID・要素名・文字列のハッシュを記録します。調査時に記録された出典ハッシュがある場合も引き継ぎます。
-- PPTX側のIDは、生成されたファイル内の要素を特定するための値です。ページ番号は表示上の目安です。将来の部分更新では、要素名と文字列のハッシュを照合して対象を確認できます。
+- PPTX側のIDは、生成されたファイル内の要素を特定するための値です。ページ番号は表示上の目安です。部分更新では、PPTX固有識別子と要素名・文字列ハッシュを照合して対象を確認します。
+
+### O-1：既存スライドの部分更新（候補確認 → 指定 → 別名保存 → 差分）
+
+既存PPTXを全再生成せず、指定した主張IDの本文・出典・要確認表示だけを変更します。講座配布テンプレートを使った成果物は必ずリポジトリ外に保管します。
+
+**入力**：この版で生成したPPTXと同時出力のclaim-map、新たに確認した一次資料の要点を含む新根拠JSON。対応表のPPTX固有識別子、スライドID、要素名・ID、本文等のSHA-256、リンクを照合します。旧版（識別子なし）のPPTX・対応表を無理に関連付けず、新版で保存済み調査記録から再生成してください。再生成によって旧PPTXの講師編集が引き継がれるわけではありません。
+
+新根拠JSON（UTF-8）の形式は次のとおりです。対象範囲を主張IDで指定し、一次資料から確認した新しい値と要点を入力します。根拠原文の転載はしません。
+
+```json
+{
+  "schema_version": 1,
+  "topic": "git",
+  "claims": {
+    "git-03": {
+      "claim": "Gitリポジトリを初期化するには「git init」コマンドを使用する。",
+      "fact_slot": {
+        "prefix": "Gitリポジトリを初期化するには「",
+        "suffix": "」コマンドを使用する。",
+        "value": "git init"
+      },
+      "evidence": {
+        "source_id": "book",
+        "title": "gittutorial",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "retrieved_at": "2026-12-29T11:27:05+00:00",
+        "primary": true,
+        "notes": ["Gitリポジトリを初期化するには「git init」コマンドを使用する。"]
+      }
+    }
+  }
+}
+```
+
+例の取得日時は実行時に実際の出典記録から使用してください。下記のデモスクリプトは既存の取得日時を自動で引き継ぎます。新旧の値以外の文脈が完全一致し、新値が一次資料の要点と一致する場合に候補とします。明示的反証が確認済みの場合は、根拠の `contradicts` に旧主張への反証例を記録する方法もあります。事実項目の定義が曖昧、根拠不足、単なる言い換えの場合は `review` とし、自動で確定しません。既存の保存済み記録との照合であり、O-1コマンド自身がWeb全体から新情報を収集したり、自由記述を意味的に検証したりするものではありません。
+
+**発注者向けデモ**：意図的にGitの初期化コマンドを誤記した下書きで、旧根拠はgit-push、新根拠はgittutorialの保存要点を使用します。新根拠には旧誤値を指定せず、値を抽出して検出します。
+
+```bash
+python scripts/prepare_o1_demo.py ../o1-input
+python -m pjt05 git --record ../o1-input/old-research.json --template ../private/course-template.pptx --output ../o1-before
+python -m pjt05 update-plan --pptx ../o1-before/git.pptx --claim-map ../o1-before/git-claim-map.json --new-evidence ../o1-input/new-evidence.json --output ../o1-plan.json
+# ../o1-plan.json を開き、before/after、state、reason、対象スライドと要素を確認
+python -m pjt05 update-apply --pptx ../o1-before/git.pptx --claim-map ../o1-before/git-claim-map.json --new-evidence ../o1-input/new-evidence.json --plan ../o1-plan.json --claim-id git-03 --output ../o1-after
+```
+
+候補の状態は `ready`（適用候補）、`unchanged`（変更なし）、`review`（根拠不足等）、`conflict`（競合）です。複数対象は `--claim-id` を繰り返し指定します。適用時に候補を再計算し、根拠や対象要素が変化していた場合は中止します。別PPTX、対象の手修正、要素消失、根拠不足、同じ更新の再適用、既存出力先への上書きは拒否します。対象外の手修正は保持し、主張要素が手修正されていた場合はR-2に未照合として明示します。
+
+出力先は**存在しないディレクトリ**を指定します。
+
+- `git-updated.pptx`：更新後（元PPTXと別ファイル）
+- `claim-map.json`：更新後の主張・出典・判定・要素ハッシュ
+- `review.html`：更新後のR-2講師確認レポート
+- `diff.md` と `diff.json`：変更前後の主張・出典・判定・変更理由・対象要素
+
+**一括検証**：同一スライドと別スライドの講師追記、元ファイルのSHA-256、その他のPPTX部品のバイト一致、再読込を検証します。
+
+```bash
+python scripts/verify_o1_demo.py ../o1-verification --template ../private/course-template.pptx
+# 配布テンプレートなしの公開デモ
+python scripts/verify_o1_demo.py ../o1-public --public-demo
+python -m unittest discover -s tests -v
+PJT05_TEST_TEMPLATE=../private/course-template.pptx python -m unittest discover -s tests -v
+```
+
+検証の狙いは「選択した主張だけの変更、未承認更新0件、対象外差分0件」です。詳しくは[O-1検証記録](evidence/o1-verification.md)を参照してください。現在は生成時に登録された単一runのテキスト・出典・要確認欄を対象とし、一般のPowerPointや表セル・図形への適用は未実装です。新根拠の意味・鮮度や事実項目の定義は講師が確認してください。
 
 ### 提出時の調査記録から再生成する
 
