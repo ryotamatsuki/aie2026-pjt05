@@ -27,6 +27,7 @@ class CheckpointGemini:
         self.directory = directory
         self.directory.mkdir(parents=True, exist_ok=True)
         self.reused = 0
+        self.splits = 0
 
     def ask(self, instruction, data, *, schema=None):
         fingerprint = grounded.digest([self.client.model, instruction, data, schema])
@@ -38,7 +39,32 @@ class CheckpointGemini:
             self.reused += 1
             return saved['response']
 
-        response = self.client.ask(instruction, data, schema=schema)
+        try:
+            response = self.client.ask(instruction, data, schema=schema)
+        except ValueError as error:
+            # A repeatedly unavailable batch can still succeed as smaller requests.
+            if str(error) != 'Gemini APIがHTTP 503を返しました' or len(data) < 2:
+                raise
+            columns = schema.get('properties', {}) if isinstance(schema, dict) else {}
+            if (len(columns) != 1 or schema.get('required') != list(columns)
+                    or not isinstance(data, list)):
+                raise
+            column, array = next(iter(columns.items()))
+            if array.get('type') != 'array' or array.get('minItems') != len(data) or array.get('maxItems') != len(data):
+                raise
+            self.splits += 1
+            midpoint = len(data) // 2
+            parts = []
+            for batch in (data[:midpoint], data[midpoint:]):
+                size = len(batch)
+                batch_schema = dict(schema, properties={
+                    column: dict(array, minItems=size, maxItems=size),
+                })
+                part = self.ask(instruction, batch, schema=batch_schema)
+                if set(part) != {column} or not isinstance(part[column], list) or len(part[column]) != size:
+                    raise ValueError('再試行したバッチの応答件数が一致しません')
+                parts.extend(part[column])
+            response = {column: parts}
         temporary = path.with_suffix('.tmp')
         core.write_json(temporary, {'request_sha256': fingerprint, 'response': response})
         temporary.replace(path)
@@ -153,7 +179,7 @@ def main():
         finally:
             usage[name]={'calls':llm.calls-before,'tokens':{k:v-tokens.get(k,0) for k,v in llm.usage.items()},
                          'seconds':round(perf_counter()-t,3),'model':llm.model,
-                         'reused_responses':checkpoint.reused}
+                         'reused_responses':checkpoint.reused,'split_batches':checkpoint.splits}
             core.write_json(out/'usage.json',usage)
             print(name,usage[name],flush=True)
     judge=Gemini(a.audit_model,a.max_audit_calls)

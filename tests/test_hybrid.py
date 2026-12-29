@@ -13,6 +13,26 @@ def fixture(claim='対象Aは記録を保存し、対象Bは削除する。'):
 def atom(part,relation,ids,kind='none',counter=''):
     return dict(part=part,relation=relation,passage_ids=ids,type=kind,counterfact=counter,reason='test')
 class HybridTests(unittest.TestCase):
+    def test_checkpoint_splits_unavailable_batch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            location = Path(directory)
+            client = Mock(model='model-a')
+            client.ask.side_effect = [
+                ValueError('Gemini APIがHTTP 503を返しました'),
+                {'verdicts': [{'id': 'a'}]},
+                {'verdicts': [{'id': 'b'}]},
+            ]
+            schema = core.response_rows('verdicts', {'id': {'type': 'string'}}, 2)
+            smaller = core.response_rows('verdicts', {'id': {'type': 'string'}}, 1)
+            checkpoint = CheckpointGemini(client, location)
+            expected = {'verdicts': [{'id': 'a'}, {'id': 'b'}]}
+            self.assertEqual(checkpoint.ask('audit', ['a', 'b'], schema=schema), expected)
+            self.assertEqual(checkpoint.splits, 1)
+            self.assertEqual(client.ask.call_args_list[1].kwargs['schema'], smaller)
+            self.assertEqual(client.ask.call_args_list[2].kwargs['schema'], smaller)
+            self.assertEqual(checkpoint.ask('audit', ['a', 'b'], schema=schema), expected)
+            self.assertEqual(client.ask.call_count, 3)
+
     def test_checkpoint_reuses_only_successful_identical_requests(self):
         with tempfile.TemporaryDirectory() as directory:
             location = Path(directory)
