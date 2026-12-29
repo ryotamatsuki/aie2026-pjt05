@@ -1,0 +1,15 @@
+{
+  "duration_seconds": 200,
+  "codec": "h264",
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 15,
+  "audio": "none",
+  "size_bytes": 901991,
+  "sha256": "3d6e20710b77ac7c96545bc2bc8a4907976d33b443c6cbfd13c10becfd9dd044",
+  "chapter_count": 15,
+  "decoded_without_error": true,
+  "source": "fresh public-demo runs; no course template, no new API calls"
+}

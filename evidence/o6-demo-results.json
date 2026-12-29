@@ -1,0 +1,99 @@
+{
+  "mode": "public-demo / saved-record replay",
+  "topics": {
+    "git": {
+      "slides": 30,
+      "claims": 27,
+      "sources_linked": 27,
+      "verdicts": {
+        "支持される": 17,
+        "支持されない": 0,
+        "確認できない": 10
+      },
+      "visuals": 4,
+      "execution_passed": 8,
+      "notes": 30,
+      "english_verified": true,
+      "api_calls": 0,
+      "generation_seconds": 1.286
+    },
+    "agents": {
+      "slides": 30,
+      "claims": 27,
+      "sources_linked": 27,
+      "verdicts": {
+        "支持される": 21,
+        "支持されない": 0,
+        "確認できない": 6
+      },
+      "visuals": 4,
+      "execution_passed": 2,
+      "notes": 30,
+      "english_verified": true,
+      "api_calls": 0,
+      "generation_seconds": 0.981
+    }
+  },
+  "year_fixture": {
+    "old": "Git公式チュートリアルの保存調査記録の取得年は2025年である。",
+    "new": "Git公式チュートリアルの保存調査記録の取得年は2026年である。",
+    "retrieved_at": "2026-12-29T11:27:05+00:00",
+    "candidate": "ready",
+    "before_status": "支持されない",
+    "after_status": "支持される",
+    "changed_package_parts": [
+      "ppt/slides/slide5.xml"
+    ],
+    "other_slides_unchanged": 29,
+    "synthetic_metadata_test": true
+  },
+  "o1": {
+    "mode": "saved-record replay; no new API calls",
+    "template": "public-demo",
+    "intentional_error": true,
+    "claim_id": "git-03",
+    "slide_number": 5,
+    "slides": 30,
+    "unchanged_other_slides": 29,
+    "unchanged_other_claims": 26,
+    "unchanged_target_slide_other_shapes": 12,
+    "package_entries": 99,
+    "unchanged_package_entries": 97,
+    "changed_package_entries": [
+      "ppt/slides/_rels/slide5.xml.rels",
+      "ppt/slides/slide5.xml"
+    ],
+    "lecturer_notes_preserved": [
+      "lecturer-note-5",
+      "lecturer-note-9"
+    ],
+    "original_unchanged": true,
+    "before_claim": "Gitリポジトリを初期化するには「git push」コマンドを使用する。",
+    "after_claim": "Gitリポジトリを初期化するには「git init」コマンドを使用する。",
+    "before_source": "出典　git-push　｜　DESCRIPTION",
+    "after_source": "出典　gittutorial　｜　Git公式チュートリアルの操作例",
+    "before_review": "講師確認　支持されない　保存済みgit-pushの要点はリモート参照の更新を説明し、初期化ではありません。",
+    "after_review": "removed",
+    "before_sha256": "029a057abe00238c3d8481d8b2c0941b6d504ed880c59310ae80d806b4f0b9b6",
+    "after_sha256": "a00e13fe4e22b3f6f422f88d2fd6f03d538ced23a1825d8ae451348c7a45c1e2",
+    "before_status": "支持されない",
+    "after_status": "支持される"
+  },
+  "seconds": 13.95,
+  "warning_probe": {
+    "git": {
+      "injected_errors": 12,
+      "warnings_without_check": 0,
+      "warnings_with_check": 12,
+      "correct_paraphrases": 2,
+      "correct_paraphrases_flagged": 2
+    },
+    "agents": {
+      "injected_errors": 12,
+      "warnings_without_check": 0,
+      "warnings_with_check": 12,
+      "correct_paraphrases": 2,
+      "correct_paraphrases_flagged": 2
+    }
+  }
+}
