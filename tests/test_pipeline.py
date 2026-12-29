@@ -52,6 +52,9 @@ class PipelineTests(unittest.TestCase):
                 for kind in ('sources', 'factcheck', 'research', 'claim-map'):
                     self.assertEqual(read_json(output / f'{topic}-{kind}.json'),
                                      read_json(later / f'{topic}-{kind}.json'))
+                report = (output / f'{topic}-review.html').read_text(encoding='utf-8')
+                self.assertEqual(report, (later / f'{topic}-review.html').read_text(encoding='utf-8'))
+                self.assertEqual(report.count('<article id="slide-'), 30)
                 claim_map = read_json(output / f'{topic}-claim-map.json')
                 facts = read_json(output / f'{topic}-factcheck.json')['claims']
                 self.assertEqual(claim_map['schema_version'], 1)
@@ -115,7 +118,7 @@ class PipelineTests(unittest.TestCase):
     def test_replay_preserves_llm_wording_and_review_status(self):
         record = load_topic(ROOT / 'topics', 'git')
         cards, checks = draft_from_record(record)
-        cards[0] = dict(cards[0], claim='モデルが書き換えた未確認の事実。')
+        cards[0] = dict(cards[0], claim='モデルが書き換えた未確認の事実。 <script>')
         checks[0] = check_card(cards[0], record)
         record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': 'test'}
         with tempfile.TemporaryDirectory() as temp:
@@ -130,6 +133,14 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(result['needs_review'][0], checks[0])
             claim_map = read_json(output / 'git-claim-map.json')
             self.assertIn('review', claim_map['claims'][cards[0]['id']]['pptx']['elements'])
+            html = (output / 'git-review.html').read_text(encoding='utf-8')
+            self.assertIn('href="#slide-3"', html)
+            self.assertIn('id="slide-3"', html)
+            self.assertIn(checks[0]['reason'], html)
+            self.assertIn('&lt;script&gt;', html)
+            self.assertNotIn('<script>', html)
+            self.assertIn(f'href="{checks[0]["url"]}"', html)
+
             self.assertEqual(read_json(output / 'git-run.json')['api_calls'], 0)
             self.assertIn(cards[0]['claim'], [shape.text for shape in
                           Presentation(output / 'git.pptx').slides[2].shapes if shape.has_text_frame])

@@ -5,6 +5,7 @@ from time import perf_counter
 from .core import (TOPICS, build_claim_map, draft_from_record, load_topic,
                    read_json, reports, validate_record, write_json)
 from .live import Gemini, refresh_sources
+from .review import write_review
 from .slides import render_deck
 
 
@@ -52,6 +53,7 @@ def main():
             temp.unlink(missing_ok=True)
         reports(args.output, stem, record, checks)
         write_json(args.output / f'{stem}-claim-map.json', claim_map)
+        write_review(args.output / f'{stem}-review.html', record['title'], claim_map)
         write_json(args.output / f'{stem}-research.json', record)
         write_json(args.output / f'{stem}-run.json', {
             'topic': stem, 'mode': 'gemini' if llm else 'replay' if args.record else 'offline',

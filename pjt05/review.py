@@ -1,0 +1,151 @@
+"""Build the self-contained lecturer review report from the claim map."""
+from html import escape
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from .core import STATUSES
+
+
+STYLES = """
+:root {
+  color-scheme: light;
+  font-family: system-ui, 'Noto Sans CJK JP', 'Yu Gothic', sans-serif;
+  color: #172d3d;
+  background: #f2f6f7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.65; overflow-wrap: anywhere; }
+main { max-width: 70rem; margin: 0 auto; padding: 2.8rem 1.25rem 4rem; }
+header { border-top: .35rem solid #005d66; padding-top: 1.25rem; }
+h1, h2, h3 { line-height: 1.4; }
+h1 { font-size: clamp(1.55rem, 4.7vw, 2.4rem); margin: .25em 0; }
+h2 { font-size: 1.4rem; margin: 2rem 0 .7rem; }
+h3 { font-size: 1.05rem; margin: 0 0 .8rem; }
+p { margin: .4em 0; }
+a { color: #005963; text-underline-offset: .15em; }
+a:focus-visible { outline: 2px solid #005963; outline-offset: 3px; }
+nav { border-bottom: 1px solid #cad8dc; padding: .85rem 0 1rem; }
+nav a { margin-right: 1rem; }
+.eyebrow, .muted { color: #3e5b67; }
+.counts, .priority, .slides { margin: 0; padding: 0; list-style: none; }
+.counts { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin: 1rem 0; }
+.priority, article { background: #fff; border: 1px solid #cad8dc; border-radius: .55rem; }
+.priority { padding: .45rem 1.15rem; }
+.priority li { padding: .55rem 0; }
+.priority li + li { border-top: 1px solid #e1e8eb; }
+article { margin: 0 0 .65rem; padding: .8rem 1.05rem; }
+article:target { outline: 2px solid #005d66; }
+.badge { display: inline-block; padding: .1rem .6rem; border-radius: 1em; font-size: .87rem; }
+.supported { background: #e8f4ee; color: #175438; }
+.unsupported { background: #fbe9e6; color: #8b3022; }
+.unverified { background: #fff0ce; color: #6b4700; }
+dl { margin: .65rem 0 0; display: grid; grid-template-columns: 7.2em 1fr; gap: .42rem .8rem; }
+dt { font-weight: 650; }
+dd { margin: 0; }
+code { font-size: .95em; }
+@media (max-width: 540px) { dl { grid-template-columns: 1fr; gap: .2rem; } dd { margin-bottom: .35rem; } }
+@media print {
+  :root { background: white; }
+  main { padding: 0; }
+  article, .priority li { break-inside: avoid; }
+}
+"""
+
+BADGE_CLASSES = dict(zip(STATUSES, ('supported', 'unsupported', 'unverified'), strict=True))
+
+
+def badge(status: str) -> str:
+    return f'<span class="badge {BADGE_CLASSES[status]}">{escape(status)}</span>'
+
+
+def source_link(source: dict) -> str:
+    url = source['url']
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        parsed = None
+    if parsed and parsed.scheme == 'https' and parsed.hostname and parsed.username is None:
+        return f'<a href="{escape(url, quote=True)}">{escape(source["title"])}</a>'
+    return escape(source['title'])
+
+
+def render_slide(number: int, title: str, item: tuple[str, dict] | None) -> str:
+    heading = f'<h3>スライド {number}　{escape(title)}</h3>'
+    if item is None:
+        detail = '<p class="muted">このページのファクトチェック対象はありません。</p>'
+    else:
+        claim_id, claim = item
+        source = claim['evidence']
+        pptx = claim['pptx']
+        verdict = claim['verdict']
+        detail = f"""
+        {badge(verdict['status'])}
+        <dl>
+          <dt>主張</dt><dd>{escape(claim['claim'])}</dd>
+          <dt>根拠・確認理由</dt><dd>{escape(verdict['reason'])}</dd>
+          <dt>出典</dt><dd>{source_link(source)}<br>
+            {escape(source['locator'])} <span class="muted">取得 {escape(source['retrieved_at'])}</span></dd>
+          <dt>PPTXでの位置</dt><dd>主張ID <code>{escape(claim_id)}</code> ／
+            選択ウィンドウ <code>{escape(pptx['elements']['claim']['shape_name'])}</code></dd>
+        </dl>"""
+    return f'<li><article id="slide-{number}">{heading}{detail}</article></li>'
+
+
+def write_review(path: Path, title: str, claim_map: dict) -> None:
+    claims = claim_map['claims']
+    by_slide = {item['pptx']['slide_number']: (claim_id, item) for claim_id, item in claims.items()}
+    needs_review = sorted(
+        (item for item in claims.values() if item['verdict']['status'] != STATUSES[0]),
+        key=lambda item: (item['verdict']['status'] != STATUSES[1], item['pptx']['slide_number']),
+    )
+    if needs_review:
+        priority = '<ul class="priority">' + ''.join(
+            f'<li><a href="#slide-{item["pptx"]["slide_number"]}">スライド {item["pptx"]["slide_number"]}'
+            f'　{escape(item["slide_title"])}</a> {badge(item["verdict"]["status"])}'
+            f'<p>{escape(item["verdict"]["reason"])}</p></li>'
+            for item in needs_review
+        ) + '</ul>'
+    else:
+        priority = '<p>今回の自動照合で要確認に分類された主張はありません。</p>'
+
+    counts = ''.join(
+        f'<li>{badge(status)} {sum(c["verdict"]["status"] == status for c in claims.values())} 件</li>'
+        for status in STATUSES
+    )
+    slides = [
+        render_slide(1, '表紙', None),
+        render_slide(2, 'この講義の進め方', None),
+        *(render_slide(number, item[1]['slide_title'], item) for number, item in sorted(by_slide.items())),
+        render_slide(max(by_slide) + 1, 'まとめと確認', None),
+    ]
+    report = f"""<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}｜講師向け確認レポート</title>
+<style>{STYLES}</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">講師向け確認レポート</p>
+    <h1>{escape(title)}</h1>
+    <p>{len(slides)} スライド・{len(claims)} 主張を収録。講義に使う前に、要確認の箇所を元資料と照らしてください。</p>
+    <ul class="counts">{counts}</ul>
+  </header>
+  <nav aria-label="レポート内の移動"><a href="#needs-review">要確認 {len(needs_review)} 件</a>
+    <a href="#slides">全スライド</a></nav>
+  <section id="needs-review">
+    <h2>要確認の箇所</h2>
+    {priority}
+  </section>
+  <section id="slides">
+    <h2>スライド別の照合結果と出典</h2>
+    <ol class="slides">{''.join(slides)}</ol>
+  </section>
+</main>
+</body>
+</html>
+"""
+    path.write_text(report, encoding='utf-8')
