@@ -6,9 +6,34 @@ AIエンジニアリング実践講座 2026 Autumn 最終課題。GitとGitHub�
 
 題材ごとに構成と参考情報を設定し、一次資料の要点を保存します。本文は主張ごとに根拠と照合し、編集可能なテキスト・表・図形として配布テンプレートに配置します。照合結果の「支持されない」「確認できない」は講師確認用の欄と公開可能な照合結果に出します。各題材は30枚です。
 
-### RC1の成果物と再生成
+### RC2の成果物と再生成
 
-[要件適合・最終回帰の記録](evidence/rc1-verification.md) ｜ [実測JSON](evidence/rc1/results.json) ｜ [最新版の公開デモ](demo/pjt05-demo.mp4)
+RC1（f6ccb5deb19f117540b181a696ccb5cfc5ada3ff）に対する独立査読を踏まえた候補版。本文の必須確認と本文以外の必須確認を冒頭で分離し、推奨・参考を折りたたむ。元の判定を変更せず、全要素の監査JSON・該当スライド・出典への導線を維持する。配布は引き続き保留。**実講師の作業時間・短縮率は未測定**。
+
+[RC2検証記録](evidence/rc2/verification.md) ｜ [出典重複の感度分析](evidence/rc2/sensitivity.json) ｜ [7件の裁定記録](evidence/rc2/adjudications.json)
+
+| 方式 | 全120件（暫定ラベル） | 同一出典URLの12件除外後（108件） |
+| --- | ---: | ---: |
+| 単段 | 117/120 (97.5%) | 105/108 (97.2%) |
+| 二段階 | 110/120 (91.7%) | 98/108 (90.7%) |
+| ハイブリッド | 112/120 (93.3%) | 100/108 (92.6%) |
+
+旧評価・開発データとはURLを分離したが、実教材の保存評価記録と conversation-state 1ページを共有（h11・h12の12件）。除外後も順位は不変。人間の正解ラベルや完全に独立した標本ではない。74/74は確定判定に根拠IDが付いて保存要点まで追跡できる件数であり、全件の意味的妥当性ではない。裁定は別記録、凍結ラベル・元予測・独立採点は不変。
+
+```bash
+python -m evaluation.hybrid_run --replay-sensitivity --out ../rc2-evaluation
+python scripts/verify_o5_demo.py ../rc2-public --public-demo
+python scripts/verify_o5_demo.py ../rc2-course --template ../private/course-template.pptx --render
+python -m unittest discover -s tests -v
+PJT05_TEST_TEMPLATE="$PWD/../private/course-template.pptx" python -m unittest discover -s tests -v
+python scripts/verify_r1_demo.py --clean ../rc2-public/japanese --output ../rc2-r1
+```
+
+今回の保存からの再生成は生成API 0回。過去のライブ通し実行（f34be219、Git 15試行、AI 13試行）は別の記録。動画はRC1の公開デモであり、RC2の新画面は生成HTMLで確認する。R-1は確認済み基準版との差分を用いた復元で、基準版自体の品質保証や任意の大幅編集への対応は未検証。
+
+### RC1の成果物と再生成（過去の記録）
+
+[要件適合・最終回帰の記録](evidence/rc1-verification.md) ｜ [実測JSON](evidence/rc1/results.json) ｜ [RC1の公開デモ](demo/pjt05-demo.mp4)
 
 | 題材 | 出典一覧 | 本文の照合・要確認一覧 |
 | --- | --- | --- |
