@@ -166,7 +166,7 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
     return f'<li><article id="slide-{number}">{heading}{detail}</article></li>'
 
 
-def write_review(path: Path, title: str, claim_map: dict, execution_report=None, notes_report=None) -> None:
+def write_review(path: Path, title: str, claim_map: dict, execution_report=None, notes_report=None, coverage=False) -> None:
     claims = claim_map['claims']
     executions = {r['claim_id']:r for r in (execution_report or {}).get('rows',[])}
     failures = [r for r in executions.values() if r['state'] in ('failed','blocked','unavailable')]
@@ -235,15 +235,12 @@ def write_review(path: Path, title: str, claim_map: dict, execution_report=None,
     <p>{len(slides)} スライド・{len(claims)} 主張を収録。講義に使う前に、要確認の箇所を元資料と照らしてください。</p>
     <ul class="counts">{counts}</ul>
   </header>
-  <nav aria-label="レポート内の移動"><a href="#needs-review">要確認 {len(needs_review)} 件</a>
+  <nav aria-label="レポート内の移動"><a href="#{"coverage" if coverage else "needs-review"}">{"確認の優先順位" if coverage else f"要確認 {len(needs_review)} 件"}</a>
     <a href="#slides">全スライド</a></nav>
-  {conflict_notice}
+  {'<!--RC2-PRIORITY-->' if coverage else '<section id="needs-review"><h2>要確認の箇所</h2>'+priority+'</section>'}
+  {'' if coverage else conflict_notice}
   {execution_notice}
   {notes_notice}
-  <section id="needs-review">
-    <h2>要確認の箇所</h2>
-    {priority}
-  </section>
   <section id="slides">
     <h2>スライド別の照合結果と出典</h2>
     <ol class="slides">{''.join(slides)}</ol>
