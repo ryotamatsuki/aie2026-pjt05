@@ -67,6 +67,8 @@ def check_generated_note(deck, mapping, item):
 
 def evidence_for(entry):
     source = entry['evidence']
+    if source.get('mode') == 'fixture':
+        raise ValueError('模擬調査の根拠は部分更新に利用できません')
     required = ('source_id', 'title', 'url', 'locator', 'retrieved_at')
     if any(not isinstance(source.get(k), str) or not source[k].strip() for k in required):
         raise ValueError('新根拠の出典情報が不足しています')
@@ -103,6 +105,8 @@ def slot_change(entry, old, proposed):
 
 
 def plan(deck, mapping, updates):
+    if updates.get('research_mode', 'live') != 'live':
+        raise ValueError('模擬調査は部分更新に適用できません')
     if updates.get('schema_version') != 1 or updates.get('topic') != mapping['topic']:
         raise ValueError('新根拠の版・題材が一致しません')
     rows = []

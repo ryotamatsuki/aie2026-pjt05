@@ -1,0 +1,41 @@
+name: RC3 Tavily discovery smoke
+on:
+  push:
+    branches: [release/pjt05-rc3]
+    paths: ['evaluation/rc3/run.request']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rc3-tavily-smoke
+  cancel-in-progress: false
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Bounded initial and follow-up searches (no source GET)
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          mode=$(sed -n 's/^mode=\(keyless\|keyed\)$/\1/p' evaluation/rc3/run.request)
+          case "$mode" in
+            keyless) unset TAVILY_API_KEY ;;
+            keyed) test -n "$TAVILY_API_KEY" || { echo "TAVILY_API_KEY is not configured"; exit 1; } ;;
+            *) exit 1 ;;
+          esac
+          python -m evaluation.rc3_live --mode "$mode" --out /tmp/rc3-search
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc3-tavily-summary
+          path: /tmp/rc3-search/summary.json
+          retention-days: 14
+          if-no-files-found: warn

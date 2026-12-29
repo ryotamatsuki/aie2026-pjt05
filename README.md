@@ -6,6 +6,68 @@ AIエンジニアリング実践講座 2026 Autumn 最終課題。GitとGitHub�
 
 題材ごとに構成と参考情報を設定し、一次資料の要点を保存します。本文は主張ごとに根拠と照合し、編集可能なテキスト・表・図形として配布テンプレートに配置します。照合結果の「支持されない」「確認できない」は講師確認用の欄と公開可能な照合結果に出します。各題材は30枚です。
 
+### RC3（開発候補）: Tavily能動調査・追加検索
+
+RC2の標準保存記録・PPTX処理は変更せず、`research` を追加。検索は題材・セクションから開始し、RC2で保留／反証となった主張と取得日が期限外の主張を優先して追加検索する。既定で検索12回、直接取得8URL、鮮度30日（取得日からの目安）、検索basic・各5件、重複URLを統合。最大呼出し数・取得数を制限し、再試行による無制限課金はしない。Tavilyの検索順位・公開日表示は参考情報に過ぎず、最新性や命題の正しさは保証しない。
+
+**二段階の権利・証拠管理**：検索は公開可能な設定・主張のみ（講座PPTX・ノート・資料本文を送信しない）。検索要約・raw content・回答を根拠にしない。公式ドキュメントの既知ホストとパスを候補として優先し、未知／非公式ホストを拒否。新しいURLの直接GETは、権利を確認した運用者がリポジトリ外の明示的な台帳で完全一致URL・条件・有効期限・LLM送信可否を登録したときのみ実行（robots.txt・リダイレクト拒否も維持）。ホスト名だけでは許可にならない。旧 `topics/access.json` のholdは変更しない。直接取得可否の判断をTavilyに委任しない。本文はディスクに保存せず、許可された場合だけGeminiで独立した要点に言い換え、取得日時・テキストハッシュ・資料名と箇所を保存。元のRC2判定と新根拠の限定的意味照合は別記録にする。複数出典または旧判定との競合は保留、期限外の既存支持も新しい確認を得られなければ現在の支持として扱わない。内容ハッシュの変化は同一URL・双方にハッシュがある場合のみ比較する。公開日は未検証であり、取得日だけでは真の鮮度を保証しない。
+
+#### 再現・実行コマンド
+
+```bash
+# 模擬応答による54件の固定比較（APIなし）
+python -m evaluation.rc3_compare --out ../rc3-comparison
+python -m pjt05 research git --fixture evaluation/rc3/git-synthetic.json --as-of 2026-12-30 --output ../rc3-sim-git
+# 外部通信のあるライブ検索（利用条件と料金を事前に確認）
+# キーはターミナルで非表示入力。ソース・出力・Gitに書かない。
+read -rs TAVILY_API_KEY; export TAVILY_API_KEY; echo
+python -m pjt05 research git --live --max-search-calls 12 --max-source-fetches 0 --output ../rc3-git-discovery
+# キーを使用せず、Tavilyが提供する明示的なkeyless試行（制限あり）
+python -m pjt05 research agents --live --keyless --max-search-calls 4 --max-source-fetches 0 --output ../rc3-agents-discovery
+```
+
+候補のURL・検索日時・状態・未実施理由は `research-audit.json` に出力。検索失敗は終了コード2、上限到達・許可なしを監査明細で区別する。実行環境によっては外部通信できないため、GitHub Codespaces等で実行。任意の記録を外部送信する場合は `--public-input` が必要（公開可能であることを確認した場合のみ）。模擬応答は合成データであり、実検索や正確性の実証ではない。模擬モードは製品用候補記録を出力しない。
+
+#### 直接根拠の追加・講師による部分更新
+
+候補を確認し、取得・利用・要約送信が許可されることを確認した運用者のみ、リポジトリ外の `access-rc3.json` を個別作成する。形式は完全一致URLをキーにして各項目を埋める。以下は未承認の例（そのまま使用できない）。
+
+```json
+{
+  "https://git-scm.com/docs/git-diff": {
+    "url": "https://git-scm.com/docs/git-diff",
+    "decision": "hold",
+    "method": "GET",
+    "terms": "https://example.org/terms",
+    "permission_basis": "具体的な許容根拠を記録",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "allow_llm": false,
+    "title": "確認した資料タイトル",
+    "locator": "確認した該当節"
+  }
+}
+```
+
+許可根拠が確定した行のみ allow / allow_llm=true を登録する。外部API送信のデータ利用条件とオプトアウト設定は運用者が確認する。Gemini APIキーは環境変数 `GEMINI_API_KEY`。取得・要約上限は `--max-source-fetches`。
+
+```bash
+python -m pjt05 research git --live --approved-sources ../private/access-rc3.json --model gemini-3.1-flash-lite --output ../rc3-git-research
+# 候補記録の再生成（旧版への上書き禁止・APIなし）
+python -m pjt05 git --record ../rc3-git-research/candidate-research.json --public-demo --output ../rc3-git-review
+# 同一対象・数値または肯否の明示的矛盾だけをO-1の更新候補に渡す。
+python -m pjt05 update-plan --pptx ../rc2-public/japanese/git.pptx --claim-map ../rc2-public/japanese/git-claim-map.json --new-evidence ../rc3-git-research/update-evidence.json --output ../rc3-git-plan.json
+```
+
+`update-evidence.json` は修正候補であり自動適用しない。講師は原資料、該当箇所、新旧主張・否定・条件を確認してから既存の `update-apply` で対象IDを選択する。PPTXや講師編集と競合した場合、図表・実行例付きの場合はRC2同様保留。英語版はRC2の承認対訳の適用範囲外になるため別途承認・再生成が必要。調査監査のハッシュを候補記録・更新入力に記録する。ハッシュは署名ではない。
+
+#### 効果検証と制約
+
+[evidence/rc3/synthetic-comparison.json](evidence/rc3/synthetic-comparison.json) は同じRC2本文54件・同じ保存判定に対する模擬実験。新規根拠が存在する想定の2件だけを意図的に供給（Git 18→19支持、AI 21→22支持）、模擬許可なしURLは各1件拒否、第三者URLは各1件除外、期間経過した場合の全54件保留を確認。検索結果が実在・有効であることや正解率改善は示していない。実通信の検証は別記録。過去の凍結120/108件のデータ・評価結果は更新しない。上記候補探索は固定2題材向けで、未知題材・任意のWebサイトを無制限に探索するものではない。LLM要約の意味的妥当性は最終確認が必要、検索の網羅性・真の公開日の確認や実講師の作業時間は未測定。
+
+Tavilyの [API利用ドキュメント](https://docs.tavily.com/)・[検索のベストプラクティス](https://docs.tavily.com/documentation/best-practices/best-practices-search)・[keyless](https://docs.tavily.com/documentation/keyless)・[利用規約](https://www.tavily.com/terms)・[第三者コンテンツ権利](https://help.tavily.com/articles/4716869118-attribution-third-party-content-rights) を参照（2026-12-30確認）。basic検索の試行回数をクレジット上界として記録し、実課金は別確認。Tavilyキーを第三者に共有せず再生成者が自分のアカウントを利用する。GitHub ActionsのRC3 smokeは `evaluation/rc3/run.request` の明示pushでのみ実行、2題材×4検索、直接取得・LLMなし。keyedの場合はリポジトリのActions Secret `TAVILY_API_KEY` を使用。公開artifactは集計JSONのみ。
+
+
 ### RC2の成果物と再生成
 
 RC1（f6ccb5deb19f117540b181a696ccb5cfc5ada3ff）に対する独立査読を踏まえた候補版。本文の必須確認と本文以外の必須確認を冒頭で分離し、推奨・参考を折りたたむ。元の判定を変更せず、全要素の監査JSON・該当スライド・出典への導線を維持する。配布は引き続き保留。**実講師の作業時間・短縮率は未測定**。

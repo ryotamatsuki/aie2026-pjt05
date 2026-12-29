@@ -17,7 +17,7 @@ from urllib.robotparser import RobotFileParser
 USER_AGENT = 'AIE2026PJT05'
 ALLOWED_HOSTS = frozenset({
     'docs.github.com', 'git-scm.com', 'www.anthropic.com', 'aistudio.google.com',
-    'developers.openai.com',
+    'developers.openai.com', 'ai.google.dev', 'platform.openai.com', 'docs.anthropic.com',
 })
 
 

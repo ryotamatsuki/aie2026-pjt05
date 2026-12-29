@@ -1,0 +1,1253 @@
+{
+  "mode": "synthetic mechanism test; not live accuracy or actual source claims",
+  "as_of": "2026-12-30",
+  "rc2_commit": "eb7f4323530ba9b349e82d6234fe022d5fa9f308",
+  "topics": [
+    {
+      "topic": "git",
+      "n": 27,
+      "baseline_verdicts": {
+        "支持される": 18,
+        "確認できない": 9
+      },
+      "simulated_candidate_verdicts": {
+        "支持される": 19,
+        "確認できない": 8
+      },
+      "simulated_recovered": [
+        "git-06"
+      ],
+      "rc2_new_searches": 0,
+      "rc3_simulated_searches": 12,
+      "due_or_unknown": 0,
+      "rc3_new_candidates": 2,
+      "rc3_simulated_fetches": 1,
+      "permission_pending": 1,
+      "rejected": 1,
+      "aged_without_fresh_evidence": {
+        "確認できない": 27
+      },
+      "report": {
+        "policy": "rc3-discovery-v1",
+        "topic": "git",
+        "mode": "fixture",
+        "as_of": "2026-12-30",
+        "baseline_record_sha256": "6e1cb59274233c50ad0b391550dcc1e0690aaf3dd22d23d855618d6554cdf688",
+        "max_search_calls": 40,
+        "search_calls": 12,
+        "max_source_fetches": 4,
+        "source_fetches": 1,
+        "max_age_days": 30,
+        "estimated_basic_search_credits_upper_bound": 12,
+        "attempts": [
+          {
+            "stage": "initial",
+            "claim_id": null,
+            "query": "Git GitHub official documentation 手元の作業を記録する",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "initial",
+            "claim_id": null,
+            "query": "Git GitHub official documentation 作業を分けて共有する",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "initial",
+            "claim_id": null,
+            "query": "Git GitHub official documentation GitHubで確認し提出する",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "git-03",
+            "query": "Git GitHub official documentation スタート方法を選ぶ git initコマンドで新規リポジトリを作成し、git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "git-06",
+            "query": "Git GitHub official documentation 変更の差を読む git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。",
+            "state": "ok",
+            "results": [
+              {
+                "url": "https://git-scm.com/docs/git-merge",
+                "score": 0.95,
+                "search_published_date": null
+              },
+              {
+                "url": "https://git-scm.com/docs/git-diff",
+                "score": 0.8,
+                "search_published_date": null
+              }
+            ],
+            "rejected": 1
+          },
+          {
+            "stage": "additional",
+            "claim_id": "git-10",
+            "query": "Git GitHub official documentation ブランチの役割 Gitのブランチは特定のコミットを指し示すポインタであり、そこから独立した作業を可能にします。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "git-12",
+            "query": "Git GitHub official documentation 作業中の枝を確認する git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "git-13",
+            "query": "Git GitHub official documentation ローカルとリモート リモートとは、共同開発を行う際にデータをやり取りするための、外部リポジトリを参照する設定のことです。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "git-14",
+            "query": "Git GitHub official documentation 取得と統合の違い git fetchコマンドを実行すると、リモートの最新情報を取得しますが、通常は現在のブランチには統合されません。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "git-16",
+            "query": "Git GitHub official documentation 競合に向き合う Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "git-20",
+            "query": "Git GitHub official documentation 比較元と取り込み先 プルリクエストには、統合先の「base」ブランチと、変更が含まれる「head」ブランチがあります。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "git-24",
+            "query": "Git GitHub official documentation 提出物の置き場所 共有された変更内容は、該当するGitHubリポジトリと作業ブランチを開くことで確認可能です。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          }
+        ],
+        "rejected_results": 1,
+        "sources": {
+          "https://git-scm.com/docs/git-diff": {
+            "state": "retrieved",
+            "evidence": {
+              "source_id": "rc3-49c19fcf7136c4b3",
+              "url": "https://git-scm.com/docs/git-diff",
+              "title": "SYNTHETIC evidence",
+              "locator": "SYNTHETIC",
+              "primary": true,
+              "retrieved_at": "2026-12-30T00:00:00Z",
+              "retrieved_text_sha256": "3f64490c985a392c9c25a977279533c32e5ae2da4b9b39742240027005ee8112",
+              "notes": [
+                "git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。"
+              ],
+              "mode": "fixture",
+              "permission_reviewed": "2026-12-29",
+              "permission_expires": "2027-02-28"
+            }
+          },
+          "https://git-scm.com/docs/git-merge": {
+            "state": "permission-pending"
+          }
+        },
+        "approved_urls": [
+          "https://git-scm.com/docs/git-diff"
+        ],
+        "claims": [
+          {
+            "claim_id": "git-01",
+            "claim": "Gitは変更履歴を管理するツールであり、GitHubはGitリポジトリを公開し共有するためのプラットフォームです。",
+            "old_source": "https://docs.github.com/en/get-started/using-git/about-git",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-02",
+            "claim": "Gitリポジトリとは、プロジェクトのファイルとその変更履歴をすべて記録・保存しておく場所のことです。",
+            "old_source": "https://docs.github.com/en/get-started/using-git/about-git",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-03",
+            "claim": "git initコマンドで新規リポジトリを作成し、git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
+            "old_source": "https://git-scm.com/docs/gittutorial",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-04",
+            "claim": "Gitのステージングエリアは、次に実行するコミットに含めたい変更内容をあらかじめ選別しておくための場所です。",
+            "old_source": "https://git-scm.com/docs/gittutorial",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-05",
+            "claim": "git statusコマンドを使用することで、作業中のファイルやステージングエリアにおける現在の状態を確認できます。",
+            "old_source": "https://git-scm.com/docs/gittutorial",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-06",
+            "claim": "git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。",
+            "old_source": "https://git-scm.com/docs/gittutorial",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [
+              {
+                "url": "https://git-scm.com/docs/git-diff",
+                "score": 0.8,
+                "search_published_date": null,
+                "state": "retrieved",
+                "content_change": "new-url",
+                "status": "支持される",
+                "note_index": 1,
+                "reason": "要点本文が一致"
+              },
+              {
+                "url": "https://git-scm.com/docs/git-merge",
+                "score": 0.95,
+                "search_published_date": null,
+                "state": "permission-pending",
+                "content_change": "new-url",
+                "status": "確認できない",
+                "note_index": null,
+                "reason": "一次資料の根拠未確認"
+              }
+            ],
+            "proposed_status": "支持される",
+            "reason": "新規取得要点との限定的意味照合。講師確認が必要。",
+            "selected_url": "https://git-scm.com/docs/git-diff",
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-07",
+            "claim": "git addコマンドにファイルパスを指定して実行することで、特定のファイルの変更内容をステージングエリアへ追加できます。",
+            "old_source": "https://git-scm.com/docs/gittutorial",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-08",
+            "claim": "git commitコマンドを実行すると、ステージングエリアに準備された変更内容が新たなコミット履歴として記録されます。",
+            "old_source": "https://git-scm.com/docs/gittutorial",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-09",
+            "claim": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
+            "old_source": "https://git-scm.com/docs/git-log",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-10",
+            "claim": "Gitのブランチは特定のコミットを指し示すポインタであり、そこから独立した作業を可能にします。",
+            "old_source": "https://git-scm.com/docs/gittutorial",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-11",
+            "claim": "git switch -cコマンドを使用することで、新規にブランチを作成し、即座に切り替えることができます。",
+            "old_source": "https://git-scm.com/docs/git-switch",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-12",
+            "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+            "old_source": "https://git-scm.com/docs/git-switch",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-13",
+            "claim": "リモートとは、共同開発を行う際にデータをやり取りするための、外部リポジトリを参照する設定のことです。",
+            "old_source": "https://git-scm.com/docs/gittutorial",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-14",
+            "claim": "git fetchコマンドを実行すると、リモートの最新情報を取得しますが、通常は現在のブランチには統合されません。",
+            "old_source": "https://git-scm.com/docs/gittutorial",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-15",
+            "claim": "git pushコマンドは、ローカルで作成したGitオブジェクトを送信し、リモート側の参照先を更新します。",
+            "old_source": "https://git-scm.com/docs/git-push",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-16",
+            "claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+            "old_source": "https://git-scm.com/docs/gittutorial",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-17",
+            "claim": "フォークとは、元のリポジトリと関連付けられた、自分専用のコピーリポジトリのことです。",
+            "old_source": "https://docs.github.com/en/pull-requests/reference/forks",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-18",
+            "claim": "フォークしたリポジトリは独立しており、独自の権限や設定を持つことが可能です。",
+            "old_source": "https://docs.github.com/en/pull-requests/reference/forks",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-19",
+            "claim": "プルリクエストは、特定のブランチで行った変更を、別のブランチへ反映するよう依頼する機能です。",
+            "old_source": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-20",
+            "claim": "プルリクエストには、統合先の「base」ブランチと、変更が含まれる「head」ブランチがあります。",
+            "old_source": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-21",
+            "claim": "GitHub上のプルリクエスト画面から、具体的な変更差分やコミット履歴を詳細に確認できます。",
+            "old_source": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-22",
+            "claim": "GitHub flowでは、同一作業ブランチへの追加コミットが、自動的にプルリクエストへ反映されます。",
+            "old_source": "https://docs.github.com/en/get-started/using-github/github-flow",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-23",
+            "claim": "GitHub flowにおいて、関係者の合意が得られた変更は、プルリクエストから直接取り込めます。",
+            "old_source": "https://docs.github.com/en/get-started/using-github/github-flow",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-24",
+            "claim": "共有された変更内容は、該当するGitHubリポジトリと作業ブランチを開くことで確認可能です。",
+            "old_source": "https://docs.github.com/en/get-started/using-github/github-flow",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-25",
+            "claim": "作業ブランチの変更をGitHub上で閲覧するには、あらかじめ変更内容をリモートへ送信してください。",
+            "old_source": "https://docs.github.com/en/get-started/using-github/github-flow",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-26",
+            "claim": ".gitignoreは未追跡ファイルを除外しますが、既に追跡されているファイルには適用されません。",
+            "old_source": "https://git-scm.com/docs/gitignore",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "git-27",
+            "claim": "GitHub flowは、ブランチ、コミット、プルリクエストを組み合わせて変更を共有・確認します。",
+            "old_source": "https://docs.github.com/en/get-started/using-github/github-flow",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          }
+        ],
+        "distribution_ready": false,
+        "limitations": [
+          "search metadata is not evidence",
+          "publication date unverified",
+          "semantic decisions provisional; lecturer approval required"
+        ]
+      }
+    },
+    {
+      "topic": "agents",
+      "n": 27,
+      "baseline_verdicts": {
+        "支持される": 21,
+        "確認できない": 6
+      },
+      "simulated_candidate_verdicts": {
+        "支持される": 22,
+        "確認できない": 5
+      },
+      "simulated_recovered": [
+        "agents-19"
+      ],
+      "rc2_new_searches": 0,
+      "rc3_simulated_searches": 9,
+      "due_or_unknown": 0,
+      "rc3_new_candidates": 2,
+      "rc3_simulated_fetches": 1,
+      "permission_pending": 1,
+      "rejected": 1,
+      "aged_without_fresh_evidence": {
+        "確認できない": 27
+      },
+      "report": {
+        "policy": "rc3-discovery-v1",
+        "topic": "agents",
+        "mode": "fixture",
+        "as_of": "2026-12-30",
+        "baseline_record_sha256": "913b375882fdf8d8dcb63f9d2995b0d751e70103114c1ee240304d895e18d8ae",
+        "max_search_calls": 40,
+        "search_calls": 9,
+        "max_source_fetches": 4,
+        "source_fetches": 1,
+        "max_age_days": 30,
+        "estimated_basic_search_credits_upper_bound": 9,
+        "attempts": [
+          {
+            "stage": "initial",
+            "claim_id": null,
+            "query": "AI agents official API documentation モデルと実行環境",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "initial",
+            "claim_id": null,
+            "query": "AI agents official API documentation 状態・ループ・停止",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "initial",
+            "claim_id": null,
+            "query": "AI agents official API documentation 構造化出力と設計のまとめ",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "agents-03",
+            "query": "AI agents official API documentation 単純な設計から始める Anthropicの設計指針では、まずは単純に組み合わせ可能な処理から構築し始めることが推奨されています。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "agents-05",
+            "query": "AI agents official API documentation ツールを動かす主体 カスタム関数の実行結果は、アプリケーション側で適切に準備し、モデルへとフィードバックできます。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "agents-19",
+            "query": "AI agents official API documentation 型のある応答 構造化出力のスキーマでは、必須項目や取り得る値の制限を指定することができます。",
+            "state": "ok",
+            "results": [
+              {
+                "url": "https://developers.openai.com/api/docs/guides/batch",
+                "score": 0.95,
+                "search_published_date": null
+              },
+              {
+                "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+                "score": 0.8,
+                "search_published_date": null
+              }
+            ],
+            "rejected": 1
+          },
+          {
+            "stage": "additional",
+            "claim_id": "agents-20",
+            "query": "AI agents official API documentation 値の意味を検証する 出力形式が正しくても、値の意味や妥当性はアプリケーション側での検証が必要です。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "agents-24",
+            "query": "AI agents official API documentation 実行ログでふり返る エージェントの評価には、各行動と環境の変化を追跡できる設計が有効です。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          },
+          {
+            "stage": "additional",
+            "claim_id": "agents-27",
+            "query": "AI agents official API documentation 組み合わせを説明する ツール、状態、観測結果、終了条件はエージェント動作の主要構成要素です。",
+            "state": "ok",
+            "results": [],
+            "rejected": 0
+          }
+        ],
+        "rejected_results": 1,
+        "sources": {
+          "https://ai.google.dev/gemini-api/docs/structured-output": {
+            "state": "retrieved",
+            "evidence": {
+              "source_id": "rc3-2e35bd33c49f107f",
+              "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+              "title": "SYNTHETIC evidence",
+              "locator": "SYNTHETIC",
+              "primary": true,
+              "retrieved_at": "2026-12-30T00:00:00Z",
+              "retrieved_text_sha256": "3f64490c985a392c9c25a977279533c32e5ae2da4b9b39742240027005ee8112",
+              "notes": [
+                "構造化出力のスキーマでは、必須項目や取り得る値の制限を指定することができます。"
+              ],
+              "mode": "fixture",
+              "permission_reviewed": "2026-12-29",
+              "permission_expires": "2027-02-28"
+            }
+          },
+          "https://developers.openai.com/api/docs/guides/batch": {
+            "state": "permission-pending"
+          }
+        },
+        "approved_urls": [
+          "https://ai.google.dev/gemini-api/docs/structured-output"
+        ],
+        "claims": [
+          {
+            "claim_id": "agents-01",
+            "claim": "エージェントは、モデルが自律的に手順やツール利用を動的に選択してタスクを進行させる仕組みです。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-02",
+            "claim": "ワークフローは、モデルやツールをあらかじめ設定した経路や順序に従って組み合わせる手法です。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-03",
+            "claim": "Anthropicの設計指針では、まずは単純に組み合わせ可能な処理から構築し始めることが推奨されています。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-04",
+            "claim": "モデルの関数呼び出し機能は、アプリケーション側の操作に必要な関数名と引数を提示できます。",
+            "old_source": "https://aistudio.google.com/docs/function-calling.md",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-05",
+            "claim": "カスタム関数の実行結果は、アプリケーション側で適切に準備し、モデルへとフィードバックできます。",
+            "old_source": "https://aistudio.google.com/docs/function-calling.md",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-06",
+            "claim": "モデルがツールを適切に選べるよう、各ツールの入出力や利用条件を明確に定義することが重要です。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-07",
+            "claim": "エージェントは環境から得られた実行結果を次の行動判断の材料として利用可能です。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-08",
+            "claim": "エージェントは、行動の実行、結果の観測、次なる行動の決定という処理を繰り返し行うことが可能です。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-09",
+            "claim": "アプリケーションはツール実行の結果をモデルへ返し、それに基づいた後続の応答を生成させることができます。",
+            "old_source": "https://aistudio.google.com/docs/function-calling.md",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-10",
+            "claim": "複数ターンの対話における文脈は、アプリケーション側が履歴情報を適切に渡すことで維持できます。",
+            "old_source": "https://developers.openai.com/api/docs/guides/conversation-state",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-11",
+            "claim": "会話の文脈管理については、APIやアプリケーション側の仕組みを利用して実現することが可能です。",
+            "old_source": "https://developers.openai.com/api/docs/guides/conversation-state",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-12",
+            "claim": "エージェントの設計において、必要な外部情報を参照するための検索や取得機能を組み込むことができます。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-13",
+            "claim": "目標の達成状況や設定した上限値に基づいて、エージェントの動作を停止させる設計が可能です。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-14",
+            "claim": "エージェントの処理ループには、最大繰り返し回数といった明確な停止条件を設けることができます。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-15",
+            "claim": "エージェントの処理プロセスの中に、人間による確認を求める工程を組み込む設計も可能です。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-16",
+            "claim": "環境から返されるエラー情報や目標未達の結果も、次に行うべき行動を決定するための重要な情報となります。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-17",
+            "claim": "Gemini APIではJSON Schemaを用いて出力形式を指定することが可能です。",
+            "old_source": "https://aistudio.google.com/docs/structured-output.md",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-18",
+            "claim": "ツール選択には関数呼び出しを使い、応答の構造定義には結果の形式指定を用います。",
+            "old_source": "https://aistudio.google.com/docs/function-calling.md",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-19",
+            "claim": "構造化出力のスキーマでは、必須項目や取り得る値の制限を指定することができます。",
+            "old_source": "https://aistudio.google.com/docs/structured-output.md",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [
+              {
+                "url": "https://ai.google.dev/gemini-api/docs/structured-output",
+                "score": 0.8,
+                "search_published_date": null,
+                "state": "retrieved",
+                "content_change": "new-url",
+                "status": "支持される",
+                "note_index": 1,
+                "reason": "要点本文が一致"
+              },
+              {
+                "url": "https://developers.openai.com/api/docs/guides/batch",
+                "score": 0.95,
+                "search_published_date": null,
+                "state": "permission-pending",
+                "content_change": "new-url",
+                "status": "確認できない",
+                "note_index": null,
+                "reason": "一次資料の根拠未確認"
+              }
+            ],
+            "proposed_status": "支持される",
+            "reason": "新規取得要点との限定的意味照合。講師確認が必要。",
+            "selected_url": "https://ai.google.dev/gemini-api/docs/structured-output",
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-20",
+            "claim": "出力形式が正しくても、値の意味や妥当性はアプリケーション側での検証が必要です。",
+            "old_source": "https://aistudio.google.com/docs/structured-output.md",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-21",
+            "claim": "プロンプトチェーンは、前段の処理結果を後段の入力として渡す構成手法です。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-22",
+            "claim": "ルーティングは、入力を分類したうえで適切な処理工程へと振り分ける手法です。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-23",
+            "claim": "評価者・改善者パターンでは、生成工程と評価工程を分離して組み合わせます。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-24",
+            "claim": "エージェントの評価には、各行動と環境の変化を追跡できる設計が有効です。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-25",
+            "claim": "ツール利用では、外部環境からの応答に基づき、次の行動を制御します。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-26",
+            "claim": "利用者の承認を組み込むことで、自動化プロセスの途中に人の判断を介在させます。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "支持される",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": false,
+            "candidate_sources": [],
+            "proposed_status": "支持される",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          },
+          {
+            "claim_id": "agents-27",
+            "claim": "ツール、状態、観測結果、終了条件はエージェント動作の主要構成要素です。",
+            "old_source": "https://www.anthropic.com/research/building-effective-agents",
+            "baseline_status": "確認できない",
+            "freshness": {
+              "state": "recent",
+              "age_days": 1
+            },
+            "search_needed": true,
+            "candidate_sources": [],
+            "proposed_status": "確認できない",
+            "reason": "RC2判定を保持。新規確定根拠なし。",
+            "selected_url": null,
+            "update_candidate": false
+          }
+        ],
+        "distribution_ready": false,
+        "limitations": [
+          "search metadata is not evidence",
+          "publication date unverified",
+          "semantic decisions provisional; lecturer approval required"
+        ]
+      }
+    }
+  ]
+}
