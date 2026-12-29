@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class StubGemini:
-    def ask(self, instruction, data):
+    def ask(self, instruction, data, *, schema=None):
         if isinstance(data, list):
             return {'cards': data}
         return {'status': '支持される', 'reason': '入力要点を参照。'}
@@ -72,7 +72,7 @@ class PipelineTests(unittest.TestCase):
         record = load_topic(ROOT / 'topics', 'git')
         cards = plan_cards(record)[:2]
         class ReverseVerifier:
-            def ask(self, instruction, data):
+            def ask(self, instruction, data, *, schema=None):
                 return {'checks': [
                     {'id': data[1]['id'], 'status': '支持されない', 'reason': '反証あり'},
                     {'id': data[0]['id'], 'status': '支持される', 'reason': '根拠あり'},

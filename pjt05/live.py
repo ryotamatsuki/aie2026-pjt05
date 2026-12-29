@@ -90,7 +90,7 @@ class Gemini:
         self.calls = 0
         self.usage = {'promptTokenCount': 0, 'candidatesTokenCount': 0, 'thoughtsTokenCount': 0}
 
-    def ask(self, instruction: str, data) -> dict:
+    def ask(self, instruction: str, data, *, schema=None) -> dict:
         if self.calls >= self.max_calls:
             raise ValueError('LLM呼び出しが設定上限に達しました')
         body = {
@@ -99,6 +99,8 @@ class Gemini:
             'contents': [{'parts': [{'text': json.dumps(data, ensure_ascii=False)}]}],
             'generationConfig': {'responseMimeType': 'application/json', 'maxOutputTokens': 4096},
         }
+        if schema is not None:
+            body['generationConfig']['responseJsonSchema'] = schema
         request = Request(
             f'https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent',
             data=json.dumps(body).encode(),
@@ -113,8 +115,12 @@ class Gemini:
         result = candidates[0]
         if result.get('finishReason') != 'STOP':
             raise ValueError('Gemini APIのJSON出力が正常終了しませんでした')
-        value = json.loads(''.join(part['text'] for part in result['content']['parts']
-                                   if 'text' in part and not part.get('thought')))
+        response_text = ''.join(part['text'] for part in result['content']['parts']
+                                if 'text' in part and not part.get('thought'))
+        try:
+            value = json.loads(response_text)
+        except json.JSONDecodeError:
+            raise ValueError('Gemini APIから解析できないJSONが返りました') from None
         if not isinstance(value, dict):
             raise ValueError('Gemini APIの応答がJSONオブジェクトではありません')
         return value
@@ -168,6 +174,9 @@ def refresh_sources(record: dict, llm: Gemini) -> None:
             '短い要点にしてください。原文を転載せず言い換えてください。'
             '確認できない主張は補わないでください。JSONは {"notes":["要点",...]} です。',
             {'public_page': page, 'old_notes': source['notes']},
+            schema={'type': 'object', 'required': ['notes'], 'properties': {
+                'notes': {'type': 'array', 'items': {'type': 'string'}, 'minItems': 1, 'maxItems': 36},
+            }},
         )
         notes = result.get('notes')
         if not isinstance(notes, list) or not notes or len(notes) > 36 or any(

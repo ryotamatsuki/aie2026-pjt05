@@ -10,6 +10,20 @@ STATUSES = ('支持される', '支持されない', '確認できない')
 TOPICS = ('git', 'agents')
 
 
+VERDICT_SCHEMA = {
+    'type': 'object', 'required': ['status', 'reason'],
+    'properties': {'status': {'type': 'string', 'enum': list(STATUSES)},
+                   'reason': {'type': 'string'}},
+}
+
+
+def response_rows(key: str, properties: dict, count: int) -> dict:
+    item = {'type': 'object', 'required': list(properties), 'properties': properties}
+    return {'type': 'object', 'required': [key], 'properties': {
+        key: {'type': 'array', 'items': item, 'minItems': count, 'maxItems': count},
+    }}
+
+
 def read_json(path: Path):
     with path.open(encoding='utf-8') as stream:
         return json.load(stream)
@@ -103,6 +117,7 @@ def check_card(card: dict, record: dict, llm=None) -> dict:
                 'JSONのキーは status と reason。status は 支持される、支持されない、'
                 '確認できない のいずれか。reason は70字以内。原文引用は禁止です。',
                 {'claim': card['claim'], 'evidence_notes': source['notes']},
+                schema=VERDICT_SCHEMA,
             )
             if result.get('status') in STATUSES and isinstance(result.get('reason'), str) and result['reason'].strip():
                 status, reason = result['status'], result['reason'][:180]
@@ -131,6 +146,7 @@ def check_cards(cards: list[dict], record: dict, llm=None) -> list[dict]:
             'JSON形式は {"checks":[{"id":"入力ID","status":"判定","reason":"70字以内の判定根拠"}]} です。',
             [{'id': card['id'], 'claim': card['claim'],
               'evidence_notes': record['sources'][card['source_id']]['notes']} for card in batch],
+            schema=response_rows('checks', {'id': {'type': 'string'}, **VERDICT_SCHEMA['properties']}, len(batch)),
         )
         entries = result.get('checks')
         if not isinstance(entries, list) or any(not isinstance(entry, dict) for entry in entries):
@@ -164,6 +180,7 @@ def compose_cards(cards: list[dict], llm) -> list[dict]:
             '追加の事実、数値、例、出典を導入しないでください。JSONは'
             '{"cards":[{"id":"入力のID","claim":"80字程度の本文"}]}です。',
             [{'id': card['id'], 'claim': card['claim']} for card in values],
+            schema=response_rows('cards', {'id': {'type': 'string'}, 'claim': {'type': 'string'}}, len(values)),
         ).get('cards')
         if not isinstance(proposals, list) or [p.get('id') for p in proposals] != [v['id'] for v in values]:
             raise ValueError('LLMの本文が指定の枚数・順序と一致しません')
