@@ -1,0 +1,390 @@
+{
+  "topics": {
+    "git": {
+      "topic": "git",
+      "scores": [
+        {
+          "batch": 1,
+          "arm": "A",
+          "ratings": {
+            "必須論点網羅": 4,
+            "前提知識との接続": 3,
+            "段階的説明": 3,
+            "具体例": 4,
+            "演習と解説": 3,
+            "講師ノート": 3,
+            "誤解を招かない表現": 4
+          },
+          "reason": "初学者向けの丁寧な解説と答えが提示されているが、入力されたゴール（ブランチ、プルリクエスト、フォーク、GitHub上の提出）に関する論点が不足している。"
+        },
+        {
+          "batch": 1,
+          "arm": "C",
+          "ratings": {
+            "必須論点網羅": 4,
+            "前提知識との接続": 4,
+            "段階的説明": 4,
+            "具体例": 4,
+            "演習と解説": 4,
+            "講師ノート": 4,
+            "誤解を招かない表現": 4
+          },
+          "reason": "演習、チェック、講師のキュー、詳細な解答が揃っており指導内容が充実しているが、ゴールで求められているプルリクエストやフォークなどの論点に踏み込めていない部分がある。"
+        },
+        {
+          "batch": 1,
+          "arm": "B",
+          "ratings": {
+            "必須論点網羅": 2,
+            "前提知識との接続": 2,
+            "段階的説明": 2,
+            "具体例": 2,
+            "演習と解説": 2,
+            "講師ノート": 2,
+            "誤解を招かない表現": 3
+          },
+          "reason": "講義案のanswerフィールドが空欄になっており、演習や解説としての機能が著しく不足している。また必須論点も網羅できていない。"
+        },
+        {
+          "batch": 2,
+          "arm": "A",
+          "ratings": {
+            "必須論点網羅": 5,
+            "前提知識との接続": 4,
+            "段階的説明": 4,
+            "具体例": 5,
+            "演習と解説": 5,
+            "講師ノート": 4,
+            "誤解を招かない表現": 4
+          },
+          "reason": "候補Xは、初学者向けのゴールや必須論点（リポジトリ、コミット、ブランチ、プルリクエスト、フォーク、GitHub上の提出）を網羅しており、各項目の解説や演習、解答が明確である。ただし、演習のチェックや講師のキューの対応がやや実践的すぎる部分があり、一部前提や誤解を防ぐ表現の面で微調整の余地がある。"
+        },
+        {
+          "batch": 2,
+          "arm": "B",
+          "ratings": {
+            "必須論点網羅": 3,
+            "前提知識との接続": 3,
+            "段階的説明": 3,
+            "具体例": 3,
+            "演習と解説": 2,
+            "講師ノート": 2,
+            "誤解を招かない表現": 3
+          },
+          "reason": "候補Yは、各項目のclaimやexerciseは設定されているものの、answer欄が空欄となっており講師ノートとしての役割が不十分である。演習に対する解説が不足しているため、初学者向けとしてはサポートが手薄であり、誤解を招くリスクや減点要素がある。"
+        },
+        {
+          "batch": 2,
+          "arm": "C",
+          "ratings": {
+            "必須論点網羅": 5,
+            "前提知識との接続": 5,
+            "段階的説明": 4,
+            "具体例": 5,
+            "演習と解説": 4,
+            "講師ノート": 4,
+            "誤解を招かない表現": 5
+          },
+          "reason": "候補Zは、Yの構造をベースにしつつ、answer欄に詳細かつ丁寧な解説が記述されているため、講師ノートとしての価値が非常に高い。初学者に向けて誤解を生まない表現や丁寧な理由付けがなされているが、演習の実行プロセスにおいて一部解説の補足が必要な部分があり、最高評価に近い高得点となった。"
+        },
+        {
+          "batch": 3,
+          "arm": "B",
+          "ratings": {
+            "必須論点網羅": 4,
+            "前提知識との接続": 4,
+            "段階的説明": 4,
+            "具体例": 3,
+            "演習と解説": 3,
+            "講師ノート": 3,
+            "誤解を招かない表現": 4
+          },
+          "reason": "Xは全体的に簡潔で分かりやすい構成ですが、回答例（answer欄）がすべて空欄になっており、演習や解説の補完情報が不十分です。目標の概念（リポジトリ、コミット、ブランチ、プルリクエスト、フォーク、GitHub上の提出）を網羅しようとしていますが、初心者へのサポートがやや不足しています。"
+        },
+        {
+          "batch": 3,
+          "arm": "A",
+          "ratings": {
+            "必須論点網羅": 5,
+            "前提知識との接続": 4,
+            "段階的説明": 4,
+            "具体例": 4,
+            "演習と解説": 4,
+            "講師ノート": 3,
+            "誤解を招かない表現": 4
+          },
+          "reason": "Yは各項目に明確な「answer」が記載されており、初学者にとって自習しやすい形になっています。ただし、段階的説明や講師ノート（cueの活用など）の深みが一部不足しており、誤解を招かない表現の工夫の余地があります。"
+        },
+        {
+          "batch": 3,
+          "arm": "C",
+          "ratings": {
+            "必須論点網羅": 5,
+            "前提知識との接続": 5,
+            "段階的説明": 5,
+            "具体例": 5,
+            "演習と解説": 5,
+            "講師ノート": 5,
+            "誤解を招かない表現": 5
+          },
+          "reason": "Zはすべての評価項目で高い水準を満たしています。要求された必須論点を漏れなく網羅し、前提知識との接続や段階的な説明、具体的な解説（answer）、講師ノート（cue）、誤解を防ぐための詳細な注意点（base/headの向きや.gitignoreの制限など）が非常に充実しており、初学者向けとして最適です。"
+        }
+      ],
+      "generation_calls": 0,
+      "judge_calls": 4,
+      "generation_usage": {
+        "promptTokenCount": 0,
+        "candidatesTokenCount": 0,
+        "thoughtsTokenCount": 0
+      },
+      "judge_usage": {
+        "promptTokenCount": 17614,
+        "candidatesTokenCount": 1006,
+        "thoughtsTokenCount": 0
+      },
+      "scope": "blinded content-only model judgement; not actual learner/lecturer, layout or latest source verification"
+    },
+    "agents": {
+      "topic": "agents",
+      "scores": [
+        {
+          "batch": 1,
+          "arm": "C",
+          "ratings": {
+            "必須論点網羅": 5,
+            "前提知識との接続": 5,
+            "段階的説明": 5,
+            "具体例": 5,
+            "演習と解説": 5,
+            "講師ノート": 5,
+            "誤解を招かない表現": 5
+          },
+          "reason": "すべての必須論点を完全に網羅し、前提知識を踏まえた深い接続が行われている。段階的な説明や具体的な演習と解説が充実しており、講師ノートや誤解を招かない表現も一貫して優れている。"
+        },
+        {
+          "batch": 1,
+          "arm": "B",
+          "ratings": {
+            "必須論点網羅": 2,
+            "前提知識との接続": 2,
+            "段階的説明": 2,
+            "具体例": 2,
+            "演習と解説": 2,
+            "講師ノート": 2,
+            "誤解を招かない表現": 2
+          },
+          "reason": "回答欄（answer）や解説が空欄である部分が多く、提供された資料内容を十分に展開しきれていない。演習や解説の質・量が不足している。"
+        },
+        {
+          "batch": 1,
+          "arm": "A",
+          "ratings": {
+            "必須論点網羅": 3,
+            "前提知識との接続": 3,
+            "段階的説明": 3,
+            "具体例": 3,
+            "演習と解説": 3,
+            "講師ノート": 3,
+            "誤解を招かない表現": 3
+          },
+          "reason": "各項目の説明は行われているものの、演習や解説の深みがやや単調であり、前提知識との接続や誤解を防ぐための詳細な補足において改善の余地がある。"
+        },
+        {
+          "batch": 2,
+          "arm": "C",
+          "ratings": {
+            "必須論点網羅": 5,
+            "前提知識との接続": 5,
+            "段階的説明": 5,
+            "具体例": 5,
+            "演習と解説": 5,
+            "講師ノート": 5,
+            "誤解を招かない表現": 5
+          },
+          "reason": "すべてのルーブリック項目において満点であり、入力資料の内容を深く網羅しつつ、前提知識や段階的な説明、具体的な演習、解説、講師の視点、誤解を招かない表現が完璧に組み込まれている。"
+        },
+        {
+          "batch": 2,
+          "arm": "B",
+          "ratings": {
+            "必須論点網羅": 3,
+            "前提知識との接続": 3,
+            "段階的説明": 3,
+            "具体例": 3,
+            "演習と解説": 2,
+            "講師ノート": 1,
+            "誤解を招かない表現": 3
+          },
+          "reason": "一部の演習やチェックは記載されているものの、解説や講師ノートが空欄の項目が多く、全体的に情報が不足しており根拠の断定が散見される。"
+        },
+        {
+          "batch": 2,
+          "arm": "A",
+          "ratings": {
+            "必須論点網羅": 3,
+            "前提知識との接続": 3,
+            "段階的説明": 3,
+            "具体例": 2,
+            "演習と解説": 2,
+            "講師ノート": 2,
+            "誤解を招かない表現": 3
+          },
+          "reason": "説明やクイズ形式の演習はあるが、実践的な具体例や詳細な講師ノート、手厚い解説が不足しており、講義候補としての深みが足りない。"
+        },
+        {
+          "batch": 3,
+          "arm": "C",
+          "ratings": {
+            "必須論点網羅": 5,
+            "前提知識との接続": 5,
+            "段階的説明": 5,
+            "具体例": 5,
+            "演習と解説": 5,
+            "講師ノート": 5,
+            "誤解を招かない表現": 5
+          },
+          "reason": "すべての必須論点を漏れなく網羅し、第1・2回履修済みの前提にも適した難易度。段階的な説明や具体的な演習・解説が整っており、講師ノートの指示も明確。"
+        },
+        {
+          "batch": 3,
+          "arm": "B",
+          "ratings": {
+            "必須論点網羅": 3,
+            "前提知識との接続": 4,
+            "段階的説明": 3,
+            "具体例": 4,
+            "演習と解説": 3,
+            "講師ノート": 3,
+            "誤解を招かない表現": 4
+          },
+          "reason": "解答例や解説部分が空欄になっており、演習としての実効性がやや不足している。論点の網羅性は認められるが、全体的に情報の密度が不十分。"
+        },
+        {
+          "batch": 3,
+          "arm": "A",
+          "ratings": {
+            "必須論点網羅": 4,
+            "前提知識との接続": 3,
+            "段階的説明": 4,
+            "具体例": 3,
+            "演習と解説": 3,
+            "講師ノート": 3,
+            "誤解を招かない表現": 4
+          },
+          "reason": "解説は一通り記載されているが、提供されたテキストノートの内容と一部の主張が混同しており、前提知識との接続や演習内容に不十分な点が見受けられる。"
+        }
+      ],
+      "generation_calls": 0,
+      "judge_calls": 3,
+      "generation_usage": {
+        "promptTokenCount": 0,
+        "candidatesTokenCount": 0,
+        "thoughtsTokenCount": 0
+      },
+      "judge_usage": {
+        "promptTokenCount": 22255,
+        "candidatesTokenCount": 889,
+        "thoughtsTokenCount": 0
+      },
+      "scope": "blinded content-only model judgement; not actual learner/lecturer, layout or latest source verification"
+    }
+  },
+  "errors": {},
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "run_ids": {
+    "generation_and_invalid_judge": 52635743055,
+    "judge_retry_from_frozen_candidates": 52636158243
+  },
+  "arm_mean": {
+    "git": {
+      "A": 3.9524,
+      "B": 2.8095,
+      "C": 4.5238
+    },
+    "agents": {
+      "A": 3,
+      "B": 2.6667,
+      "C": 5
+    }
+  },
+  "candidate_replay": {
+    "public": {
+      "git": {
+        "body_required": 9,
+        "other_required": 70,
+        "note_matches": {
+          "matched": 30,
+          "conflict": 0
+        },
+        "additional_review_note_paragraphs": 54,
+        "distribution_ready": false
+      },
+      "agents": {
+        "body_required": 6,
+        "other_required": 81,
+        "note_matches": {
+          "matched": 30,
+          "conflict": 0
+        },
+        "additional_review_note_paragraphs": 54,
+        "distribution_ready": false
+      }
+    },
+    "course": {
+      "git": {
+        "body_required": 9,
+        "other_required": 70,
+        "note_matches": {
+          "matched": 30,
+          "conflict": 0
+        },
+        "additional_review_note_paragraphs": 54,
+        "distribution_ready": false
+      },
+      "agents": {
+        "body_required": 6,
+        "other_required": 81,
+        "note_matches": {
+          "matched": 30,
+          "conflict": 0
+        },
+        "additional_review_note_paragraphs": 54,
+        "distribution_ready": false
+      }
+    },
+    "public-execution": {
+      "git": {
+        "body_required": 9,
+        "other_required": 78,
+        "note_matches": {
+          "matched": 30,
+          "conflict": 0
+        },
+        "additional_review_note_paragraphs": 54,
+        "distribution_ready": false
+      },
+      "agents": {
+        "body_required": 6,
+        "other_required": 83,
+        "note_matches": {
+          "matched": 30,
+          "conflict": 0
+        },
+        "additional_review_note_paragraphs": 54,
+        "distribution_ready": false
+      }
+    }
+  },
+  "decision": "experimental only; no default adoption",
+  "limitations": [
+    "model scores on 3 nine-card batches per topic; not independent educators",
+    "A and C use same model, C sees RC2 baseline and additional refinement; B has no explicit answer field",
+    "no rendered figure or density scoring",
+    "new teaching notes not fully fact-adjudicated",
+    "C mandatory review count 176 versus P2 123, same flags with execution",
+    "P1 fixed historical source checks not currentness verification"
+  ]
+}

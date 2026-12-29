@@ -696,3 +696,6 @@ python -m pjt05 layout-check ../review/git-edited.pptx \
 - [P2 講師確認の優先順位改善](evidence/rc3/roadmap/p2.md)：凍結記録の公開日本語60枚で必須確認表示271→123（54.6%減）。本文の必須確認15・全要素1,273・元判定を保持。時間短縮率や事実判定精度の改善とは異なる。日英・配布テンプレート版の比較も[保存](evidence/rc3/roadmap/p2-comparison.json)。
 - [P3 教育品質の比較実験](evidence/rc3/roadmap/p3.md)：一段生成、RC2、演習・解説改善候補。モデルによる匿名採点の試行で、実講師評価ではない。
 - [P4 講師用入口](evidence/rc3/roadmap/p4.md)：`python -m pjt05 workflow git --public-demo --output ../git-review`。配布テンプレート版は `--template`、能動検索は明示的に `--research`。既存資料の更新は別途候補確認と選択が必要。
+  - P3実測（モデルの7項目採点・参考値）：A/B/Cの平均はGit 3.95/2.81/4.52、AIエージェント3.00/2.67/5.00。初回採点失敗、保存候補を用いた再採点成功。Cの必須確認表示は176件（P2は123件）。候補に留め、標準採用・独立品質向上の断定はしない。図表品質・実授業効果は未測定。[明細](evidence/rc3/roadmap/p3-results.json)
+- [P5 最終回帰記録](evidence/rc3/roadmap/p5-verification.json)：公開・配布テンプレートそれぞれ83/83、日英120枚、O-1対象外保持、R-1各8/8復元・残件0、凍結120/108件の再集計一致。実API通し実行とは区別する。
+- [P6 現時点の統合判断](evidence/rc3/roadmap/p6-decision.md)：統合保留。最上位の発注者課題に対し、現行資料のTavily→取得許可→意味照合の通し検証、独立事実精度、教育品質・講師負担の両立を残す。提出用PDFはRC2版のまま。

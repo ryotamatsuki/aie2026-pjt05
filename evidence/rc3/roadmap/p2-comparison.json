@@ -344,5 +344,41 @@
     "Course template differs in page-number element inventory",
     "No verdict changes; not evidence of improved factual accuracy",
     "No automatic distribution"
-  ]
+  ],
+  "audit_element_equality": {
+    "fields": [
+      "slide",
+      "location",
+      "text",
+      "related_claim",
+      "role",
+      "source_id",
+      "url",
+      "locator",
+      "status",
+      "reason"
+    ],
+    "proof": {
+      "git-ja": {
+        "row_count": 655,
+        "all_fields_equal": true,
+        "all_mapped_verdicts_equal": true
+      },
+      "git-en": {
+        "row_count": 655,
+        "all_fields_equal": true,
+        "all_mapped_verdicts_equal": true
+      },
+      "agents-ja": {
+        "row_count": 618,
+        "all_fields_equal": true,
+        "all_mapped_verdicts_equal": true
+      },
+      "agents-en": {
+        "row_count": 618,
+        "all_fields_equal": true,
+        "all_mapped_verdicts_equal": true
+      }
+    }
+  }
 }
