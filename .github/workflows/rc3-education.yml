@@ -1,0 +1,35 @@
+name: RC3 P3 educational content pilot
+on:
+  push:
+    branches: [release/pjt05-rc3]
+    paths: ['evaluation/rc3/roadmap/run-education.request']
+permissions:
+  contents: read
+concurrency:
+  group: rc3-education-pilot
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Bounded content-only blind comparison
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY not configured"; exit 1; }
+          python -m evaluation.rc3_education --out /tmp/rc3-education --max-calls 12
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc3-education
+          path: /tmp/rc3-education
+          retention-days: 14
+          if-no-files-found: warn
