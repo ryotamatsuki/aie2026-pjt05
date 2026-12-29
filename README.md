@@ -28,7 +28,7 @@ python -m pjt05 git --record ../output/git-research.json --template ../private/c
 python -m pjt05 agents --record ../output/agents-research.json --template ../private/course-template.pptx --output ../replay
 ```
 
-各実行でPPTX、出典一覧、照合結果、保存用調査記録、実行条件を出力します。配布物のない公開環境では `--template ...` の代わりに `--public-demo` を使ってください。
+各実行でPPTX、出典一覧、照合結果、保存用調査記録、実行条件を出力します。Geminiで生成した調査記録には確定した下書きと照合結果も保存します。同じ記録を `--record` に渡すと、モデルを再呼び出しせず、その下書きと照合結果からPPTXを再生成します。配布物のない公開環境では `--template ...` の代わりに `--public-demo` を使ってください。
 
 Gemini APIの利用設定と課金条件を確認してから、`GEMINI_API_KEY` を環境変数に設定し、次を実行します。実際に利用可能なモデルIDを指定してください。
 

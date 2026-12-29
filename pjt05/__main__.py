@@ -2,7 +2,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 from time import perf_counter
 
-from .core import (TOPICS, check_card, compose_cards, load_topic, plan_cards,
+from .core import (TOPICS, draft_from_record, load_topic,
                    read_json, reports, validate_record, write_json)
 from .live import Gemini, refresh_sources
 from .slides import render_deck
@@ -37,8 +37,9 @@ def main():
         llm = Gemini(args.model, args.max_llm_calls) if args.model else None
         if args.refresh:
             refresh_sources(record, llm)
-        cards = compose_cards(plan_cards(record), llm)
-        checks = [check_card(card, record, llm) for card in cards]
+        cards, checks = draft_from_record(record, llm)
+        if llm is not None:
+            record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': llm.model}
         args.output.mkdir(parents=True, exist_ok=True)
         stem = args.topic
         target = args.output / f'{stem}.pptx'
@@ -51,8 +52,8 @@ def main():
         reports(args.output, stem, record, checks)
         write_json(args.output / f'{stem}-research.json', record)
         write_json(args.output / f'{stem}-run.json', {
-            'topic': stem, 'mode': 'gemini' if llm else 'offline',
-            'model': llm.model if llm else None,
+            'topic': stem, 'mode': 'gemini' if llm else 'replay' if args.record else 'offline',
+            'model': llm.model if llm else record.get('generated_draft', {}).get('model'),
             'template': 'course' if args.template else 'public-demo',
             'source_mode': 'live' if args.refresh else 'saved-record',
             'slides': len(cards) + 3, 'claims_checked': len(checks),

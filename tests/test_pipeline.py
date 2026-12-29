@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from pptx import Presentation
 
-from pjt05.core import TOPICS, check_card, compose_cards, load_topic, plan_cards, read_json
+from pjt05.core import TOPICS, check_card, compose_cards, draft_from_record, load_topic, plan_cards, read_json, write_json
 
 
 from pjt05.live import refresh_sources
@@ -72,6 +72,30 @@ class PipelineTests(unittest.TestCase):
         result = check_card(cards[0], record, llm)
         self.assertEqual(result['status'], '支持される')
         self.assertTrue(result['url'].startswith('https://'))
+
+
+    def test_replay_preserves_llm_wording_and_review_status(self):
+        record = load_topic(ROOT / 'topics', 'git')
+        cards, checks = draft_from_record(record)
+        cards[0] = dict(cards[0], claim='モデルが書き換えた未確認の事実。')
+        checks[0] = check_card(cards[0], record)
+        record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': 'test'}
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            record_path = directory / 'record.json'
+            write_json(record_path, record)
+            output = directory / 'output'
+            subprocess.run([sys.executable, '-m', 'pjt05', 'git', '--public-demo',
+                            '--record', str(record_path), '--output', str(output)],
+                           cwd=ROOT, check=True, capture_output=True)
+            result = read_json(output / 'git-factcheck.json')
+            self.assertEqual(result['needs_review'][0], checks[0])
+            self.assertEqual(read_json(output / 'git-run.json')['api_calls'], 0)
+            self.assertIn(cards[0]['claim'], [shape.text for shape in
+                          Presentation(output / 'git.pptx').slides[2].shapes if shape.has_text_frame])
+            record['generated_draft']['checks'][0]['claim'] = '別の主張'
+            with self.assertRaisesRegex(ValueError, '一致しません'):
+                draft_from_record(record)
 
 
     def test_partial_research_keeps_recorded_date_for_unavailable_source(self):

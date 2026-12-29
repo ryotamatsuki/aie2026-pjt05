@@ -144,6 +144,32 @@ def compose_cards(cards: list[dict], llm) -> list[dict]:
     return result
 
 
+def draft_from_record(record: dict, llm=None) -> tuple[list[dict], list[dict]]:
+    """Restore a saved draft without network calls, or generate a new draft."""
+    planned = plan_cards(record)
+    saved = record.get('generated_draft')
+    if llm is not None or saved is None:
+        cards = compose_cards(planned, llm)
+        return cards, [check_card(card, record, llm) for card in cards]
+
+    cards, checks = saved['cards'], saved['checks']
+    if len(cards) != len(planned) or len(checks) != len(planned):
+        raise ValueError('保存済みの下書き・照合結果の件数が一致しません')
+    for plan, card, check in zip(planned, cards, checks, strict=True):
+        if any(card.get(key) != plan[key] for key in plan if key != 'claim'):
+            raise ValueError(f'保存済みの下書きが構成と一致しません: {plan["id"]}')
+        source = record['sources'][plan['source_id']]
+        if (
+            not isinstance(card.get('claim'), str) or not card['claim'].strip()
+            or check.get('claim_id') != card['id'] or check.get('claim') != card['claim']
+            or check.get('slide') != card['slide'] or check.get('source_id') != card['source_id']
+            or check.get('url') != source['url'] or check.get('locator') != source['locator']
+            or check.get('status') not in STATUSES or not str(check.get('reason', '')).strip()
+        ):
+            raise ValueError(f'保存済みの照合結果が下書き・出典と一致しません: {plan["id"]}')
+    return cards, checks
+
+
 def reports(output: Path, topic: str, record: dict, checks: list[dict]) -> None:
     bibliography = [
         dict(source_id=key, **{k: value[k] for k in ('title', 'url', 'locator', 'retrieved_at', 'primary')})
