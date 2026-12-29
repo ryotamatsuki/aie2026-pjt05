@@ -1,0 +1,683 @@
+{
+  "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+  "n_holdout": 120,
+  "n_lecture": 54,
+  "input_sha256": "50c9b0e4633979b0f32d7a750686af4843e9df0084b0d461e22537c2d6712879",
+  "audit_agree": 114,
+  "audit_invalid": 0,
+  "results": {
+    "offline": {
+      "n": 120,
+      "correct": 40,
+      "accuracy": 0.3333333333333333,
+      "confusion": [
+        [
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          0,
+          40
+        ]
+      ],
+      "false_support": 0,
+      "support_recall": 0.0,
+      "refutation_recall": 0.0,
+      "unknown_recall": 1.0,
+      "support_review": 1.0
+    },
+    "single": {
+      "n": 120,
+      "correct": 117,
+      "accuracy": 0.975,
+      "confusion": [
+        [
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          3,
+          37
+        ]
+      ],
+      "false_support": 0,
+      "support_recall": 1.0,
+      "refutation_recall": 1.0,
+      "unknown_recall": 0.925,
+      "support_review": 0.0
+    },
+    "grounded": {
+      "n": 120,
+      "correct": 110,
+      "accuracy": 0.9166666666666666,
+      "confusion": [
+        [
+          36,
+          0,
+          4
+        ],
+        [
+          1,
+          38,
+          1
+        ],
+        [
+          0,
+          4,
+          36
+        ]
+      ],
+      "false_support": 1,
+      "support_recall": 0.9,
+      "refutation_recall": 0.95,
+      "unknown_recall": 0.9,
+      "support_review": 0.1
+    },
+    "hybrid": {
+      "n": 120,
+      "correct": 112,
+      "accuracy": 0.9333333333333333,
+      "confusion": [
+        [
+          33,
+          0,
+          7
+        ],
+        [
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          1,
+          39
+        ]
+      ],
+      "false_support": 0,
+      "support_recall": 0.825,
+      "refutation_recall": 1.0,
+      "unknown_recall": 0.975,
+      "support_review": 0.175
+    }
+  },
+  "consensus": {
+    "offline": {
+      "n": 114,
+      "correct": 36,
+      "accuracy": 0.3157894736842105,
+      "confusion": [
+        [
+          0,
+          0,
+          38
+        ],
+        [
+          0,
+          0,
+          40
+        ],
+        [
+          0,
+          0,
+          36
+        ]
+      ],
+      "false_support": 0,
+      "support_recall": 0.0,
+      "refutation_recall": 0.0,
+      "unknown_recall": 1.0,
+      "support_review": 1.0
+    },
+    "single": {
+      "n": 114,
+      "correct": 113,
+      "accuracy": 0.9912280701754386,
+      "confusion": [
+        [
+          38,
+          0,
+          0
+        ],
+        [
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          1,
+          35
+        ]
+      ],
+      "false_support": 0,
+      "support_recall": 1.0,
+      "refutation_recall": 1.0,
+      "unknown_recall": 0.9722222222222222,
+      "support_review": 0.0
+    },
+    "grounded": {
+      "n": 114,
+      "correct": 108,
+      "accuracy": 0.9473684210526315,
+      "confusion": [
+        [
+          36,
+          0,
+          2
+        ],
+        [
+          1,
+          38,
+          1
+        ],
+        [
+          0,
+          2,
+          34
+        ]
+      ],
+      "false_support": 1,
+      "support_recall": 0.9473684210526315,
+      "refutation_recall": 0.95,
+      "unknown_recall": 0.9444444444444444,
+      "support_review": 0.05263157894736842
+    },
+    "hybrid": {
+      "n": 114,
+      "correct": 109,
+      "accuracy": 0.956140350877193,
+      "confusion": [
+        [
+          33,
+          0,
+          5
+        ],
+        [
+          0,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          36
+        ]
+      ],
+      "false_support": 0,
+      "support_recall": 0.868421052631579,
+      "refutation_recall": 1.0,
+      "unknown_recall": 1.0,
+      "support_review": 0.13157894736842105
+    }
+  },
+  "topic": {
+    "git": {
+      "offline": {
+        "n": 60,
+        "correct": 20,
+        "accuracy": 0.3333333333333333,
+        "confusion": [
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "false_support": 0,
+        "support_recall": 0.0,
+        "refutation_recall": 0.0,
+        "unknown_recall": 1.0,
+        "support_review": 1.0
+      },
+      "single": {
+        "n": 60,
+        "correct": 59,
+        "accuracy": 0.9833333333333333,
+        "confusion": [
+          [
+            20,
+            0,
+            0
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            1,
+            19
+          ]
+        ],
+        "false_support": 0,
+        "support_recall": 1.0,
+        "refutation_recall": 1.0,
+        "unknown_recall": 0.95,
+        "support_review": 0.0
+      },
+      "grounded": {
+        "n": 60,
+        "correct": 56,
+        "accuracy": 0.9333333333333333,
+        "confusion": [
+          [
+            19,
+            0,
+            1
+          ],
+          [
+            1,
+            18,
+            1
+          ],
+          [
+            0,
+            1,
+            19
+          ]
+        ],
+        "false_support": 1,
+        "support_recall": 0.95,
+        "refutation_recall": 0.9,
+        "unknown_recall": 0.95,
+        "support_review": 0.05
+      },
+      "hybrid": {
+        "n": 60,
+        "correct": 56,
+        "accuracy": 0.9333333333333333,
+        "confusion": [
+          [
+            16,
+            0,
+            4
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "false_support": 0,
+        "support_recall": 0.8,
+        "refutation_recall": 1.0,
+        "unknown_recall": 1.0,
+        "support_review": 0.2
+      }
+    },
+    "agents": {
+      "offline": {
+        "n": 60,
+        "correct": 20,
+        "accuracy": 0.3333333333333333,
+        "confusion": [
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            0,
+            0,
+            20
+          ],
+          [
+            0,
+            0,
+            20
+          ]
+        ],
+        "false_support": 0,
+        "support_recall": 0.0,
+        "refutation_recall": 0.0,
+        "unknown_recall": 1.0,
+        "support_review": 1.0
+      },
+      "single": {
+        "n": 60,
+        "correct": 58,
+        "accuracy": 0.9666666666666667,
+        "confusion": [
+          [
+            20,
+            0,
+            0
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            2,
+            18
+          ]
+        ],
+        "false_support": 0,
+        "support_recall": 1.0,
+        "refutation_recall": 1.0,
+        "unknown_recall": 0.9,
+        "support_review": 0.0
+      },
+      "grounded": {
+        "n": 60,
+        "correct": 54,
+        "accuracy": 0.9,
+        "confusion": [
+          [
+            17,
+            0,
+            3
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            3,
+            17
+          ]
+        ],
+        "false_support": 0,
+        "support_recall": 0.85,
+        "refutation_recall": 1.0,
+        "unknown_recall": 0.85,
+        "support_review": 0.15
+      },
+      "hybrid": {
+        "n": 60,
+        "correct": 56,
+        "accuracy": 0.9333333333333333,
+        "confusion": [
+          [
+            17,
+            0,
+            3
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            0,
+            1,
+            19
+          ]
+        ],
+        "false_support": 0,
+        "support_recall": 0.85,
+        "refutation_recall": 1.0,
+        "unknown_recall": 0.95,
+        "support_review": 0.15
+      }
+    }
+  },
+  "lecture": {
+    "historical": {
+      "支持される": 39,
+      "確認できない": 15
+    },
+    "audit": {
+      "確認できない": 17,
+      "支持される": 36,
+      "支持されない": 1
+    },
+    "offline": {
+      "確認できない": 53,
+      "支持される": 1
+    },
+    "single": {
+      "支持される": 44,
+      "確認できない": 10
+    },
+    "grounded": {
+      "支持される": 38,
+      "確認できない": 16
+    },
+    "hybrid": {
+      "支持される": 36,
+      "確認できない": 18
+    }
+  },
+  "anchors": {
+    "grounded": {
+      "definite": 79,
+      "located": 79
+    },
+    "hybrid": {
+      "definite": 74,
+      "located": 74
+    }
+  },
+  "usage": {
+    "audit": {
+      "calls": 0,
+      "tokens": {
+        "promptTokenCount": 0,
+        "candidatesTokenCount": 0,
+        "thoughtsTokenCount": 0
+      },
+      "seconds": 0.006,
+      "model": "gemini-3.5-flash-lite",
+      "reused_responses": 22,
+      "split_batches": 0
+    },
+    "single": {
+      "calls": 0,
+      "tokens": {
+        "promptTokenCount": 0,
+        "candidatesTokenCount": 0,
+        "thoughtsTokenCount": 0
+      },
+      "seconds": 0.04,
+      "model": "gemini-3.1-flash-lite",
+      "reused_responses": 22,
+      "split_batches": 0
+    },
+    "grounded": {
+      "calls": 0,
+      "tokens": {
+        "promptTokenCount": 0,
+        "candidatesTokenCount": 0,
+        "thoughtsTokenCount": 0
+      },
+      "seconds": 0.059,
+      "model": "gemini-3.1-flash-lite",
+      "reused_responses": 44,
+      "split_batches": 0
+    },
+    "hybrid": {
+      "calls": 35,
+      "tokens": {
+        "promptTokenCount": 41945,
+        "candidatesTokenCount": 27972,
+        "thoughtsTokenCount": 0
+      },
+      "seconds": 269.2,
+      "model": "gemini-3.1-flash-lite",
+      "reused_responses": 0,
+      "split_batches": 0
+    }
+  },
+  "seconds": 269.312,
+  "source_result_sha256": "2ee9b3cec54afccfe8087700c07f4f2514841dfd3c4bff1e38735b5f23d1a9a3",
+  "lecture_by_topic": {
+    "git": {
+      "historical": {
+        "支持される": 18,
+        "確認できない": 9
+      },
+      "audit": {
+        "支持される": 17,
+        "確認できない": 9,
+        "支持されない": 1
+      },
+      "offline": {
+        "確認できない": 26,
+        "支持される": 1
+      },
+      "single": {
+        "支持される": 19,
+        "確認できない": 8
+      },
+      "grounded": {
+        "支持される": 18,
+        "確認できない": 9
+      },
+      "hybrid": {
+        "支持される": 16,
+        "確認できない": 11
+      }
+    },
+    "agents": {
+      "historical": {
+        "支持される": 21,
+        "確認できない": 6
+      },
+      "audit": {
+        "確認できない": 8,
+        "支持される": 19
+      },
+      "offline": {
+        "確認できない": 27
+      },
+      "single": {
+        "支持される": 25,
+        "確認できない": 2
+      },
+      "grounded": {
+        "支持される": 20,
+        "確認できない": 7
+      },
+      "hybrid": {
+        "支持される": 20,
+        "確認できない": 7
+      }
+    }
+  },
+  "lecture_audit_agreement": {
+    "historical": 47,
+    "offline": 18,
+    "single": 44,
+    "grounded": 46,
+    "hybrid": 44
+  },
+  "lecture_audit_valid": 54,
+  "holdout_audit_disagreement_ids": [
+    "h15-5",
+    "h13-5",
+    "h16-2",
+    "h14-5",
+    "h13-1",
+    "h10-6"
+  ],
+  "holdout_hybrid_errors": [
+    {
+      "id": "h07-1",
+      "topic": "git",
+      "gold": "支持される",
+      "hybrid": "確認できない",
+      "audit": "支持される",
+      "atom_status": "確認できない",
+      "hybrid_state": "validated"
+    },
+    {
+      "id": "h07-2",
+      "topic": "git",
+      "gold": "支持される",
+      "hybrid": "確認できない",
+      "audit": "支持される",
+      "atom_status": "確認できない",
+      "hybrid_state": "validated"
+    },
+    {
+      "id": "h15-5",
+      "topic": "agents",
+      "gold": "確認できない",
+      "hybrid": "支持されない",
+      "audit": "支持されない",
+      "atom_status": "支持されない",
+      "hybrid_state": "validated"
+    },
+    {
+      "id": "h16-2",
+      "topic": "agents",
+      "gold": "支持される",
+      "hybrid": "確認できない",
+      "audit": "確認できない",
+      "atom_status": "確認できない",
+      "hybrid_state": "validated"
+    },
+    {
+      "id": "h18-2",
+      "topic": "agents",
+      "gold": "支持される",
+      "hybrid": "確認できない",
+      "audit": "支持される",
+      "atom_status": "確認できない",
+      "hybrid_state": "validated"
+    },
+    {
+      "id": "h09-1",
+      "topic": "git",
+      "gold": "支持される",
+      "hybrid": "確認できない",
+      "audit": "支持される",
+      "atom_status": null,
+      "hybrid_state": "invalid"
+    },
+    {
+      "id": "h01-1",
+      "topic": "git",
+      "gold": "支持される",
+      "hybrid": "確認できない",
+      "audit": "支持される",
+      "atom_status": "確認できない",
+      "hybrid_state": "validated"
+    },
+    {
+      "id": "h13-1",
+      "topic": "agents",
+      "gold": "支持される",
+      "hybrid": "確認できない",
+      "audit": "確認できない",
+      "atom_status": "支持されない",
+      "hybrid_state": "validated"
+    }
+  ]
+}

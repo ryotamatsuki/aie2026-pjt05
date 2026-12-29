@@ -534,4 +534,34 @@ python -m pjt05 git --record evidence/replay/git-research.json --hybrid-model ge
 python evaluation/hybrid_run.py --out ../hybrid-results --model gemini-3.1-flash-lite --audit-model gemini-3.5-flash-lite --max-calls 115 --max-audit-calls 30
 ```
 
-実測結果は実行完了後に追記する。既定の判定方式は変更しない。
+成功済みのAPI応答を出力先の `checkpoint/` に保存します。同じ出力先で再実行すると、モデル・指示・入力・応答スキーマが一致する応答を再利用します。Actionsで中断した場合は `run.request` に `resume_run=<前回のrun ID>` を記載すると、その実行のチェックポイントを引き継げます。HTTP 503で再試行が尽きたバッチは小分けにし、API試行上限は各実行に適用されます。
+
+### 独立採点と比較の結果
+
+[GitHub Actions の実行記録](https://github.com/ryotamatsuki/aie2026-pjt05/actions/runs/52562521054)と、[全体の集計](evaluation/hybrid/live/live-summary.json)・[新規120件の明細](evaluation/hybrid/live/live-holdout.tsv)・[実教材54件の明細](evaluation/hybrid/live/live-lecture.tsv)を参照してください。
+
+事前固定したChatGPTの暫定ラベルと、ラベルも比較対象の出力も見ていないGemini 3.5 Flash-Liteの独立採点は、新規120件中114件で一致しました。比較対象の３つのモデル方式はいずれもGemini 3.1 Flash-Liteを使用しています。二段階方式は今回は８件ずつ処理しました。
+
+| 方式 | 暫定ラベル120件との一致 | 独立採点との合意集合での一致 | 誤支持（暫定ラベル基準） | 支持すべき例の保留・反証 | 実教材54件の支持／反証／保留 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| P1オフライン | 40/120（33.3%） | 36/114（31.6%） | 0 | 100.0% | 1／0／53 |
+| 単段Gemini | 117/120（97.5%） | 113/114（99.1%） | 0 | 0.0% | 44／0／10 |
+| 二段階Gemini | 110/120（91.7%） | 108/114（94.7%） | 1 | 10.0% | 38／0／16 |
+| ハイブリッド | 112/120（93.3%） | 109/114（95.6%） | 0 | 17.5% | 36／0／18 |
+
+ハイブリッドは、誤支持０件、支持すべき40件のうち保留７件（17.5%）、確定74件すべてに保存要点への参照があり、３つの事前目標を達成しました。全体の一致率は単段方式が最も高く、ハイブリッドでは情報不足を反証にした件数が単段の３件から１件に減りました。参照の有無と、参照先が主張を意味上裏づけているかは個別に評価します。
+
+実教材の独立採点は54件すべて有効で、36／1／17（支持／反証／保留）でした。各方式と独立採点の一致は単段44件、二段階46件、ハイブリッド44件です。一次資料を要約した保存要点に基づく比較であり、人間の正解ラベルや講師の作業時間は計測対象外です。新規120件にも公式10ページ内で論点を共有する例が含まれます。
+
+### 実教材の出力を再生成する
+
+公開デモの再生成にはAPIキーが不要です。配布テンプレートが手元にある場合は `--public-demo` を `--template /path/to/course-template.pptx` に置き換え、リポジトリ外へ出力してください。
+
+```bash
+for topic in git agents; do
+  python -m pjt05 "$topic" --record "evaluation/hybrid/live/$topic-hybrid-record.json" \
+    --public-demo --speaker-notes --verify-execution --output ../pjt05-hybrid-replay
+done
+```
+
+公開デモ・配布テンプレートの回帰テストは各66件が通過しました。両題材で新方式の保存記録から各30枚を再生成し、既定の方式は同じ入力で分岐前の出力と照合しました。全174件の集計と教材記録のAPIなし再現結果は[検証記録](evaluation/hybrid/live/verification.json)を参照してください。新方式はCLIで選択できる実験的オプションです。

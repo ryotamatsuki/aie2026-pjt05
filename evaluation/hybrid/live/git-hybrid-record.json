@@ -1,0 +1,2505 @@
+{
+  "schema_version": 1,
+  "topic": "git",
+  "title": "GitとGitHubの使い方",
+  "audience": "プレ講座｜初めて課題を提出する受講生",
+  "objectives": "リポジトリ／コミット／ブランチ／プルリクエスト／フォーク／提出",
+  "capture_method": "公式資料を 8 件再取得。取得不可の出典は保存時点を明示",
+  "cards": [
+    {
+      "id": "git-01",
+      "section": "手元の作業を記録する",
+      "title": "GitとGitHubの役割",
+      "source_id": "git",
+      "claim": "Gitは変更履歴を管理し、GitHubはGitリポジトリを共有できる場所を提供する。",
+      "exercise": "手元の作業と共有先を分けて図にする。",
+      "check": "ネット接続がなくても手元でできる操作はどれか。"
+    },
+    {
+      "id": "git-02",
+      "section": "手元の作業を記録する",
+      "title": "リポジトリ",
+      "source_id": "git",
+      "claim": "Gitリポジトリにはファイルの履歴が記録される。",
+      "exercise": "練習用途のフォルダーを１つ用意する。",
+      "check": "現在のファイルと過去の記録はどう違うか。"
+    },
+    {
+      "id": "git-03",
+      "section": "手元の作業を記録する",
+      "title": "スタート方法を選ぶ",
+      "source_id": "book",
+      "claim": "git initは新しいリポジトリを初期化し、git cloneは既存リポジトリのコピーを作る。",
+      "exercise": "新規の練習と、配布リポジトリを使う練習を区別する。",
+      "check": "講座がURLを指定した場合はどちらを選ぶか。"
+    },
+    {
+      "id": "git-04",
+      "section": "手元の作業を記録する",
+      "title": "作業ツリーとステージ",
+      "source_id": "book",
+      "claim": "Gitのステージは次のコミットに含める内容を選ぶために使う。",
+      "exercise": "変更を２つ作り、片方を次の記録に入れる。",
+      "check": "保存したファイルの変更はいつ履歴に入るか。"
+    },
+    {
+      "id": "git-05",
+      "section": "手元の作業を記録する",
+      "title": "状態を確認する",
+      "source_id": "book",
+      "claim": "git statusは、作業ツリーやステージの変更状態を表示する。",
+      "exercise": "編集直後と追加後に実行して表示を見比べる。",
+      "check": "まだコミットできる状態かをどう見分けるか。"
+    },
+    {
+      "id": "git-06",
+      "section": "手元の作業を記録する",
+      "title": "変更の差を読む",
+      "source_id": "book",
+      "claim": "git diffは通常、作業ツリーとステージの差を表示し、--stagedはステージ済みの差を表示する。",
+      "exercise": "同じファイルについて２種類の差分を見比べる。",
+      "check": "追加後に普通のgit diffが空なら何を見るか。"
+    },
+    {
+      "id": "git-07",
+      "section": "手元の作業を記録する",
+      "title": "追加する範囲を選ぶ",
+      "source_id": "book",
+      "claim": "git addにパスを渡すと、そのパスの変更をステージできる。",
+      "exercise": "練習ファイルだけを追加する。",
+      "check": "提出と無関係なメモを追加しない方法は何か。"
+    },
+    {
+      "id": "git-08",
+      "section": "手元の作業を記録する",
+      "title": "コミットを作る",
+      "source_id": "book",
+      "claim": "git commitは通常、ステージされた内容を新しい履歴として記録する。",
+      "exercise": "変更目的が伝わる短いメッセージを付ける。",
+      "check": "編集直後の未追加ファイルはそのまま入るか。"
+    },
+    {
+      "id": "git-09",
+      "section": "手元の作業を記録する",
+      "title": "履歴を確認する",
+      "source_id": "log",
+      "claim": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
+      "exercise": "提出したい変更のメッセージを履歴から探す。",
+      "check": "作業内容が記録されたとどう判断するか。"
+    },
+    {
+      "id": "git-10",
+      "section": "作業を分けて共有する",
+      "title": "ブランチの役割",
+      "source_id": "book",
+      "claim": "Gitのブランチは特定のコミットを指し、そこから独立して作業を進められる。",
+      "exercise": "主作業と練習作業を枝に分けて図示する。",
+      "check": "変更を別の枝に置く利点は何か。"
+    },
+    {
+      "id": "git-11",
+      "section": "作業を分けて共有する",
+      "title": "新しい枝を作る",
+      "source_id": "switch",
+      "claim": "git switch -cは新しいブランチを作成して切り替える。",
+      "exercise": "fix-readmeという名前の練習ブランチを作る。",
+      "check": "切り替え先はどう確認するか。"
+    },
+    {
+      "id": "git-12",
+      "section": "作業を分けて共有する",
+      "title": "作業中の枝を確認する",
+      "source_id": "switch",
+      "claim": "git switchは指定した既存ブランチへ切り替えられる。",
+      "exercise": "練習枝で記録した後に元の枝へ戻る。",
+      "check": "作成と切替を同時に行う場合の違いは何か。"
+    },
+    {
+      "id": "git-13",
+      "section": "作業を分けて共有する",
+      "title": "ローカルとリモート",
+      "source_id": "book",
+      "claim": "リモートは、共同作業でやりとりする別のリポジトリを参照する設定である。",
+      "exercise": "git remote -vで送信先を確認する。",
+      "check": "スライド上の例と自分の送信先は一致しているか。"
+    },
+    {
+      "id": "git-14",
+      "section": "作業を分けて共有する",
+      "title": "取得と統合の違い",
+      "source_id": "book",
+      "claim": "git fetchはリモートの情報を取得し、通常は現在の作業ブランチに統合しない。",
+      "exercise": "取得後にローカル作業の状態を確認する。",
+      "check": "取得しただけで手元のファイルが変わるか。"
+    },
+    {
+      "id": "git-15",
+      "section": "作業を分けて共有する",
+      "title": "ブランチを送る",
+      "source_id": "push",
+      "claim": "git pushはリモート側の参照を更新し、対応するGitオブジェクトを送る。",
+      "exercise": "自分の送信先と作業ブランチ名を確認してから送る。",
+      "check": "ローカルのコミットはどの時点で共有されるか。"
+    },
+    {
+      "id": "git-16",
+      "section": "作業を分けて共有する",
+      "title": "競合に向き合う",
+      "source_id": "book",
+      "claim": "Gitは競合を自動解決できない場合、利用者に調整を求める。",
+      "exercise": "差分を読み、両方の変更意図を確認する。",
+      "check": "どちらかの変更を無条件に捨てると何が起きるか。"
+    },
+    {
+      "id": "git-17",
+      "section": "GitHubで確認し提出する",
+      "title": "フォークの意味",
+      "source_id": "fork",
+      "claim": "フォークは元と関連づけられた別のリポジトリである。",
+      "exercise": "元リポジトリと自分のフォークの所有者名を見る。",
+      "check": "同じリポジトリ内のブランチと何が違うか。"
+    },
+    {
+      "id": "git-18",
+      "section": "GitHubで確認し提出する",
+      "title": "元リポジトリとの関係",
+      "source_id": "fork",
+      "claim": "フォークには独自の権限と設定がある。",
+      "exercise": "自分のフォークと元の権限を混同しないよう確認する。",
+      "check": "提案先に対する書き込み権限は必要か。"
+    },
+    {
+      "id": "git-19",
+      "section": "GitHubで確認し提出する",
+      "title": "PRで提案する",
+      "source_id": "pr",
+      "claim": "プルリクエストは、あるブランチの変更を別のブランチへ取り込む提案である。",
+      "exercise": "変更の背景、対象、確認手順を書く。",
+      "check": "送信しただけのブランチとPRは何が違うか。"
+    },
+    {
+      "id": "git-20",
+      "section": "GitHubで確認し提出する",
+      "title": "比較元と取り込み先",
+      "source_id": "pr",
+      "claim": "PRには取り込み先のbaseと、変更を持つheadがある。",
+      "exercise": "開く前にブランチとリポジトリの向きを確認する。",
+      "check": "向きを逆にするとどんな提案になるか。"
+    },
+    {
+      "id": "git-21",
+      "section": "GitHubで確認し提出する",
+      "title": "差分でレビューする",
+      "source_id": "pr",
+      "claim": "GitHubのPRで変更差分やコミットを確認できる。",
+      "exercise": "ファイル一覧と変更行を照合する。",
+      "check": "提出したいファイルはすべて差分に出ているか。"
+    },
+    {
+      "id": "git-22",
+      "section": "GitHubで確認し提出する",
+      "title": "レビューへ対応する",
+      "source_id": "flow",
+      "claim": "GitHub flowでは、同じ作業ブランチへの追加コミットが対応するPRに反映される。",
+      "exercise": "指摘を直し、再確認できるよう変更を説明する。",
+      "check": "指摘対応のたびに別PRは必要か。"
+    },
+    {
+      "id": "git-23",
+      "section": "GitHubで確認し提出する",
+      "title": "確認後に統合する",
+      "source_id": "flow",
+      "claim": "GitHub flowでは、合意した変更はPRから取り込める。",
+      "exercise": "取り込み操作は講座や管理者の手順に従う。",
+      "check": "提出にマージが必要かはどの案内で確認するか。"
+    },
+    {
+      "id": "git-24",
+      "section": "GitHubで確認し提出する",
+      "title": "提出物の置き場所",
+      "source_id": "flow",
+      "claim": "GitHubで共有した変更は、対象のリポジトリと作業ブランチを開いて確認できる。",
+      "exercise": "講座が指定したリポジトリと枝を確認して記録を送る。",
+      "check": "個人用の練習リポジトリを送っていないか。"
+    },
+    {
+      "id": "git-25",
+      "section": "GitHubで確認し提出する",
+      "title": "提出を確認する",
+      "source_id": "flow",
+      "claim": "作業ブランチの変更をGitHub上で見るには、対応する変更をリモートに送る必要がある。",
+      "exercise": "指定されたリポジトリ・枝・ファイルと、講座の提出欄を確認する。",
+      "check": "URLを貼る前にGitHub上で何を見るか。"
+    },
+    {
+      "id": "git-26",
+      "section": "GitHubで確認し提出する",
+      "title": "公開前の点検",
+      "source_id": "ignore",
+      "claim": ".gitignoreは未追跡のファイルを除外できるが、すでに追跡されているファイルにはそのまま効かない。",
+      "exercise": "APIキー、配布資料、生成物が履歴に入っていないか点検する。",
+      "check": "除外ルールを足すだけで過去の履歴は消えるか。"
+    },
+    {
+      "id": "git-27",
+      "section": "GitHubで確認し提出する",
+      "title": "提出までの演習",
+      "source_id": "flow",
+      "claim": "GitHub flowでは、ブランチ、コミット、PRを使って変更を共有・確認する。",
+      "exercise": "練習用リポジトリで一連の操作を行い、主催者の提出手順に照らす。",
+      "check": "他の人がURLを開いて変更を確認できるか。"
+    }
+  ],
+  "sources": {
+    "git": {
+      "title": "About Git",
+      "url": "https://docs.github.com/en/get-started/using-git/about-git",
+      "locator": "GitとGitHubの役割",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:27:04+00:00",
+      "notes": [
+        "Gitはプロジェクトの変更履歴を管理する分散型バージョン管理システムであり、チーム開発において誰がいつ何のために変更したかを可視化する役割を持つ",
+        "GitHubはGitリポジトリをホストし、コードレビューやプルリクエスト、議論といった共同開発を支援するためのツールやプラットフォームを提供する",
+        "リポジトリはプロジェクトに関連するすべてのファイルと改訂履歴を含む単位であり、変更履歴はコミットとして記録され、ブランチによって開発ラインを分岐させることが可能である",
+        "Gitは分散型であるため各開発者がリポジトリの全履歴を手元に保持でき、常時接続なしで作業が可能である"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "d19c8b9e806071f56ec883ea76588823c61a51f61d54496d9b2f11dba6798539"
+    },
+    "book": {
+      "title": "gittutorial",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "locator": "Git公式チュートリアルの操作例",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:27:05+00:00",
+      "notes": [
+        "Gitはコマンドラインツールだが、GUIツールやテキストエディタの統合機能を利用することも可能である。",
+        "Gitリポジトリを初期化するには「git init」コマンドを使用する。",
+        "Gitにおける「コミット」はプロジェクトの時点を保存するスナップショットである。",
+        "コミットを作成するには「git add」でステージングし、「git commit」で保存する2段階の手順が必要である。",
+        "「git status」はリポジトリの現在の状態を確認するために使用する。",
+        "変更内容は「git diff」で差分を確認できる。",
+        "「git add」によって、コミットに含めるファイルを個別に選択して管理対象にできる。",
+        "「git commit -m」でコミットメッセージを付与して保存できる。",
+        "「git commit -am」を実行すると、変更済みのファイルをすべて追加してコミットするショートカットになる。",
+        "「git status」に表示される「untracked files」は、現在のリポジトリで管理対象となっていない新規ファイルを指す。"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "24b8370dad7ca9b412e500b8b0e4736a9ec808416d3c4d2c4032d1336ddc8cec"
+    },
+    "switch": {
+      "title": "git-switch",
+      "url": "https://git-scm.com/docs/git-switch",
+      "locator": "DESCRIPTION・OPTIONS",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:27:07+00:00",
+      "notes": [
+        "-cオプションや--createオプションを指定することで、指定した開始地点から新しいブランチを作成して切り替えることができる。",
+        "--orphanオプションを使用すると、既存の履歴を持たない新しいブランチ（unborn branch）を作成できる。",
+        "現在どのブランチにいるかの確認機能については、git-switchのコマンド仕様に含まれていない。"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "5584d4a7ebb7bd097aa7ef74e364a55727293b7a0fac9bf1e6c95d2efcd2406f"
+    },
+    "push": {
+      "title": "git-push",
+      "url": "https://git-scm.com/docs/git-push",
+      "locator": "DESCRIPTION",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:27:08+00:00",
+      "notes": [
+        "git-pushコマンドを利用して、ローカルリポジトリのブランチやタグ、その他の参照をリモートリポジトリへ更新・送信できる。",
+        "送信先となるリモートリポジトリは、URLやリモート名、リモートグループで指定可能である。",
+        "refspecを用いて、どのローカル参照をどのリモート参照へ反映させるかを詳細に定義できる。",
+        "--allや--mirrorオプションにより、複数のブランチや参照を一括してリモートへ反映させることもできる。",
+        "特定の条件を満たす場合や、--forceオプション等を使用して、リモート側の参照を強制的に更新することができる。"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "5958ba5d378e727bc84f8821522dc9baf0210b73f93ed4be0d54ba09af1a1f53"
+    },
+    "fork": {
+      "title": "Forks",
+      "url": "https://docs.github.com/en/pull-requests/reference/forks",
+      "locator": "What makes forks distinct from branches",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:27:10+00:00",
+      "notes": [
+        "フォークとは、既存のリポジトリをコピーして作成される独立したリポジトリのことである。",
+        "フォークは独立した設定や権限を持つが、元となる上流リポジトリと接続された状態が維持される。",
+        "ブランチが単一リポジトリ内の一機能であるのに対し、フォークは独自の課題管理や公開範囲を持つ別個のリポジトリとして機能する。",
+        "リポジトリネットワーク内では、元リポジトリとフォークの間でGitデータが共有される。",
+        "フォークは、元リポジトリの削除や公開設定の変更に応じて、ネットワークからの切断や削除などの影響を受ける可能性がある。"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "b09a9270f661da28b5648a71038ecfc21bf6ef3eca07a6e0c55ae6537376f7c6"
+    },
+    "pr": {
+      "title": "About pull requests",
+      "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+      "locator": "概要と比較ブランチ",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:27:11+00:00",
+      "notes": [
+        "プルリクエストはプロジェクトへコード変更を提案し、マージ前に議論やレビューを行うGitHubの主要な機能である。",
+        "プルリクエストページでは、会話、コミット履歴、自動テスト、ファイル差分、コードスキャン結果などの情報を集約して確認できる。",
+        "プルリクエスト作成時にドラフトを選択すると、マージ不可の状態かつ自動レビュー依頼を控え、作業途中の共有が可能となる。",
+        "プルリクエストでは、ベースブランチを変更せずに評価するためのGit参照が一時的に生成される。",
+        "プルリクエストと比較ページでは、マージベースの計算方法が異なるため、同じブランチでも差分が異なって表示される場合がある。",
+        "フォーク＆プルモデルでは、外部の貢献者が自身のフォークから元のリポジトリへ変更を提案できる。",
+        "共有リポジトリモデルでは、チームメンバーが同一リポジトリ内でトピックブランチを作成し、マージ前のレビューにプルリクエストを活用する。"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "e74bd85df525d5eecb72923c6b90373b6a4d3c46c7be6bbde30bcb8710fbdec1"
+    },
+    "flow": {
+      "title": "GitHub flow",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "GitHub flowの手順",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:27:14+00:00",
+      "notes": [
+        "レビューへの対応：プルリクエスト上で指摘や提案を受け、必要に応じて追加のコミットとプッシュを行うことで内容を更新できる。",
+        "確認後に統合する：承認を得た後にプルリクエストをマージすることで、作業内容をメインのデフォルトブランチへ反映させる。",
+        "提出物の置き場所：作業用のブランチを作成し、そこに変更内容をコミットしてリモート環境へプッシュする。",
+        "提出を確認する：プルリクエストを作成して作業内容の概要を共有し、協力者からのレビューやフィードバックを求める。",
+        "提出までの演習：内容ごとにブランチを分けて作成し、役割が明確なコミットを積み重ねながら作業を進める。"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "947a78365ead6ed802b61beb99e9cdc72faf274619c6787747244e97889d43c5"
+    },
+    "ignore": {
+      "title": "gitignore",
+      "url": "https://git-scm.com/docs/gitignore",
+      "locator": "DESCRIPTION",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:27:15+00:00",
+      "notes": [
+        "gitignoreファイルはGitで追跡対象外のファイルを指定するものであり、既に追跡されているファイルには影響しない。",
+        "プロジェクト全体で共有すべき設定はリポジトリ内の.gitignoreに含め、リポジトリ固有の個人設定はinfo/excludeに記述する。",
+        "個人の全リポジトリで共通の除外設定を行いたい場合は、core.excludesFile変数で指定したファイルを利用する。",
+        "パターン記述において「!」を使用することで一度除外したファイルを再含めることができるが、親ディレクトリが除外されている場合は再含めできない。",
+        "ディレクトリの末尾にスラッシュを置くとディレクトリのみにマッチし、そうでない場合はファイルとディレクトリの双方に適用される。"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "eaa444fdd3784b8d949a731cf2dbd1b28ed0d7c7ccc433c22f56123ec22d3a63"
+    },
+    "log": {
+      "title": "git-log",
+      "url": "https://git-scm.com/docs/git-log",
+      "locator": "revision range (HEAD)",
+      "primary": true,
+      "retrieved_at": "2026-12-29T22:30:27+09:00",
+      "notes": [
+        "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。"
+      ],
+      "refresh_status": "P0 個別確認・手動要約"
+    }
+  },
+  "generated_draft": {
+    "cards": [
+      {
+        "id": "git-01",
+        "section": "手元の作業を記録する",
+        "title": "GitとGitHubの役割",
+        "source_id": "git",
+        "claim": "Gitは変更履歴を管理するツールであり、GitHubはGitリポジトリを公開し共有するためのプラットフォームです。",
+        "exercise": "手元の作業と共有先を分けて図にする。",
+        "check": "ネット接続がなくても手元でできる操作はどれか。",
+        "slide": 3
+      },
+      {
+        "id": "git-02",
+        "section": "手元の作業を記録する",
+        "title": "リポジトリ",
+        "source_id": "git",
+        "claim": "Gitリポジトリとは、プロジェクトのファイルとその変更履歴をすべて記録・保存しておく場所のことです。",
+        "exercise": "練習用途のフォルダーを１つ用意する。",
+        "check": "現在のファイルと過去の記録はどう違うか。",
+        "slide": 4
+      },
+      {
+        "id": "git-03",
+        "section": "手元の作業を記録する",
+        "title": "スタート方法を選ぶ",
+        "source_id": "book",
+        "claim": "git initコマンドで新規リポジトリを作成し、git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
+        "exercise": "新規の練習と、配布リポジトリを使う練習を区別する。",
+        "check": "講座がURLを指定した場合はどちらを選ぶか。",
+        "slide": 5
+      },
+      {
+        "id": "git-04",
+        "section": "手元の作業を記録する",
+        "title": "作業ツリーとステージ",
+        "source_id": "book",
+        "claim": "Gitのステージングエリアは、次に実行するコミットに含めたい変更内容をあらかじめ選別しておくための場所です。",
+        "exercise": "変更を２つ作り、片方を次の記録に入れる。",
+        "check": "保存したファイルの変更はいつ履歴に入るか。",
+        "slide": 6
+      },
+      {
+        "id": "git-05",
+        "section": "手元の作業を記録する",
+        "title": "状態を確認する",
+        "source_id": "book",
+        "claim": "git statusコマンドを使用することで、作業中のファイルやステージングエリアにおける現在の状態を確認できます。",
+        "exercise": "編集直後と追加後に実行して表示を見比べる。",
+        "check": "まだコミットできる状態かをどう見分けるか。",
+        "slide": 7
+      },
+      {
+        "id": "git-06",
+        "section": "手元の作業を記録する",
+        "title": "変更の差を読む",
+        "source_id": "book",
+        "claim": "git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。",
+        "exercise": "同じファイルについて２種類の差分を見比べる。",
+        "check": "追加後に普通のgit diffが空なら何を見るか。",
+        "slide": 8
+      },
+      {
+        "id": "git-07",
+        "section": "手元の作業を記録する",
+        "title": "追加する範囲を選ぶ",
+        "source_id": "book",
+        "claim": "git addコマンドにファイルパスを指定して実行することで、特定のファイルの変更内容をステージングエリアへ追加できます。",
+        "exercise": "練習ファイルだけを追加する。",
+        "check": "提出と無関係なメモを追加しない方法は何か。",
+        "slide": 9
+      },
+      {
+        "id": "git-08",
+        "section": "手元の作業を記録する",
+        "title": "コミットを作る",
+        "source_id": "book",
+        "claim": "git commitコマンドを実行すると、ステージングエリアに準備された変更内容が新たなコミット履歴として記録されます。",
+        "exercise": "変更目的が伝わる短いメッセージを付ける。",
+        "check": "編集直後の未追加ファイルはそのまま入るか。",
+        "slide": 10
+      },
+      {
+        "id": "git-09",
+        "section": "手元の作業を記録する",
+        "title": "履歴を確認する",
+        "source_id": "log",
+        "claim": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
+        "exercise": "提出したい変更のメッセージを履歴から探す。",
+        "check": "作業内容が記録されたとどう判断するか。",
+        "slide": 11
+      },
+      {
+        "id": "git-10",
+        "section": "作業を分けて共有する",
+        "title": "ブランチの役割",
+        "source_id": "book",
+        "claim": "Gitのブランチは特定のコミットを指し示すポインタであり、そこから独立した作業を可能にします。",
+        "exercise": "主作業と練習作業を枝に分けて図示する。",
+        "check": "変更を別の枝に置く利点は何か。",
+        "slide": 12
+      },
+      {
+        "id": "git-11",
+        "section": "作業を分けて共有する",
+        "title": "新しい枝を作る",
+        "source_id": "switch",
+        "claim": "git switch -cコマンドを使用することで、新規にブランチを作成し、即座に切り替えることができます。",
+        "exercise": "fix-readmeという名前の練習ブランチを作る。",
+        "check": "切り替え先はどう確認するか。",
+        "slide": 13
+      },
+      {
+        "id": "git-12",
+        "section": "作業を分けて共有する",
+        "title": "作業中の枝を確認する",
+        "source_id": "switch",
+        "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+        "exercise": "練習枝で記録した後に元の枝へ戻る。",
+        "check": "作成と切替を同時に行う場合の違いは何か。",
+        "slide": 14
+      },
+      {
+        "id": "git-13",
+        "section": "作業を分けて共有する",
+        "title": "ローカルとリモート",
+        "source_id": "book",
+        "claim": "リモートとは、共同開発を行う際にデータをやり取りするための、外部リポジトリを参照する設定のことです。",
+        "exercise": "git remote -vで送信先を確認する。",
+        "check": "スライド上の例と自分の送信先は一致しているか。",
+        "slide": 15
+      },
+      {
+        "id": "git-14",
+        "section": "作業を分けて共有する",
+        "title": "取得と統合の違い",
+        "source_id": "book",
+        "claim": "git fetchコマンドを実行すると、リモートの最新情報を取得しますが、通常は現在のブランチには統合されません。",
+        "exercise": "取得後にローカル作業の状態を確認する。",
+        "check": "取得しただけで手元のファイルが変わるか。",
+        "slide": 16
+      },
+      {
+        "id": "git-15",
+        "section": "作業を分けて共有する",
+        "title": "ブランチを送る",
+        "source_id": "push",
+        "claim": "git pushコマンドは、ローカルで作成したGitオブジェクトを送信し、リモート側の参照先を更新します。",
+        "exercise": "自分の送信先と作業ブランチ名を確認してから送る。",
+        "check": "ローカルのコミットはどの時点で共有されるか。",
+        "slide": 17
+      },
+      {
+        "id": "git-16",
+        "section": "作業を分けて共有する",
+        "title": "競合に向き合う",
+        "source_id": "book",
+        "claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+        "exercise": "差分を読み、両方の変更意図を確認する。",
+        "check": "どちらかの変更を無条件に捨てると何が起きるか。",
+        "slide": 18
+      },
+      {
+        "id": "git-17",
+        "section": "GitHubで確認し提出する",
+        "title": "フォークの意味",
+        "source_id": "fork",
+        "claim": "フォークとは、元のリポジトリと関連付けられた、自分専用のコピーリポジトリのことです。",
+        "exercise": "元リポジトリと自分のフォークの所有者名を見る。",
+        "check": "同じリポジトリ内のブランチと何が違うか。",
+        "slide": 19
+      },
+      {
+        "id": "git-18",
+        "section": "GitHubで確認し提出する",
+        "title": "元リポジトリとの関係",
+        "source_id": "fork",
+        "claim": "フォークしたリポジトリは独立しており、独自の権限や設定を持つことが可能です。",
+        "exercise": "自分のフォークと元の権限を混同しないよう確認する。",
+        "check": "提案先に対する書き込み権限は必要か。",
+        "slide": 20
+      },
+      {
+        "id": "git-19",
+        "section": "GitHubで確認し提出する",
+        "title": "PRで提案する",
+        "source_id": "pr",
+        "claim": "プルリクエストは、特定のブランチで行った変更を、別のブランチへ反映するよう依頼する機能です。",
+        "exercise": "変更の背景、対象、確認手順を書く。",
+        "check": "送信しただけのブランチとPRは何が違うか。",
+        "slide": 21
+      },
+      {
+        "id": "git-20",
+        "section": "GitHubで確認し提出する",
+        "title": "比較元と取り込み先",
+        "source_id": "pr",
+        "claim": "プルリクエストには、統合先の「base」ブランチと、変更が含まれる「head」ブランチがあります。",
+        "exercise": "開く前にブランチとリポジトリの向きを確認する。",
+        "check": "向きを逆にするとどんな提案になるか。",
+        "slide": 22
+      },
+      {
+        "id": "git-21",
+        "section": "GitHubで確認し提出する",
+        "title": "差分でレビューする",
+        "source_id": "pr",
+        "claim": "GitHub上のプルリクエスト画面から、具体的な変更差分やコミット履歴を詳細に確認できます。",
+        "exercise": "ファイル一覧と変更行を照合する。",
+        "check": "提出したいファイルはすべて差分に出ているか。",
+        "slide": 23
+      },
+      {
+        "id": "git-22",
+        "section": "GitHubで確認し提出する",
+        "title": "レビューへ対応する",
+        "source_id": "flow",
+        "claim": "GitHub flowでは、同一作業ブランチへの追加コミットが、自動的にプルリクエストへ反映されます。",
+        "exercise": "指摘を直し、再確認できるよう変更を説明する。",
+        "check": "指摘対応のたびに別PRは必要か。",
+        "slide": 24
+      },
+      {
+        "id": "git-23",
+        "section": "GitHubで確認し提出する",
+        "title": "確認後に統合する",
+        "source_id": "flow",
+        "claim": "GitHub flowにおいて、関係者の合意が得られた変更は、プルリクエストから直接取り込めます。",
+        "exercise": "取り込み操作は講座や管理者の手順に従う。",
+        "check": "提出にマージが必要かはどの案内で確認するか。",
+        "slide": 25
+      },
+      {
+        "id": "git-24",
+        "section": "GitHubで確認し提出する",
+        "title": "提出物の置き場所",
+        "source_id": "flow",
+        "claim": "共有された変更内容は、該当するGitHubリポジトリと作業ブランチを開くことで確認可能です。",
+        "exercise": "講座が指定したリポジトリと枝を確認して記録を送る。",
+        "check": "個人用の練習リポジトリを送っていないか。",
+        "slide": 26
+      },
+      {
+        "id": "git-25",
+        "section": "GitHubで確認し提出する",
+        "title": "提出を確認する",
+        "source_id": "flow",
+        "claim": "作業ブランチの変更をGitHub上で閲覧するには、あらかじめ変更内容をリモートへ送信してください。",
+        "exercise": "指定されたリポジトリ・枝・ファイルと、講座の提出欄を確認する。",
+        "check": "URLを貼る前にGitHub上で何を見るか。",
+        "slide": 27
+      },
+      {
+        "id": "git-26",
+        "section": "GitHubで確認し提出する",
+        "title": "公開前の点検",
+        "source_id": "ignore",
+        "claim": ".gitignoreは未追跡ファイルを除外しますが、既に追跡されているファイルには適用されません。",
+        "exercise": "APIキー、配布資料、生成物が履歴に入っていないか点検する。",
+        "check": "除外ルールを足すだけで過去の履歴は消えるか。",
+        "slide": 28
+      },
+      {
+        "id": "git-27",
+        "section": "GitHubで確認し提出する",
+        "title": "提出までの演習",
+        "source_id": "flow",
+        "claim": "GitHub flowは、ブランチ、コミット、プルリクエストを組み合わせて変更を共有・確認します。",
+        "exercise": "練習用リポジトリで一連の操作を行い、主催者の提出手順に照らす。",
+        "check": "他の人がURLを開いて変更を確認できるか。",
+        "slide": 29
+      }
+    ],
+    "checks": [
+      {
+        "claim_id": "git-01",
+        "slide": 3,
+        "claim": "Gitは変更履歴を管理するツールであり、GitHubはGitリポジトリを公開し共有するためのプラットフォームです。",
+        "source_id": "git",
+        "status": "確認できない",
+        "reason": "要点1,2：根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://docs.github.com/en/get-started/using-git/about-git",
+        "locator": "GitとGitHubの役割",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a54158fd15bdf332776245564a0ce4dd01b85307555dda2ed112c43ae7051cb9",
+          "selected_ids": [
+            "n1",
+            "n2"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 72,
+              "text": "Gitはプロジェクトの変更履歴を管理する分散型バージョン管理システムであり、チーム開発において誰がいつ何のために変更したかを可視化する役割を持つ",
+              "text_sha256": "3b70412dcb2b4121754286d064f14858be2932f928a6f6fdc0cd48574044489b",
+              "url": "https://docs.github.com/en/get-started/using-git/about-git",
+              "locator": "GitとGitHubの役割"
+            },
+            {
+              "id": "n2",
+              "note_index": 2,
+              "start": 0,
+              "end": 72,
+              "text": "GitHubはGitリポジトリをホストし、コードレビューやプルリクエスト、議論といった共同開発を支援するためのツールやプラットフォームを提供する",
+              "text_sha256": "aa9352d28e5fb4217e195c9c789016ea8c2dd1436de756252fa979199b46be67",
+              "url": "https://docs.github.com/en/get-started/using-git/about-git",
+              "locator": "GitとGitHubの役割"
+            }
+          ],
+          "input_sha256": "5fad3f093bdd3be3239302c5e6f64fcfa83c895789e12508dcb24b4d8dfd5300",
+          "state": "validated",
+          "verifier_input_sha256": "b07f06621ae51c6ec798166c296926ac05db7079c0656dfcdb688566f7c619ab",
+          "response_sha256": "731fac32696bca1c15628effadb0380e7313cf645f9c20af6edbab157e5dcc43"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "確認できない",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "Gitは変更履歴を管理するツールであり、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "分散型バージョン管理システムとして履歴管理を行う。",
+              "start": 0,
+              "end": 20
+            },
+            {
+              "part": "GitHubはGitリポジトリを公開し共有するためのプラットフォームです。",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "GitHubはリポジトリのホストおよび共同開発のためのプラットフォーム。",
+              "start": 20,
+              "end": 57
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-02",
+        "slide": 4,
+        "claim": "Gitリポジトリとは、プロジェクトのファイルとその変更履歴をすべて記録・保存しておく場所のことです。",
+        "source_id": "git",
+        "status": "支持される",
+        "reason": "要点3：全体判定と要素判定が一致",
+        "url": "https://docs.github.com/en/get-started/using-git/about-git",
+        "locator": "GitとGitHubの役割",
+        "matched_note_index": 3,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a54158fd15bdf332776245564a0ce4dd01b85307555dda2ed112c43ae7051cb9",
+          "selected_ids": [
+            "n3"
+          ],
+          "passages": [
+            {
+              "id": "n3",
+              "note_index": 3,
+              "start": 0,
+              "end": 83,
+              "text": "リポジトリはプロジェクトに関連するすべてのファイルと改訂履歴を含む単位であり、変更履歴はコミットとして記録され、ブランチによって開発ラインを分岐させることが可能である",
+              "text_sha256": "e4f5d06f61ef784e1001447c589e4cac14afabe43b0e77af9b6492c5d51967a6",
+              "url": "https://docs.github.com/en/get-started/using-git/about-git",
+              "locator": "GitとGitHubの役割"
+            }
+          ],
+          "input_sha256": "42fb915a95d5c90d1fff97406bc40830d8cc36423ce6b0307b723fb293bec230",
+          "state": "validated",
+          "verifier_input_sha256": "ccba606e124fa283ef32c61643e0c0aa49e6d3dc95162a968da28c097eafec2d",
+          "response_sha256": "c19af3b72f58c175267351d7e3b9e24f81afadbf3b3bfa42ec72402108621ff5"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "Gitリポジトリとは、",
+              "relation": "supported",
+              "passage_ids": [
+                "n3"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "リポジトリの定義についての記述であるため。",
+              "start": 0,
+              "end": 11
+            },
+            {
+              "part": "プロジェクトのファイルとその変更履歴をすべて記録・保存しておく場所のことです。",
+              "relation": "supported",
+              "passage_ids": [
+                "n3"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "プロジェクトのファイルと改訂履歴を含む単位であると明示されている。",
+              "start": 11,
+              "end": 50
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-03",
+        "slide": 5,
+        "claim": "git initコマンドで新規リポジトリを作成し、git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
+        "source_id": "book",
+        "status": "確認できない",
+        "reason": "要点2：根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "matched_note_index": 2,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a8de866ff7f7f374e231787ee0755a8f53db24635e954672520236eb37119b43",
+          "selected_ids": [
+            "n2"
+          ],
+          "passages": [
+            {
+              "id": "n2",
+              "note_index": 2,
+              "start": 0,
+              "end": 36,
+              "text": "Gitリポジトリを初期化するには「git init」コマンドを使用する。",
+              "text_sha256": "b809a22204b15ed8107a7be321109c12ec9bb262e5efe9a53c02d7570764e5dd",
+              "url": "https://git-scm.com/docs/gittutorial",
+              "locator": "Git公式チュートリアルの操作例"
+            }
+          ],
+          "input_sha256": "8d4667ef8b37e29c4be69fdf2b245685a10e73644fe722711f3f500d85cc900b",
+          "state": "validated",
+          "verifier_input_sha256": "9cd45377ae4f5597d0229baf2d01d7c286d9385d92d4ac65eeeadc19ab4fd013",
+          "response_sha256": "f53bec167b0fb06b4ece22c32c1da20802b010b9f318051edb213d070f910333"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "git initコマンドで新規リポジトリを作成し、",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "git initコマンドがリポジトリの初期化に使用されるため。",
+              "start": 0,
+              "end": 25
+            },
+            {
+              "part": "git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "提供されたpassageにはgit cloneに関する言及がないため。",
+              "start": 25,
+              "end": 62
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-04",
+        "slide": 6,
+        "claim": "Gitのステージングエリアは、次に実行するコミットに含めたい変更内容をあらかじめ選別しておくための場所です。",
+        "source_id": "book",
+        "status": "支持される",
+        "reason": "要点4,7：全体判定と要素判定が一致",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "matched_note_index": 4,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a8de866ff7f7f374e231787ee0755a8f53db24635e954672520236eb37119b43",
+          "selected_ids": [
+            "n4",
+            "n7"
+          ],
+          "passages": [
+            {
+              "id": "n4",
+              "note_index": 4,
+              "start": 0,
+              "end": 59,
+              "text": "コミットを作成するには「git add」でステージングし、「git commit」で保存する2段階の手順が必要である。",
+              "text_sha256": "3dd45855ae95dc29e86baa82c65fa4cd2763c51523e255ed5e9503016cf1aea6",
+              "url": "https://git-scm.com/docs/gittutorial",
+              "locator": "Git公式チュートリアルの操作例"
+            },
+            {
+              "id": "n7",
+              "note_index": 7,
+              "start": 0,
+              "end": 43,
+              "text": "「git add」によって、コミットに含めるファイルを個別に選択して管理対象にできる。",
+              "text_sha256": "3ac460396e3a29cd5874bc517b3518a0e1afca8c27e6752f7e19c1b90bcf5661",
+              "url": "https://git-scm.com/docs/gittutorial",
+              "locator": "Git公式チュートリアルの操作例"
+            }
+          ],
+          "input_sha256": "fe623cf71342def4971c56db9da9d2434bd373aff60727d9f1b0bc29d5ef265b",
+          "state": "validated",
+          "verifier_input_sha256": "4e94fef45b1d3925432c251c07bd054e78ceabf3e74a6239d5927874ec968273",
+          "response_sha256": "a3e5badd2a7d607de8c7652f2b49cfbb92b2683a232c5c0933148b931d027684"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "Gitのステージングエリアは、",
+              "relation": "supported",
+              "passage_ids": [
+                "n4"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "Gitにステージングという段階が存在することが示されているため。",
+              "start": 0,
+              "end": 15
+            },
+            {
+              "part": "次に実行するコミットに含めたい変更内容をあらかじめ選別しておくための場所です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n4",
+                "n7"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "コミットの前にaddでファイルを個別に選択し、ステージングする手順から妥当。",
+              "start": 15,
+              "end": 54
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-05",
+        "slide": 7,
+        "claim": "git statusコマンドを使用することで、作業中のファイルやステージングエリアにおける現在の状態を確認できます。",
+        "source_id": "book",
+        "status": "支持される",
+        "reason": "要点5,10：全体判定と要素判定が一致",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "matched_note_index": 5,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a8de866ff7f7f374e231787ee0755a8f53db24635e954672520236eb37119b43",
+          "selected_ids": [
+            "n5",
+            "n10"
+          ],
+          "passages": [
+            {
+              "id": "n5",
+              "note_index": 5,
+              "start": 0,
+              "end": 37,
+              "text": "「git status」はリポジトリの現在の状態を確認するために使用する。",
+              "text_sha256": "ecc57bb88575329df202639f50d0122c86bc9141dd1e0c46009d680773af3a26",
+              "url": "https://git-scm.com/docs/gittutorial",
+              "locator": "Git公式チュートリアルの操作例"
+            },
+            {
+              "id": "n10",
+              "note_index": 10,
+              "start": 0,
+              "end": 67,
+              "text": "「git status」に表示される「untracked files」は、現在のリポジトリで管理対象となっていない新規ファイルを指す。",
+              "text_sha256": "ab28bbaac167ccfc2c81051d3389479ef8f5dfa880646fb38ed78fdd93c5e491",
+              "url": "https://git-scm.com/docs/gittutorial",
+              "locator": "Git公式チュートリアルの操作例"
+            }
+          ],
+          "input_sha256": "2392e391fe0596713bb6790f3f800a6524365582e640bcb218762f7c1c51877c",
+          "state": "validated",
+          "verifier_input_sha256": "18b6b50e613a6aadffd29b4280a56369cc807072634fea35023fec1b61aa0c10",
+          "response_sha256": "cd2f71a2e0bb8cb79e74ad287646529716bff42eddd7168911bc1812be56ff98"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "git statusコマンドを使用することで、",
+              "relation": "supported",
+              "passage_ids": [
+                "n5"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "git statusがリポジトリの状態確認に使えると記載がある。",
+              "start": 0,
+              "end": 23
+            },
+            {
+              "part": "作業中のファイルやステージングエリアにおける現在の状態を確認できます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n5",
+                "n10"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "リポジトリの現在の状態を確認するツールであると記述されている。",
+              "start": 23,
+              "end": 58
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-06",
+        "slide": 8,
+        "claim": "git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。",
+        "source_id": "book",
+        "status": "確認できない",
+        "reason": "根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "matched_note_index": null,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a8de866ff7f7f374e231787ee0755a8f53db24635e954672520236eb37119b43",
+          "selected_ids": [],
+          "passages": [],
+          "input_sha256": "bc04f080912e035efaf2e73f7e4db430fce48eea23772748e0fddf005234ec8b",
+          "state": "invalid",
+          "verifier_input_sha256": "ce1d8b2e8f8a7067741ea5be703ecc7ce8d801cdb1a25123481986f220745ba8",
+          "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "確認できない",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "git diffで作業ツリーとステージの差分を確認し、",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "git diffの具体的な挙動やオプションについての説明が含まれていないため。",
+              "start": 0,
+              "end": 27
+            },
+            {
+              "part": "オプションで--stagedを指定すればステージ済みの差分が表示されます。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "git diffの具体的な挙動やオプションについての説明が含まれていないため。",
+              "start": 27,
+              "end": 64
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-07",
+        "slide": 9,
+        "claim": "git addコマンドにファイルパスを指定して実行することで、特定のファイルの変更内容をステージングエリアへ追加できます。",
+        "source_id": "book",
+        "status": "支持される",
+        "reason": "要点7,4：全体判定と要素判定が一致",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "matched_note_index": 7,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a8de866ff7f7f374e231787ee0755a8f53db24635e954672520236eb37119b43",
+          "selected_ids": [
+            "n7",
+            "n4"
+          ],
+          "passages": [
+            {
+              "id": "n7",
+              "note_index": 7,
+              "start": 0,
+              "end": 43,
+              "text": "「git add」によって、コミットに含めるファイルを個別に選択して管理対象にできる。",
+              "text_sha256": "3ac460396e3a29cd5874bc517b3518a0e1afca8c27e6752f7e19c1b90bcf5661",
+              "url": "https://git-scm.com/docs/gittutorial",
+              "locator": "Git公式チュートリアルの操作例"
+            },
+            {
+              "id": "n4",
+              "note_index": 4,
+              "start": 0,
+              "end": 59,
+              "text": "コミットを作成するには「git add」でステージングし、「git commit」で保存する2段階の手順が必要である。",
+              "text_sha256": "3dd45855ae95dc29e86baa82c65fa4cd2763c51523e255ed5e9503016cf1aea6",
+              "url": "https://git-scm.com/docs/gittutorial",
+              "locator": "Git公式チュートリアルの操作例"
+            }
+          ],
+          "input_sha256": "3b1272d954c4afba82b66cbdd625e21312d27c7829647ff4515ef64951ecec56",
+          "state": "validated",
+          "verifier_input_sha256": "4254e7704ac2e3f0456fc7214b5d11fdec9de1308ae8bf08256ff3f38e168d64",
+          "response_sha256": "93ddd7ec875411f75e9d84e135f3550cc71c0220134ebbbe398cb0a35313a643"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "git addコマンドにファイルパスを指定して実行することで、",
+              "relation": "supported",
+              "passage_ids": [
+                "n7"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "git addでファイルを個別に選択して管理対象にできる記述があるため。",
+              "start": 0,
+              "end": 31
+            },
+            {
+              "part": "特定のファイルの変更内容をステージングエリアへ追加できます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n4",
+                "n7"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "addによるステージングと、ファイル選択による管理対象化の記述から妥当。",
+              "start": 31,
+              "end": 61
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-08",
+        "slide": 10,
+        "claim": "git commitコマンドを実行すると、ステージングエリアに準備された変更内容が新たなコミット履歴として記録されます。",
+        "source_id": "book",
+        "status": "支持される",
+        "reason": "要点4,3：全体判定と要素判定が一致",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "matched_note_index": 4,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a8de866ff7f7f374e231787ee0755a8f53db24635e954672520236eb37119b43",
+          "selected_ids": [
+            "n4",
+            "n3"
+          ],
+          "passages": [
+            {
+              "id": "n4",
+              "note_index": 4,
+              "start": 0,
+              "end": 59,
+              "text": "コミットを作成するには「git add」でステージングし、「git commit」で保存する2段階の手順が必要である。",
+              "text_sha256": "3dd45855ae95dc29e86baa82c65fa4cd2763c51523e255ed5e9503016cf1aea6",
+              "url": "https://git-scm.com/docs/gittutorial",
+              "locator": "Git公式チュートリアルの操作例"
+            },
+            {
+              "id": "n3",
+              "note_index": 3,
+              "start": 0,
+              "end": 40,
+              "text": "Gitにおける「コミット」はプロジェクトの時点を保存するスナップショットである。",
+              "text_sha256": "ef5ff8980f16bd7820f2b1dc79776ae45a22d282c6c4454aaf79e23f972629ab",
+              "url": "https://git-scm.com/docs/gittutorial",
+              "locator": "Git公式チュートリアルの操作例"
+            }
+          ],
+          "input_sha256": "760f9ce3f0441596b5472695864c2e4a3a25e9871ab80bf8715963477b273348",
+          "state": "validated",
+          "verifier_input_sha256": "5d8ec6ce5dd89a261e2ea620b194123a276728dc9009e99475bed34bc08ae57d",
+          "response_sha256": "cbdf5ff9a61909bbc5083f1ef1e0f5a77c72d0e581bc1c010433dadb8b56ab31"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "git commitコマンドを実行すると、",
+              "relation": "supported",
+              "passage_ids": [
+                "n4"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "n4によりコミットの保存にgit commitが使用されることは確認できる。",
+              "start": 0,
+              "end": 21
+            },
+            {
+              "part": "ステージングエリアに準備された変更内容が",
+              "relation": "supported",
+              "passage_ids": [
+                "n4"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "n4にgit addでステージングし、git commitで保存するとあり、変更内容がステージング済みであることが示唆される。",
+              "start": 21,
+              "end": 41
+            },
+            {
+              "part": "新たなコミット履歴として記録されます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n3"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "n3にコミットが時点を保存するスナップショットであるとあり、記録されることと合致する。",
+              "start": 41,
+              "end": 60
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-09",
+        "slide": 11,
+        "claim": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
+        "source_id": "log",
+        "status": "支持される",
+        "reason": "要点1：全体判定と要素判定が一致",
+        "url": "https://git-scm.com/docs/git-log",
+        "locator": "revision range (HEAD)",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "bddefc91991193b2d13f05a433dc04d183645f38618d3598a0b7ebc36e5e88fd",
+          "selected_ids": [
+            "n1"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 41,
+              "text": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
+              "text_sha256": "e1797097003976330b1e7e4ba7d4741b5eb9831ee55fab8620166952b39060ba",
+              "url": "https://git-scm.com/docs/git-log",
+              "locator": "revision range (HEAD)"
+            }
+          ],
+          "input_sha256": "b73c90a2c107521c98fbb918682e6cf5a1f77764a436bcca905b4181d6b08b55",
+          "state": "validated",
+          "verifier_input_sha256": "b73c90a2c107521c98fbb918682e6cf5a1f77764a436bcca905b4181d6b08b55",
+          "response_sha256": "479736738f2d0721b2fe0887b0162fd45392bd615a3a0f5b0d8361a9aa31657b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "与えられた文章そのものが事実として提示されているため。",
+              "start": 0,
+              "end": 41
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-10",
+        "slide": 12,
+        "claim": "Gitのブランチは特定のコミットを指し示すポインタであり、そこから独立した作業を可能にします。",
+        "source_id": "book",
+        "status": "確認できない",
+        "reason": "根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "matched_note_index": null,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a8de866ff7f7f374e231787ee0755a8f53db24635e954672520236eb37119b43",
+          "selected_ids": [],
+          "passages": [],
+          "input_sha256": "de4b221fd911c259e465463179b384b4d2a4f2d77c33c59d326840419c6b894c",
+          "state": "invalid",
+          "verifier_input_sha256": "dccc661fda7772e9fc7d8fe92e0fb7e1326298cdec77285856218af96fcbd25e",
+          "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "確認できない",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "Gitのブランチは特定のコミットを指し示すポインタであり",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "提供されたパス文にブランチに関する記述が存在しない。",
+              "start": 0,
+              "end": 28
+            },
+            {
+              "part": "そこから独立した作業を可能にします。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "提供されたパス文にブランチに関する記述が存在しない。",
+              "start": 29,
+              "end": 47
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-11",
+        "slide": 13,
+        "claim": "git switch -cコマンドを使用することで、新規にブランチを作成し、即座に切り替えることができます。",
+        "source_id": "switch",
+        "status": "支持される",
+        "reason": "要点1：全体判定と要素判定が一致",
+        "url": "https://git-scm.com/docs/git-switch",
+        "locator": "DESCRIPTION・OPTIONS",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "b1f9489f018ce5656408e46f67aa6d846cbe970b43e1f405515c66f5595c1f0e",
+          "selected_ids": [
+            "n1"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 64,
+              "text": "-cオプションや--createオプションを指定することで、指定した開始地点から新しいブランチを作成して切り替えることができる。",
+              "text_sha256": "a43273062392c83462c2aa73e1a91946acbea934763b547ae52058c9c6214e5e",
+              "url": "https://git-scm.com/docs/git-switch",
+              "locator": "DESCRIPTION・OPTIONS"
+            }
+          ],
+          "input_sha256": "31b4d5315d39e87ce5123199817c295e5da6b5096b6b2df1bff4746342a85965",
+          "state": "validated",
+          "verifier_input_sha256": "fd5bd476594cf3490ef985beb625ffed9fee153d75acb10b89482505939eef1c",
+          "response_sha256": "479736738f2d0721b2fe0887b0162fd45392bd615a3a0f5b0d8361a9aa31657b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "git switch -cコマンドを使用することで、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "-cオプションでの機能について説明があるため。",
+              "start": 0,
+              "end": 26
+            },
+            {
+              "part": "新規にブランチを作成し、即座に切り替えることができます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "新ブランチ作成と切り替えができると明記されているため。",
+              "start": 26,
+              "end": 54
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-12",
+        "slide": 14,
+        "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+        "source_id": "switch",
+        "status": "支持される",
+        "reason": "要点1：全体判定と要素判定が一致",
+        "url": "https://git-scm.com/docs/git-switch",
+        "locator": "DESCRIPTION・OPTIONS",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "b1f9489f018ce5656408e46f67aa6d846cbe970b43e1f405515c66f5595c1f0e",
+          "selected_ids": [
+            "n1"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 64,
+              "text": "-cオプションや--createオプションを指定することで、指定した開始地点から新しいブランチを作成して切り替えることができる。",
+              "text_sha256": "a43273062392c83462c2aa73e1a91946acbea934763b547ae52058c9c6214e5e",
+              "url": "https://git-scm.com/docs/git-switch",
+              "locator": "DESCRIPTION・OPTIONS"
+            }
+          ],
+          "input_sha256": "216f9f10ff08cfa9f626909d8cf048b1b1bb401c1cc0c6b0d9918c03d0f1267c",
+          "state": "validated",
+          "verifier_input_sha256": "1668476bf8c75132e1095dedae5a67bfef6aafb79b6ea805ed3704b9c50e47a0",
+          "response_sha256": "479736738f2d0721b2fe0887b0162fd45392bd615a3a0f5b0d8361a9aa31657b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "git switchコマンドを使うことで、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "コマンドの機能に関する言及のため。",
+              "start": 0,
+              "end": 21
+            },
+            {
+              "part": "既に存在している特定のブランチへと作業を切り替えることが可能です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "ブランチを作成して切り替える等の機能が記載されている。",
+              "start": 21,
+              "end": 54
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-13",
+        "slide": 15,
+        "claim": "リモートとは、共同開発を行う際にデータをやり取りするための、外部リポジトリを参照する設定のことです。",
+        "source_id": "book",
+        "status": "確認できない",
+        "reason": "根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "matched_note_index": null,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a8de866ff7f7f374e231787ee0755a8f53db24635e954672520236eb37119b43",
+          "selected_ids": [],
+          "passages": [],
+          "input_sha256": "e4d6f5b4c444fb93a3c87f46eb995956b27e7c718f41b800ebac18d06aab5dbc",
+          "state": "invalid",
+          "verifier_input_sha256": "61b1b826b872e9e07b6254480a5fa70691abd537740f3aa722f94f7c3dc7fff2",
+          "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "確認できない",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "リモートとは、共同開発を行う際にデータをやり取りするための、外部リポジトリを参照する設定のことです。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "リモートリポジトリに関する定義が提供されたpassageに含まれていない。",
+              "start": 0,
+              "end": 50
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-14",
+        "slide": 16,
+        "claim": "git fetchコマンドを実行すると、リモートの最新情報を取得しますが、通常は現在のブランチには統合されません。",
+        "source_id": "book",
+        "status": "確認できない",
+        "reason": "根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "matched_note_index": null,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a8de866ff7f7f374e231787ee0755a8f53db24635e954672520236eb37119b43",
+          "selected_ids": [],
+          "passages": [],
+          "input_sha256": "35bd90b400504d8b99544e31a156829a6b39d6e8de938424b0e29ad6b168f6d3",
+          "state": "invalid",
+          "verifier_input_sha256": "8bf5af3a1d32e36e47bd73b6d47a5f3ad92a138c0479070d92a02ecf31eaeb0a",
+          "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "確認できない",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "git fetchコマンドを実行すると、リモートの最新情報を取得しますが、",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "提供されたどのpassageにもgit fetchの説明がない。",
+              "start": 0,
+              "end": 37
+            },
+            {
+              "part": "通常は現在のブランチには統合されません。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "提供されたどのpassageにもgit fetchの説明がない。",
+              "start": 37,
+              "end": 57
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-15",
+        "slide": 17,
+        "claim": "git pushコマンドは、ローカルで作成したGitオブジェクトを送信し、リモート側の参照先を更新します。",
+        "source_id": "push",
+        "status": "支持される",
+        "reason": "要点1：全体判定と要素判定が一致",
+        "url": "https://git-scm.com/docs/git-push",
+        "locator": "DESCRIPTION",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "ba8893b6701a707fb2912dc9087c2a54df3a66ce74014d2475996e1cfe575a8c",
+          "selected_ids": [
+            "n1"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 62,
+              "text": "git-pushコマンドを利用して、ローカルリポジトリのブランチやタグ、その他の参照をリモートリポジトリへ更新・送信できる。",
+              "text_sha256": "a710ed6f9a76d00327a389a7318e77ec95b82dfe06211e992beb6b9c258c48bd",
+              "url": "https://git-scm.com/docs/git-push",
+              "locator": "DESCRIPTION"
+            }
+          ],
+          "input_sha256": "d89661b92ed711d524141bbf0de9d40fbc3b674faf2c6059bde5e24418dc0537",
+          "state": "validated",
+          "verifier_input_sha256": "5d45dfb30ffdfb72697931d74a6c60e7e1f56926f91f7b978e6d7e79c3d8660d",
+          "response_sha256": "479736738f2d0721b2fe0887b0162fd45392bd615a3a0f5b0d8361a9aa31657b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "git pushコマンドは、ローカルで作成したGitオブジェクトを送信し、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "ローカルの参照をリモートへ送信・更新する仕組みと合致するため。",
+              "start": 0,
+              "end": 37
+            },
+            {
+              "part": "リモート側の参照先を更新します。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "リモートリポジトリの参照を更新するため。",
+              "start": 37,
+              "end": 53
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-16",
+        "slide": 18,
+        "claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+        "source_id": "book",
+        "status": "確認できない",
+        "reason": "根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://git-scm.com/docs/gittutorial",
+        "locator": "Git公式チュートリアルの操作例",
+        "matched_note_index": null,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "a8de866ff7f7f374e231787ee0755a8f53db24635e954672520236eb37119b43",
+          "selected_ids": [],
+          "passages": [],
+          "input_sha256": "f27c09aa45f000f14804a9892b3363211b61f8ad72ad230b06469c13bb8b3518",
+          "state": "invalid",
+          "verifier_input_sha256": "e4020afccaadd40e914c728c21a42ef87bd8ed66b49acb34325976e8b6fcc017",
+          "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "確認できない",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "競合解決に関する記述は提供されたパッセージには存在しません。",
+              "start": 0,
+              "end": 51
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-17",
+        "slide": 19,
+        "claim": "フォークとは、元のリポジトリと関連付けられた、自分専用のコピーリポジトリのことです。",
+        "source_id": "fork",
+        "status": "支持される",
+        "reason": "要点2,1：全体判定と要素判定が一致",
+        "url": "https://docs.github.com/en/pull-requests/reference/forks",
+        "locator": "What makes forks distinct from branches",
+        "matched_note_index": 2,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "216a29af1c753d04c598c5ade0f971ca4bb9d64a716d647bc2964bfd7bf664a7",
+          "selected_ids": [
+            "n2",
+            "n1"
+          ],
+          "passages": [
+            {
+              "id": "n2",
+              "note_index": 2,
+              "start": 0,
+              "end": 45,
+              "text": "フォークは独立した設定や権限を持つが、元となる上流リポジトリと接続された状態が維持される。",
+              "text_sha256": "84b4a07f45b25e60b8b9c08d960060c9cd3ebc882589590b8d3fab95843fdb51",
+              "url": "https://docs.github.com/en/pull-requests/reference/forks",
+              "locator": "What makes forks distinct from branches"
+            },
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 42,
+              "text": "フォークとは、既存のリポジトリをコピーして作成される独立したリポジトリのことである。",
+              "text_sha256": "faf21e11317fc3e1b9ed234b26c89c39a838e2f4f7c0e01621d0cce775a70671",
+              "url": "https://docs.github.com/en/pull-requests/reference/forks",
+              "locator": "What makes forks distinct from branches"
+            }
+          ],
+          "input_sha256": "d2dcd03fff18bb48fd9066f8f5bf15cfbe031da11ee2fad6af272dbc5fb20e86",
+          "state": "validated",
+          "verifier_input_sha256": "617735c8e19cc484cc34d0b394d22b41a0cbca45e6d0a011cc0dfb98c412b37c",
+          "response_sha256": "a34f3f64a07d32e14683cf8f363a6a4495129038dd702f42873088251c80929a"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "フォークとは、元のリポジトリと関連付けられた、",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "元となる上流リポジトリと接続されているため。",
+              "start": 0,
+              "end": 23
+            },
+            {
+              "part": "自分専用のコピーリポジトリのことです。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "既存のリポジトリをコピーして作成される独立したリポジトリのため。",
+              "start": 23,
+              "end": 42
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-18",
+        "slide": 20,
+        "claim": "フォークしたリポジトリは独立しており、独自の権限や設定を持つことが可能です。",
+        "source_id": "fork",
+        "status": "支持される",
+        "reason": "要点1,2：全体判定と要素判定が一致",
+        "url": "https://docs.github.com/en/pull-requests/reference/forks",
+        "locator": "What makes forks distinct from branches",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "216a29af1c753d04c598c5ade0f971ca4bb9d64a716d647bc2964bfd7bf664a7",
+          "selected_ids": [
+            "n1",
+            "n2"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 42,
+              "text": "フォークとは、既存のリポジトリをコピーして作成される独立したリポジトリのことである。",
+              "text_sha256": "faf21e11317fc3e1b9ed234b26c89c39a838e2f4f7c0e01621d0cce775a70671",
+              "url": "https://docs.github.com/en/pull-requests/reference/forks",
+              "locator": "What makes forks distinct from branches"
+            },
+            {
+              "id": "n2",
+              "note_index": 2,
+              "start": 0,
+              "end": 45,
+              "text": "フォークは独立した設定や権限を持つが、元となる上流リポジトリと接続された状態が維持される。",
+              "text_sha256": "84b4a07f45b25e60b8b9c08d960060c9cd3ebc882589590b8d3fab95843fdb51",
+              "url": "https://docs.github.com/en/pull-requests/reference/forks",
+              "locator": "What makes forks distinct from branches"
+            }
+          ],
+          "input_sha256": "ba81ed454a884ebe54237a8ea8570962c7dd472d5a4661f31d42886181ea48a7",
+          "state": "validated",
+          "verifier_input_sha256": "09e7fe2e3f4013916d52a8f26355dddb3cc96f024c47815d1a324acb02499452",
+          "response_sha256": "47d77ae761c1dc49558b4849938707f77dd92e301ee28b703d2fd25cfee4ce68"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "フォークしたリポジトリは独立しており、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "独立したリポジトリであると記述されています。",
+              "start": 0,
+              "end": 19
+            },
+            {
+              "part": "独自の権限や設定を持つことが可能です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "独立した設定や権限を持つと明記されています。",
+              "start": 19,
+              "end": 38
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-19",
+        "slide": 21,
+        "claim": "プルリクエストは、特定のブランチで行った変更を、別のブランチへ反映するよう依頼する機能です。",
+        "source_id": "pr",
+        "status": "支持される",
+        "reason": "要点1,7：全体判定と要素判定が一致",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+        "locator": "概要と比較ブランチ",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "aef051df42841be2e151d6a6494608e8a5f59d138740b08a23a037c5332b273b",
+          "selected_ids": [
+            "n1",
+            "n7"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 56,
+              "text": "プルリクエストはプロジェクトへコード変更を提案し、マージ前に議論やレビューを行うGitHubの主要な機能である。",
+              "text_sha256": "77164989e5de64057a889f23db51ccfa50d76a7d4cc7bf93b5ab70f676007ba0",
+              "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+              "locator": "概要と比較ブランチ"
+            },
+            {
+              "id": "n7",
+              "note_index": 7,
+              "start": 0,
+              "end": 66,
+              "text": "共有リポジトリモデルでは、チームメンバーが同一リポジトリ内でトピックブランチを作成し、マージ前のレビューにプルリクエストを活用する。",
+              "text_sha256": "917b39a73e65fe386d40f4dcb195c0bf3f25ff499354546a0edb86d7df7d7a51",
+              "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+              "locator": "概要と比較ブランチ"
+            }
+          ],
+          "input_sha256": "bddd4f8eb1cc43a223b8e0386a9f3207cfa4fc2f2d75255455c2e3a45ca3144b",
+          "state": "validated",
+          "verifier_input_sha256": "d429da55fa13413ae8b1678b07bd1741c95b76a8f6c2ede4743b92ebd9247e48",
+          "response_sha256": "7980b36a1287bb57f730151e3346834b248038192da3051f7f49cbfb52324013"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "プルリクエストは、特定のブランチで行った変更を、別のブランチへ反映するよう依頼する機能です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n7"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "プロジェクトへの変更提案およびブランチ間のマージ前のレビュー機能として説明されているため。",
+              "start": 0,
+              "end": 46
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-20",
+        "slide": 22,
+        "claim": "プルリクエストには、統合先の「base」ブランチと、変更が含まれる「head」ブランチがあります。",
+        "source_id": "pr",
+        "status": "確認できない",
+        "reason": "根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+        "locator": "概要と比較ブランチ",
+        "matched_note_index": null,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "aef051df42841be2e151d6a6494608e8a5f59d138740b08a23a037c5332b273b",
+          "selected_ids": [],
+          "passages": [],
+          "input_sha256": "6bdaa11f428849d299adf1a2716189a870b5ead4acd297f3ce25890fce3755be",
+          "state": "invalid",
+          "verifier_input_sha256": "0b6a94386452cb706cd79b0a7c102ae09bebd33562acb01d37f7b26988a54643",
+          "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "確認できない",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "プルリクエストには、統合先の「base」ブランチと、",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "baseブランチに関する言及はあるが、プルリクエストの構造としての明示的な説明はない。",
+              "start": 0,
+              "end": 26
+            },
+            {
+              "part": "変更が含まれる「head」ブランチがあります。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "headブランチに関する言及がpassage内に存在しないため。",
+              "start": 26,
+              "end": 49
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-21",
+        "slide": 23,
+        "claim": "GitHub上のプルリクエスト画面から、具体的な変更差分やコミット履歴を詳細に確認できます。",
+        "source_id": "pr",
+        "status": "支持される",
+        "reason": "要点2：全体判定と要素判定が一致",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+        "locator": "概要と比較ブランチ",
+        "matched_note_index": 2,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "aef051df42841be2e151d6a6494608e8a5f59d138740b08a23a037c5332b273b",
+          "selected_ids": [
+            "n2"
+          ],
+          "passages": [
+            {
+              "id": "n2",
+              "note_index": 2,
+              "start": 0,
+              "end": 61,
+              "text": "プルリクエストページでは、会話、コミット履歴、自動テスト、ファイル差分、コードスキャン結果などの情報を集約して確認できる。",
+              "text_sha256": "0e2491674bdb127a8636fed00e4d6648c6c01a49b801698480dea06b92b7cb2e",
+              "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+              "locator": "概要と比較ブランチ"
+            }
+          ],
+          "input_sha256": "8b299de2ecb63dbeff0df5ac416ed54035a3c0924847719ec6c4c35345d4539c",
+          "state": "validated",
+          "verifier_input_sha256": "1b84f86e1088b509560d4479038f70eb0bc76bc5861fe5c65739a713c07f8657",
+          "response_sha256": "74a1db9db1bf264de64520857e81296cce41d4d92f133d0b366116b1e6ddc017"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "GitHub上のプルリクエスト画面から、",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "プルリクエストページで情報を確認できる。",
+              "start": 0,
+              "end": 20
+            },
+            {
+              "part": "具体的な変更差分やコミット履歴を詳細に確認できます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "ページ内にファイル差分やコミット履歴が含まれるため。",
+              "start": 20,
+              "end": 46
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-22",
+        "slide": 24,
+        "claim": "GitHub flowでは、同一作業ブランチへの追加コミットが、自動的にプルリクエストへ反映されます。",
+        "source_id": "flow",
+        "status": "支持される",
+        "reason": "要点1,3：全体判定と要素判定が一致",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "locator": "GitHub flowの手順",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e1122f31e14dfef8f1b85570d2ea1b8aafdebf8e409732196d63420aa047d079",
+          "selected_ids": [
+            "n1",
+            "n3"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 60,
+              "text": "レビューへの対応：プルリクエスト上で指摘や提案を受け、必要に応じて追加のコミットとプッシュを行うことで内容を更新できる。",
+              "text_sha256": "103672ea8f0ddc05953332f83ec49536bfe1a6ba5bb7bb7cdd9123309c668193",
+              "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+              "locator": "GitHub flowの手順"
+            },
+            {
+              "id": "n3",
+              "note_index": 3,
+              "start": 0,
+              "end": 50,
+              "text": "提出物の置き場所：作業用のブランチを作成し、そこに変更内容をコミットしてリモート環境へプッシュする。",
+              "text_sha256": "65fda6d1c46054e4fc1d6171fa18021ddd06f319fa5f9d0261068a32f23732ee",
+              "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+              "locator": "GitHub flowの手順"
+            }
+          ],
+          "input_sha256": "8f05c5872f3a0a44171f958c77e01c9d0cfe03e002efb4702e06dd6917226843",
+          "state": "validated",
+          "verifier_input_sha256": "ee38f25d8bd6e9de5c951e8fae7741a735d6a9c56282b803354d64a029540180",
+          "response_sha256": "4c14bd6912f63b0c3efb30c2a9f869a6b3e97440a934168029455e352c5d999e"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "GitHub flowでは、同一作業ブランチへの追加コミットが、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n3"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "作業ブランチへの追加コミットが可能であることが示されている。",
+              "start": 0,
+              "end": 32
+            },
+            {
+              "part": "自動的にプルリクエストへ反映されます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "追加プッシュでプルリクエストの内容が更新されるため、反映されると言える。",
+              "start": 32,
+              "end": 51
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-23",
+        "slide": 25,
+        "claim": "GitHub flowにおいて、関係者の合意が得られた変更は、プルリクエストから直接取り込めます。",
+        "source_id": "flow",
+        "status": "確認できない",
+        "reason": "要点2：根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "locator": "GitHub flowの手順",
+        "matched_note_index": 2,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e1122f31e14dfef8f1b85570d2ea1b8aafdebf8e409732196d63420aa047d079",
+          "selected_ids": [
+            "n2"
+          ],
+          "passages": [
+            {
+              "id": "n2",
+              "note_index": 2,
+              "start": 0,
+              "end": 58,
+              "text": "確認後に統合する：承認を得た後にプルリクエストをマージすることで、作業内容をメインのデフォルトブランチへ反映させる。",
+              "text_sha256": "0fb45442aed7801af2ae4864b96c6830912b8ebb1891d458a3366b2d1b0da59e",
+              "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+              "locator": "GitHub flowの手順"
+            }
+          ],
+          "input_sha256": "6dfdad9625bd93cf3baf9843b421efb07cbaa11561fa45e311f6d324ad893518",
+          "state": "validated",
+          "verifier_input_sha256": "2be7338ea743e572949a8c9a1afc2e0c3efab52e633b1411cd3ce6388ab8b0a6",
+          "response_sha256": "f53bec167b0fb06b4ece22c32c1da20802b010b9f318051edb213d070f910333"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "GitHub flowにおいて、",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "GitHub flowという用語自体への直接的な定義や関連言及がパッセージにない。",
+              "start": 0,
+              "end": 16
+            },
+            {
+              "part": "関係者の合意が得られた変更は、",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "承認を得た後という条件がパッセージn2に合致する。",
+              "start": 16,
+              "end": 31
+            },
+            {
+              "part": "プルリクエストから直接取り込めます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "プルリクエストをマージすることで反映させる記述がある。",
+              "start": 31,
+              "end": 49
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-24",
+        "slide": 26,
+        "claim": "共有された変更内容は、該当するGitHubリポジトリと作業ブランチを開くことで確認可能です。",
+        "source_id": "flow",
+        "status": "確認できない",
+        "reason": "要点4：根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "locator": "GitHub flowの手順",
+        "matched_note_index": 4,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e1122f31e14dfef8f1b85570d2ea1b8aafdebf8e409732196d63420aa047d079",
+          "selected_ids": [
+            "n4"
+          ],
+          "passages": [
+            {
+              "id": "n4",
+              "note_index": 4,
+              "start": 0,
+              "end": 55,
+              "text": "提出を確認する：プルリクエストを作成して作業内容の概要を共有し、協力者からのレビューやフィードバックを求める。",
+              "text_sha256": "10f8383ed1d78eefa7e08d0e67c39bb827ff8a7b7b1dac6e6ab82c32b50c6015",
+              "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+              "locator": "GitHub flowの手順"
+            }
+          ],
+          "input_sha256": "45f8d39a09c321367e7ae7befe3eb34aa96a6bd7523a537e786b22d780c56c0c",
+          "state": "validated",
+          "verifier_input_sha256": "535384529665ba6fcd1e493a8894a6583e798b86e329721bc2426586ddc219a8",
+          "response_sha256": "cf7d3d1c26136d93ffc3bc5f9443f02fc9c0739be1633f3f597d40a0793302e1"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "確認できない",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "共有された変更内容は、該当するGitHubリポジトリと作業ブランチを開くことで確認可能です。",
+              "relation": "missing",
+              "passage_ids": [
+                "n4"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "レビューのためにプルリクエストを共有する記述はあるが、ブランチを直接開いて確認する手段は明示されていない。",
+              "start": 0,
+              "end": 46
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-25",
+        "slide": 27,
+        "claim": "作業ブランチの変更をGitHub上で閲覧するには、あらかじめ変更内容をリモートへ送信してください。",
+        "source_id": "flow",
+        "status": "確認できない",
+        "reason": "要点3：根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "locator": "GitHub flowの手順",
+        "matched_note_index": 3,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e1122f31e14dfef8f1b85570d2ea1b8aafdebf8e409732196d63420aa047d079",
+          "selected_ids": [
+            "n3"
+          ],
+          "passages": [
+            {
+              "id": "n3",
+              "note_index": 3,
+              "start": 0,
+              "end": 50,
+              "text": "提出物の置き場所：作業用のブランチを作成し、そこに変更内容をコミットしてリモート環境へプッシュする。",
+              "text_sha256": "65fda6d1c46054e4fc1d6171fa18021ddd06f319fa5f9d0261068a32f23732ee",
+              "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+              "locator": "GitHub flowの手順"
+            }
+          ],
+          "input_sha256": "aee6f6d9cdae42a78d034a7cf7c3226ebf6915183c3add805629544737cbb129",
+          "state": "validated",
+          "verifier_input_sha256": "156b59404b2807317ac14737223a8764b1cbb6b1f9584002470d7a744db5c537",
+          "response_sha256": "84ae4fa6c45b77918614738ef005b172b6ff2ee5648926fc29ca817cbf397a93"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "作業ブランチの変更をGitHub上で閲覧するには",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "閲覧条件の特定には至っていない。",
+              "start": 0,
+              "end": 24
+            },
+            {
+              "part": "あらかじめ変更内容をリモートへ送信してください。",
+              "relation": "supported",
+              "passage_ids": [
+                "n3"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "n3にリモート環境へプッシュする記述がある。",
+              "start": 25,
+              "end": 49
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-26",
+        "slide": 28,
+        "claim": ".gitignoreは未追跡ファイルを除外しますが、既に追跡されているファイルには適用されません。",
+        "source_id": "ignore",
+        "status": "支持される",
+        "reason": "要点1：全体判定と要素判定が一致",
+        "url": "https://git-scm.com/docs/gitignore",
+        "locator": "DESCRIPTION",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "dbefd0cb7e3a33e6035d6a7ba155d7678a6e311303fb1833d90ddc799a2ad41c",
+          "selected_ids": [
+            "n1"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 60,
+              "text": "gitignoreファイルはGitで追跡対象外のファイルを指定するものであり、既に追跡されているファイルには影響しない。",
+              "text_sha256": "3d711fffc3046a57d802d8025f12364f95598e03b2a9806584c9e96f5f42b071",
+              "url": "https://git-scm.com/docs/gitignore",
+              "locator": "DESCRIPTION"
+            }
+          ],
+          "input_sha256": "ce05e10a6762e4d75955940d21289282dda3676475c11c4f15dee19dcab6880b",
+          "state": "validated",
+          "verifier_input_sha256": "60a8ad72a8af49bde4c68afa0456167e6cfe96baf5b053be11cf1d73487ef180",
+          "response_sha256": "479736738f2d0721b2fe0887b0162fd45392bd615a3a0f5b0d8361a9aa31657b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": ".gitignoreは未追跡ファイルを除外しますが、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "追跡対象外のファイルを指定するものと記述されている。",
+              "start": 0,
+              "end": 26
+            },
+            {
+              "part": "既に追跡されているファイルには適用されません。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "既に追跡されているファイルには影響しないと明記されている。",
+              "start": 26,
+              "end": 49
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "git-27",
+        "slide": 29,
+        "claim": "GitHub flowは、ブランチ、コミット、プルリクエストを組み合わせて変更を共有・確認します。",
+        "source_id": "flow",
+        "status": "支持される",
+        "reason": "要点3,5,1,4：全体判定と要素判定が一致",
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "locator": "GitHub flowの手順",
+        "matched_note_index": 3,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e1122f31e14dfef8f1b85570d2ea1b8aafdebf8e409732196d63420aa047d079",
+          "selected_ids": [
+            "n3",
+            "n5",
+            "n1",
+            "n4"
+          ],
+          "passages": [
+            {
+              "id": "n3",
+              "note_index": 3,
+              "start": 0,
+              "end": 50,
+              "text": "提出物の置き場所：作業用のブランチを作成し、そこに変更内容をコミットしてリモート環境へプッシュする。",
+              "text_sha256": "65fda6d1c46054e4fc1d6171fa18021ddd06f319fa5f9d0261068a32f23732ee",
+              "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+              "locator": "GitHub flowの手順"
+            },
+            {
+              "id": "n5",
+              "note_index": 5,
+              "start": 0,
+              "end": 50,
+              "text": "提出までの演習：内容ごとにブランチを分けて作成し、役割が明確なコミットを積み重ねながら作業を進める。",
+              "text_sha256": "687a35540dd02d5215373f4f1b9c5e05e0cdec64d7713802fa1e6a46d8ccf9cc",
+              "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+              "locator": "GitHub flowの手順"
+            },
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 60,
+              "text": "レビューへの対応：プルリクエスト上で指摘や提案を受け、必要に応じて追加のコミットとプッシュを行うことで内容を更新できる。",
+              "text_sha256": "103672ea8f0ddc05953332f83ec49536bfe1a6ba5bb7bb7cdd9123309c668193",
+              "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+              "locator": "GitHub flowの手順"
+            },
+            {
+              "id": "n4",
+              "note_index": 4,
+              "start": 0,
+              "end": 55,
+              "text": "提出を確認する：プルリクエストを作成して作業内容の概要を共有し、協力者からのレビューやフィードバックを求める。",
+              "text_sha256": "10f8383ed1d78eefa7e08d0e67c39bb827ff8a7b7b1dac6e6ab82c32b50c6015",
+              "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+              "locator": "GitHub flowの手順"
+            }
+          ],
+          "input_sha256": "588e8988c5977def713f3acdb4953f1887d6d70a48618a33ab299098e3547d97",
+          "state": "validated",
+          "verifier_input_sha256": "40877e8816c9bb37dde1f0de7517124041aabe5b9b5a3a5002f8f1005834f782",
+          "response_sha256": "17f2980c36e648121aaef8ceed2e6afa10bf2a12d4ed360270d65cdb877c1759"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "GitHub flowは、ブランチ、",
+              "relation": "supported",
+              "passage_ids": [
+                "n3",
+                "n5"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "ブランチの作成について複数のパスで言及されている。",
+              "start": 0,
+              "end": 18
+            },
+            {
+              "part": "コミット、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n3",
+                "n5"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "コミットの使用について複数のパスで言及されている。",
+              "start": 18,
+              "end": 23
+            },
+            {
+              "part": "プルリクエストを組み合わせて変更を共有・確認します。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n4"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "プルリクエストを用いたレビューや共有のプロセスが記述されている。",
+              "start": 23,
+              "end": 49
+            }
+          ]
+        }
+      }
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "review_revision": "P0-20261229 / git-09 manually reviewed and corrected using git-log. Other checks inherited.",
+  "integrity": {
+    "policy": "p0-v1:literal-commands:three-way:batch8",
+    "sha256": "1c13abfa88f70a10fa67017993ba14b6d25ed9881c362915c3129ae8d5741c26"
+  },
+  "semantic_policy": "semantic-v1:indexed-model-v1",
+  "grounded_policy": "grounded-v1:locator+verifier:exact-spans",
+  "hybrid_policy": "hybrid-v1:whole+atoms:conservative-agreement"
+}

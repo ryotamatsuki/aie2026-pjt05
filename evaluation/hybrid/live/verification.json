@@ -1,0 +1,42 @@
+{
+  "workflow_run": 52562521054,
+  "evaluation_commit": "0f3afe174203f30abf085acc8034de88cdfd26d9",
+  "offline_replay": {
+    "cases": 174,
+    "api_calls": 0,
+    "reused": 117,
+    "input_sha256": "50c9b0e4633979b0f32d7a750686af4843e9df0084b0d461e22537c2d6712879",
+    "live_result_sha256": "2ee9b3cec54afccfe8087700c07f4f2514841dfd3c4bff1e38735b5f23d1a9a3"
+  },
+  "decks": {
+    "public": {
+      "git": {
+        "slides": 30,
+        "checked_claims": 27,
+        "review_sha256": "2b91c3fc8a14dc36b2b4690314aaafb0acdfc0d803191ba4c947a79506ee07c9"
+      },
+      "agents": {
+        "slides": 30,
+        "checked_claims": 27,
+        "review_sha256": "4fc3c4e840dfd75f4dd90fbd30378fa3f9b32a9c92716704c943e9364b3c08da"
+      }
+    },
+    "course": {
+      "git": {
+        "slides": 30,
+        "checked_claims": 27,
+        "review_sha256": "d3fc959680f66813393dc593f090e28d8bcd39bc02bf32f1b68c9c3611066f17"
+      },
+      "agents": {
+        "slides": 30,
+        "checked_claims": 27,
+        "review_sha256": "5b4a81eb943140b12abe8ffc639d36856ee873b528a06588ff4be8ce26c00086"
+      }
+    }
+  },
+  "regression": {
+    "public": 66,
+    "course": 66,
+    "default_generated_content_matches_base": true
+  }
+}

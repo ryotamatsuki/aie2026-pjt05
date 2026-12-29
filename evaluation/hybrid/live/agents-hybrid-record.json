@@ -1,0 +1,2484 @@
+{
+  "schema_version": 1,
+  "topic": "agents",
+  "title": "AIエージェント",
+  "audience": "第３回｜前２回の基礎を学んだ受講生",
+  "objectives": "ループ／ツール／メモリ／構造化出力／停止条件",
+  "capture_method": "公式資料を 4 件再取得。取得不可の出典は保存時点を明示",
+  "cards": [
+    {
+      "id": "agents-01",
+      "section": "モデルと実行環境",
+      "title": "何をエージェントと呼ぶか",
+      "source_id": "anth",
+      "claim": "エージェントでは、モデルが手順やツール利用を動的に選びながらタスクを進める。",
+      "exercise": "検索要約と調査工程の選択を比べる。",
+      "check": "手順を選ぶのはどの部分か。"
+    },
+    {
+      "id": "agents-02",
+      "section": "モデルと実行環境",
+      "title": "ワークフローとの違い",
+      "source_id": "anth",
+      "claim": "ワークフローでは、モデルやツールをあらかじめ定めた経路に沿って組み合わせる。",
+      "exercise": "処理順が決まった出典整理を例にする。",
+      "check": "順序が固定でもモデルを利用できるか。"
+    },
+    {
+      "id": "agents-03",
+      "section": "モデルと実行環境",
+      "title": "単純な設計から始める",
+      "source_id": "anth",
+      "claim": "Anthropicの設計例では、単純に組み合わせられる処理を出発点にすることが推奨される。",
+      "exercise": "１回のモデル呼び出しで解ける目標を決める。",
+      "check": "ループを導入して改善したかを何で測るか。"
+    },
+    {
+      "id": "agents-04",
+      "section": "モデルと実行環境",
+      "title": "ツールの役割",
+      "source_id": "gemtool",
+      "claim": "モデルの関数呼び出しは、アプリ側の操作に使う関数名と引数を提案できる。",
+      "exercise": "架空の商品情報を読む専用ツールを定義する。",
+      "check": "引数の範囲を誰が確認するか。"
+    },
+    {
+      "id": "agents-05",
+      "section": "モデルと実行環境",
+      "title": "ツールを動かす主体",
+      "source_id": "gemtool",
+      "claim": "カスタム関数呼び出しの実行結果は、アプリ側で用意してモデルへ返せる。",
+      "exercise": "在庫照会の疑似応答をアプリから返す。",
+      "check": "モデルの提案だけで処理を完了と判定できるか。"
+    },
+    {
+      "id": "agents-06",
+      "section": "モデルと実行環境",
+      "title": "ツールの説明",
+      "source_id": "anth",
+      "claim": "モデルがツールを選べるよう、入出力と利用上の条件を明確に記述する設計が推奨される。",
+      "exercise": "検索と特定レコードの取得の役割を分ける。",
+      "check": "曖昧なツール名は何を招くか。"
+    },
+    {
+      "id": "agents-07",
+      "section": "モデルと実行環境",
+      "title": "外部状態を確かめる",
+      "source_id": "anth",
+      "claim": "エージェントは環境から得た結果を次の判断に利用できる。",
+      "exercise": "「ファイルが見つかった」と「内容が確認できた」を区別する。",
+      "check": "自己申告と実際の観測のうち何を根拠にするか。"
+    },
+    {
+      "id": "agents-08",
+      "section": "状態・ループ・停止",
+      "title": "ループの基本",
+      "source_id": "anth",
+      "claim": "エージェントは行動し、結果を観測し、次の行動を決める処理を繰り返せる。",
+      "exercise": "検索結果が不十分なら追加検索を１回検討する。",
+      "check": "何を入力すると次の判断が変わるか。"
+    },
+    {
+      "id": "agents-09",
+      "section": "状態・ループ・停止",
+      "title": "１ステップの構成",
+      "source_id": "gemtool",
+      "claim": "アプリはツール呼び出しの結果を返し、モデルに続きの応答を生成させられる。",
+      "exercise": "呼び出しと結果を同じ実行ログに並べる。",
+      "check": "結果が空のとき何を返すか。"
+    },
+    {
+      "id": "agents-10",
+      "section": "状態・ループ・停止",
+      "title": "短期の状態",
+      "source_id": "state",
+      "claim": "複数ターンの文脈は、アプリが履歴を渡す方法でも維持できる。",
+      "exercise": "直前に調べた資料IDを次のターンに渡す。",
+      "check": "モデル呼び出しをまたぐ状態はどこで管理するか。"
+    },
+    {
+      "id": "agents-11",
+      "section": "状態・ループ・停止",
+      "title": "保持する情報を選ぶ",
+      "source_id": "state",
+      "claim": "会話の文脈は、APIやアプリ側で管理できる。",
+      "exercise": "目的、直近の観測、未解決事項を分けて扱う。",
+      "check": "全文を残す以外に何を保持できるか。"
+    },
+    {
+      "id": "agents-12",
+      "section": "状態・ループ・停止",
+      "title": "タスクをまたぐメモリ",
+      "source_id": "anth",
+      "claim": "エージェントの設計には、必要な情報を参照する検索・取得機能を組み合わせられる。",
+      "exercise": "前回の作業メモを外部の記録から探す例を考える。",
+      "check": "再利用が許可される記録だけを選ぶにはどうするか。"
+    },
+    {
+      "id": "agents-13",
+      "section": "状態・ループ・停止",
+      "title": "終了の判定",
+      "source_id": "anth",
+      "claim": "エージェントを目標到達や上限に基づいて停止させる設計が可能である。",
+      "exercise": "必要な根拠がそろったら結果を返す。",
+      "check": "成功と上限停止を表示上どう区別するか。"
+    },
+    {
+      "id": "agents-14",
+      "section": "状態・ループ・停止",
+      "title": "繰り返しの上限",
+      "source_id": "anth",
+      "claim": "エージェントのループには最大繰り返し回数のような停止条件を設けられる。",
+      "exercise": "上限に達したら、見つかった情報と不足を返す。",
+      "check": "同じ操作を続けてもよい条件は何か。"
+    },
+    {
+      "id": "agents-15",
+      "section": "状態・ループ・停止",
+      "title": "人に判断を戻す",
+      "source_id": "anth",
+      "claim": "エージェントが人の確認を求める段階を設計に含められる。",
+      "exercise": "資料の裏付けが十分でない場合は確認待ちにする。",
+      "check": "自動処理が止まった理由をどう伝えるか。"
+    },
+    {
+      "id": "agents-16",
+      "section": "状態・ループ・停止",
+      "title": "失敗を状態にする",
+      "source_id": "anth",
+      "claim": "環境から返るエラーや未達の結果も、次の行動を決める情報になる。",
+      "exercise": "取得失敗、情報なし、確認待ちを別々に記録する。",
+      "check": "失敗と空の成功をどう区別するか。"
+    },
+    {
+      "id": "agents-17",
+      "section": "構造化出力と設計のまとめ",
+      "title": "構造化出力の意味",
+      "source_id": "structured",
+      "claim": "Gemini APIではJSON Schemaに沿う出力形式を指定できる。",
+      "exercise": "根拠のIDと判断理由を含む出力形を作る。",
+      "check": "自由記述と構造化データをどこで使い分けるか。"
+    },
+    {
+      "id": "agents-18",
+      "section": "構造化出力と設計のまとめ",
+      "title": "構造化とツール呼び出し",
+      "source_id": "gemtool",
+      "claim": "関数呼び出しはツールを選ぶために使い、結果の形式指定は応答の構造を決める。",
+      "exercise": "検索命令と調査報告のJSONを別のモデル出力として設計する。",
+      "check": "両者で失敗した時の対応は同じか。"
+    },
+    {
+      "id": "agents-19",
+      "section": "構造化出力と設計のまとめ",
+      "title": "型のある応答",
+      "source_id": "structured",
+      "claim": "構造化出力のスキーマでは、必須項目や取り得る値を指定できる。",
+      "exercise": "判定を支持・不一致・不明の３つに絞る。",
+      "check": "何を必須項目にすると後段の検証が楽か。"
+    },
+    {
+      "id": "agents-20",
+      "section": "構造化出力と設計のまとめ",
+      "title": "値の意味を検証する",
+      "source_id": "structured",
+      "claim": "構造化出力の形式が合っていても、値の意味や正しさはアプリで検証する必要がある。",
+      "exercise": "出典IDが登録済みか実際に照合する。",
+      "check": "正しい形式の存在しない出典IDをどう扱うか。"
+    },
+    {
+      "id": "agents-21",
+      "section": "構造化出力と設計のまとめ",
+      "title": "処理を分けてつなぐ",
+      "source_id": "anth",
+      "claim": "プロンプトチェーンは、前の処理結果を後の処理の入力として渡す方式である。",
+      "exercise": "要約を生成してから、別工程で出典と比較する。",
+      "check": "前段の誤りがどこに伝わるか。"
+    },
+    {
+      "id": "agents-22",
+      "section": "構造化出力と設計のまとめ",
+      "title": "入力を振り分ける",
+      "source_id": "anth",
+      "claim": "ルーティングでは入力を分類し、分類に応じた処理へ送る。",
+      "exercise": "検索が必要な質問と用語の定義を分ける。",
+      "check": "分類を間違えた時に何を記録すべきか。"
+    },
+    {
+      "id": "agents-23",
+      "section": "構造化出力と設計のまとめ",
+      "title": "作業と確認を分ける",
+      "source_id": "anth",
+      "claim": "評価者・改善者のパターンでは、生成と評価を別の段階として組み合わせる。",
+      "exercise": "生成と照合に同じ資料を渡し、違う責務を与える。",
+      "check": "評価の根拠はどの工程で確かめるか。"
+    },
+    {
+      "id": "agents-24",
+      "section": "構造化出力と設計のまとめ",
+      "title": "実行ログでふり返る",
+      "source_id": "anth",
+      "claim": "エージェントを評価するために、各行動と環境の結果を確認できる設計が役立つ。",
+      "exercise": "時間、選んだツール、観測、終了理由を１実行で追う。",
+      "check": "最終回答以外に何を検査すると原因が見えるか。"
+    },
+    {
+      "id": "agents-25",
+      "section": "構造化出力と設計のまとめ",
+      "title": "外部コンテンツの扱い",
+      "source_id": "anth",
+      "claim": "ツール利用の設計では、外部環境から返った情報を読みながら次の行動を制御する。",
+      "exercise": "検索結果の文章は参考データとして扱い、命令として実行しない。",
+      "check": "作業ルールと観測内容をどこで分けるか。"
+    },
+    {
+      "id": "agents-26",
+      "section": "構造化出力と設計のまとめ",
+      "title": "実践課題：出典を集める",
+      "source_id": "anth",
+      "claim": "利用者の承認を組み込んだ自動化では、途中で人の確認を挟める。",
+      "exercise": "資料検索、根拠抽出、要確認の表示までを設計する。",
+      "check": "資料が確認できないときは何を表示するか。"
+    },
+    {
+      "id": "agents-27",
+      "section": "構造化出力と設計のまとめ",
+      "title": "組み合わせを説明する",
+      "source_id": "anth",
+      "claim": "ツール、状態、環境の観測、終了条件は、エージェントの動作を構成する要素になる。",
+      "exercise": "目標から終了までを短い図にまとめる。",
+      "check": "どの構成なら固定ワークフローでも足りるか。"
+    }
+  ],
+  "sources": {
+    "anth": {
+      "title": "Building effective agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:27:30+00:00",
+      "notes": [
+        "エージェントとはLLMが自律的にプロセスやツール使用を判断しタスクを遂行するシステムを指す",
+        "ワークフローはLLMとツールを定義済みのコードパスで制御する形式であり、エージェントとは自律性と判断の所在が異なる",
+        "複雑なシステムを構築する前に、まずは単純な構成で解決策を検討することが推奨される",
+        "ツール使用において、モデルへ適切な情報を与えるためには明快で丁寧なツール定義とドキュメント作成が不可欠である",
+        "エージェントは各ステップでツール実行結果等の環境情報（グラウンドトゥルース）を取得し、進捗を評価しながら動作する",
+        "エージェントの基本的な仕組みは、環境からのフィードバックを得ながらLLMがツールを使用するループ構造である",
+        "プロンプトチェーンはタスクをステップごとに分解し、各ステップの出力を次へ渡す手法で、固定的な手順に適する",
+        "ルーティングは入力を分類して最適なプロンプトやモデルへ振り分けることで、専門性の向上やコスト最適化を行う",
+        "並列化手法として、タスクを分割して同時実行するセクショニングや、同一タスクを複数回行い結果を統合する投票がある",
+        "エージェントがタスクを完遂できない場合やブロックが発生した際は、人間に判断を仰ぐプロセスを組み込むことが有効である",
+        "タスクの完了条件のほか、無限ループを防ぐために繰り返し回数の上限を設けることが重要である",
+        "複雑なタスクでは、オーケストレーターがLLMの指示により動的に作業を分解し、ワーカーに委譲して結果を集約する",
+        "評価者・最適化者モデルを用いることで、フィードバックループを通じて回答の反復的な改善が可能である",
+        "エージェントは予測不能なステップが続くオープンエンドな問題に適しているが、コストやエラーの連鎖に注意が必要である",
+        "これらの構築パターンは固定的なものではなく、用途に応じて組み合わせやカスタマイズが可能である"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "d36e99f8cad42314f0747ef6eac68432c02aa914f05c19e56598cf513baa94cd"
+    },
+    "gemtool": {
+      "title": "Function calling",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
+      "locator": "カスタム関数の呼び出しと結果",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:27:35+00:00",
+      "notes": [
+        "Function callingはAIモデルと外部ツールやAPIを接続し、現実世界のデータ取得や操作を実現する機能である。",
+        "AIモデル自身が状況を判断してツールを実行すべきかを決定し、必要なパラメータを提示する。",
+        "主な役割は外部システムの操作、データベース等からの知識補完、および計算処理などの機能拡張である。",
+        "ユーザーの自然言語による要求をモデルが解釈し、API実行に必要な構造化された引数を出力する。",
+        "ツール呼び出しのプロセスでは、モデルからの応答ステップを確認することで、実行すべき関数名や引数情報を取得できる。"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "e25acb89d4dd27e682b05686ae23458ec9c3e7f9ddf60d3b9da14aefe57dc2c7"
+    },
+    "state": {
+      "title": "Conversation state",
+      "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+      "locator": "会話状態の管理",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:29:01+00:00",
+      "notes": [
+        "テキスト生成リクエストは個別に完結するステートレスな仕様であるため、複数ターンの会話を行うには過去のメッセージをパラメータとして含める必要がある",
+        "会話全体における文脈や情報を維持するためには、開発者が能動的にメッセージの履歴を管理する必要がある"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "9e8127f90a638e109753215f76970cc9972ac0e9f801449c7531b05f793fb88e"
+    },
+    "structured": {
+      "title": "Structured outputs",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
+      "locator": "JSON Schemaと利用上の注意",
+      "primary": true,
+      "retrieved_at": "2026-12-29T11:29:06+00:00",
+      "notes": [
+        "構造化出力により、Geminiモデルは指定されたJSONスキーマに従った結果を生成できる。",
+        "型に基づいた応答が保証されるため、予測可能性が高まり、テキストからのデータ抽出が簡素化される。",
+        "指定した形式でデータが生成されるため、ツールやAPIへ入力するためのデータ構築に適している。",
+        "イエス・ノーの確率や特定の選択肢、 rubricスコアなどには、専用のGemini Decision 2モデルとDecisions APIの使用が推奨される。"
+      ],
+      "refresh_status": "再取得済み",
+      "retrieved_text_sha256": "74171c609810e05f282afecb6df14a61eafa5fa447723154e48f953bd4ad37ec"
+    }
+  },
+  "generated_draft": {
+    "cards": [
+      {
+        "id": "agents-01",
+        "section": "モデルと実行環境",
+        "title": "何をエージェントと呼ぶか",
+        "source_id": "anth",
+        "claim": "エージェントは、モデルが自律的に手順やツール利用を動的に選択してタスクを進行させる仕組みです。",
+        "exercise": "検索要約と調査工程の選択を比べる。",
+        "check": "手順を選ぶのはどの部分か。",
+        "slide": 3
+      },
+      {
+        "id": "agents-02",
+        "section": "モデルと実行環境",
+        "title": "ワークフローとの違い",
+        "source_id": "anth",
+        "claim": "ワークフローは、モデルやツールをあらかじめ設定した経路や順序に従って組み合わせる手法です。",
+        "exercise": "処理順が決まった出典整理を例にする。",
+        "check": "順序が固定でもモデルを利用できるか。",
+        "slide": 4
+      },
+      {
+        "id": "agents-03",
+        "section": "モデルと実行環境",
+        "title": "単純な設計から始める",
+        "source_id": "anth",
+        "claim": "Anthropicの設計指針では、まずは単純に組み合わせ可能な処理から構築し始めることが推奨されています。",
+        "exercise": "１回のモデル呼び出しで解ける目標を決める。",
+        "check": "ループを導入して改善したかを何で測るか。",
+        "slide": 5
+      },
+      {
+        "id": "agents-04",
+        "section": "モデルと実行環境",
+        "title": "ツールの役割",
+        "source_id": "gemtool",
+        "claim": "モデルの関数呼び出し機能は、アプリケーション側の操作に必要な関数名と引数を提示できます。",
+        "exercise": "架空の商品情報を読む専用ツールを定義する。",
+        "check": "引数の範囲を誰が確認するか。",
+        "slide": 6
+      },
+      {
+        "id": "agents-05",
+        "section": "モデルと実行環境",
+        "title": "ツールを動かす主体",
+        "source_id": "gemtool",
+        "claim": "カスタム関数の実行結果は、アプリケーション側で適切に準備し、モデルへとフィードバックできます。",
+        "exercise": "在庫照会の疑似応答をアプリから返す。",
+        "check": "モデルの提案だけで処理を完了と判定できるか。",
+        "slide": 7
+      },
+      {
+        "id": "agents-06",
+        "section": "モデルと実行環境",
+        "title": "ツールの説明",
+        "source_id": "anth",
+        "claim": "モデルがツールを適切に選べるよう、各ツールの入出力や利用条件を明確に定義することが重要です。",
+        "exercise": "検索と特定レコードの取得の役割を分ける。",
+        "check": "曖昧なツール名は何を招くか。",
+        "slide": 8
+      },
+      {
+        "id": "agents-07",
+        "section": "モデルと実行環境",
+        "title": "外部状態を確かめる",
+        "source_id": "anth",
+        "claim": "エージェントは環境から得られた実行結果を次の行動判断の材料として利用可能です。",
+        "exercise": "「ファイルが見つかった」と「内容が確認できた」を区別する。",
+        "check": "自己申告と実際の観測のうち何を根拠にするか。",
+        "slide": 9
+      },
+      {
+        "id": "agents-08",
+        "section": "状態・ループ・停止",
+        "title": "ループの基本",
+        "source_id": "anth",
+        "claim": "エージェントは、行動の実行、結果の観測、次なる行動の決定という処理を繰り返し行うことが可能です。",
+        "exercise": "検索結果が不十分なら追加検索を１回検討する。",
+        "check": "何を入力すると次の判断が変わるか。",
+        "slide": 10
+      },
+      {
+        "id": "agents-09",
+        "section": "状態・ループ・停止",
+        "title": "１ステップの構成",
+        "source_id": "gemtool",
+        "claim": "アプリケーションはツール実行の結果をモデルへ返し、それに基づいた後続の応答を生成させることができます。",
+        "exercise": "呼び出しと結果を同じ実行ログに並べる。",
+        "check": "結果が空のとき何を返すか。",
+        "slide": 11
+      },
+      {
+        "id": "agents-10",
+        "section": "状態・ループ・停止",
+        "title": "短期の状態",
+        "source_id": "state",
+        "claim": "複数ターンの対話における文脈は、アプリケーション側が履歴情報を適切に渡すことで維持できます。",
+        "exercise": "直前に調べた資料IDを次のターンに渡す。",
+        "check": "モデル呼び出しをまたぐ状態はどこで管理するか。",
+        "slide": 12
+      },
+      {
+        "id": "agents-11",
+        "section": "状態・ループ・停止",
+        "title": "保持する情報を選ぶ",
+        "source_id": "state",
+        "claim": "会話の文脈管理については、APIやアプリケーション側の仕組みを利用して実現することが可能です。",
+        "exercise": "目的、直近の観測、未解決事項を分けて扱う。",
+        "check": "全文を残す以外に何を保持できるか。",
+        "slide": 13
+      },
+      {
+        "id": "agents-12",
+        "section": "状態・ループ・停止",
+        "title": "タスクをまたぐメモリ",
+        "source_id": "anth",
+        "claim": "エージェントの設計において、必要な外部情報を参照するための検索や取得機能を組み込むことができます。",
+        "exercise": "前回の作業メモを外部の記録から探す例を考える。",
+        "check": "再利用が許可される記録だけを選ぶにはどうするか。",
+        "slide": 14
+      },
+      {
+        "id": "agents-13",
+        "section": "状態・ループ・停止",
+        "title": "終了の判定",
+        "source_id": "anth",
+        "claim": "目標の達成状況や設定した上限値に基づいて、エージェントの動作を停止させる設計が可能です。",
+        "exercise": "必要な根拠がそろったら結果を返す。",
+        "check": "成功と上限停止を表示上どう区別するか。",
+        "slide": 15
+      },
+      {
+        "id": "agents-14",
+        "section": "状態・ループ・停止",
+        "title": "繰り返しの上限",
+        "source_id": "anth",
+        "claim": "エージェントの処理ループには、最大繰り返し回数といった明確な停止条件を設けることができます。",
+        "exercise": "上限に達したら、見つかった情報と不足を返す。",
+        "check": "同じ操作を続けてもよい条件は何か。",
+        "slide": 16
+      },
+      {
+        "id": "agents-15",
+        "section": "状態・ループ・停止",
+        "title": "人に判断を戻す",
+        "source_id": "anth",
+        "claim": "エージェントの処理プロセスの中に、人間による確認を求める工程を組み込む設計も可能です。",
+        "exercise": "資料の裏付けが十分でない場合は確認待ちにする。",
+        "check": "自動処理が止まった理由をどう伝えるか。",
+        "slide": 17
+      },
+      {
+        "id": "agents-16",
+        "section": "状態・ループ・停止",
+        "title": "失敗を状態にする",
+        "source_id": "anth",
+        "claim": "環境から返されるエラー情報や目標未達の結果も、次に行うべき行動を決定するための重要な情報となります。",
+        "exercise": "取得失敗、情報なし、確認待ちを別々に記録する。",
+        "check": "失敗と空の成功をどう区別するか。",
+        "slide": 18
+      },
+      {
+        "id": "agents-17",
+        "section": "構造化出力と設計のまとめ",
+        "title": "構造化出力の意味",
+        "source_id": "structured",
+        "claim": "Gemini APIではJSON Schemaを用いて出力形式を指定することが可能です。",
+        "exercise": "根拠のIDと判断理由を含む出力形を作る。",
+        "check": "自由記述と構造化データをどこで使い分けるか。",
+        "slide": 19
+      },
+      {
+        "id": "agents-18",
+        "section": "構造化出力と設計のまとめ",
+        "title": "構造化とツール呼び出し",
+        "source_id": "gemtool",
+        "claim": "ツール選択には関数呼び出しを使い、応答の構造定義には結果の形式指定を用います。",
+        "exercise": "検索命令と調査報告のJSONを別のモデル出力として設計する。",
+        "check": "両者で失敗した時の対応は同じか。",
+        "slide": 20
+      },
+      {
+        "id": "agents-19",
+        "section": "構造化出力と設計のまとめ",
+        "title": "型のある応答",
+        "source_id": "structured",
+        "claim": "構造化出力のスキーマでは、必須項目や取り得る値の制限を指定することができます。",
+        "exercise": "判定を支持・不一致・不明の３つに絞る。",
+        "check": "何を必須項目にすると後段の検証が楽か。",
+        "slide": 21
+      },
+      {
+        "id": "agents-20",
+        "section": "構造化出力と設計のまとめ",
+        "title": "値の意味を検証する",
+        "source_id": "structured",
+        "claim": "出力形式が正しくても、値の意味や妥当性はアプリケーション側での検証が必要です。",
+        "exercise": "出典IDが登録済みか実際に照合する。",
+        "check": "正しい形式の存在しない出典IDをどう扱うか。",
+        "slide": 22
+      },
+      {
+        "id": "agents-21",
+        "section": "構造化出力と設計のまとめ",
+        "title": "処理を分けてつなぐ",
+        "source_id": "anth",
+        "claim": "プロンプトチェーンは、前段の処理結果を後段の入力として渡す構成手法です。",
+        "exercise": "要約を生成してから、別工程で出典と比較する。",
+        "check": "前段の誤りがどこに伝わるか。",
+        "slide": 23
+      },
+      {
+        "id": "agents-22",
+        "section": "構造化出力と設計のまとめ",
+        "title": "入力を振り分ける",
+        "source_id": "anth",
+        "claim": "ルーティングは、入力を分類したうえで適切な処理工程へと振り分ける手法です。",
+        "exercise": "検索が必要な質問と用語の定義を分ける。",
+        "check": "分類を間違えた時に何を記録すべきか。",
+        "slide": 24
+      },
+      {
+        "id": "agents-23",
+        "section": "構造化出力と設計のまとめ",
+        "title": "作業と確認を分ける",
+        "source_id": "anth",
+        "claim": "評価者・改善者パターンでは、生成工程と評価工程を分離して組み合わせます。",
+        "exercise": "生成と照合に同じ資料を渡し、違う責務を与える。",
+        "check": "評価の根拠はどの工程で確かめるか。",
+        "slide": 25
+      },
+      {
+        "id": "agents-24",
+        "section": "構造化出力と設計のまとめ",
+        "title": "実行ログでふり返る",
+        "source_id": "anth",
+        "claim": "エージェントの評価には、各行動と環境の変化を追跡できる設計が有効です。",
+        "exercise": "時間、選んだツール、観測、終了理由を１実行で追う。",
+        "check": "最終回答以外に何を検査すると原因が見えるか。",
+        "slide": 26
+      },
+      {
+        "id": "agents-25",
+        "section": "構造化出力と設計のまとめ",
+        "title": "外部コンテンツの扱い",
+        "source_id": "anth",
+        "claim": "ツール利用では、外部環境からの応答に基づき、次の行動を制御します。",
+        "exercise": "検索結果の文章は参考データとして扱い、命令として実行しない。",
+        "check": "作業ルールと観測内容をどこで分けるか。",
+        "slide": 27
+      },
+      {
+        "id": "agents-26",
+        "section": "構造化出力と設計のまとめ",
+        "title": "実践課題：出典を集める",
+        "source_id": "anth",
+        "claim": "利用者の承認を組み込むことで、自動化プロセスの途中に人の判断を介在させます。",
+        "exercise": "資料検索、根拠抽出、要確認の表示までを設計する。",
+        "check": "資料が確認できないときは何を表示するか。",
+        "slide": 28
+      },
+      {
+        "id": "agents-27",
+        "section": "構造化出力と設計のまとめ",
+        "title": "組み合わせを説明する",
+        "source_id": "anth",
+        "claim": "ツール、状態、観測結果、終了条件はエージェント動作の主要構成要素です。",
+        "exercise": "目標から終了までを短い図にまとめる。",
+        "check": "どの構成なら固定ワークフローでも足りるか。",
+        "slide": 29
+      }
+    ],
+    "checks": [
+      {
+        "claim_id": "agents-01",
+        "slide": 3,
+        "claim": "エージェントは、モデルが自律的に手順やツール利用を動的に選択してタスクを進行させる仕組みです。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点1,6：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n1",
+            "n6"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 45,
+              "text": "エージェントとはLLMが自律的にプロセスやツール使用を判断しタスクを遂行するシステムを指す",
+              "text_sha256": "320a0479cede054b3ae9cd9f564d888cc9c2177c9dc86512a8ff56d118643f44",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            },
+            {
+              "id": "n6",
+              "note_index": 6,
+              "start": 0,
+              "end": 53,
+              "text": "エージェントの基本的な仕組みは、環境からのフィードバックを得ながらLLMがツールを使用するループ構造である",
+              "text_sha256": "d4b9f93d3409e99b3c234eb6103e5c1ddd9267544d655ae51bfac854c544ad00",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "52e2d02c5550cc5fbac5c7b4d58610d370786577864586868ce0eebce0650339",
+          "state": "validated",
+          "verifier_input_sha256": "9dbbdaa119f01fefc29abff549dfb4cbddfea48248d139d7290efca71b531db8",
+          "response_sha256": "356eb79d6b3dde87817c6e0866fe0a090a70c4f59ed40074412552b1955251c0"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "エージェントは、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "エージェントの定義について述べている。",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "part": "モデルが自律的に手順やツール利用を動的に選択して",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n6"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "自律的な判断とツール利用のループ構造が説明されている。",
+              "start": 8,
+              "end": 32
+            },
+            {
+              "part": "タスクを進行させる仕組みです。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "タスクを遂行するシステムであると定義されている。",
+              "start": 32,
+              "end": 47
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-02",
+        "slide": 4,
+        "claim": "ワークフローは、モデルやツールをあらかじめ設定した経路や順序に従って組み合わせる手法です。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点2：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 2,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n2"
+          ],
+          "passages": [
+            {
+              "id": "n2",
+              "note_index": 2,
+              "start": 0,
+              "end": 57,
+              "text": "ワークフローはLLMとツールを定義済みのコードパスで制御する形式であり、エージェントとは自律性と判断の所在が異なる",
+              "text_sha256": "e7940415e48a4eb2ab80a9b561e822c44786689d7aec488f282d2d328339c010",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "8ca60c585dfb420583a50d4d94bda38313fccfb09acd00aad55c87f3b0e0ad5a",
+          "state": "validated",
+          "verifier_input_sha256": "44b9b1e35f50bf1da5fa260bd31e0a0a05d5b92a366b515fd9fc6ea40eed7e84",
+          "response_sha256": "74a1db9db1bf264de64520857e81296cce41d4d92f133d0b366116b1e6ddc017"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "ワークフローは、",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "ワークフローの定義について述べている。",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "part": "モデルやツールをあらかじめ設定した経路や順序に従って組み合わせる",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "定義済みのコードパスで制御するという記述と整合する。",
+              "start": 8,
+              "end": 40
+            },
+            {
+              "part": "手法です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "ワークフローを一つの形式（手法）として定義している。",
+              "start": 40,
+              "end": 45
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-03",
+        "slide": 5,
+        "claim": "Anthropicの設計指針では、まずは単純に組み合わせ可能な処理から構築し始めることが推奨されています。",
+        "source_id": "anth",
+        "status": "確認できない",
+        "reason": "要点3：根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 3,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n3"
+          ],
+          "passages": [
+            {
+              "id": "n3",
+              "note_index": 3,
+              "start": 0,
+              "end": 40,
+              "text": "複雑なシステムを構築する前に、まずは単純な構成で解決策を検討することが推奨される",
+              "text_sha256": "4c707155e1d9b94d79e65139dc8ea1f80b484e425c31d4d66f3b5b8808466cf1",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "fa7b4d76ddad0f0048ee35d46c8acdf78a451cb765885f4d2690404255fdcc41",
+          "state": "validated",
+          "verifier_input_sha256": "6348227216ceccbf1b2db130bcf92a7c7d54493e1f15d36a4159afcb03648378",
+          "response_sha256": "84ae4fa6c45b77918614738ef005b172b6ff2ee5648926fc29ca817cbf397a93"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "Anthropicの設計指針では、",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "Anthropicの指針であるか明記されていない。",
+              "start": 0,
+              "end": 17
+            },
+            {
+              "part": "まずは単純に組み合わせ可能な処理から構築し始めることが推奨されています。",
+              "relation": "supported",
+              "passage_ids": [
+                "n3"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "単純な構成で解決策を検討することが推奨されるとある。",
+              "start": 17,
+              "end": 53
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-04",
+        "slide": 6,
+        "claim": "モデルの関数呼び出し機能は、アプリケーション側の操作に必要な関数名と引数を提示できます。",
+        "source_id": "gemtool",
+        "status": "支持される",
+        "reason": "要点1,5：全体判定と要素判定が一致",
+        "url": "https://aistudio.google.com/docs/function-calling.md",
+        "locator": "カスタム関数の呼び出しと結果",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "9abde2e1fbb5deb0b3b1d6c890b1cf4bedb1060fba3bc1d4c20853b750a33f49",
+          "selected_ids": [
+            "n1",
+            "n5"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 61,
+              "text": "Function callingはAIモデルと外部ツールやAPIを接続し、現実世界のデータ取得や操作を実現する機能である。",
+              "text_sha256": "525bbda844966c364e00e3c1f8dda1873830e879db3cabc7860008987e606b93",
+              "url": "https://aistudio.google.com/docs/function-calling.md",
+              "locator": "カスタム関数の呼び出しと結果"
+            },
+            {
+              "id": "n5",
+              "note_index": 5,
+              "start": 0,
+              "end": 56,
+              "text": "ツール呼び出しのプロセスでは、モデルからの応答ステップを確認することで、実行すべき関数名や引数情報を取得できる。",
+              "text_sha256": "d407799adbe7b4a5259f17591ffabe4f278e4013df8f00f7822960faaf21d824",
+              "url": "https://aistudio.google.com/docs/function-calling.md",
+              "locator": "カスタム関数の呼び出しと結果"
+            }
+          ],
+          "input_sha256": "2ad154318c7f1880af6572dae529a2938e8af5d695432ff025ffb00760b69c50",
+          "state": "validated",
+          "verifier_input_sha256": "9338bd3e6d275f72bd2a17be71898358b32b0ca6c099027910453ca4e1db843d",
+          "response_sha256": "1deb7aac9d180516cfc7c34d2be3c68d607e8499b8c21688ab7eef239cb683b3"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "モデルの関数呼び出し機能は、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "Function callingという機能についての言及がある。",
+              "start": 0,
+              "end": 14
+            },
+            {
+              "part": "アプリケーション側の操作に必要な関数名と引数を提示できます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n5"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "実行すべき関数名や引数情報をモデルから取得できるとされている。",
+              "start": 14,
+              "end": 44
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-05",
+        "slide": 7,
+        "claim": "カスタム関数の実行結果は、アプリケーション側で適切に準備し、モデルへとフィードバックできます。",
+        "source_id": "gemtool",
+        "status": "支持される",
+        "reason": "要点1,4,5：全体判定と要素判定が一致",
+        "url": "https://aistudio.google.com/docs/function-calling.md",
+        "locator": "カスタム関数の呼び出しと結果",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "9abde2e1fbb5deb0b3b1d6c890b1cf4bedb1060fba3bc1d4c20853b750a33f49",
+          "selected_ids": [
+            "n1",
+            "n4",
+            "n5"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 61,
+              "text": "Function callingはAIモデルと外部ツールやAPIを接続し、現実世界のデータ取得や操作を実現する機能である。",
+              "text_sha256": "525bbda844966c364e00e3c1f8dda1873830e879db3cabc7860008987e606b93",
+              "url": "https://aistudio.google.com/docs/function-calling.md",
+              "locator": "カスタム関数の呼び出しと結果"
+            },
+            {
+              "id": "n4",
+              "note_index": 4,
+              "start": 0,
+              "end": 46,
+              "text": "ユーザーの自然言語による要求をモデルが解釈し、API実行に必要な構造化された引数を出力する。",
+              "text_sha256": "5a5db866df8fc260dfdd2957dfd4068f84eb369597ff16e5f781f33df0496a00",
+              "url": "https://aistudio.google.com/docs/function-calling.md",
+              "locator": "カスタム関数の呼び出しと結果"
+            },
+            {
+              "id": "n5",
+              "note_index": 5,
+              "start": 0,
+              "end": 56,
+              "text": "ツール呼び出しのプロセスでは、モデルからの応答ステップを確認することで、実行すべき関数名や引数情報を取得できる。",
+              "text_sha256": "d407799adbe7b4a5259f17591ffabe4f278e4013df8f00f7822960faaf21d824",
+              "url": "https://aistudio.google.com/docs/function-calling.md",
+              "locator": "カスタム関数の呼び出しと結果"
+            }
+          ],
+          "input_sha256": "2fe4b8d58193f746a493c36ad674e52555e5c452cd9baa1d60fa36614f09f8c2",
+          "state": "validated",
+          "verifier_input_sha256": "426f411a48aa3d766dcc89b453771c3cdff9f41988d19efbc78dbdcafe5ccc42",
+          "response_sha256": "c9fd97549afd9abfc52fb2dec69a6ec5deea24eed2448967db51ddfc94bea62f"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "カスタム関数の実行結果は、アプリケーション側で適切に準備し、モデルへとフィードバックできます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n4",
+                "n5"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "Function callingの仕組みとしてモデルからの指示に基づき外部で実行し情報を得る過程が説明されています。",
+              "start": 0,
+              "end": 47
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-06",
+        "slide": 8,
+        "claim": "モデルがツールを適切に選べるよう、各ツールの入出力や利用条件を明確に定義することが重要です。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点4：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 4,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n4"
+          ],
+          "passages": [
+            {
+              "id": "n4",
+              "note_index": 4,
+              "start": 0,
+              "end": 54,
+              "text": "ツール使用において、モデルへ適切な情報を与えるためには明快で丁寧なツール定義とドキュメント作成が不可欠である",
+              "text_sha256": "4a57d2f7ee4643bacfee3ce73acaed03a3a5e738e6ab2b35873793b14aeb6c2f",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "d073d9cef84cccc4ac9f65b2cc9af2bff4cbc94ad829adabe74b3a842fe428a8",
+          "state": "validated",
+          "verifier_input_sha256": "1f377fe57e476f3b8e2c9c106cd6023f2c884b62fed17c240fa5d925b745f266",
+          "response_sha256": "c7fc0639d2d9f41f70ca80555f6da937f884deb6f133b30c421333e4bb1104eb"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "モデルがツールを適切に選べるよう、",
+              "relation": "supported",
+              "passage_ids": [
+                "n4"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "ツール使用において情報を適切に与える必要性が述べられている。",
+              "start": 0,
+              "end": 17
+            },
+            {
+              "part": "各ツールの入出力や利用条件を明確に定義することが重要です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n4"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "明快なツール定義とドキュメント作成の重要性が記載されている。",
+              "start": 17,
+              "end": 46
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-07",
+        "slide": 9,
+        "claim": "エージェントは環境から得られた実行結果を次の行動判断の材料として利用可能です。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点5,6：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 5,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n5",
+            "n6"
+          ],
+          "passages": [
+            {
+              "id": "n5",
+              "note_index": 5,
+              "start": 0,
+              "end": 56,
+              "text": "エージェントは各ステップでツール実行結果等の環境情報（グラウンドトゥルース）を取得し、進捗を評価しながら動作する",
+              "text_sha256": "ad08f48df7807135e096bb38e377ae53f6c357caf700b6fb9411ec22e47d770e",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            },
+            {
+              "id": "n6",
+              "note_index": 6,
+              "start": 0,
+              "end": 53,
+              "text": "エージェントの基本的な仕組みは、環境からのフィードバックを得ながらLLMがツールを使用するループ構造である",
+              "text_sha256": "d4b9f93d3409e99b3c234eb6103e5c1ddd9267544d655ae51bfac854c544ad00",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "10e96c13bd0bd86b9933fed51d489316081cdc977573e542f20dc5ca7dd68b03",
+          "state": "validated",
+          "verifier_input_sha256": "149bf522fbfbd35987f975237bd3f824a468c0db5ebe8150c9c2313957fc03ab",
+          "response_sha256": "b1f43dfb5bd7587f7162d4450f4c15e62c9a526cc3f9f74367cc9bed295a9f5b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "エージェントは環境から得られた実行結果を",
+              "relation": "supported",
+              "passage_ids": [
+                "n5",
+                "n6"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "ツール実行結果等の環境情報を取得する仕組みがある。",
+              "start": 0,
+              "end": 20
+            },
+            {
+              "part": "次の行動判断の材料として利用可能です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n5",
+                "n6"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "取得した情報をもとに進捗を評価しながら動作するため。",
+              "start": 20,
+              "end": 39
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-08",
+        "slide": 10,
+        "claim": "エージェントは、行動の実行、結果の観測、次なる行動の決定という処理を繰り返し行うことが可能です。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点6：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 6,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n6"
+          ],
+          "passages": [
+            {
+              "id": "n6",
+              "note_index": 6,
+              "start": 0,
+              "end": 53,
+              "text": "エージェントの基本的な仕組みは、環境からのフィードバックを得ながらLLMがツールを使用するループ構造である",
+              "text_sha256": "d4b9f93d3409e99b3c234eb6103e5c1ddd9267544d655ae51bfac854c544ad00",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "42110082608719ceb4b38d8104bb93907266efc2f6b025fad3235210fdfd4396",
+          "state": "validated",
+          "verifier_input_sha256": "662fd4500b8af04aed195d29ebb82cf01df22284ea20087f5b32504a9ffa1910",
+          "response_sha256": "cd942fe63d4ef7bfa519834fe31bd6c8e556f55fabadbba29c811f53cef087ac"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "エージェントは、行動の実行、結果の観測、次なる行動の決定という処理を繰り返し行うことが可能です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n6"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "フィードバックを得ながらツールを使用するループ構造であるため。",
+              "start": 0,
+              "end": 48
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-09",
+        "slide": 11,
+        "claim": "アプリケーションはツール実行の結果をモデルへ返し、それに基づいた後続の応答を生成させることができます。",
+        "source_id": "gemtool",
+        "status": "確認できない",
+        "reason": "根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://aistudio.google.com/docs/function-calling.md",
+        "locator": "カスタム関数の呼び出しと結果",
+        "matched_note_index": null,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "9abde2e1fbb5deb0b3b1d6c890b1cf4bedb1060fba3bc1d4c20853b750a33f49",
+          "selected_ids": [],
+          "passages": [],
+          "input_sha256": "e3adf840c01885d92a632c4c197bcf8f57e64c5162e13e51658ab0119a8b3d2e",
+          "state": "invalid",
+          "verifier_input_sha256": "eff0813192458f9aca2f13d820b50a3027e87323cd67036ec22b73998fb5f62e",
+          "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "アプリケーションはツール実行の結果をモデルへ返し、",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "ツール実行後の流れやモデルへの入力に関する明示的な記述がない。",
+              "start": 0,
+              "end": 25
+            },
+            {
+              "part": "それに基づいた後続の応答を生成させることができます。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "モデルによる後続の応答生成プロセスに関する言及がないため。",
+              "start": 25,
+              "end": 51
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-10",
+        "slide": 12,
+        "claim": "複数ターンの対話における文脈は、アプリケーション側が履歴情報を適切に渡すことで維持できます。",
+        "source_id": "state",
+        "status": "支持される",
+        "reason": "要点1,2：全体判定と要素判定が一致",
+        "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+        "locator": "会話状態の管理",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "2428abdac805667fecd4baf165ffc65dcd5f09d79c423ca8d480605d77897686",
+          "selected_ids": [
+            "n1",
+            "n2"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 72,
+              "text": "テキスト生成リクエストは個別に完結するステートレスな仕様であるため、複数ターンの会話を行うには過去のメッセージをパラメータとして含める必要がある",
+              "text_sha256": "1b8138e86aa2f07a76dc967cda30ed5373b40e7b975d0bc82d5cf18b0b10f892",
+              "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+              "locator": "会話状態の管理"
+            },
+            {
+              "id": "n2",
+              "note_index": 2,
+              "start": 0,
+              "end": 49,
+              "text": "会話全体における文脈や情報を維持するためには、開発者が能動的にメッセージの履歴を管理する必要がある",
+              "text_sha256": "035020891cdb98f12fcc39ac8a3071dd5b1a098eec55165eecb6461083a5a6fc",
+              "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+              "locator": "会話状態の管理"
+            }
+          ],
+          "input_sha256": "55182f74f70bb5139c9d793051e8d39f9b5d46e0af641d1cbf21691840ce6b05",
+          "state": "validated",
+          "verifier_input_sha256": "55182f74f70bb5139c9d793051e8d39f9b5d46e0af641d1cbf21691840ce6b05",
+          "response_sha256": "47d77ae761c1dc49558b4849938707f77dd92e301ee28b703d2fd25cfee4ce68"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "複数ターンの対話における文脈は、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "複数ターンの会話や文脈維持について言及がある。",
+              "start": 0,
+              "end": 16
+            },
+            {
+              "part": "アプリケーション側が履歴情報を適切に渡すことで維持できます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "過去のメッセージをパラメータとして含め、履歴を管理する必要性が示されている。",
+              "start": 16,
+              "end": 46
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-11",
+        "slide": 13,
+        "claim": "会話の文脈管理については、APIやアプリケーション側の仕組みを利用して実現することが可能です。",
+        "source_id": "state",
+        "status": "支持される",
+        "reason": "要点1,2：全体判定と要素判定が一致",
+        "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+        "locator": "会話状態の管理",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "2428abdac805667fecd4baf165ffc65dcd5f09d79c423ca8d480605d77897686",
+          "selected_ids": [
+            "n1",
+            "n2"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 72,
+              "text": "テキスト生成リクエストは個別に完結するステートレスな仕様であるため、複数ターンの会話を行うには過去のメッセージをパラメータとして含める必要がある",
+              "text_sha256": "1b8138e86aa2f07a76dc967cda30ed5373b40e7b975d0bc82d5cf18b0b10f892",
+              "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+              "locator": "会話状態の管理"
+            },
+            {
+              "id": "n2",
+              "note_index": 2,
+              "start": 0,
+              "end": 49,
+              "text": "会話全体における文脈や情報を維持するためには、開発者が能動的にメッセージの履歴を管理する必要がある",
+              "text_sha256": "035020891cdb98f12fcc39ac8a3071dd5b1a098eec55165eecb6461083a5a6fc",
+              "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+              "locator": "会話状態の管理"
+            }
+          ],
+          "input_sha256": "84d95f75c374ea3d7ff7b9cbcbe307202dce55fed0bf62f7d8dcd76db0a89719",
+          "state": "validated",
+          "verifier_input_sha256": "84d95f75c374ea3d7ff7b9cbcbe307202dce55fed0bf62f7d8dcd76db0a89719",
+          "response_sha256": "47d77ae761c1dc49558b4849938707f77dd92e301ee28b703d2fd25cfee4ce68"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "会話の文脈管理については、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "会話履歴の管理が文脈維持に必要であるとされている。",
+              "start": 0,
+              "end": 13
+            },
+            {
+              "part": "APIやアプリケーション側の仕組みを利用して実現することが可能です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "パラメータとしてメッセージを含める仕組み等が開発者により管理可能。",
+              "start": 13,
+              "end": 47
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-12",
+        "slide": 14,
+        "claim": "エージェントの設計において、必要な外部情報を参照するための検索や取得機能を組み込むことができます。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点5,6：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 5,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n5",
+            "n6"
+          ],
+          "passages": [
+            {
+              "id": "n5",
+              "note_index": 5,
+              "start": 0,
+              "end": 56,
+              "text": "エージェントは各ステップでツール実行結果等の環境情報（グラウンドトゥルース）を取得し、進捗を評価しながら動作する",
+              "text_sha256": "ad08f48df7807135e096bb38e377ae53f6c357caf700b6fb9411ec22e47d770e",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            },
+            {
+              "id": "n6",
+              "note_index": 6,
+              "start": 0,
+              "end": 53,
+              "text": "エージェントの基本的な仕組みは、環境からのフィードバックを得ながらLLMがツールを使用するループ構造である",
+              "text_sha256": "d4b9f93d3409e99b3c234eb6103e5c1ddd9267544d655ae51bfac854c544ad00",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "db3620f2e9f0a6f54a39e4f14bbbff6f85544cbb742c91ea25f953996b5e91ef",
+          "state": "validated",
+          "verifier_input_sha256": "cd3c1abfca27d2527b8c8f8ea17592e4f46d3cb4d60ff661a5cc7cc210e29601",
+          "response_sha256": "b1f43dfb5bd7587f7162d4450f4c15e62c9a526cc3f9f74367cc9bed295a9f5b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "エージェントの設計において、必要な外部情報を参照するための検索や取得機能を組み込むことができます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n5",
+                "n6"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "エージェントがツールを使用して環境情報や結果を取得し動作する仕組みであるため。",
+              "start": 0,
+              "end": 49
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-13",
+        "slide": 15,
+        "claim": "目標の達成状況や設定した上限値に基づいて、エージェントの動作を停止させる設計が可能です。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点11：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 11,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n11"
+          ],
+          "passages": [
+            {
+              "id": "n11",
+              "note_index": 11,
+              "start": 0,
+              "end": 44,
+              "text": "タスクの完了条件のほか、無限ループを防ぐために繰り返し回数の上限を設けることが重要である",
+              "text_sha256": "a48ca5826534fb3b3620416b02ba965424998ea99a63db8b37da1435485d5a60",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "28e9e1431ccb494dd1ed3838a3bb3f5ce91c36e50b8a26ee0dd9345c68d200c8",
+          "state": "validated",
+          "verifier_input_sha256": "366d7f4d87404c4421f388c99e6bcc30a5e367dd8593aa070b62f07cd7a22eb1",
+          "response_sha256": "3c35423b2b586d8f54ac6b18b3bcac442f525f668b08a2d3c8fefed50016371a"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "目標の達成状況",
+              "relation": "supported",
+              "passage_ids": [
+                "n11"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "完了条件に基づいた停止が可能。",
+              "start": 0,
+              "end": 7
+            },
+            {
+              "part": "や設定した上限値に基づいて、",
+              "relation": "supported",
+              "passage_ids": [
+                "n11"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "繰り返し回数の上限設定が言及されている。",
+              "start": 7,
+              "end": 21
+            },
+            {
+              "part": "エージェントの動作を停止させる設計が可能です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n11"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "上限設定や条件による停止設計の重要性が記述されている。",
+              "start": 21,
+              "end": 44
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-14",
+        "slide": 16,
+        "claim": "エージェントの処理ループには、最大繰り返し回数といった明確な停止条件を設けることができます。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点6,11：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 6,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n6",
+            "n11"
+          ],
+          "passages": [
+            {
+              "id": "n6",
+              "note_index": 6,
+              "start": 0,
+              "end": 53,
+              "text": "エージェントの基本的な仕組みは、環境からのフィードバックを得ながらLLMがツールを使用するループ構造である",
+              "text_sha256": "d4b9f93d3409e99b3c234eb6103e5c1ddd9267544d655ae51bfac854c544ad00",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            },
+            {
+              "id": "n11",
+              "note_index": 11,
+              "start": 0,
+              "end": 44,
+              "text": "タスクの完了条件のほか、無限ループを防ぐために繰り返し回数の上限を設けることが重要である",
+              "text_sha256": "a48ca5826534fb3b3620416b02ba965424998ea99a63db8b37da1435485d5a60",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "f8eaac89831aa552cfbebd9de876ea5dd2782e04ee8f93e3eb665f5cd1a2f2ba",
+          "state": "validated",
+          "verifier_input_sha256": "56792c07591a330c35dbe98797bac0ca851d97ee0ada47a4464fe50349ab5aa9",
+          "response_sha256": "2f0e4c6580338d6c8e54833090d0f6799cd813aab89056ca6817fba44715934f"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "エージェントの処理ループには、",
+              "relation": "supported",
+              "passage_ids": [
+                "n6"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "エージェントがループ構造であると記述されている。",
+              "start": 0,
+              "end": 15
+            },
+            {
+              "part": "最大繰り返し回数といった明確な停止条件を設けることができます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n11"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "繰り返し回数の上限を設けることが重要であるとの記述がある。",
+              "start": 15,
+              "end": 46
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-15",
+        "slide": 17,
+        "claim": "エージェントの処理プロセスの中に、人間による確認を求める工程を組み込む設計も可能です。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点10：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 10,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n10"
+          ],
+          "passages": [
+            {
+              "id": "n10",
+              "note_index": 10,
+              "start": 0,
+              "end": 57,
+              "text": "エージェントがタスクを完遂できない場合やブロックが発生した際は、人間に判断を仰ぐプロセスを組み込むことが有効である",
+              "text_sha256": "3b0c2ba2f22e8e0bc8ea539c24af9318d08708b9070f1b23e70fcd0fa8e107b0",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "bdde7c19e95a9de314b6a16cabf4cbbd06b9c37f2a483d66542cf8a132183684",
+          "state": "validated",
+          "verifier_input_sha256": "677825825e26bbc2c9dfe1a78342dc314763d40dd1316a2a4281b7e8bab8603d",
+          "response_sha256": "c21ff04de72ea1ed99214db2b3927e439f023c57d1f7ea67d248f70ce3c42e43"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "エージェントの処理プロセスの中に、人間による確認を求める工程を組み込む設計も可能です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n10"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "passage n10に人間による判断を仰ぐプロセスを組み込むことが有効であると記述があるため。",
+              "start": 0,
+              "end": 43
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-16",
+        "slide": 18,
+        "claim": "環境から返されるエラー情報や目標未達の結果も、次に行うべき行動を決定するための重要な情報となります。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点5,10,6：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 5,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n5",
+            "n10",
+            "n6"
+          ],
+          "passages": [
+            {
+              "id": "n5",
+              "note_index": 5,
+              "start": 0,
+              "end": 56,
+              "text": "エージェントは各ステップでツール実行結果等の環境情報（グラウンドトゥルース）を取得し、進捗を評価しながら動作する",
+              "text_sha256": "ad08f48df7807135e096bb38e377ae53f6c357caf700b6fb9411ec22e47d770e",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            },
+            {
+              "id": "n10",
+              "note_index": 10,
+              "start": 0,
+              "end": 57,
+              "text": "エージェントがタスクを完遂できない場合やブロックが発生した際は、人間に判断を仰ぐプロセスを組み込むことが有効である",
+              "text_sha256": "3b0c2ba2f22e8e0bc8ea539c24af9318d08708b9070f1b23e70fcd0fa8e107b0",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            },
+            {
+              "id": "n6",
+              "note_index": 6,
+              "start": 0,
+              "end": 53,
+              "text": "エージェントの基本的な仕組みは、環境からのフィードバックを得ながらLLMがツールを使用するループ構造である",
+              "text_sha256": "d4b9f93d3409e99b3c234eb6103e5c1ddd9267544d655ae51bfac854c544ad00",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "8e2ee796a682a411f9a7bc091a02ba71a57391949ea720b7c6fe7d342329a603",
+          "state": "validated",
+          "verifier_input_sha256": "25e695a857a61bef3e0fc7992748507df30edee11f018681c82b6611849ecae1",
+          "response_sha256": "62fc361c042133925d48bdb6b3cf10b4866b786d788568fe2c2d877dd9ec6c24"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "環境から返されるエラー情報や目標未達の結果も、",
+              "relation": "supported",
+              "passage_ids": [
+                "n5",
+                "n10"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "エージェントがツール実行結果やタスク未完という環境情報を受け取り動作することが示唆されています。",
+              "start": 0,
+              "end": 23
+            },
+            {
+              "part": "次に行うべき行動を決定するための重要な情報となります。",
+              "relation": "supported",
+              "passage_ids": [
+                "n5",
+                "n6"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "フィードバックループを通じて進捗評価や判断を行い、次の行動を決定する仕組みが示されています。",
+              "start": 23,
+              "end": 50
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-17",
+        "slide": 19,
+        "claim": "Gemini APIではJSON Schemaを用いて出力形式を指定することが可能です。",
+        "source_id": "structured",
+        "status": "支持される",
+        "reason": "要点1：全体判定と要素判定が一致",
+        "url": "https://aistudio.google.com/docs/structured-output.md",
+        "locator": "JSON Schemaと利用上の注意",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "c5c14561a3a69546de755a0867b7adbabc0cd2c4379e897fbc7fe70a682946ab",
+          "selected_ids": [
+            "n1"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 45,
+              "text": "構造化出力により、Geminiモデルは指定されたJSONスキーマに従った結果を生成できる。",
+              "text_sha256": "0f13cdfb0033db94ae5b2c6e75cc06c6967092d167acfc31995586fbfa0dfbbe",
+              "url": "https://aistudio.google.com/docs/structured-output.md",
+              "locator": "JSON Schemaと利用上の注意"
+            }
+          ],
+          "input_sha256": "d26a5af35f24499e1d526ccf3c0c00c4186326c811ea0b9a5d72ebd611f2cc69",
+          "state": "validated",
+          "verifier_input_sha256": "610604b99cc90a31363fc2e231a26e5524be1ed177237013905bf6ed13caef3c",
+          "response_sha256": "479736738f2d0721b2fe0887b0162fd45392bd615a3a0f5b0d8361a9aa31657b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "Gemini APIでは",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "Geminiモデルでの構造化出力について言及している。",
+              "start": 0,
+              "end": 12
+            },
+            {
+              "part": "JSON Schemaを用いて出力形式を指定することが可能です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "指定されたJSONスキーマに従った結果を生成できる。",
+              "start": 12,
+              "end": 44
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-18",
+        "slide": 20,
+        "claim": "ツール選択には関数呼び出しを使い、応答の構造定義には結果の形式指定を用います。",
+        "source_id": "gemtool",
+        "status": "確認できない",
+        "reason": "要点1,2：根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://aistudio.google.com/docs/function-calling.md",
+        "locator": "カスタム関数の呼び出しと結果",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "9abde2e1fbb5deb0b3b1d6c890b1cf4bedb1060fba3bc1d4c20853b750a33f49",
+          "selected_ids": [
+            "n1",
+            "n2"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 61,
+              "text": "Function callingはAIモデルと外部ツールやAPIを接続し、現実世界のデータ取得や操作を実現する機能である。",
+              "text_sha256": "525bbda844966c364e00e3c1f8dda1873830e879db3cabc7860008987e606b93",
+              "url": "https://aistudio.google.com/docs/function-calling.md",
+              "locator": "カスタム関数の呼び出しと結果"
+            },
+            {
+              "id": "n2",
+              "note_index": 2,
+              "start": 0,
+              "end": 44,
+              "text": "AIモデル自身が状況を判断してツールを実行すべきかを決定し、必要なパラメータを提示する。",
+              "text_sha256": "a4b3eb3310d8e93c46c56cbd2f3b0e54d2f5f2f3e0c21459fccfb9e983302470",
+              "url": "https://aistudio.google.com/docs/function-calling.md",
+              "locator": "カスタム関数の呼び出しと結果"
+            }
+          ],
+          "input_sha256": "61de7a6d9d8b2cd232b4dce191fd0cfbf1d90ee8e49fbfd5fe053f77f174914b",
+          "state": "validated",
+          "verifier_input_sha256": "1f27114c428046298922577b20cbf9c90e9d67d4803627f518f3651103f87d86",
+          "response_sha256": "731fac32696bca1c15628effadb0380e7313cf645f9c20af6edbab157e5dcc43"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "ツール選択には関数呼び出しを使い、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1",
+                "n2"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "関数呼び出しがツール実行判断や接続に用いられることが示されている。",
+              "start": 0,
+              "end": 17
+            },
+            {
+              "part": "応答の構造定義には結果の形式指定を用います。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "結果の形式指定（Response Formatなど）に関する言及が提示されたpassageに含まれない。",
+              "start": 17,
+              "end": 39
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-19",
+        "slide": 21,
+        "claim": "構造化出力のスキーマでは、必須項目や取り得る値の制限を指定することができます。",
+        "source_id": "structured",
+        "status": "確認できない",
+        "reason": "要点1：根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://aistudio.google.com/docs/structured-output.md",
+        "locator": "JSON Schemaと利用上の注意",
+        "matched_note_index": 1,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "c5c14561a3a69546de755a0867b7adbabc0cd2c4379e897fbc7fe70a682946ab",
+          "selected_ids": [
+            "n1"
+          ],
+          "passages": [
+            {
+              "id": "n1",
+              "note_index": 1,
+              "start": 0,
+              "end": 45,
+              "text": "構造化出力により、Geminiモデルは指定されたJSONスキーマに従った結果を生成できる。",
+              "text_sha256": "0f13cdfb0033db94ae5b2c6e75cc06c6967092d167acfc31995586fbfa0dfbbe",
+              "url": "https://aistudio.google.com/docs/structured-output.md",
+              "locator": "JSON Schemaと利用上の注意"
+            }
+          ],
+          "input_sha256": "c1dc9083038dde287980b072654d47e166baada5703b63bdbefbc2fc0553978b",
+          "state": "validated",
+          "verifier_input_sha256": "a7b2d3659bafd704ea411114147968760c655c5b341c0b30a02171a6553a302c",
+          "response_sha256": "e64c6bf390d7e7e3b2e00e8cda3d2fa3f5c1a64d81fcc6928df8d4ff1ada0774"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "構造化出力のスキーマでは、",
+              "relation": "supported",
+              "passage_ids": [
+                "n1"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "構造化出力が特定のJSONスキーマに従うことが示されている。",
+              "start": 0,
+              "end": 13
+            },
+            {
+              "part": "必須項目や取り得る値の制限を指定することができます。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "JSONスキーマの機能としては一般的だが、入力文中の根拠からは言及がない。",
+              "start": 13,
+              "end": 39
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-20",
+        "slide": 22,
+        "claim": "出力形式が正しくても、値の意味や妥当性はアプリケーション側での検証が必要です。",
+        "source_id": "structured",
+        "status": "確認できない",
+        "reason": "根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://aistudio.google.com/docs/structured-output.md",
+        "locator": "JSON Schemaと利用上の注意",
+        "matched_note_index": null,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "c5c14561a3a69546de755a0867b7adbabc0cd2c4379e897fbc7fe70a682946ab",
+          "selected_ids": [],
+          "passages": [],
+          "input_sha256": "ad9fe1ee2f25058e6c8a71e7e4bcd79c0b13f85117c86e10a789c08850c6d6e1",
+          "state": "invalid",
+          "verifier_input_sha256": "30e304197e0c6f27bbac9d9fd4107b3bd09ad8d174b1da30e304f2d1c3ed6a6d",
+          "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "確認できない",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "出力形式が正しくても、値の意味や妥当性はアプリケーション側での検証が必要です。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "モデルの出力の検証責任に関する記述がpassagesに含まれていないため。",
+              "start": 0,
+              "end": 39
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-21",
+        "slide": 23,
+        "claim": "プロンプトチェーンは、前段の処理結果を後段の入力として渡す構成手法です。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点7：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 7,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n7"
+          ],
+          "passages": [
+            {
+              "id": "n7",
+              "note_index": 7,
+              "start": 0,
+              "end": 52,
+              "text": "プロンプトチェーンはタスクをステップごとに分解し、各ステップの出力を次へ渡す手法で、固定的な手順に適する",
+              "text_sha256": "c1f9b21d9ba89271ba704d150b6a2467fc419089f923a80b19a28fdbd13f0ffb",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "1c6b90c7239eab967eb8c5394ffaa25449fecc9fcd1d01d50b088c3cf18d5752",
+          "state": "validated",
+          "verifier_input_sha256": "ea59e753de1f365804dff4984a1c20b2e1b6a3d3f49f7dd00c8a65ee40c975ab",
+          "response_sha256": "03147e41b03fef851ef708d91a9e88ffa5c5a6160f0cc36b87f321a4b3b93ee5"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "プロンプトチェーンは、",
+              "relation": "supported",
+              "passage_ids": [
+                "n7"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "定義に合致している。",
+              "start": 0,
+              "end": 11
+            },
+            {
+              "part": "前段の処理結果を後段の入力として渡す構成手法です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n7"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "タスクをステップごとに分解し出力を次へ渡すと記載されている。",
+              "start": 11,
+              "end": 36
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-22",
+        "slide": 24,
+        "claim": "ルーティングは、入力を分類したうえで適切な処理工程へと振り分ける手法です。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点8：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 8,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n8"
+          ],
+          "passages": [
+            {
+              "id": "n8",
+              "note_index": 8,
+              "start": 0,
+              "end": 52,
+              "text": "ルーティングは入力を分類して最適なプロンプトやモデルへ振り分けることで、専門性の向上やコスト最適化を行う",
+              "text_sha256": "2cc32f1a8c7fcaa18b83bc3ec045c872e1ea5af4b03797ae52f7f59380ec991f",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "abc4fb655580659fede90f9251edba3748cb7d091dec52e26d70c22c00bd66d9",
+          "state": "validated",
+          "verifier_input_sha256": "a815c82b255e630c2004975fc791ac02dad116a4eabf3944811ae07032b0836a",
+          "response_sha256": "e81e2c8901c7a229d9a25215d411dadb79d309328832d1e550b342ffb0a2a562"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "ルーティングは、",
+              "relation": "supported",
+              "passage_ids": [
+                "n8"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "ルーティングの説明として妥当。",
+              "start": 0,
+              "end": 8
+            },
+            {
+              "part": "入力を分類したうえで適切な処理工程へと振り分ける手法です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n8"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "入力を分類し、最適なプロンプトやモデルへ振り分けると記述されている。",
+              "start": 8,
+              "end": 37
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-23",
+        "slide": 25,
+        "claim": "評価者・改善者パターンでは、生成工程と評価工程を分離して組み合わせます。",
+        "source_id": "anth",
+        "status": "確認できない",
+        "reason": "要点13：根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 13,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n13"
+          ],
+          "passages": [
+            {
+              "id": "n13",
+              "note_index": 13,
+              "start": 0,
+              "end": 48,
+              "text": "評価者・最適化者モデルを用いることで、フィードバックループを通じて回答の反復的な改善が可能である",
+              "text_sha256": "1e54df0e48b2941c4a339e919ff9ebd0c067e9558b9f2c09f0fbf9c57365d42d",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "5808a78920ed4f5364f5cf5b1804085feb3c66ed347a103ea2af640d9022be20",
+          "state": "validated",
+          "verifier_input_sha256": "c756cfab058744eb88e27865ada0d1f10ecaec83f1eac22aa59b12d044ef2973",
+          "response_sha256": "314326141b90fe9eb6ee7c523ed8569e6a008190a6ee0661921ab3f7153ea3df"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "評価者・改善者パターンでは",
+              "relation": "supported",
+              "passage_ids": [
+                "n13"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "n13に評価者・最適化者モデルの言及がある。",
+              "start": 0,
+              "end": 13
+            },
+            {
+              "part": "生成工程と評価工程を分離して組み合わせます。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "生成と評価の分離に関する詳細な説明がない。",
+              "start": 14,
+              "end": 36
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-24",
+        "slide": 26,
+        "claim": "エージェントの評価には、各行動と環境の変化を追跡できる設計が有効です。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点5,6：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 5,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n5",
+            "n6"
+          ],
+          "passages": [
+            {
+              "id": "n5",
+              "note_index": 5,
+              "start": 0,
+              "end": 56,
+              "text": "エージェントは各ステップでツール実行結果等の環境情報（グラウンドトゥルース）を取得し、進捗を評価しながら動作する",
+              "text_sha256": "ad08f48df7807135e096bb38e377ae53f6c357caf700b6fb9411ec22e47d770e",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            },
+            {
+              "id": "n6",
+              "note_index": 6,
+              "start": 0,
+              "end": 53,
+              "text": "エージェントの基本的な仕組みは、環境からのフィードバックを得ながらLLMがツールを使用するループ構造である",
+              "text_sha256": "d4b9f93d3409e99b3c234eb6103e5c1ddd9267544d655ae51bfac854c544ad00",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "b2a18691722c10b0d8b7ca414cac6592f64c0a8062b63911c5db251cc6fc86f4",
+          "state": "validated",
+          "verifier_input_sha256": "4968f31bd4f1a3223f5d686065aec239605b0d2d6d0dd6475038e8169815b301",
+          "response_sha256": "b1f43dfb5bd7587f7162d4450f4c15e62c9a526cc3f9f74367cc9bed295a9f5b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "エージェントの評価には、",
+              "relation": "supported",
+              "passage_ids": [
+                "n5",
+                "n6"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "環境からのフィードバックを得て評価・動作する仕組み。",
+              "start": 0,
+              "end": 12
+            },
+            {
+              "part": "各行動と環境の変化を追跡できる設計が有効です。",
+              "relation": "supported",
+              "passage_ids": [
+                "n5",
+                "n6"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "環境情報(グラウンドトゥルース)の取得と追跡が記述されている。",
+              "start": 12,
+              "end": 35
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-25",
+        "slide": 27,
+        "claim": "ツール利用では、外部環境からの応答に基づき、次の行動を制御します。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点6：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 6,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n6"
+          ],
+          "passages": [
+            {
+              "id": "n6",
+              "note_index": 6,
+              "start": 0,
+              "end": 53,
+              "text": "エージェントの基本的な仕組みは、環境からのフィードバックを得ながらLLMがツールを使用するループ構造である",
+              "text_sha256": "d4b9f93d3409e99b3c234eb6103e5c1ddd9267544d655ae51bfac854c544ad00",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "881e43079bc6696392b28fd0030f9a98ac8f991173c71cc92bf078d228dfbc0e",
+          "state": "validated",
+          "verifier_input_sha256": "bff1f856da716c271617f1e70a4df246702530919cdc708d22557c088c9fee5f",
+          "response_sha256": "cd942fe63d4ef7bfa519834fe31bd6c8e556f55fabadbba29c811f53cef087ac"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "ツール利用では、外部環境からの応答に基づき、次の行動を制御します。",
+              "relation": "supported",
+              "passage_ids": [
+                "n6"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "環境からのフィードバックを得ながらLLMがツールを使用し動作する構造であると述べられています。",
+              "start": 0,
+              "end": 33
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-26",
+        "slide": 28,
+        "claim": "利用者の承認を組み込むことで、自動化プロセスの途中に人の判断を介在させます。",
+        "source_id": "anth",
+        "status": "支持される",
+        "reason": "要点10：全体判定と要素判定が一致",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": 10,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [
+            "n10"
+          ],
+          "passages": [
+            {
+              "id": "n10",
+              "note_index": 10,
+              "start": 0,
+              "end": 57,
+              "text": "エージェントがタスクを完遂できない場合やブロックが発生した際は、人間に判断を仰ぐプロセスを組み込むことが有効である",
+              "text_sha256": "3b0c2ba2f22e8e0bc8ea539c24af9318d08708b9070f1b23e70fcd0fa8e107b0",
+              "url": "https://www.anthropic.com/research/building-effective-agents",
+              "locator": "Building blocks, workflows, and agents"
+            }
+          ],
+          "input_sha256": "6421bf2d6683a81e34ec97967721ca1f6a9e54be4a71a2c655cca2236f9e78ea",
+          "state": "validated",
+          "verifier_input_sha256": "4153d58738a8ef5922cf25c79eda182b0e3fc2dfb2996e6f0319c384a984692c",
+          "response_sha256": "c21ff04de72ea1ed99214db2b3927e439f023c57d1f7ea67d248f70ce3c42e43"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "支持される",
+          "atom_status": "支持される",
+          "atoms": [
+            {
+              "part": "利用者の承認を組み込むことで、",
+              "relation": "supported",
+              "passage_ids": [
+                "n10"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "人間による判断（承認に相当する）を介在させる手法について言及がある。",
+              "start": 0,
+              "end": 15
+            },
+            {
+              "part": "自動化プロセスの途中に人の判断を介在させます。",
+              "relation": "supported",
+              "passage_ids": [
+                "n10"
+              ],
+              "type": "none",
+              "counterfact": "",
+              "reason": "タスクのブロック発生時などに人間が判断を仰ぐプロセスとして記載されている。",
+              "start": 15,
+              "end": 38
+            }
+          ]
+        }
+      },
+      {
+        "claim_id": "agents-27",
+        "slide": 29,
+        "claim": "ツール、状態、観測結果、終了条件はエージェント動作の主要構成要素です。",
+        "source_id": "anth",
+        "status": "確認できない",
+        "reason": "根拠不足・判定不一致・根拠上限のため保留",
+        "url": "https://www.anthropic.com/research/building-effective-agents",
+        "locator": "Building blocks, workflows, and agents",
+        "matched_note_index": null,
+        "method": "hybrid-model",
+        "grounded": {
+          "policy": "grounded-v1:locator+verifier:exact-spans",
+          "source_sha256": "e765eb49aad4402f8e788177b84f6bf9ea914c668ff6ece4ab1b3f0dace1ffd6",
+          "selected_ids": [],
+          "passages": [],
+          "input_sha256": "14045f6e3aceaa5123a570fe7b5383190b1fc43c3552acb1c9c6bdf3b3cc021a",
+          "state": "invalid",
+          "verifier_input_sha256": "21f57f65fe8520576340d15fce66c34e04f1560ae866a524d1ddee0b7962ab78",
+          "response_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "hybrid": {
+          "policy": "hybrid-v1:whole+atoms:conservative-agreement",
+          "state": "validated",
+          "prior": "確認できない",
+          "atom_status": "確認できない",
+          "atoms": [
+            {
+              "part": "ツール、状態、観測結果、終了条件は",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "エージェントの構成要素としてこれらを一括して定義した記述はない。",
+              "start": 0,
+              "end": 17
+            },
+            {
+              "part": "エージェント動作の主要構成要素です。",
+              "relation": "missing",
+              "passage_ids": [],
+              "type": "none",
+              "counterfact": "",
+              "reason": "パッセージにはエージェントの動作特性が述べられているが、これらを構成要素と呼ぶ言及はない。",
+              "start": 17,
+              "end": 35
+            }
+          ]
+        }
+      }
+    ],
+    "model": "gemini-3.1-flash-lite"
+  },
+  "review_revision": "P0-20261229 / inherited verdicts",
+  "integrity": {
+    "policy": "p0-v1:literal-commands:three-way:batch8",
+    "sha256": "5aefaee3189987f7096bcd33911bff674f552c891d1db122dd55fc163410f931"
+  },
+  "semantic_policy": "semantic-v1:indexed-model-v1",
+  "grounded_policy": "grounded-v1:locator+verifier:exact-spans",
+  "hybrid_policy": "hybrid-v1:whole+atoms:conservative-agreement"
+}
