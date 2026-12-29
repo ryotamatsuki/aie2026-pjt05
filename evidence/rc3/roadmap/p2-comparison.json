@@ -1,0 +1,348 @@
+{
+  "public": {
+    "ja": {
+      "git": {
+        "elements": 655,
+        "verdicts": {
+          "確認できない": 525,
+          "非事実": 112,
+          "支持される": 18
+        },
+        "raw_body": 9,
+        "raw_other": 69,
+        "display_body": 9,
+        "display_other": 52,
+        "events": 0,
+        "distribution_ready": false
+      },
+      "agents": {
+        "elements": 618,
+        "verdicts": {
+          "確認できない": 485,
+          "非事実": 112,
+          "支持される": 21
+        },
+        "raw_body": 6,
+        "raw_other": 71,
+        "display_body": 6,
+        "display_other": 56,
+        "events": 0,
+        "distribution_ready": false
+      }
+    },
+    "en": {
+      "git": {
+        "elements": 655,
+        "verdicts": {
+          "確認できない": 556,
+          "非事実": 81,
+          "支持される": 18
+        },
+        "raw_body": 9,
+        "raw_other": 108,
+        "display_body": 9,
+        "display_other": 100,
+        "events": 0,
+        "distribution_ready": false
+      },
+      "agents": {
+        "elements": 618,
+        "verdicts": {
+          "確認できない": 516,
+          "非事実": 81,
+          "支持される": 21
+        },
+        "raw_body": 6,
+        "raw_other": 56,
+        "display_body": 6,
+        "display_other": 50,
+        "events": 0,
+        "distribution_ready": false
+      }
+    },
+    "o5": {
+      "mode": "saved replay; no new external API calls",
+      "template": "public-demo",
+      "topics": {
+        "git": {
+          "topic": "git",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 8,
+          "notes": 30,
+          "unverified_claims": 9,
+          "english_sha256": "e502211057cee16a713af21575b7aa5fa31883c8f0fbb94a3a68de8404c973a6",
+          "original_unchanged": true,
+          "japanese_execution_passed": 8,
+          "api_calls": 0
+        },
+        "agents": {
+          "topic": "agents",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 2,
+          "notes": 30,
+          "unverified_claims": 6,
+          "english_sha256": "80ff3e957ccd0b87aff12048505f8b26aa59ba5b9c36c634034716217529a7f8",
+          "original_unchanged": true,
+          "japanese_execution_passed": 2,
+          "api_calls": 0
+        }
+      },
+      "negative": {
+        "edited_japanese": "blocked; no output",
+        "wrong_map": "blocked; no output",
+        "edited_english": "verification failed"
+      }
+    }
+  },
+  "course": {
+    "ja": {
+      "git": {
+        "elements": 626,
+        "verdicts": {
+          "確認できない": 496,
+          "非事実": 112,
+          "支持される": 18
+        },
+        "raw_body": 9,
+        "raw_other": 69,
+        "display_body": 9,
+        "display_other": 52,
+        "events": 0,
+        "distribution_ready": false
+      },
+      "agents": {
+        "elements": 589,
+        "verdicts": {
+          "確認できない": 456,
+          "非事実": 112,
+          "支持される": 21
+        },
+        "raw_body": 6,
+        "raw_other": 71,
+        "display_body": 6,
+        "display_other": 56,
+        "events": 0,
+        "distribution_ready": false
+      }
+    },
+    "en": {
+      "git": {
+        "elements": 626,
+        "verdicts": {
+          "確認できない": 527,
+          "非事実": 81,
+          "支持される": 18
+        },
+        "raw_body": 9,
+        "raw_other": 108,
+        "display_body": 9,
+        "display_other": 100,
+        "events": 0,
+        "distribution_ready": false
+      },
+      "agents": {
+        "elements": 589,
+        "verdicts": {
+          "確認できない": 487,
+          "非事実": 81,
+          "支持される": 21
+        },
+        "raw_body": 6,
+        "raw_other": 56,
+        "display_body": 6,
+        "display_other": 50,
+        "events": 0,
+        "distribution_ready": false
+      }
+    },
+    "o5": {
+      "mode": "saved replay; no new external API calls",
+      "template": "course",
+      "topics": {
+        "git": {
+          "topic": "git",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 8,
+          "notes": 30,
+          "unverified_claims": 9,
+          "english_sha256": "f70fb684bff3783fb603935e3bbb1ef49d3d7ab06235d2d1294660b471b49bac",
+          "original_unchanged": true,
+          "japanese_execution_passed": 8,
+          "api_calls": 0
+        },
+        "agents": {
+          "topic": "agents",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 2,
+          "notes": 30,
+          "unverified_claims": 6,
+          "english_sha256": "fa18b5fcb50a635b28d88a7c806168b8ec36dc20cc28055fac7b88d25fd2ab47",
+          "original_unchanged": true,
+          "japanese_execution_passed": 2,
+          "api_calls": 0
+        }
+      },
+      "negative": {
+        "edited_japanese": "blocked; no output",
+        "wrong_map": "blocked; no output",
+        "edited_english": "verification failed"
+      }
+    }
+  },
+  "rc2_public": {
+    "ja": {
+      "git": {
+        "elements": 655,
+        "verdicts": {
+          "確認できない": 525,
+          "非事実": 112,
+          "支持される": 18
+        },
+        "raw_body": 9,
+        "raw_other": 140,
+        "display_body": 9,
+        "display_other": 140,
+        "events": 0,
+        "distribution_ready": false
+      },
+      "agents": {
+        "elements": 618,
+        "verdicts": {
+          "確認できない": 485,
+          "非事実": 112,
+          "支持される": 21
+        },
+        "raw_body": 6,
+        "raw_other": 116,
+        "display_body": 6,
+        "display_other": 116,
+        "events": 0,
+        "distribution_ready": false
+      }
+    },
+    "en": {
+      "git": {
+        "elements": 655,
+        "verdicts": {
+          "確認できない": 556,
+          "非事実": 81,
+          "支持される": 18
+        },
+        "raw_body": 9,
+        "raw_other": 160,
+        "display_body": 9,
+        "display_other": 160,
+        "events": 0,
+        "distribution_ready": false
+      },
+      "agents": {
+        "elements": 618,
+        "verdicts": {
+          "確認できない": 516,
+          "非事実": 81,
+          "支持される": 21
+        },
+        "raw_body": 6,
+        "raw_other": 90,
+        "display_body": 6,
+        "display_other": 90,
+        "events": 0,
+        "distribution_ready": false
+      }
+    }
+  },
+  "limitations": [
+    "Review display groups, not actual teacher time",
+    "Course template differs in page-number element inventory",
+    "No verdict changes; not evidence of improved factual accuracy",
+    "No automatic distribution"
+  ]
+}

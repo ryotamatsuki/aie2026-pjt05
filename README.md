@@ -693,3 +693,4 @@ python -m pjt05 layout-check ../review/git-edited.pptx \
 最上位の成果は「AI技術の変化に対応した、信頼できる講義資料を、講師が最小限の確認・修正で使えるようにする」こと。機能の有無だけでなく誤支持、重大疑義の見逃し、必須確認の負荷、教育品質、対象外保持を評価する。
 - [P0 固定評価計画](evidence/rc3/roadmap/p0.md)／[評価プロトコル](evaluation/rc3/roadmap/protocol.json)
 - [P1 実資料の取得・版比較試行](evidence/rc3/roadmap/p1.md)：取得許可を確認した固定版6資料、歴史的事例6件、O-1の評価用部分更新4回。最新版・独立精度・講師時間は未測定。
+- [P2 講師確認の優先順位改善](evidence/rc3/roadmap/p2.md)：凍結記録の公開日本語60枚で必須確認表示271→123（54.6%減）。本文の必須確認15・全要素1,273・元判定を保持。時間短縮率や事実判定精度の改善とは異なる。日英・配布テンプレート版の比較も[保存](evidence/rc3/roadmap/p2-comparison.json)。

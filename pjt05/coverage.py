@@ -73,8 +73,9 @@ def inventory(path, mapping, english=None):
                        'Key point', 'Try it', 'Think about it', '話す要点'} and ':claim:' not in key:
                 status, reason = '非事実', '固定の操作見出し'
             role = structural_role(key, raw, number, shapes, item, mapping, translations.get(cid), english)
+            duplicate = note_duplicate(key, raw, number, item, mapping, translations.get(cid), english)
             rows.append(dict(slide=number, location=key, text=raw, related_claim=cid,
-                             role=role,
+                             role=role, rc3_duplicate=duplicate,
                              source_id=source.get('source_id'), url=source.get('url'), locator=source.get('locator'),
                              status=status, reason=reason))
     for cid in missing.intersection(mapping.get('manual_conflicts', {})):
@@ -138,9 +139,64 @@ def structural_role(key, raw, n, shapes, item, mapping, translation, english):
     return 'other'
 
 
+def note_duplicate(key, raw, n, item, mapping, translation, english):
+    """Recognize only exact generated copies, never fuzzy-match new claims."""
+    if not item or not key.startswith('notes/') or 'Notes Placeholder' not in key:
+        return None
+    m=re.search(r'/paragraph/(\d+)$',key)
+    if not m: return None
+    idx=int(m.group(1))-1
+    note=mapping.get('speaker_notes',{}).get('slides',{}).get(str(n),{})
+    entries=note.get('paragraphs',[])
+    if idx>=len(entries) or note.get('claim')!=item['claim'] or note.get('verdict')!=item['verdict']:
+        return None
+    original=entries[idx]['text']
+    expected=original
+    if english:
+        if not translation or idx>=len(translation.get('notes_en',[])): return None
+        expected=translation['notes_en'][idx]
+    if raw!=expected: return None
+    status=item['verdict']['status']; reason=item['verdict']['reason']
+    cid=note.get('claim_id')
+    if original==f'主張ID {cid} ／ 判定：{status} ／ {reason}':
+        return {'kind':'verdict'}
+    if original==('本文案（未確認）：' if status!=STATUSES[0] else '照合した本文：')+item['claim']:
+        return {'kind':'body'}
+    if status!=STATUSES[0] and original=='この本文は要確認。元資料を確認するまでは事実として断定しない。':
+        return {'kind':'warning'}
+    for prefix,field,enfield in [('演習：','exercise','exercise_en'),('発問：','check','question_en')]:
+        if note.get(field) and original==prefix+note[field]:
+            target=translation.get(enfield) if english else note[field]
+            if target: return {'kind':'exercise','target':target}
+    return None
+
+def verified_execution_groups(data,mapping,report):
+    # The report must be for these exact bytes, never another deck or a stale run.
+    if not report or report.get('pptx_sha256')!=data.get('deck_sha256') or report.get('deck_id')!=mapping.get('deck_id'):
+        return {}
+    checked={}
+    for r in report.get('rows',[]):
+        cid=r.get('claim_id'); item=mapping['claims'].get(cid,{})
+        e=item.get('pptx',{}).get('execution')
+        if (not e or r.get('state')!='passed' or not r.get('checks') or
+            not all(x.get('passed') is True for x in r['checks']) or
+            not r.get('isolation') or not all(v is True for v in r['isolation'].values()) or
+            any(r.get(k)!=e.get(k) for k in ('code','fixture','expected','shape_name'))): continue
+        refs=[e,e['context']['fixture'],e['context']['expected']]
+        rows=[x for x in data['items'] if x.get('related_claim')==cid and x['role']=='execution']
+        if len(rows)!=3: continue
+        if all(any(x['location']==f"{ref['shape_id']}:{ref['shape_name']}" and
+                   sha256(x['text'].encode()).hexdigest()==ref['text_sha256'] for x in rows) for ref in refs):
+            checked[cid]=rows
+    return checked
+
 def prioritize(data, mapping, execution_report=None, notes_report=None):
     conflicts = mapping.get('manual_conflicts', {})
     items=data['items']
+    note_conflicts={r['slide_number'] for r in (notes_report or {}).get('rows',[]) if r['state']=='conflict'}
+    executed=verified_execution_groups(data,mapping,execution_report)
+    by_claim={r['related_claim']:r for r in items if r['role']=='body'}
+    dup_targets={}
     for i,row in enumerate(items,1):
         row['id']=f'element-{i}'
         role=row['role']; status=row['status']; raw=row['text']
@@ -155,6 +211,17 @@ def prioritize(data, mapping, execution_report=None, notes_report=None):
             priority,reason='other_required','反証'
         elif role in ('heading','page','source'):
             priority,reason='reference','生成時の役割・表示内容を照合した固定表記'
+        elif role=='note' and row.get('rc3_duplicate') and row['slide'] not in note_conflicts and row['related_claim'] in by_claim:
+            d=row['rc3_duplicate']; target=by_claim[row['related_claim']]
+            if d['kind'] in ('body','verdict','warning') and target['status']!=STATUSES[1]:
+                priority,reason='recommended','同一本文・判定の確認済み転記。本文の必須確認は保持'
+                dup_targets[row['id']]=target
+            elif d['kind']=='exercise' and any(x['related_claim']==row['related_claim'] and x['role']=='other' and x['text']==d['target'] for x in items):
+                priority,reason='other_required' if RISK.search(raw) else 'recommended','同一スライドの演習・発問の転記'
+            else:
+                priority,reason=('other_required','条件・数値・日付・否定・実行内容の確認') if RISK.search(raw) else ('recommended','図表・ノート・補足の意味を確認')
+        elif role=='execution' and row['related_claim'] in executed:
+            priority,reason='recommended','同じPPTX・承認済み前提・コード・期待結果の隔離実行に一致。教育上の適切さは要確認'
         elif role=='review-copy':
             priority,reason='recommended','本文判定を転記した表示（元の判定を参照）'
         elif role=='execution' or RISK.search(raw):
@@ -173,6 +240,14 @@ def prioritize(data, mapping, execution_report=None, notes_report=None):
             events.append(dict(slide=row['slide_number'],location='O-4',text='講師ノート編集との競合',
                                state='conflict',reason=row['reason'],priority='other_required'))
     groups={}
+    copy_target={}
+    for row in items:
+        d=row.get('rc3_duplicate') or {}
+        if d.get('kind')!='exercise' or row['priority_reason']!='同一スライドの演習・発問の転記': continue
+        targets=[x for x in items if x['role']=='other' and x['slide']==row['slide'] and x['text']==d['target'] and
+                 all(x.get(k)==row.get(k) for k in ('status','source_id','url','locator','priority'))]
+        if len(targets)==1: copy_target[row['id']]=targets[0]['id']
+    target_ids=set(copy_target.values())
     for row in items:
         # Body rows already represent the mapped claim once; mandatory occurrences stay separate.
         key=(row['priority'],row['text'],row['role'],row['status'],row['reason'],row.get('source_id'),
@@ -181,9 +256,12 @@ def prioritize(data, mapping, execution_report=None, notes_report=None):
             key=('body_required','manual-conflict',row['related_claim'])
         elif row['priority'] in ('body_required','other_required','body_checked'):
             key+=(row['id'],)
+        if row['id'] in copy_target or row['id'] in target_ids:
+            key=(row['priority'],'same-slide-exercise',copy_target.get(row['id'],row['id']))
         groups.setdefault(key,[]).append(row['id'])
     data['mapped_verdicts']={cid:item['verdict'] for cid,item in mapping['claims'].items()}
     data['manual_conflicts']=conflicts
+    data['rc3_copy_links']={rid:target['id'] for rid,target in dup_targets.items()}
     data['events']=events
     data['groups']=[dict(priority=k[0],element_ids=v) for k,v in groups.items()]
     data['priority_counts']=dict(Counter(r['priority'] for r in items))
@@ -198,10 +276,12 @@ def priority_html(data, deck_name, audit_name):
     def row_html(group):
         row=by_id[group['element_ids'][0]]
         links=' '.join(f'<a href="#slide-{by_id[rid]["slide"]}">p.{by_id[rid]["slide"]}</a> <a href="#{rid}">{escape(by_id[rid]["location"])}</a>' for rid in group['element_ids'])
+        linked=[data.get('rc3_copy_links',{}).get(rid) for rid in group['element_ids']]
+        links+=' '.join(f' <a href="#{rid}">元本文</a>' for rid in dict.fromkeys(x for x in linked if x))
         url=row.get('url')
         source=(f'<a href="{escape(url,quote=True)}">出典</a> {escape(row.get("locator") or "")}' if url and url.startswith('https://') else '関連出典なし')
         return f'<li><strong>{escape(row["status"])}</strong> {escape(row["text"])}<br>{escape(row["priority_reason"])} ｜ {escape(row["reason"])}<br>{source}<br>{links}</li>'
-    lines=['<section id="coverage"><h2>配布保留 ｜ RC2 確認の優先順位</h2>',
+    lines=['<section id="coverage"><h2>配布保留 ｜ RC3 確認の優先順位</h2>',
            f'<p>元要素 {len(by_id)} 件。優先度は三値判定を変更しません。自動配布承認なし。講師の作業時間・短縮率は未測定。</p>',
            f'<p><a href="{escape(audit_name,quote=True)}">監査JSON</a> ｜ <a href="{escape(deck_name,quote=True)}">元PPTX</a></p>']
     lines.append('<p class="counts">'+ ' ｜ '.join(f'<a href="#priority-{key}">{label} {data['display_counts'].get(key,0)+sum(e['priority']==key for e in data['events'])} 件</a>' for key,label in labels.items())+'</p>')
