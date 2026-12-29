@@ -49,7 +49,7 @@ class PipelineTests(unittest.TestCase):
                     self.assertTrue(any(run.hyperlink.address for shape in slide.shapes
                                         if shape.has_text_frame for para in shape.text_frame.paragraphs
                                         for run in para.runs))
-                for kind in ('sources', 'factcheck', 'research', 'claim-map'):
+                for kind in ('sources', 'factcheck', 'research'):
                     self.assertEqual(read_json(output / f'{topic}-{kind}.json'),
                                      read_json(later / f'{topic}-{kind}.json'))
                 report = (output / f'{topic}-review.html').read_text(encoding='utf-8')
@@ -57,6 +57,11 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(report.count('<article id="slide-'), 30)
                 claim_map = read_json(output / f'{topic}-claim-map.json')
                 facts = read_json(output / f'{topic}-factcheck.json')['claims']
+                replay_map = read_json(later / f'{topic}-claim-map.json')
+                self.assertEqual(claim_map['deck_id'], p.core_properties.identifier)
+                self.assertNotEqual(claim_map['deck_id'], replay_map['deck_id'])
+                self.assertEqual({k:v for k,v in claim_map.items() if k != 'deck_id'},
+                                 {k:v for k,v in replay_map.items() if k != 'deck_id'})
                 self.assertEqual(claim_map['schema_version'], 1)
                 self.assertEqual(len(claim_map['claims']), len(facts))
                 for fact in facts:

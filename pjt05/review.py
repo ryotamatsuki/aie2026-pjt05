@@ -69,7 +69,7 @@ def source_link(source: dict) -> str:
     return escape(source['title'])
 
 
-def render_slide(number: int, title: str, item: tuple[str, dict] | None) -> str:
+def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflict=None) -> str:
     heading = f'<h3>スライド {number}　{escape(title)}</h3>'
     if item is None:
         detail = '<p class="muted">このページのファクトチェック対象はありません。</p>'
@@ -79,7 +79,8 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None) -> str:
         pptx = claim['pptx']
         verdict = claim['verdict']
         detail = f"""
-        {badge(verdict['status'])}
+        {badge(STATUSES[2] if conflict else verdict['status'])}
+        {('<p>講師編集後の本文・出典は未照合です。以下は以前の記録です。</p>' if conflict else '')}
         <dl>
           <dt>主張</dt><dd>{escape(claim['claim'])}</dd>
           <dt>根拠・確認理由</dt><dd>{escape(verdict['reason'])}</dd>
@@ -94,8 +95,9 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None) -> str:
 def write_review(path: Path, title: str, claim_map: dict) -> None:
     claims = claim_map['claims']
     by_slide = {item['pptx']['slide_number']: (claim_id, item) for claim_id, item in claims.items()}
+    conflicts = claim_map.get('manual_conflicts', {})
     needs_review = sorted(
-        (item for item in claims.values() if item['verdict']['status'] != STATUSES[0]),
+        (item for item in claims.values() if item['verdict']['status'] != STATUSES[0] and item not in [claims[cid] for cid in conflicts]),
         key=lambda item: (item['verdict']['status'] != STATUSES[1], item['pptx']['slide_number']),
     )
     if needs_review:
@@ -108,14 +110,16 @@ def write_review(path: Path, title: str, claim_map: dict) -> None:
     else:
         priority = '<p>今回の自動照合で要確認に分類された主張はありません。</p>'
 
+    conflict_notice = ('<section><h2>講師編集との競合（以前の判定は未確認）</h2><ul>' + ''.join(
+        f'<li>{escape(cid)}: {escape(reason)}</li>' for cid, reason in conflicts.items()) + '</ul></section>') if conflicts else ''
     counts = ''.join(
-        f'<li>{badge(status)} {sum(c["verdict"]["status"] == status for c in claims.values())} 件</li>'
+        f'<li>{badge(status)} {sum((STATUSES[2] if cid in conflicts else c["verdict"]["status"]) == status for cid, c in claims.items())} 件</li>'
         for status in STATUSES
     )
     slides = [
         render_slide(1, '表紙', None),
         render_slide(2, 'この講義の進め方', None),
-        *(render_slide(number, item[1]['slide_title'], item) for number, item in sorted(by_slide.items())),
+        *(render_slide(number, item[1]['slide_title'], item, conflicts.get(item[0])) for number, item in sorted(by_slide.items())),
         render_slide(max(by_slide) + 1, 'まとめと確認', None),
     ]
     report = f"""<!doctype html>
@@ -136,6 +140,7 @@ def write_review(path: Path, title: str, claim_map: dict) -> None:
   </header>
   <nav aria-label="レポート内の移動"><a href="#needs-review">要確認 {len(needs_review)} 件</a>
     <a href="#slides">全スライド</a></nav>
+  {conflict_notice}
   <section id="needs-review">
     <h2>要確認の箇所</h2>
     {priority}

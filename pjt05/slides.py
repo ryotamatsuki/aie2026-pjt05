@@ -1,5 +1,6 @@
 from hashlib import sha256
 from pathlib import Path
+from uuid import uuid4
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -168,6 +169,7 @@ def render_deck(record: dict, cards: list[dict], checks: list[dict], template: P
         for card, check in zip(cards, checks, strict=True)
     ]
     conclusion(presentation, record, template is not None)
+    presentation.core_properties.identifier = str(uuid4())
     presentation.core_properties.title = record['title']
     presentation.core_properties.subject = '講師確認用ドラフト'
     presentation.save(target)

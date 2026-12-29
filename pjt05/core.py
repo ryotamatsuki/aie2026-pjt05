@@ -250,6 +250,7 @@ def build_claim_map(record: dict, cards: list[dict], checks: list[dict], locatio
                 'source_id': source_id,
                 **{field: source[field] for field in ('title', 'url', 'locator', 'retrieved_at')},
                 'retrieved_text_sha256': source.get('retrieved_text_sha256'),
+                'notes': source['notes'], 'primary': source['primary'],
             },
             'verdict': {'status': check['status'], 'reason': check['reason']},
             'pptx': location,

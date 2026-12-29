@@ -1,6 +1,8 @@
 from argparse import ArgumentParser
 from pathlib import Path
 from time import perf_counter
+import sys
+from pptx import Presentation
 
 from .core import (TOPICS, build_claim_map, draft_from_record, load_topic,
                    read_json, reports, validate_record, write_json)
@@ -10,6 +12,9 @@ from .slides import render_deck
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ('update-plan', 'update-apply'):
+        from .update import cli
+        return cli(sys.argv[1], sys.argv[2:])
     root = Path(__file__).resolve().parents[1]
     parser = ArgumentParser(description='調査記録を使って講義スライドを生成')
     parser.add_argument('topic', choices=TOPICS)
@@ -48,6 +53,8 @@ def main():
         try:
             locations = render_deck(record, cards, checks, args.template, temp)
             claim_map = build_claim_map(record, cards, checks, locations)
+            claim_map['deck_id'] = Presentation(temp).core_properties.identifier
+            claim_map['title'] = record['title']
             temp.replace(target)
         finally:
             temp.unlink(missing_ok=True)
