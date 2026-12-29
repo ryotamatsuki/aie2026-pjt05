@@ -204,6 +204,18 @@ def main():
     d.mkdir(parents=True)
     results=collect(d)
     if not a.collect_only:
+        run([sys.executable,'scripts/verify_r1_demo.py','--clean',d/'o5/japanese',
+             '--output',d/'layout'],d/'layout.log')
+        results['layout']=read_json(d/'layout/verification.json')
+        comparison=read_json(ROOT/'evaluation/hybrid/live/live-summary.json')
+        results['hybrid_comparison']={
+            'holdout':comparison['n_holdout'],'lecture':comparison['n_lecture'],
+            'single_correct':comparison['results']['single']['correct'],
+            'hybrid_correct':comparison['results']['hybrid']['correct'],
+            'hybrid_false_support':comparison['results']['hybrid']['false_support'],
+            'anchors':comparison['anchors']['hybrid'],
+        }
+        write_json(d/'results.json',results)
         convert(d)
         capture_report(d)
         from scripts.o6_video import render_video

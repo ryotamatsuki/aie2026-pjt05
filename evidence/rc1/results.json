@@ -1,0 +1,125 @@
+{
+  "base_commit": "d74994c32dd8f6a8ae86f68250246f1f74a7c23c",
+  "public_repository": true,
+  "license": "Apache-2.0",
+  "regression": {
+    "public-tests": 69,
+    "course-tests": 69
+  },
+  "topics": {
+    "git": {
+      "slides_ja": 30,
+      "slides_en": 30,
+      "lecture_claims": 27,
+      "verdicts": {
+        "支持される": 18,
+        "確認できない": 9
+      },
+      "sources": 9,
+      "visuals": 4,
+      "execution_passed": 8,
+      "english_notes_read_back": 30,
+      "japanese_notes_verified": 30,
+      "seconds_offline_generation": 1.47,
+      "api_calls": 0,
+      "english_verified": true,
+      "english_checks": {
+        "japanese_pptx": true,
+        "japanese_claim_map": true,
+        "catalog": true,
+        "topic": true,
+        "deck_ids": true,
+        "english_file": true,
+        "editable_objects_text_links_and_workbook": true,
+        "bilingual_map": true,
+        "language": true,
+        "slide_order": true,
+        "shapes_geometry": true,
+        "source_links": true,
+        "executable_code": true,
+        "numeric_chart_values": true,
+        "workbook_cells": true,
+        "all_generated_text_english": true,
+        "template_master_layout_theme": true
+      }
+    },
+    "agents": {
+      "slides_ja": 30,
+      "slides_en": 30,
+      "lecture_claims": 27,
+      "verdicts": {
+        "支持される": 21,
+        "確認できない": 6
+      },
+      "sources": 4,
+      "visuals": 4,
+      "execution_passed": 2,
+      "english_notes_read_back": 30,
+      "japanese_notes_verified": 30,
+      "seconds_offline_generation": 0.831,
+      "api_calls": 0,
+      "english_verified": true,
+      "english_checks": {
+        "japanese_pptx": true,
+        "japanese_claim_map": true,
+        "catalog": true,
+        "topic": true,
+        "deck_ids": true,
+        "english_file": true,
+        "editable_objects_text_links_and_workbook": true,
+        "bilingual_map": true,
+        "language": true,
+        "slide_order": true,
+        "shapes_geometry": true,
+        "source_links": true,
+        "executable_code": true,
+        "numeric_chart_values": true,
+        "workbook_cells": true,
+        "all_generated_text_english": true,
+        "template_master_layout_theme": true
+      }
+    }
+  },
+  "layout": {
+    "git": {
+      "slides": 30,
+      "repair_count": 4,
+      "remaining": 0,
+      "raster_matches_reference_on_all_slides": true,
+      "slide_content_and_notes_preserved": true
+    },
+    "agents": {
+      "slides": 30,
+      "repair_count": 4,
+      "remaining": 0,
+      "raster_matches_reference_on_all_slides": true,
+      "slide_content_and_notes_preserved": true
+    }
+  },
+  "video": {
+    "duration_seconds": 231,
+    "codec": "h264",
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 15,
+    "audio": "none",
+    "size_bytes": 1026104,
+    "sha256": "1a1c77a4cc85b8715cd90bbee607beb03e7c2422b2370c0b2ce3ab502b8b3c40",
+    "chapter_count": 17,
+    "decoded_without_error": true,
+    "source": "fresh public-demo runs; no course template, no new API calls"
+  },
+  "past_live_run": "f34be219bce0dab78b1f0b464b48d3c8ddd08250",
+  "rc1_api_calls": 0,
+  "partial_update": {
+    "claim_id": "git-03",
+    "slide_number": 5,
+    "unchanged_other_slides": 29,
+    "unchanged_other_claims": 26,
+    "unchanged_target_slide_other_shapes": 11,
+    "original_unchanged": true
+  },
+  "external_review": "pending; Gemini blind adjudication covers factual benchmark only"
+}

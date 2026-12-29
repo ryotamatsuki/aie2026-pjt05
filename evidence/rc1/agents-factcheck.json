@@ -1,0 +1,338 @@
+{
+  "claims": [
+    {
+      "claim_id": "agents-01",
+      "slide": 3,
+      "claim": "エージェントは、モデルが自律的に手順やツール利用を動的に選択してタスクを進行させる仕組みです。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "エージェントはLLMが自律的に判断しツールを使いタスクを遂行するシステムであると示されています。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-02",
+      "slide": 4,
+      "claim": "ワークフローは、モデルやツールをあらかじめ設定した経路や順序に従って組み合わせる手法です。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "ワークフローはLLMとツールを定義済みのコードパスで制御する形式であると説明されています。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-03",
+      "slide": 5,
+      "claim": "Anthropicの設計指針では、まずは単純に組み合わせ可能な処理から構築し始めることが推奨されています。",
+      "source_id": "anth",
+      "status": "確認できない",
+      "reason": "単純な構成から始める推奨はありますが、それがAnthropicの指針であるという根拠はありません。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-04",
+      "slide": 6,
+      "claim": "モデルの関数呼び出し機能は、アプリケーション側の操作に必要な関数名と引数を提示できます。",
+      "source_id": "gemtool",
+      "status": "支持される",
+      "reason": "モデルは判断に基づきAPI実行に必要な関数名と構造化された引数を出力すると述べられています。",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
+      "locator": "カスタム関数の呼び出しと結果"
+    },
+    {
+      "claim_id": "agents-05",
+      "slide": 7,
+      "claim": "カスタム関数の実行結果は、アプリケーション側で適切に準備し、モデルへとフィードバックできます。",
+      "source_id": "gemtool",
+      "status": "確認できない",
+      "reason": "実行結果を準備してモデルへ返すプロセスについては、提供された根拠では言及されていません。",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
+      "locator": "カスタム関数の呼び出しと結果"
+    },
+    {
+      "claim_id": "agents-06",
+      "slide": 8,
+      "claim": "モデルがツールを適切に選べるよう、各ツールの入出力や利用条件を明確に定義することが重要です。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "適切な情報提供のために明快で丁寧なツール定義とドキュメント作成が不可欠とされています。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-07",
+      "slide": 9,
+      "claim": "エージェントは環境から得られた実行結果を次の行動判断の材料として利用可能です。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "エージェントはツール実行結果等の環境情報を取得し、進捗を評価しながら動作するとあります。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-08",
+      "slide": 10,
+      "claim": "エージェントは、行動の実行、結果の観測、次なる行動の決定という処理を繰り返し行うことが可能です。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "エージェントは環境からのフィードバックを得ながらLLMがツールを使用するループ構造とされています。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-09",
+      "slide": 11,
+      "claim": "アプリケーションはツール実行の結果をモデルへ返し、それに基づいた後続の応答を生成させることができます。",
+      "source_id": "gemtool",
+      "status": "支持される",
+      "reason": "モデルがツール呼び出しの情報を取得し、実行結果を返して応答を生成できることが示されている。",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
+      "locator": "カスタム関数の呼び出しと結果"
+    },
+    {
+      "claim_id": "agents-10",
+      "slide": 12,
+      "claim": "複数ターンの対話における文脈は、アプリケーション側が履歴情報を適切に渡すことで維持できます。",
+      "source_id": "state",
+      "status": "支持される",
+      "reason": "ステートレスな仕様のため、開発者がメッセージ履歴を管理することで文脈を維持できる。",
+      "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+      "locator": "会話状態の管理"
+    },
+    {
+      "claim_id": "agents-11",
+      "slide": 13,
+      "claim": "会話の文脈管理については、APIやアプリケーション側の仕組みを利用して実現することが可能です。",
+      "source_id": "state",
+      "status": "支持される",
+      "reason": "開発者が履歴管理を行う仕組みを利用して、会話の文脈を維持することが可能である。",
+      "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+      "locator": "会話状態の管理"
+    },
+    {
+      "claim_id": "agents-12",
+      "slide": 14,
+      "claim": "エージェントの設計において、必要な外部情報を参照するための検索や取得機能を組み込むことができます。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "エージェントはツール使用のループ構造を持ち、環境情報や機能拡張のためのツール組み込みが可能である。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-13",
+      "slide": 15,
+      "claim": "目標の達成状況や設定した上限値に基づいて、エージェントの動作を停止させる設計が可能です。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "タスク完了条件や繰り返し上限の設定により、エージェントの動作を制御できる。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-14",
+      "slide": 16,
+      "claim": "エージェントの処理ループには、最大繰り返し回数といった明確な停止条件を設けることができます。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "無限ループ防止のため、繰り返し回数の上限を設ける重要性が示されている。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-15",
+      "slide": 17,
+      "claim": "エージェントの処理プロセスの中に、人間による確認を求める工程を組み込む設計も可能です。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "タスク完遂不能時などに、人間が判断するプロセスを組み込むことが有効とされる。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-16",
+      "slide": 18,
+      "claim": "環境から返されるエラー情報や目標未達の結果も、次に行うべき行動を決定するための重要な情報となります。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "エージェントは進捗評価を行いながら動作し、フィードバックループを通じて改善を行うことが可能である。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-17",
+      "slide": 19,
+      "claim": "Gemini APIではJSON Schemaを用いて出力形式を指定することが可能です。",
+      "source_id": "structured",
+      "status": "支持される",
+      "reason": "Geminiモデルは指定されたJSONスキーマに従った結果を生成できると述べられています。",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
+      "locator": "JSON Schemaと利用上の注意"
+    },
+    {
+      "claim_id": "agents-18",
+      "slide": 20,
+      "claim": "ツール選択には関数呼び出しを使い、応答の構造定義には結果の形式指定を用います。",
+      "source_id": "gemtool",
+      "status": "支持される",
+      "reason": "関数呼び出しがツール選択に使用され、APIが結果の形式指定を担うと示唆されます。",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
+      "locator": "カスタム関数の呼び出しと結果"
+    },
+    {
+      "claim_id": "agents-19",
+      "slide": 21,
+      "claim": "構造化出力のスキーマでは、必須項目や取り得る値の制限を指定することができます。",
+      "source_id": "structured",
+      "status": "確認できない",
+      "reason": "JSONスキーマの利用は述べられていますが、必須項目等の具体的な制限指定機能については根拠に記載がありません。",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
+      "locator": "JSON Schemaと利用上の注意"
+    },
+    {
+      "claim_id": "agents-20",
+      "slide": 22,
+      "claim": "出力形式が正しくても、値の意味や妥当性はアプリケーション側での検証が必要です。",
+      "source_id": "structured",
+      "status": "確認できない",
+      "reason": "出力の形式指定については記載があるものの、アプリ側での値の妥当性検証の必要性については言及がありません。",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
+      "locator": "JSON Schemaと利用上の注意"
+    },
+    {
+      "claim_id": "agents-21",
+      "slide": 23,
+      "claim": "プロンプトチェーンは、前段の処理結果を後段の入力として渡す構成手法です。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "タスクをステップごとに分解し、各ステップの出力を次へ渡す手法と定義されています。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-22",
+      "slide": 24,
+      "claim": "ルーティングは、入力を分類したうえで適切な処理工程へと振り分ける手法です。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "入力を分類し、最適なプロンプトやモデルへ振り分ける手法と定義されています。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-23",
+      "slide": 25,
+      "claim": "評価者・改善者パターンでは、生成工程と評価工程を分離して組み合わせます。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "評価者・最適化者モデルを用い、フィードバックループで反復的な改善が可能とされています。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-24",
+      "slide": 26,
+      "claim": "エージェントの評価には、各行動と環境の変化を追跡できる設計が有効です。",
+      "source_id": "anth",
+      "status": "確認できない",
+      "reason": "エージェントが環境情報を取得する点は示されていますが、評価のための追跡設計については根拠がありません。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-25",
+      "slide": 27,
+      "claim": "ツール利用では、外部環境からの応答に基づき、次の行動を制御します。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "エージェントは環境からのフィードバックを得て、ツール実行結果を確認しながら動作を制御するループ構造を持つためです。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-26",
+      "slide": 28,
+      "claim": "利用者の承認を組み込むことで、自動化プロセスの途中に人の判断を介在させます。",
+      "source_id": "anth",
+      "status": "支持される",
+      "reason": "エージェントがタスクを完遂できない場合やブロックが発生した際に、人間に判断を仰ぐプロセスを組み込むことが有効とされています。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-27",
+      "slide": 29,
+      "claim": "ツール、状態、観測結果、終了条件はエージェント動作の主要構成要素です。",
+      "source_id": "anth",
+      "status": "確認できない",
+      "reason": "ツールや完了条件については言及があるものの、これらを「主要構成要素」として状態とともに網羅的に定義した記述はありません。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    }
+  ],
+  "distribution_ready": false,
+  "needs_review": [
+    {
+      "claim_id": "agents-03",
+      "slide": 5,
+      "claim": "Anthropicの設計指針では、まずは単純に組み合わせ可能な処理から構築し始めることが推奨されています。",
+      "source_id": "anth",
+      "status": "確認できない",
+      "reason": "単純な構成から始める推奨はありますが、それがAnthropicの指針であるという根拠はありません。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-05",
+      "slide": 7,
+      "claim": "カスタム関数の実行結果は、アプリケーション側で適切に準備し、モデルへとフィードバックできます。",
+      "source_id": "gemtool",
+      "status": "確認できない",
+      "reason": "実行結果を準備してモデルへ返すプロセスについては、提供された根拠では言及されていません。",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
+      "locator": "カスタム関数の呼び出しと結果"
+    },
+    {
+      "claim_id": "agents-19",
+      "slide": 21,
+      "claim": "構造化出力のスキーマでは、必須項目や取り得る値の制限を指定することができます。",
+      "source_id": "structured",
+      "status": "確認できない",
+      "reason": "JSONスキーマの利用は述べられていますが、必須項目等の具体的な制限指定機能については根拠に記載がありません。",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
+      "locator": "JSON Schemaと利用上の注意"
+    },
+    {
+      "claim_id": "agents-20",
+      "slide": 22,
+      "claim": "出力形式が正しくても、値の意味や妥当性はアプリケーション側での検証が必要です。",
+      "source_id": "structured",
+      "status": "確認できない",
+      "reason": "出力の形式指定については記載があるものの、アプリ側での値の妥当性検証の必要性については言及がありません。",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
+      "locator": "JSON Schemaと利用上の注意"
+    },
+    {
+      "claim_id": "agents-24",
+      "slide": 26,
+      "claim": "エージェントの評価には、各行動と環境の変化を追跡できる設計が有効です。",
+      "source_id": "anth",
+      "status": "確認できない",
+      "reason": "エージェントが環境情報を取得する点は示されていますが、評価のための追跡設計については根拠がありません。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    },
+    {
+      "claim_id": "agents-27",
+      "slide": 29,
+      "claim": "ツール、状態、観測結果、終了条件はエージェント動作の主要構成要素です。",
+      "source_id": "anth",
+      "status": "確認できない",
+      "reason": "ツールや完了条件については言及があるものの、これらを「主要構成要素」として状態とともに網羅的に定義した記述はありません。",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Building blocks, workflows, and agents"
+    }
+  ],
+  "review_report": "READMEの手順で全要素のcoverageと講師確認HTMLを再生成できます。"
+}

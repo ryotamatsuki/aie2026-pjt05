@@ -1,0 +1,38 @@
+[
+  {
+    "source_id": "anth",
+    "title": "Building effective agents",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "locator": "Building blocks, workflows, and agents",
+    "retrieved_at": "2026-12-29T11:27:30+00:00",
+    "primary": true,
+    "refresh_status": "再取得済み"
+  },
+  {
+    "source_id": "gemtool",
+    "title": "Function calling",
+    "url": "https://aistudio.google.com/docs/function-calling.md",
+    "locator": "カスタム関数の呼び出しと結果",
+    "retrieved_at": "2026-12-29T11:27:35+00:00",
+    "primary": true,
+    "refresh_status": "再取得済み"
+  },
+  {
+    "source_id": "state",
+    "title": "Conversation state",
+    "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+    "locator": "会話状態の管理",
+    "retrieved_at": "2026-12-29T11:29:01+00:00",
+    "primary": true,
+    "refresh_status": "再取得済み"
+  },
+  {
+    "source_id": "structured",
+    "title": "Structured outputs",
+    "url": "https://aistudio.google.com/docs/structured-output.md",
+    "locator": "JSON Schemaと利用上の注意",
+    "retrieved_at": "2026-12-29T11:29:06+00:00",
+    "primary": true,
+    "refresh_status": "再取得済み"
+  }
+]

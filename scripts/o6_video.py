@@ -245,7 +245,32 @@ def render_video(d,results):
     panel(im,dr,(35,504,1245,635),'検証上の限界',[
         f'正しい言い換えも {flagged}/{good} 件を要確認。意味的な検出精度や時間短縮率とは異なる。'],size=24)
     save(im,dr,'照合の比較評価',15,'既存の固定ケースを再評価。安全側の警告には正しい言い換えを保留する課題もあります。')
-    # 15 repeat
+    # Layout and hybrid comparisons use the current public run and archived evaluation.
+    layout=results['layout']
+    sample=next(row for row in layout['git']['seeded'] if row['kind']=='overflow')
+    page=sample['slide']
+    layout_dir=d/'layout/git/auto'
+    im,dr=base('見た目の崩れを検出し、再描画で修正を確認','R-1')
+    for position, label, side in [((35,120,630,500),'注入例：文字のはみ出し','before'),
+                                  ((650,120,1245,500),'自動修正後','after')]:
+        with Image.open(layout_dir/side/f'slide-{page:02d}.png') as picture:
+            slide_panel(im,dr,picture,position,label)
+    repaired=sum(topic['repair_count'] for topic in layout.values())
+    pages=sum(topic['slides'] for topic in layout.values())
+    panel(im,dr,(35,512,1245,635),'公開版による実行結果',[
+        f'{pages} 枚を描画し、意図的に入れた {repaired} 件を修正。修正後の残件 0 件。'],size=24)
+    save(im,dr,'見た目の自動検査と修正',15,'確認済み基準と画像を比較し、修正後の再描画で改善を確認します。')
+
+    comparison=results['hybrid_comparison']
+    im,dr=base('主張全体の判定と要素別の根拠を突き合わせる','選択式のハイブリッド')
+    panel(im,dr,(35,120,1245,621),'保存済みの比較実験結果',[
+        f'新規 {comparison["holdout"]} 件：単段 {comparison["single_correct"]} 件、ハイブリッド {comparison["hybrid_correct"]} 件が暫定ラベルと一致。',
+        f'ハイブリッドの誤支持 {comparison["hybrid_false_support"]} 件。確定 {comparison["anchors"]["definite"]} 件のうち {comparison["anchors"]["located"]} 件に根拠参照。',
+        f'実教材 {comparison["lecture"]} 件では判定内訳を比較。確認レポートの根拠IDから保存要点へ移動。',
+        '暫定ラベルは別モデルでも照合。講師による採点と作業時間の計測は今後の評価。'],size=27)
+    save(im,dr,'ハイブリッドの比較実験',16,'単段方式が一致率で上回りました。ハイブリッドは要素別の根拠を確認できる選択式です。')
+
+    # Repeat.
     im,dr=base('発注者はREADMEから同じ操作を再現できる','再現')
     terminal(im,dr,'動画を含む一括デモコマンド',[
         '$ python -m pip install -r requirements-demo.txt',
