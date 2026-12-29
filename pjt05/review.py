@@ -78,6 +78,11 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
         source = claim['evidence']
         pptx = claim['pptx']
         verdict = claim['verdict']
+        visual = pptx.get('visual')
+        visual_detail = ''
+        if visual:
+            objects = ', '.join(obj['shape_name'] for obj in visual['objects'])
+            visual_detail = f'<dt>編集可能な図表</dt><dd>{escape(visual["heading"])}<br>{escape(visual["basis"])}<br>図表は独立した意味照合の対象外です。講師が確認してください。<br><code>{escape(objects)}</code></dd>'
         detail = f"""
         {badge(STATUSES[2] if conflict else verdict['status'])}
         {('<p>講師編集後の本文・出典は未照合です。以下は以前の記録です。</p>' if conflict else '')}
@@ -88,6 +93,7 @@ def render_slide(number: int, title: str, item: tuple[str, dict] | None, conflic
             {escape(source['locator'])} <span class="muted">取得 {escape(source['retrieved_at'])}</span></dd>
           <dt>PPTXでの位置</dt><dd>主張ID <code>{escape(claim_id)}</code> ／
             選択ウィンドウ <code>{escape(pptx['elements']['claim']['shape_name'])}</code></dd>
+          {visual_detail}
         </dl>"""
     return f'<li><article id="slide-{number}">{heading}{detail}</article></li>'
 

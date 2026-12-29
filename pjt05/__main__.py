@@ -9,6 +9,7 @@ from .core import (TOPICS, build_claim_map, draft_from_record, load_topic,
 from .live import Gemini, refresh_sources
 from .review import write_review
 from .slides import render_deck
+from .visuals import load_visuals, select_visuals
 
 
 def main():
@@ -24,6 +25,8 @@ def main():
     templates = parser.add_mutually_exclusive_group(required=True)
     templates.add_argument('--template', type=Path, help='リポジトリ外のコース配布PPTX')
     templates.add_argument('--public-demo', action='store_true', help='配布テンプレートを使わない動作確認')
+    parser.add_argument('--no-visuals', action='store_true', help='O-2の追加図表を生成せず従来レイアウトで出力')
+    parser.add_argument('--visual-catalog', type=Path, default=root / 'topics' / 'visuals.json')
     parser.add_argument('--model', help='本文と照合に使う Gemini のモデルID')
     parser.add_argument('--refresh', action='store_true', help='公式資料を再取得して調査記録を更新')
     parser.add_argument('--max-llm-calls', type=int, default=50)
@@ -46,12 +49,14 @@ def main():
         cards, checks = draft_from_record(record, llm)
         if llm is not None:
             record['generated_draft'] = {'cards': cards, 'checks': checks, 'model': llm.model}
+        specs = {} if args.no_visuals else load_visuals(args.visual_catalog, args.topic)
+        visuals, visual_decisions = select_visuals(record, cards, checks, specs)
         args.output.mkdir(parents=True, exist_ok=True)
         stem = args.topic
         target = args.output / f'{stem}.pptx'
         temp = args.output / f'{stem}.working.pptx'
         try:
-            locations = render_deck(record, cards, checks, args.template, temp)
+            locations = render_deck(record, cards, checks, args.template, temp, visuals)
             claim_map = build_claim_map(record, cards, checks, locations)
             claim_map['deck_id'] = Presentation(temp).core_properties.identifier
             claim_map['title'] = record['title']
@@ -60,6 +65,10 @@ def main():
             temp.unlink(missing_ok=True)
         reports(args.output, stem, record, checks)
         write_json(args.output / f'{stem}-claim-map.json', claim_map)
+        write_json(args.output / f'{stem}-visual-report.json', {
+            'topic': stem, 'schema_version': 1, 'enabled': not args.no_visuals,
+            'decisions': visual_decisions, 'visuals': {cid: item['pptx']['visual']
+                for cid, item in claim_map['claims'].items() if 'visual' in item['pptx']}})
         write_review(args.output / f'{stem}-review.html', record['title'], claim_map)
         write_json(args.output / f'{stem}-research.json', record)
         write_json(args.output / f'{stem}-run.json', {
@@ -68,6 +77,7 @@ def main():
             'template': 'course' if args.template else 'public-demo',
             'source_mode': 'live' if args.refresh else 'saved-record',
             'slides': len(cards) + 3, 'claims_checked': len(checks),
+            'visuals_generated': len(visuals), 'visuals_skipped': sum(d['state']=='skipped' for d in visual_decisions),
             'seconds': round(perf_counter() - start, 3),
             'api_calls': llm.calls if llm else 0,
             'tokens': llm.usage if llm else {},

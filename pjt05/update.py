@@ -120,6 +120,8 @@ def plan(deck, mapping, updates):
             locate(deck, old, cid)
         except ValueError as error:
             state, reason = 'conflict', str(error)
+        if state == 'ready' and old['pptx'].get('visual'):
+            state, reason = 'review', '図表と主張の整合性を再確認する必要があります。O-2図表付き主張の自動差し替えは保留します。'
         rows.append({'claim_id': cid, 'state': state, 'reason': reason,
                      'before': deepcopy(old),
                      'after': {'claim': proposed, 'evidence': source,
@@ -145,7 +147,7 @@ def apply(deck, mapping, approved, selected):
     if not selected or len(set(selected)) != len(selected):
         raise ValueError('異なる主張IDを1件以上指定してください')
     for cid in selected:
-        if cid not in by_id or by_id[cid]['state'] != 'ready':
+        if cid not in by_id or by_id[cid]['state'] != 'ready' or mapping['claims'][cid]['pptx'].get('visual'):
             raise ValueError(f'{cid}: 適用不可（候補未承認、競合、根拠不足、または変更なし）')
     result = deepcopy(mapping)
     changed_parts = {}

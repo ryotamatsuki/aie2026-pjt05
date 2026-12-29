@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "topics": {
+    "git": {
+      "git-04": {
+        "kind": "diagram",
+        "slide_title": "作業ツリーとステージ",
+        "source_id": "book",
+        "heading": "変更を記録するまでの流れ",
+        "nodes": [
+          "作業ツリー",
+          "ステージ",
+          "コミット"
+        ],
+        "edges": [
+          "git add",
+          "git commit"
+        ],
+        "caption": "記録したい変更だけをステージに選ぶ",
+        "basis": "保存済みgittutorialのステージとコミットに関する要点を図式化",
+        "source_url": "https://git-scm.com/docs/gittutorial"
+      },
+      "git-07": {
+        "kind": "chart",
+        "slide_title": "追加する範囲を選ぶ",
+        "source_id": "book",
+        "heading": "変更した2ファイルの状態（例）",
+        "chart_type": "columns",
+        "category_label": "操作",
+        "categories": [
+          "追加前",
+          "1ファイルを追加後"
+        ],
+        "series": [
+          {
+            "name": "ステージ済み（ファイル）",
+            "values": [
+              0,
+              1
+            ]
+          },
+          {
+            "name": "未ステージ（ファイル）",
+            "values": [
+              2,
+              1
+            ]
+          }
+        ],
+        "axis_max": 2,
+        "unit": "ファイル",
+        "caption": "仮想演習：各ファイルは1回だけ変更。実測値ではない",
+        "basis": "変更した追跡済みファイル2個のうち1個をgit addする設定から算出した仮想例",
+        "source_url": "https://git-scm.com/docs/gittutorial"
+      },
+      "git-19": {
+        "kind": "diagram",
+        "slide_title": "PRで提案する",
+        "source_id": "pr",
+        "heading": "プルリクエストの関係",
+        "nodes": [
+          "作業ブランチ\n変更を用意",
+          "取り込み先\nレビュー・判断"
+        ],
+        "edges": [
+          "PRで提案"
+        ],
+        "caption": "PRを作っただけでは変更は統合されない",
+        "basis": "保存済みGitHub Docsの変更提案とレビューの要点を図式化",
+        "source_url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+      },
+      "git-26": {
+        "kind": "table",
+        "slide_title": "公開前の点検",
+        "source_id": "ignore",
+        "heading": ".gitignoreに記載した場合",
+        "headers": [
+          "ファイルの状態",
+          "除外ルール"
+        ],
+        "rows": [
+          [
+            "未追跡",
+            "パターンに合えば除外"
+          ],
+          [
+            "追跡済み",
+            "追跡は継続する"
+          ]
+        ],
+        "widths": [
+          0.43,
+          0.57
+        ],
+        "caption": "既に記録した機密情報は別途対応が必要",
+        "basis": "保存済みgitignore公式文書の追跡済み・未追跡の区別",
+        "source_url": "https://git-scm.com/docs/gitignore"
+      }
+    },
+    "agents": {
+      "agents-08": {
+        "kind": "diagram",
+        "slide_title": "ループの基本",
+        "source_id": "anth",
+        "heading": "観測を次の判断へ戻す",
+        "nodes": [
+          "行動を決定",
+          "ツールを実行",
+          "結果を観測"
+        ],
+        "edges": [
+          "",
+          ""
+        ],
+        "return_label": "未完了なら次の判断へ",
+        "caption": "目標達成や上限到達時はループを終了",
+        "basis": "保存済みAnthropic公式設計資料のエージェントループと停止条件",
+        "source_url": "https://www.anthropic.com/research/building-effective-agents"
+      },
+      "agents-09": {
+        "kind": "diagram",
+        "slide_title": "１ステップの構成",
+        "source_id": "gemtool",
+        "heading": "ツール呼び出しと結果の受け渡し",
+        "nodes": [
+          "モデル\n関数名・引数",
+          "アプリ\nツール実行",
+          "モデル\n結果を解釈"
+        ],
+        "edges": [
+          "呼出し",
+          "実行結果"
+        ],
+        "caption": "アプリが実行し、結果を次のモデル呼び出しへ渡す",
+        "basis": "保存済みGoogle公式関数呼び出し資料と当該主張のモデル・アプリの役割",
+        "source_url": "https://aistudio.google.com/docs/function-calling.md"
+      },
+      "agents-14": {
+        "kind": "chart",
+        "slide_title": "繰り返しの上限",
+        "source_id": "anth",
+        "heading": "最大4回のループ予算（例）",
+        "chart_type": "line",
+        "category_label": "実行回数",
+        "categories": [
+          "0回",
+          "1回",
+          "2回",
+          "3回",
+          "4回"
+        ],
+        "series": [
+          {
+            "name": "残り実行可能回数（回）",
+            "values": [
+              4,
+              3,
+              2,
+              1,
+              0
+            ]
+          }
+        ],
+        "axis_max": 4,
+        "unit": "回",
+        "caption": "仮想演習：残り回数＝4−実行回数。性能の実測値ではない",
+        "basis": "最大反復4回と仮定した上限管理の算術例。Anthropic公式資料が反復上限の設定を説明",
+        "source_url": "https://www.anthropic.com/research/building-effective-agents"
+      },
+      "agents-16": {
+        "kind": "table",
+        "slide_title": "失敗を状態にする",
+        "source_id": "anth",
+        "heading": "観測結果ごとの対応例",
+        "headers": [
+          "観測",
+          "次の処理の例"
+        ],
+        "rows": [
+          [
+            "取得失敗",
+            "エラーを保存し再試行を検討"
+          ],
+          [
+            "情報なし",
+            "検索条件を見直す"
+          ],
+          [
+            "確認待ち",
+            "講師の判断を待つ"
+          ]
+        ],
+        "widths": [
+          0.34,
+          0.66
+        ],
+        "caption": "設計例：成功・未達・失敗を区別する",
+        "basis": "保存済みAnthropic公式資料の環境情報の取得と人による判断を踏まえた教育用設計例",
+        "source_url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    }
+  }
+}

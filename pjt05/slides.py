@@ -114,17 +114,30 @@ def overview(presentation, record, cards, course):
     text(slide, .74, 5.88, 11.7, .45, '各スライドの問いで、同じ操作や考え方を自分の例に当てはめます。', 15, color=MUTED)
 
 
-def lesson(presentation, card, check, source, course):
+def lesson(presentation, card, check, source, course, visual=None):
     slide = content_slide(presentation, card['title'], card['slide'], course)
     text(slide, .74, .86, 11.8, .34, card['section'], 13, color=ACCENT, bold=True)
-    panel(slide, .72, 1.33, 11.85, 1.64, PALE)
-    text(slide, .95, 1.52, 11.34, .30, '要点', 13, color=ACCENT, bold=True)
-    claim = text(slide, .95, 1.94, 11.32, .72, card['claim'], 24 if len(card['claim']) < 76 else 20, bold=True)
+    if visual:
+        from .visuals import render_visual
+        panel(slide, .72, 1.33, 11.85, 1.10, PALE)
+        text(slide, .95, 1.40, 11.34, .25, '要点', 13, color=ACCENT, bold=True)
+        claim = text(slide, .95, 1.68, 11.32, .63, card['claim'], 22 if len(card['claim']) < 76 else 19, bold=True)
+        # The visual and two exercise prompts occupy separate areas below the claim.
+        visual_meta = render_visual(slide, card['id'], visual, source)
+        panel(slide, 8.54, 2.56, 4.03, 3.18, GRAY)
+        for y, label, value in ((2.72, '試してみる', card['exercise']), (4.20, '考えてみる', card['check'])):
+            text(slide, 8.75, y, 3.60, .29, label, 14, color=ACCENT, bold=True)
+            text(slide, 8.75, y+.37, 3.60, .82, value, 16)
+    else:
+        visual_meta = None
+        panel(slide, .72, 1.33, 11.85, 1.64, PALE)
+        text(slide, .95, 1.52, 11.34, .30, '要点', 13, color=ACCENT, bold=True)
+        claim = text(slide, .95, 1.94, 11.32, .72, card['claim'], 24 if len(card['claim']) < 76 else 20, bold=True)
+        for x, label, value in ((.72, '試してみる', card['exercise']), (6.77, '考えてみる', card['check'])):
+            panel(slide, x, 3.18, 5.80, 2.55, GRAY)
+            text(slide, x + .23, 3.42, 5.35, .36, label, 15, color=ACCENT, bold=True)
+            text(slide, x + .23, 4.04, 5.35, 1.10, value, 19)
     claim.name = f'claim:{card["id"]}'
-    for x, label, value in ((.72, '試してみる', card['exercise']), (6.77, '考えてみる', card['check'])):
-        panel(slide, x, 3.18, 5.80, 2.55, GRAY)
-        text(slide, x + .23, 3.42, 5.35, .36, label, 15, color=ACCENT, bold=True)
-        text(slide, x + .23, 4.04, 5.35, 1.10, value, 19)
     elements = {'claim': claim}
     if check['status'] != '支持される':
         warning = text(slide, .74, 5.92, 11.8, .54,
@@ -138,6 +151,7 @@ def lesson(presentation, card, check, source, course):
     return {
         'slide_id': slide.slide_id,
         'slide_number': card['slide'],
+        **({'visual': visual_meta} if visual_meta else {}),
         'elements': {
             role: {'shape_id': shape.shape_id, 'shape_name': shape.name,
                    'text_sha256': sha256(shape.text.encode('utf-8')).hexdigest()}
@@ -158,14 +172,14 @@ def conclusion(presentation, record, course):
         text(slide, .97, 3.10 + .77 * i, 11.33, .58, f'{i+1}　{line}', 18)
 
 
-def render_deck(record: dict, cards: list[dict], checks: list[dict], template: Path | None, target: Path):
+def render_deck(record: dict, cards: list[dict], checks: list[dict], template: Path | None, target: Path, visuals=None):
     presentation = load_template(template)
     if template is None:
         presentation.slide_width, presentation.slide_height = Inches(13.333), Inches(7.5)
     cover(presentation, record, template is not None)
     overview(presentation, record, cards, template is not None)
     locations = [
-        lesson(presentation, card, check, record['sources'][card['source_id']], template is not None)
+        lesson(presentation, card, check, record['sources'][card['source_id']], template is not None, (visuals or {}).get(card['id']))
         for card, check in zip(cards, checks, strict=True)
     ]
     conclusion(presentation, record, template is not None)
