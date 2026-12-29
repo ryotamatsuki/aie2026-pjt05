@@ -63,7 +63,7 @@ python -m pjt05 update-plan --pptx ../rc2-public/japanese/git.pptx --claim-map .
 
 #### 効果検証と制約
 
-[evidence/rc3/synthetic-comparison.json](evidence/rc3/synthetic-comparison.json) は同じRC2本文54件・同じ保存判定に対する模擬実験。新規根拠が存在する想定の2件だけを意図的に供給（Git 18→19支持、AI 21→22支持）、模擬許可なしURLは各1件拒否、第三者URLは各1件除外、期間経過した場合の全54件保留を確認。検索結果が実在・有効であることや正解率改善は示していない。[実通信の記録](evidence/rc3/live-keyless-summary.json)：GitHub Actionsのkeyless試行は8/8がHTTP 429、成功0。キー付き再試験は未実施。過去の凍結120/108件のデータ・評価結果は更新しない。上記候補探索は固定2題材向けで、未知題材・任意のWebサイトを無制限に探索するものではない。LLM要約の意味的妥当性は最終確認が必要、検索の網羅性・真の公開日の確認や実講師の作業時間は未測定。
+[evidence/rc3/synthetic-comparison.json](evidence/rc3/synthetic-comparison.json) は同じRC2本文54件・同じ保存判定に対する模擬実験。新規根拠が存在する想定の2件だけを意図的に供給（Git 18→19支持、AI 21→22支持）、模擬許可なしURLは各1件拒否、第三者URLは各1件除外、期間経過した場合の全54件保留を確認。検索結果が実在・有効であることや正解率改善は示していない。[実通信の記録](evidence/rc3/live-keyless-summary.json)：GitHub Actionsのkeyless試行は8/8がHTTP 429、成功0。[キー付き再試験](evidence/rc3/live-keyed-summary.json) は GitHub Actions run 52586585552 で成功（8/8、初回2/2、追加6/6、公式候補URL Git 4件 / AI 2件、エラー0）。直接取得許可は6件とも未確定のため根拠取得・Gemini・判定変更は各0件。実検索の接続・候補発見を実証したが、実資料での精度比較は未実施。過去の凍結120/108件のデータ・評価結果は更新しない。上記候補探索は固定2題材向けで、未知題材・任意のWebサイトを無制限に探索するものではない。LLM要約の意味的妥当性は最終確認が必要、検索の網羅性・真の公開日の確認や実講師の作業時間は未測定。
 
 全回帰は公開デモ・講座配布テンプレートのそれぞれ78/78件成功（APIなし）。[検証記録](evidence/rc3/verification.md) を参照。
 

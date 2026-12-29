@@ -1,0 +1,43 @@
+{
+  "verified_date": "2026-12-30",
+  "run_id": 52586585552,
+  "job_id": 162716926910,
+  "commit": "1ac1b3be37d956b4e56ad85b930453f22485afdf",
+  "conclusion": "success",
+  "mode": "keyed",
+  "scope": "live Tavily discovery metadata only; no publisher permission or semantic evaluation",
+  "topics": [
+    {
+      "topic": "git",
+      "returncode": 0,
+      "claims": 27,
+      "search_attempts": 4,
+      "successful_searches": 4,
+      "errors": {},
+      "initial_success": 1,
+      "additional_success": 3,
+      "candidate_urls": 4,
+      "permission_pending": 4,
+      "fetches": 0,
+      "llm_calls": 0,
+      "status_changes": 0,
+      "audit_sha256": "77736de8e3d0de9e728be42c773fac8900053168991f1bf1aa63b1db49b8fd6f"
+    },
+    {
+      "topic": "agents",
+      "returncode": 0,
+      "claims": 27,
+      "search_attempts": 4,
+      "successful_searches": 4,
+      "errors": {},
+      "initial_success": 1,
+      "additional_success": 3,
+      "candidate_urls": 2,
+      "permission_pending": 2,
+      "fetches": 0,
+      "llm_calls": 0,
+      "status_changes": 0,
+      "audit_sha256": "e1c08dccdd8a3223057cbd41447597dca3b1be97215fa509fb0c6a656a12e743"
+    }
+  ]
+}
