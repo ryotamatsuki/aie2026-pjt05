@@ -47,6 +47,8 @@ def plan(base, bm, candidate, cm):
                 update.check_generated_note(b,bm,old);update.check_generated_note(c,cm,new)
                 bp=parts_for(bs);cp=parts_for(cs)
                 if bp!=cp or bs.slide_id!=cs.slide_id:raise ValueError('モジュール位置不一致')
+                from .baseline import check
+                check(bz,bm,n,bp);check(cz,cm,n,cp)
                 pp=sorted(cp)
                 if not set(pp)<=set(bz.namelist()) or not set(pp)<=set(cz.namelist()):raise ValueError('パッケージ部品追加不可')
                 for part in pp:
@@ -72,6 +74,7 @@ def apply(base,bmap,candidate,cmap,receipt,target):
             if row['id'] not in ids:continue
             cid=row['id'];n=str(row['slide'])
             for part in row['parts']:parts[part]=cz.read(part)
+            output['generated_baseline'][n]=deepcopy(cm['generated_baseline'][n])
             output['claims'][cid]=deepcopy(cm['claims'][cid])
             if 'speaker_notes' in output:output['speaker_notes']['slides'][n]=deepcopy(cm['speaker_notes']['slides'][n])
     if Path(target).exists():raise ValueError('新規出力を指定')

@@ -130,6 +130,8 @@ def main():
             claim_map['title'] = record['title']
             if notes_manifest is not None:
                 claim_map['speaker_notes'] = notes_manifest
+            from .baseline import capture
+            claim_map["generated_baseline"] = capture(temp)
             temp.replace(target)
         finally:
             temp.unlink(missing_ok=True)

@@ -66,7 +66,9 @@ def mutation(path,mp,out):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('base','base-map','record','git','git-map','template','visuals','live','out','git-original','agents-original','git-correspondence','agents-correspondence'):p.add_argument('--'+k,required=True,type=Path)
-    args=p.parse_args();out=compare.safe_out(args.out);out.mkdir(parents=True)
+    args=p.parse_args()
+    for key,path in vars(args).items():setattr(args,key,path.resolve())
+    out=compare.safe_out(args.out);out.mkdir(parents=True)
     initial={k:compare.digest(v) for k,v in vars(args).items() if k!='out'}
     bm,actual=body_inventory(args.base,args.base_map);gm,ga=body_inventory(args.git,args.git_map)
     live=core.read_json(args.live);r=core.read_json(args.record)
@@ -75,7 +77,8 @@ def main():
         inv=reference.inspect_pdf(pdf);inv['correspondence']=reference.bind(inv,core.read_json(corr),rec);core.write_json(out/f'{t}-inventory.json',inv);inventories[t]=len(inv['pages'])
     stage={'source_receipt_sha256':compare.digest(args.live),'input_pages':inventories,'extracted_body':{'git':len(ga),'agents':len(actual)},'probes':len(live['probes']),'input_hashes':initial}
     # Same two decks, before ranking versus ranked mandatory groups.
-    cgs=[core.read_json(args.git_map.parent/'git-coverage.json'),core.read_json(args.base_map.parent/'agents-coverage.json')]
+    from pjt05 import execution,notes
+    cgs=[coverage.prioritize(coverage.inventory(p,m),m,execution.verify(p,m),notes.verify(p,m)) for p,m in [(args.git,gm),(args.base,bm)]]
     stage['same_input_review']={k:sum(counts(c)[k] for c in cgs) for k in counts(cgs[0])}
     mut=mutation(args.git,args.git_map,out/'mutation-test.pptx');stage['mutation']={'detected':sum(x['detected'] for x in mut),'total':len(mut),'rows':mut}
     try:

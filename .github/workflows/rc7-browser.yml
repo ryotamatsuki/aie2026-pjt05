@@ -1,0 +1,26 @@
+name: RC7 public browser replay
+on:
+  push:
+    branches: [release/pjt05-rc7]
+    paths: ['evaluation/rc7/browser.py']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt PyMuPDF playwright
+      - run: sudo apt-get update -qq && sudo apt-get install -y libreoffice-impress fonts-noto-cjk
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m evaluation.rc7.browser /tmp/browser-run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc7-browser
+          path: /tmp/browser-run/browser

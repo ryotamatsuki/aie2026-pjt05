@@ -34,7 +34,8 @@ def browser_check(preview,out,ids):
     out.mkdir(parents=True,exist_ok=True)
     errors=[]
     with sync_playwright() as pw:
-        b=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+        import os
+        b=pw.chromium.launch(headless=True,executable_path=os.getenv('PJT05_CHROMIUM'),args=['--no-sandbox'])
         page=b.new_page(accept_downloads=True,viewport={'width':1280,'height':900})
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto((preview/'index.html').resolve().as_uri());page.locator('#save').wait_for()

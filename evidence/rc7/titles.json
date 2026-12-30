@@ -1,0 +1,306 @@
+{
+  "https://docs.github.com/en/get-started/using-git/about-git": {
+    "title": "About Git - GitHub Docs",
+    "checked_at": "2026-12-30T10:14:49.905Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-init": {
+    "title": "Git - git-init Documentation",
+    "checked_at": "2026-12-30T10:14:50.063Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git": {
+    "title": "Git - git Documentation",
+    "checked_at": "2026-12-30T10:14:50.058Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-add": {
+    "title": "Git - git-add Documentation",
+    "checked_at": "2026-12-30T10:14:50.049Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-status": {
+    "title": "Git - git-status Documentation",
+    "checked_at": "2026-12-30T10:14:49.993Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-diff": {
+    "title": "Git - git-diff Documentation",
+    "checked_at": "2026-12-30T10:14:50.608Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-commit": {
+    "title": "Git - git-commit Documentation",
+    "checked_at": "2026-12-30T10:14:50.431Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-log": {
+    "title": "Git - git-log Documentation",
+    "checked_at": "2026-12-30T10:14:50.422Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-branch": {
+    "title": "Git - git-branch Documentation",
+    "checked_at": "2026-12-30T10:14:50.436Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-switch": {
+    "title": "Git - git-switch Documentation",
+    "checked_at": "2026-12-30T10:14:50.419Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-remote": {
+    "title": "Git - git-remote Documentation",
+    "checked_at": "2026-12-30T10:14:50.982Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-pull": {
+    "title": "Git - git-pull Documentation",
+    "checked_at": "2026-12-30T10:14:51.115Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/git-push": {
+    "title": "Git - git-push Documentation",
+    "checked_at": "2026-12-30T10:14:51.004Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/gitmergeconflicts": {
+    "title": "Git - gitmergeconflicts Documentation",
+    "checked_at": "2026-12-30T10:14:51.160Z",
+    "check": "page metadata"
+  },
+  "https://docs.github.com/en/pull-requests/reference/forks": {
+    "title": "Forks - GitHub Docs",
+    "checked_at": "2026-12-30T10:14:50.901Z",
+    "check": "page metadata"
+  },
+  "https://docs.github.com/en/get-started/using-github/github-flow": {
+    "title": "GitHub flow - GitHub Docs",
+    "checked_at": "2026-12-30T10:14:51.480Z",
+    "check": "page metadata"
+  },
+  "https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork": {
+    "title": "Creating a pull request from a fork - GitHub Docs",
+    "checked_at": "2026-12-30T10:14:51.643Z",
+    "check": "page metadata"
+  },
+  "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html": {
+    "title": "Bash Reference Manual — Bourne Shell Builtins",
+    "checked_at": "2026-12-30T10:14:51.410Z",
+    "check": "HTML unavailable; official manual PDF search metadata only",
+    "alternate": "https://www.gnu.org/software/bash/manual/bash.pdf?from=20423#page=58",
+    "alternate_checked_at": "2026-12-30T10:15:27.776Z"
+  },
+  "https://www.gnu.org/software/coreutils/manual/html_node/index.html": {
+    "title": "GNU Coreutils Manual",
+    "checked_at": "2026-12-30T10:14:51.467Z",
+    "check": "HTML unavailable; official manual PDF search metadata only",
+    "alternate": "https://www.gnu.org/s/coreutils/manual/coreutils.pdf#page=11",
+    "alternate_checked_at": "2026-12-30T10:15:27.928Z"
+  },
+  "https://www.nano-editor.org/dist/v8/cheatsheet.html": {
+    "title": "Cheatsheet for GNU nano",
+    "checked_at": "2026-12-30T10:14:51.441Z",
+    "check": "page metadata"
+  },
+  "https://git-scm.com/docs/gitignore": {
+    "title": "Git - gitignore Documentation",
+    "checked_at": "2026-12-30T10:14:52.312Z",
+    "check": "page metadata"
+  },
+  "https://openai.github.io/openai-agents-python/agents/": {
+    "title": "Agents - OpenAI Agents SDK",
+    "checked_at": "2026-12-30T10:14:52.060Z",
+    "check": "page metadata"
+  },
+  "https://openai.com/index/the-next-evolution-of-the-agents-sdk/": {
+    "title": "The next evolution of the Agents SDK | OpenAI",
+    "checked_at": "2026-12-30T10:14:51.970Z",
+    "check": "page metadata"
+  },
+  "https://pypi.org/project/google-adk/2.0.0/": {
+    "title": "google-adk · PyPI",
+    "checked_at": "2026-12-30T10:14:52.140Z",
+    "check": "page metadata"
+  },
+  "https://www.anthropic.com/research/building-effective-agents": {
+    "title": "Building effective AI agents \\ Anthropic",
+    "checked_at": "2026-12-30T10:14:51.963Z",
+    "check": "page metadata"
+  },
+  "https://arxiv.org/abs/2609.37647": {
+    "title": "[2609.37647] Evaluating and Benchmarking the System One Model Jev",
+    "checked_at": "2026-12-30T10:14:52.698Z",
+    "check": "page metadata"
+  },
+  "https://platform.claude.com/docs/en/build-with-claude/prompt-caching": {
+    "title": "Prompt caching - Claude Platform Docs",
+    "checked_at": "2026-12-30T10:14:52.810Z",
+    "check": "page metadata"
+  },
+  "https://composio.dev/content/deepseek-harness-vd-pi-agent": {
+    "title": "DeepSeek Harness (DSH) vs Pi Agent: Everything You Need to Know | Composio",
+    "checked_at": "2026-12-30T10:14:52.639Z",
+    "check": "page metadata"
+  },
+  "https://developers.openai.com/api/docs/guides/function-calling": {
+    "title": "Function calling | OpenAI API",
+    "checked_at": "2026-12-30T10:14:52.673Z",
+    "check": "page metadata"
+  },
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works": {
+    "title": "How tool use works - Claude Platform Docs",
+    "checked_at": "2026-12-30T10:14:52.667Z",
+    "check": "page metadata"
+  },
+  "https://openai.github.io/openai-agents-python/mcp/": {
+    "title": "Model context protocol (MCP) - OpenAI Agents SDK",
+    "checked_at": "2026-12-30T10:14:53.297Z",
+    "check": "page metadata"
+  },
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use": {
+    "title": "Parallel tool use - Claude Platform Docs",
+    "checked_at": "2026-12-30T10:14:53.297Z",
+    "check": "page metadata"
+  },
+  "https://code.claude.com/docs/en/agent-view": {
+    "title": "Manage multiple agents with agent view - Claude Code Docs",
+    "checked_at": "2026-12-30T10:14:53.261Z",
+    "check": "page metadata"
+  },
+  "https://openai.github.io/openai-agents-python/running_agents/": {
+    "title": "Running agents - OpenAI Agents SDK",
+    "checked_at": "2026-12-30T10:14:53.245Z",
+    "check": "page metadata"
+  },
+  "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool": {
+    "title": "Tool search tool - Claude Platform Docs",
+    "checked_at": "2026-12-30T10:14:53.376Z",
+    "check": "page metadata"
+  },
+  "https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md": {
+    "title": "docs/docs/concepts/memory.md at main · openclaw/docs · GitHub",
+    "checked_at": "2026-12-30T10:14:53.726Z",
+    "check": "page metadata"
+  },
+  "https://openai.github.io/openai-agents-python/sessions/": {
+    "title": "Overview - OpenAI Agents SDK",
+    "checked_at": "2026-12-30T10:14:53.807Z",
+    "check": "page metadata"
+  },
+  "https://platform.claude.com/docs/en/build-with-claude/compaction": {
+    "title": "Compaction overview - Claude Platform Docs",
+    "checked_at": "2026-12-30T10:14:53.879Z",
+    "check": "page metadata"
+  },
+  "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview": {
+    "title": "Agent Skills - Claude Platform Docs",
+    "checked_at": "2026-12-30T10:14:53.771Z",
+    "check": "page metadata"
+  },
+  "https://openai.github.io/openai-agents-python/human_in_the_loop/": {
+    "title": "Human-in-the-loop - OpenAI Agents SDK",
+    "checked_at": "2026-12-30T10:14:53.888Z",
+    "check": "page metadata"
+  },
+  "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api": {
+    "title": "Best practices for using the REST API - GitHub Docs",
+    "checked_at": "2026-12-30T10:14:54.193Z",
+    "check": "page metadata"
+  },
+  "https://docs.stripe.com/api/idempotent_requests": {
+    "title": "Idempotent requests | Stripe API Reference",
+    "checked_at": "2026-12-30T10:14:54.157Z",
+    "check": "page metadata"
+  },
+  "https://arxiv.org/abs/2603.20625": {
+    "title": "[2603.20625] ACRFence: Preventing Semantic Rollback Attacks in Agent Checkpoint-Restore",
+    "checked_at": "2026-12-30T10:14:54.161Z",
+    "check": "page metadata"
+  },
+  "https://developers.openai.com/api/docs/guides/structured-outputs": {
+    "title": "Structured model outputs | OpenAI API",
+    "checked_at": "2026-12-30T10:14:54.381Z",
+    "check": "page metadata"
+  },
+  "https://platform.claude.com/docs/en/build-with-claude/structured-outputs": {
+    "title": "Structured outputs - Claude Platform Docs",
+    "checked_at": "2026-12-30T10:14:54.330Z",
+    "check": "page metadata"
+  },
+  "https://aistudio.google.com/docs/structured-output": {
+    "title": "Structured outputs | Gemini API",
+    "checked_at": "2026-12-30T10:14:54.704Z",
+    "check": "page metadata"
+  },
+  "https://openai.github.io/openai-agents-python/": {
+    "title": "OpenAI Agents SDK",
+    "checked_at": "2026-12-30T10:14:54.734Z",
+    "check": "page metadata"
+  },
+  "https://openai.github.io/openai-agents-python/guardrails/": {
+    "title": "Guardrails - OpenAI Agents SDK",
+    "checked_at": "2026-12-30T10:14:54.773Z",
+    "check": "page metadata"
+  },
+  "https://replit.com/blog/introducing-a-safer-way-to-vibe-code-with-replit-databases": {
+    "title": "Introducing a safer way to Vibe Code with Replit | Replit",
+    "checked_at": "2026-12-30T10:14:54.729Z",
+    "check": "page metadata"
+  },
+  "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment": {
+    "title": "Choosing an agent environment - Claude Platform Docs",
+    "checked_at": "2026-12-30T10:14:54.858Z",
+    "check": "page metadata"
+  },
+  "https://openai.github.io/openai-agents-python/tracing/": {
+    "title": "Tracing - OpenAI Agents SDK",
+    "checked_at": "2026-12-30T10:14:55.178Z",
+    "check": "page metadata"
+  },
+  "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output": {
+    "title": "Review output from Copilot - GitHub Docs",
+    "checked_at": "2026-12-30T10:14:55.140Z",
+    "check": "page metadata"
+  },
+  "https://github.com/advisories/GHSA-cxm3-wv7p-598c": {
+    "title": "Malicious versions of Nx were published · CVE-2025-10894 · GitHub Advisory Database · GitHub",
+    "checked_at": "2026-12-30T10:14:55.182Z",
+    "check": "page metadata"
+  },
+  "https://openai.com/index/hugging-face-incident-and-the-road-ahead/": {
+    "title": "The Hugging Face incident and the road ahead | OpenAI",
+    "checked_at": "2026-12-30T10:14:55.201Z",
+    "check": "page metadata"
+  },
+  "https://www.anthropic.com/research/building-c-compiler": {
+    "title": "Building a C compiler with parallel Claudes \\ Anthropic",
+    "checked_at": "2026-12-30T10:14:55.148Z",
+    "check": "page metadata"
+  },
+  "https://www.anthropic.com/institute/recursive-self-improvement": {
+    "title": "When AI builds itself \\ Anthropic",
+    "checked_at": "2026-12-30T10:14:55.482Z",
+    "check": "page metadata"
+  },
+  "https://cursor.com/blog/scaling-agents": {
+    "title": "Scaling long-running autonomous coding · Cursor",
+    "checked_at": "2026-12-30T10:14:55.538Z",
+    "check": "page metadata"
+  },
+  "https://sakana.ai/dgm/": {
+    "title": "The Darwin Gödel Machine: AI that improves itself by rewriting its own code",
+    "checked_at": "2026-12-30T10:14:55.521Z",
+    "check": "page metadata"
+  },
+  "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/": {
+    "title": "How Does Time Horizon Vary Across Domains? - METR",
+    "checked_at": "2026-12-30T10:14:55.607Z",
+    "check": "page metadata"
+  },
+  "https://metr.org/blog/2026-06-26-gpt-5-6-sol/": {
+    "title": "Summary of METR's predeployment evaluation of GPT-5.6 Sol",
+    "checked_at": "2026-12-30T10:14:55.606Z",
+    "check": "page metadata"
+  }
+}

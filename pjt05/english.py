@@ -311,7 +311,8 @@ def build(path,map_path,out):
     write_json(out/'english-map.json',manifest)
     write_comparison(out/'comparison.html',manifest)
     from .coverage import publish
-    publish(target, m, out / 'comparison.html', rows)
+    from .baseline import capture
+    publish(target, dict(m,generated_baseline=capture(target)), out / 'comparison.html', rows)
     return target
 
 

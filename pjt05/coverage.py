@@ -74,6 +74,12 @@ def inventory(path, mapping, english=None):
                 status, reason = '非事実', '固定の操作見出し'
             role = structural_role(key, raw, number, shapes, item, mapping, translations.get(cid), english)
             duplicate = note_duplicate(key, raw, number, item, mapping, translations.get(cid), english)
+            if not english and raw.startswith('補足事実 ['):
+                for ref in mapping.get('speaker_notes',{}).get('slides',{}).get(str(number),{}).get('sources',[]):
+                    if raw.startswith('補足事実 ['+ref['source_id']+']'):
+                        source=ref
+                        status,reason=STATUSES[2],'補足の独立裁定を参照'
+                        break
             rows.append(dict(slide=number, location=key, text=raw, related_claim=cid,
                              role=role, rc3_duplicate=duplicate,
                              source_id=source.get('source_id'), url=source.get('url'), locator=source.get('locator'),
@@ -228,6 +234,9 @@ def prioritize(data, mapping, execution_report=None, notes_report=None):
             priority,reason='other_required','条件・数値・日付・否定・実行内容の確認'
         else:
             priority,reason='recommended','図表・ノート・補足の意味を確認'
+        baseline=mapping.get('generated_baseline',{}).get(str(row['slide']))
+        if baseline and role!='body' and baseline['text'].get(row['location'])!=sha256(raw.encode()).hexdigest():
+            priority,reason='other_required','生成時との差分。追加・変更された内容を講師が確認'
         row.update(priority=priority,priority_reason=reason)
     events=[]
     for row in (execution_report or {}).get('rows',[]):
