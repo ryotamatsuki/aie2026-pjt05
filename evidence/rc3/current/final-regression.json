@@ -1,0 +1,340 @@
+{
+  "tested_code": "9c123bf5ac529000ef5236684b1bc457dd5cd422",
+  "mode": "saved records, no API; live runs separately documented",
+  "tests": {
+    "public": {
+      "passed": 88,
+      "total": 88
+    },
+    "course": {
+      "passed": 88,
+      "total": 88
+    }
+  },
+  "r1": {
+    "public": {
+      "git": {
+        "slides": 30,
+        "seeded": [
+          {
+            "slide": 6,
+            "kind": "overflow",
+            "shape_id": 7,
+            "shape": "claim:git-04"
+          },
+          {
+            "slide": 22,
+            "kind": "overlap",
+            "shape_id": 7,
+            "shape": "claim:git-20"
+          },
+          {
+            "slide": 7,
+            "kind": "blank_space",
+            "shape_id": 17,
+            "shape": "source:git-05"
+          },
+          {
+            "slide": 13,
+            "kind": "template_deviation",
+            "shape_id": 7,
+            "shape": "claim:git-11"
+          }
+        ],
+        "findings": {
+          "overflow": 1,
+          "template_deviation": 4,
+          "blank_space": 2,
+          "overlap": 2
+        },
+        "repair_count": 4,
+        "remaining": 0,
+        "source_unchanged": true,
+        "slide_content_and_notes_preserved": true,
+        "raster_matches_reference_on_all_slides": true,
+        "machine_seconds": 41.81
+      },
+      "agents": {
+        "slides": 30,
+        "seeded": [
+          {
+            "slide": 19,
+            "kind": "overflow",
+            "shape_id": 7,
+            "shape": "claim:agents-17"
+          },
+          {
+            "slide": 5,
+            "kind": "overlap",
+            "shape_id": 7,
+            "shape": "claim:agents-03"
+          },
+          {
+            "slide": 14,
+            "kind": "blank_space",
+            "shape_id": 14,
+            "shape": "source:agents-12"
+          },
+          {
+            "slide": 13,
+            "kind": "template_deviation",
+            "shape_id": 7,
+            "shape": "claim:agents-11"
+          }
+        ],
+        "findings": {
+          "template_deviation": 4,
+          "blank_space": 2,
+          "overlap": 2,
+          "overflow": 1
+        },
+        "repair_count": 4,
+        "remaining": 0,
+        "source_unchanged": true,
+        "slide_content_and_notes_preserved": true,
+        "raster_matches_reference_on_all_slides": true,
+        "machine_seconds": 65.058
+      }
+    },
+    "course": {
+      "git": {
+        "slides": 30,
+        "seeded": [
+          {
+            "slide": 6,
+            "kind": "overflow",
+            "shape_id": 6,
+            "shape": "claim:git-04"
+          },
+          {
+            "slide": 22,
+            "kind": "overlap",
+            "shape_id": 6,
+            "shape": "claim:git-20"
+          },
+          {
+            "slide": 7,
+            "kind": "blank_space",
+            "shape_id": 16,
+            "shape": "source:git-05"
+          },
+          {
+            "slide": 13,
+            "kind": "template_deviation",
+            "shape_id": 6,
+            "shape": "claim:git-11"
+          }
+        ],
+        "findings": {
+          "overflow": 1,
+          "template_deviation": 4,
+          "blank_space": 2,
+          "overlap": 2
+        },
+        "repair_count": 4,
+        "remaining": 0,
+        "source_unchanged": true,
+        "slide_content_and_notes_preserved": true,
+        "raster_matches_reference_on_all_slides": true,
+        "machine_seconds": 73.261
+      },
+      "agents": {
+        "slides": 30,
+        "seeded": [
+          {
+            "slide": 19,
+            "kind": "overflow",
+            "shape_id": 6,
+            "shape": "claim:agents-17"
+          },
+          {
+            "slide": 5,
+            "kind": "overlap",
+            "shape_id": 6,
+            "shape": "claim:agents-03"
+          },
+          {
+            "slide": 14,
+            "kind": "blank_space",
+            "shape_id": 13,
+            "shape": "source:agents-12"
+          },
+          {
+            "slide": 13,
+            "kind": "template_deviation",
+            "shape_id": 6,
+            "shape": "claim:agents-11"
+          }
+        ],
+        "findings": {
+          "template_deviation": 4,
+          "blank_space": 2,
+          "overlap": 2,
+          "overflow": 1
+        },
+        "repair_count": 4,
+        "remaining": 0,
+        "source_unchanged": true,
+        "slide_content_and_notes_preserved": true,
+        "raster_matches_reference_on_all_slides": true,
+        "machine_seconds": 97.948
+      }
+    }
+  },
+  "o5": {
+    "public": {
+      "mode": "saved replay; no new external API calls",
+      "template": "public-demo",
+      "topics": {
+        "git": {
+          "topic": "git",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 8,
+          "notes": 30,
+          "unverified_claims": 9,
+          "english_sha256": "d59725c9789063c6355c59266767f88b5dc093b90e4c179d1e60dae543abdc78",
+          "original_unchanged": true,
+          "japanese_execution_passed": 8,
+          "api_calls": 0
+        },
+        "agents": {
+          "topic": "agents",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 2,
+          "notes": 30,
+          "unverified_claims": 6,
+          "english_sha256": "3c19d03b86423ae8a51a8cfa33c4d858193e7ed4b2a4eccd48878821945bcd61",
+          "original_unchanged": true,
+          "japanese_execution_passed": 2,
+          "api_calls": 0
+        }
+      },
+      "negative": {
+        "edited_japanese": "blocked; no output",
+        "wrong_map": "blocked; no output",
+        "edited_english": "verification failed"
+      }
+    },
+    "course": {
+      "mode": "saved replay; no new external API calls",
+      "template": "course",
+      "topics": {
+        "git": {
+          "topic": "git",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 8,
+          "notes": 30,
+          "unverified_claims": 9,
+          "english_sha256": "29ee5c0a9b82c692a61c239cfc95df4f4431780c0fd585673185c5bdd1d92a2c",
+          "original_unchanged": true,
+          "japanese_execution_passed": 8,
+          "api_calls": 0
+        },
+        "agents": {
+          "topic": "agents",
+          "passed": true,
+          "checks": {
+            "japanese_pptx": true,
+            "japanese_claim_map": true,
+            "catalog": true,
+            "topic": true,
+            "deck_ids": true,
+            "english_file": true,
+            "editable_objects_text_links_and_workbook": true,
+            "bilingual_map": true,
+            "language": true,
+            "slide_order": true,
+            "shapes_geometry": true,
+            "source_links": true,
+            "executable_code": true,
+            "numeric_chart_values": true,
+            "workbook_cells": true,
+            "all_generated_text_english": true,
+            "template_master_layout_theme": true
+          },
+          "slides": 30,
+          "claims": 27,
+          "visuals": 4,
+          "examples": 2,
+          "notes": 30,
+          "unverified_claims": 6,
+          "english_sha256": "8c02823fbf518caf9f28ffe0ebd2e00f5624e603f0ecc2d13745e02efe8e9caa",
+          "original_unchanged": true,
+          "japanese_execution_passed": 2,
+          "api_calls": 0
+        }
+      },
+      "negative": {
+        "edited_japanese": "blocked; no output",
+        "wrong_map": "blocked; no output",
+        "edited_english": "verification failed"
+      }
+    }
+  }
+}

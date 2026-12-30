@@ -1,0 +1,179 @@
+{
+  "rows": [
+    {
+      "id": "git-03",
+      "claim": "git initコマンドで新規リポジトリを作成し、git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
+      "model_agreement": "支持される",
+      "source_scope_review": "支持される",
+      "reason": "初期化と複製を独立に確認。init 19–26、clone 24–32。",
+      "candidate_status": "支持される",
+      "source_urls": [
+        "https://github.com/git/git/blob/v2.98.0/Documentation/git-init.adoc",
+        "https://github.com/git/git/blob/v2.98.0/Documentation/git-clone.adoc"
+      ],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "git-06",
+      "claim": "git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。",
+      "model_agreement": "支持される",
+      "source_scope_review": "支持される",
+      "reason": "無指定時の作業ツリーとステージの差、--stagedの意味を確認。diff 29–58。",
+      "candidate_status": "支持される",
+      "source_urls": [
+        "https://github.com/git/git/blob/v2.98.0/Documentation/git-diff.adoc"
+      ],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "git-10",
+      "claim": "Gitのブランチは特定のコミットを指し示すポインタであり、そこから独立した作業を可能にします。",
+      "model_agreement": "支持される",
+      "source_scope_review": "確認できない",
+      "reason": "branch 59–69は先端がコミットを指すことを支持。独立した作業という説明全体には補足が必要。",
+      "candidate_status": "確認できない",
+      "source_urls": [
+        "https://github.com/git/git/blob/v2.98.0/Documentation/git-branch.adoc"
+      ],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "git-12",
+      "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+      "model_agreement": "支持される",
+      "source_scope_review": "支持される",
+      "reason": "switch 18–30で指定済みブランチへの切替を確認。",
+      "candidate_status": "支持される",
+      "source_urls": [
+        "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc"
+      ],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "git-13",
+      "claim": "リモートとは、共同開発を行う際にデータをやり取りするための、外部リポジトリを参照する設定のことです。",
+      "model_agreement": "支持される",
+      "source_scope_review": "確認できない",
+      "reason": "remote 26–32は追跡対象の管理を支持。共同開発でのデータ交換という用途の説明は当該要点だけでは不十分。",
+      "candidate_status": "確認できない",
+      "source_urls": [
+        "https://github.com/git/git/blob/v2.98.0/Documentation/git-remote.adoc"
+      ],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "git-14",
+      "claim": "git fetchコマンドを実行すると、リモートの最新情報を取得しますが、通常は現在のブランチには統合されません。",
+      "model_agreement": "支持される",
+      "source_scope_review": "支持される",
+      "reason": "fetch 19–31は参照・オブジェクトの取得とリモート追跡参照の更新を記述。通常の取得と統合を区別できる。",
+      "candidate_status": "支持される",
+      "source_urls": [
+        "https://github.com/git/git/blob/v2.98.0/Documentation/git-fetch.adoc"
+      ],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "git-16",
+      "claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+      "model_agreement": "支持される",
+      "source_scope_review": "支持される",
+      "reason": "merge 46–53は自動解決不能な競合で停止し、解決後に続行することを説明。",
+      "candidate_status": "支持される",
+      "source_urls": [
+        "https://github.com/git/git/blob/v2.98.0/Documentation/git-merge.adoc"
+      ],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "git-20",
+      "claim": "プルリクエストには、統合先の「base」ブランチと、変更が含まれる「head」ブランチがあります。",
+      "model_agreement": "確認できない",
+      "source_scope_review": "確認できない",
+      "reason": "今回の取得範囲にGitHub PRの公式資料がない。",
+      "candidate_status": "確認できない",
+      "source_urls": [],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "git-24",
+      "claim": "共有された変更内容は、該当するGitHubリポジトリと作業ブランチを開くことで確認可能です。",
+      "model_agreement": "確認できない",
+      "source_scope_review": "確認できない",
+      "reason": "今回の取得範囲にGitHubの画面・提出操作の公式資料がない。",
+      "candidate_status": "確認できない",
+      "source_urls": [],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "agents-03",
+      "claim": "Anthropicの設計指針では、まずは単純に組み合わせ可能な処理から構築し始めることが推奨されています。",
+      "model_agreement": "確認できない",
+      "source_scope_review": "確認できない",
+      "reason": "Anthropicの設計指針を今回取得していない。",
+      "candidate_status": "確認できない",
+      "source_urls": [],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "agents-05",
+      "claim": "カスタム関数の実行結果は、アプリケーション側で適切に準備し、モデルへとフィードバックできます。",
+      "model_agreement": "支持される",
+      "source_scope_review": "確認できない",
+      "reason": "running 27–45はSDKの既定のツール結果返却を支持するが、一般的なカスタム関数とアプリ側の準備の主張全体までは確認できない。",
+      "candidate_status": "確認できない",
+      "source_urls": [
+        "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md"
+      ],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "agents-19",
+      "claim": "構造化出力のスキーマでは、必須項目や取り得る値の制限を指定することができます。",
+      "model_agreement": "確認できない",
+      "source_scope_review": "確認できない",
+      "reason": "構造化出力の必須項目・列挙制約を明示する資料が今回ない。",
+      "candidate_status": "確認できない",
+      "source_urls": [],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "agents-20",
+      "claim": "出力形式が正しくても、値の意味や妥当性はアプリケーション側での検証が必要です。",
+      "model_agreement": "確認できない",
+      "source_scope_review": "確認できない",
+      "reason": "値の意味・妥当性の検証を明示する一次資料が今回ない。",
+      "candidate_status": "確認できない",
+      "source_urls": [],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "agents-24",
+      "claim": "エージェントの評価には、各行動と環境の変化を追跡できる設計が有効です。",
+      "model_agreement": "確認できない",
+      "source_scope_review": "確認できない",
+      "reason": "tracing 1–11、31–39はSDKのイベント記録を支持するが、環境の変化の追跡と評価上の有効性の全体までは確認できない。",
+      "candidate_status": "確認できない",
+      "source_urls": [
+        "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/tracing.md"
+      ],
+      "baseline_unchanged": true
+    },
+    {
+      "id": "agents-27",
+      "claim": "ツール、状態、観測結果、終了条件はエージェント動作の主要構成要素です。",
+      "model_agreement": "確認できない",
+      "source_scope_review": "確認できない",
+      "reason": "SDKのループと構成は確認できるが、一般的なエージェントの構成要素の網羅的定義とは異なる。",
+      "candidate_status": "確認できない",
+      "source_urls": [
+        "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/agents.md",
+        "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md"
+      ],
+      "baseline_unchanged": true
+    }
+  ],
+  "supported_candidates": 5,
+  "distribution_ready": false,
+  "scope": "post-prediction researcher source review; not blind or human consensus; no original labels overwritten"
+}
