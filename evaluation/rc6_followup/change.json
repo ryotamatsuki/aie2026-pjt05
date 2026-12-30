@@ -1,0 +1,11 @@
+{
+ "product": "OpenClaw",
+ "feature": "Dreaming",
+ "old": {"claim": "OpenClawの2026.12.15以前では、設定によりDreamingを利用できる。", "scope": "stable <=2026.12.15", "note": "The documentation states stable 2026.12.15 and earlier still support Dreaming when enabled."},
+ "new": {"claim": "OpenClawの安定版2026.12.15より後ではDreamingが廃止された。", "scope": "stable >2026.12.15", "note": "The current memory documentation explicitly retires Dreaming after stable 2026.12.15 and beta 2026.12.18-beta.1; existing durable memory is kept."},
+ "url": "https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md",
+ "locator": "Existing Dreaming data",
+ "checked": "2026-12-30",
+ "classification": "documented_feature_retirement",
+ "limits": "Historical threshold is explicit; do not infer the installed user's version or the first release number containing removal."
+}

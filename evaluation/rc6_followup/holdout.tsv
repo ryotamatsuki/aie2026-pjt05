@@ -1,0 +1,25 @@
+id	gold	claim	note	url
+f01	支持される	OpenClawのDreamingは、安定版2026.12.15より後で廃止された。	OpenClaw documentation says the optional Dreaming functionality is retained through stable 2026.12.15 and removed in later builds.	https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md
+f02	支持されない	OpenClawのDreamingは2026.12.15より後も全ビルドで標準搭載されている。	The feature is retired in builds after stable 2026.12.15; older releases could enable it.	https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md
+f03	確認できない	OpenClawのDreaming廃止により応答時間は平均20%短縮された。	Dreaming retirement removes obsolete settings and leaves durable memory files in place. The documentation gives no latency estimate.	https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md
+f04	支持される	Stripe API v1は実行開始後の同一キーの再試行に保存した応答を返す。	Stripe v1 persists the response status and body after execution starts, and replays that result for the same idempotency key.	https://docs.stripe.com/api/idempotent_requests
+f05	支持されない	Stripe API v1では保存したキーが削除された後も同じキーを永久に重複排除する。	Once the idempotency key has been pruned, a reused key represents a new request in v1.	https://docs.stripe.com/api/idempotent_requests
+f06	確認できない	Stripeの冪等キーを全メールサービスで使用できる。	The source describes Stripe API v1 and v2, not email service APIs.	https://docs.stripe.com/api/idempotent_requests
+f07	支持される	GNU nanoの既定のCtrl+Oは保存用の操作である。	The standard nano keyboard guide lists Ctrl+O as offering to write a file.	https://www.nano-editor.org/dist/v8/cheatsheet.html
+f08	支持されない	GNU nanoの既定のCtrl+Xは文字列検索を開始する。	The standard shortcut Ctrl+X closes the buffer or exits nano. Ctrl+W is forward search.	https://www.nano-editor.org/dist/v8/cheatsheet.html
+f09	確認できない	GNU nanoの保存操作は全環境で必ず2秒以内に完了する。	The shortcut guide describes file operations but does not give a time guarantee.	https://www.nano-editor.org/dist/v8/cheatsheet.html
+f10	支持される	Composioの30課題の実験ではPiが21件、DSHが20件成功した。	Composio reports that Pi completed 21 of 30 tasks, and DeepSeek Harness completed 20 of 30.	https://composio.dev/content/deepseek-harness-vd-pi-agent
+f11	支持されない	同じ実験でDSHは30件全てに成功した。	The observed number of DSH successes was 20 out of 30.	https://composio.dev/content/deepseek-harness-vd-pi-agent
+f12	確認できない	DSHは次年度の全ての業務でPiより安くなる。	The experiment reports cost per shared success on its tested tasks and notes different provider routes. It provides no future universal guarantee.	https://composio.dev/content/deepseek-harness-vd-pi-agent
+f13	支持される	Claudeの構造化出力にはJSON出力形式と厳格なツール利用の機能がある。	Claude documentation distinguishes JSON response formatting from strict tool use.	https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+f14	支持されない	Claudeの構造化出力ではツール入力の制約機能は提供されない。	Strict tool use is one of the two documented structured-output features.	https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+f15	確認できない	Claudeの構造化出力は全タスクで回答の正しさを99%にする。	The feature constrains response structure and tool arguments; no universal factual-accuracy rate is provided.	https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+f16	支持される	Darwin Gödel Machineの報告ではSWE-bench成績が20%から50%に改善した。	Sakana AI reports SWE-bench scores of 20.0 percent initially and 50.0 percent after self-improvement in its experiment.	https://sakana.ai/dgm/
+f17	支持されない	同報告のSWE-bench最終成績は100%だった。	The final reported SWE-bench score was 50.0 percent.	https://sakana.ai/dgm/
+f18	確認できない	Darwin Gödel Machineを導入すると全企業の開発時間が半分になる。	The study reports benchmark improvement; no enterprise development-time estimate is given.	https://sakana.ai/dgm/
+f19	支持される	Anthropicは2026年5月時点の自社マージコードの80%超をClaudeが作成したと報告した。	Anthropic states that as of May 2026 Claude authored over four fifths of code merged into its own codebase.	https://www.anthropic.com/institute/recursive-self-improvement
+f20	支持されない	Anthropicの2026年第2四半期のコード量は2024年と同量だった。	Anthropic reports eight times the daily merged code volume per engineer in Q2 2026 compared with 2024.	https://www.anthropic.com/institute/recursive-self-improvement
+f21	確認できない	Anthropicのコード量8倍から、日本の全企業の生産性も8倍と結論できる。	The company warns merged lines of code overstate real productivity and reports only its internal results.	https://www.anthropic.com/institute/recursive-self-improvement
+f22	支持される	Claude Agent SDKはPythonとTypeScriptからClaude Codeの機能を利用できる。	The SDK exposes the tools, loop and context management behind Claude Code in Python and TypeScript.	https://code.claude.com/docs/en/agent-sdk/overview
+f23	支持されない	Claude Agent SDKはPythonに対応していない。	Python and TypeScript are both listed as supported programmable SDK languages.	https://code.claude.com/docs/en/agent-sdk/overview
+f24	確認できない	Claude Agent SDKの導入で他のSDKより常に費用が低い。	The overview explains how to use the SDK and compares execution architectures, not universal cost rankings.	https://code.claude.com/docs/en/agent-sdk/overview

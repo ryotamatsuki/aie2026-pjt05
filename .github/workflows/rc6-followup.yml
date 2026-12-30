@@ -1,0 +1,48 @@
+name: RC6 source-disjoint holdout and real browser
+on:
+  push:
+    branches: [release/pjt05-rc6]
+    paths: ['evaluation/rc6_followup/run.request']
+permissions:
+  contents: read
+jobs:
+  holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Tavily and blind evaluation
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m evaluation.rc6_followup.live --out /tmp/rc6-followup
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc6-followup-evidence
+          path: /tmp/rc6-followup
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt PyMuPDF playwright
+      - run: sudo apt-get update -qq && sudo apt-get install -y libreoffice-impress fonts-noto-cjk
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m evaluation.rc6_followup.browser --out /tmp/rc6-browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc6-real-browser
+          path: /tmp/rc6-browser
