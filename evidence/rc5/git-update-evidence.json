@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "topic": "git",
+  "research_mode": "live",
+  "claims": {
+    "git-12": {
+      "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+      "evidence": {
+        "source_id": "versioned-eb3bbbd7602f",
+        "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
+        "title": "Git git-switch",
+        "locator": "L18–30",
+        "retrieved_at": "2026-12-29T23:59:12+00:00",
+        "version": "v2.98.0",
+        "blob_sha": "d6c4f229a5984d043381689c342062ae5340cf71",
+        "retrieved_text_sha256": "85cc2b0ac4705f8b67a5e7662e641c515f4d34da2105c8ccd622642b2e5567e8",
+        "primary": true,
+        "notes": [
+          "git switchは指定されたブランチに移り、作業ツリーとインデックスをそのブランチに合わせる。",
+          "変更を失う場合は既定で操作を中止するが、--discard-changesや--mergeで動作を変えられる。",
+          "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://git-scm.com/docs/git-switch/2.38.0",
+        "discovery_scope": "document family only; discovered version is not used as current evidence",
+        "operator_reviewed_claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+        "operator_review_basis": "同日取得済み版固定公式資料・独立2モデルの一致と今回の公式ページ再照合。本文は変更しない。"
+      },
+      "refresh_evidence": true
+    },
+    "git-16": {
+      "claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+      "evidence": {
+        "source_id": "versioned-18e3beaaa5c5",
+        "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-merge.adoc",
+        "title": "Git git-merge",
+        "locator": "L46–53",
+        "retrieved_at": "2026-12-29T23:59:13+00:00",
+        "version": "v2.98.0",
+        "blob_sha": "5b7b41cd10a8bed333f1ec34c7d1d730eae76f92",
+        "retrieved_text_sha256": "c9a7496b59d400da2b2d68857afb95293d8ae6fcd605aabc0553a13f1aa6eadd",
+        "primary": true,
+        "notes": [
+          "自動解決できない競合がある場合、git mergeは停止し、競合解消後に続行する。",
+          "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://git-scm.com/docs/git-merge/2.48.0",
+        "discovery_scope": "document family only; discovered version is not used as current evidence",
+        "operator_reviewed_claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+        "operator_review_basis": "同日取得済み版固定公式資料・独立2モデルの一致と今回の公式ページ再照合。本文は変更しない。"
+      },
+      "refresh_evidence": true
+    }
+  }
+}

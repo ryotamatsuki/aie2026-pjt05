@@ -1,0 +1,29 @@
+name: RC5 actual lecture source rediscovery
+on:
+  push:
+    branches: [release/pjt05-rc5]
+    paths: ['evaluation/rc5-run.request']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Discover and revalidate approved sources
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: python -m evaluation.rc5_live --out /tmp/rc5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc5-source-review
+          path: /tmp/rc5
+          retention-days: 14

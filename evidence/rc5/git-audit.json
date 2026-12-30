@@ -1,0 +1,713 @@
+{
+  "topic": "git",
+  "checked_date": "2026-12-30",
+  "source_mode": "operator-assisted official web document review, not Tavily/Gemini live rerun; paraphrased notes; no source bytes stored",
+  "distribution_ready": false,
+  "slides": [
+    {
+      "slide": 1,
+      "secondary_priority_counts": {
+        "other_required": 1,
+        "recommended": 5,
+        "reference": 5
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "state": "unchanged",
+      "reason": "表紙・到達目標・まとめの構成を確認。本文対応表の独立した事実主張なし。",
+      "sources": []
+    },
+    {
+      "slide": 2,
+      "secondary_priority_counts": {
+        "recommended": 12,
+        "other_required": 3,
+        "reference": 6
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "state": "unchanged",
+      "reason": "表紙・到達目標・まとめの構成を確認。本文対応表の独立した事実主張なし。",
+      "sources": []
+    },
+    {
+      "slide": 3,
+      "secondary_priority_counts": {
+        "recommended": 7,
+        "reference": 8,
+        "body_checked": 1,
+        "other_required": 2
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-01",
+      "claim": "Gitは変更履歴を管理するツールであり、GitHubはGitリポジトリを公開し共有するためのプラットフォームです。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "Gitの履歴管理とGitHubのホスティング・共有を確認。",
+      "sources": [
+        {
+          "title": "About Git",
+          "url": "https://docs.github.com/en/get-started/using-git/about-git",
+          "locator": "About Git",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 4,
+      "secondary_priority_counts": {
+        "recommended": 7,
+        "reference": 8,
+        "body_checked": 1,
+        "other_required": 2
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-02",
+      "claim": "Gitリポジトリとは、プロジェクトのファイルとその変更履歴をすべて記録・保存しておく場所のことです。",
+      "old_verdict": "支持される",
+      "state": "review",
+      "reason": "コミットに含めたファイルの時点と履歴を保存する。全作業ファイル・全変更が自動記録されるという意味ではないため、全てという表現は要確認。",
+      "sources": [
+        {
+          "title": "Git tutorial",
+          "url": "https://git-scm.com/docs/gittutorial",
+          "locator": "DESCRIPTION; What we’ll be doing; Step 4",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 5,
+      "secondary_priority_counts": {
+        "recommended": 11,
+        "reference": 9,
+        "body_required": 1,
+        "other_required": 4
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-03",
+      "claim": "git initコマンドで新規リポジトリを作成し、git cloneコマンドで既存リポジトリの複製をローカルに作成できます。",
+      "old_verdict": "確認できない",
+      "state": "unchanged",
+      "reason": "initで初期化、cloneで既存リポジトリを取得する記述がある。",
+      "sources": [
+        {
+          "title": "Git tutorial",
+          "url": "https://git-scm.com/docs/gittutorial",
+          "locator": "Step 4; More useful Git commands",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 6,
+      "secondary_priority_counts": {
+        "recommended": 12,
+        "reference": 8,
+        "body_checked": 1,
+        "other_required": 5
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-04",
+      "claim": "Gitのステージングエリアは、次に実行するコミットに含めたい変更内容をあらかじめ選別しておくための場所です。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "コミット対象をaddで選んでから保存する。",
+      "sources": [
+        {
+          "title": "Git tutorial",
+          "url": "https://git-scm.com/docs/gittutorial",
+          "locator": "Step 5",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 7,
+      "secondary_priority_counts": {
+        "recommended": 12,
+        "reference": 9,
+        "body_checked": 1,
+        "other_required": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-05",
+      "claim": "git statusコマンドを使用することで、作業中のファイルやステージングエリアにおける現在の状態を確認できます。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "現在の状態と未ステージの変更を確認できる。",
+      "sources": [
+        {
+          "title": "Git tutorial",
+          "url": "https://git-scm.com/docs/gittutorial",
+          "locator": "git status is very important; Step 6",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 8,
+      "secondary_priority_counts": {
+        "recommended": 12,
+        "reference": 9,
+        "body_required": 1,
+        "other_required": 3
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-06",
+      "claim": "git diffで作業ツリーとステージの差分を確認し、オプションで--stagedを指定すればステージ済みの差分が表示されます。",
+      "old_verdict": "確認できない",
+      "state": "unchanged",
+      "reason": "通常の差分とステージ済み変更の比較先を区別できる。",
+      "sources": [
+        {
+          "title": "Git diff",
+          "url": "https://git-scm.com/docs/git-diff",
+          "locator": "DESCRIPTION; --staged",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 9,
+      "secondary_priority_counts": {
+        "recommended": 8,
+        "reference": 8,
+        "body_checked": 1,
+        "other_required": 15
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-07",
+      "claim": "git addコマンドにファイルパスを指定して実行することで、特定のファイルの変更内容をステージングエリアへ追加できます。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "ファイル指定の追加を示す。ステージングの対象範囲は指定時点の内容。",
+      "sources": [
+        {
+          "title": "Git tutorial",
+          "url": "https://git-scm.com/docs/gittutorial",
+          "locator": "Step 7a",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 10,
+      "secondary_priority_counts": {
+        "recommended": 12,
+        "reference": 9,
+        "body_checked": 1,
+        "other_required": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-08",
+      "claim": "git commitコマンドを実行すると、ステージングエリアに準備された変更内容が新たなコミット履歴として記録されます。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "追加してからコミットする標準操作を確認。",
+      "sources": [
+        {
+          "title": "Git tutorial",
+          "url": "https://git-scm.com/docs/gittutorial",
+          "locator": "Step 5",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 11,
+      "secondary_priority_counts": {
+        "recommended": 12,
+        "reference": 9,
+        "body_checked": 1,
+        "other_required": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-09",
+      "claim": "範囲を省略したgit logは、HEADから到達できるコミットの履歴を表示します。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "範囲未指定時の開始点はHEAD。",
+      "sources": [
+        {
+          "title": "Git log",
+          "url": "https://git-scm.com/docs/git-log",
+          "locator": "DESCRIPTION; SYNOPSIS",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 12,
+      "secondary_priority_counts": {
+        "recommended": 11,
+        "reference": 8,
+        "body_required": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-10",
+      "claim": "Gitのブランチは特定のコミットを指し示すポインタであり、そこから独立した作業を可能にします。",
+      "old_verdict": "確認できない",
+      "state": "review",
+      "reason": "ブランチ先端のコミットは確認できる。独立した作業という説明は作業ツリーの状態にも依存。",
+      "sources": [
+        {
+          "title": "Git branch",
+          "url": "https://git-scm.com/docs/git-branch",
+          "locator": "DESCRIPTION",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 13,
+      "secondary_priority_counts": {
+        "recommended": 12,
+        "reference": 9,
+        "body_checked": 1,
+        "other_required": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-11",
+      "claim": "git switch -cコマンドを使用することで、新規にブランチを作成し、即座に切り替えることができます。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "作成して切り替える選択肢がある。",
+      "sources": [
+        {
+          "title": "Git switch",
+          "url": "https://git-scm.com/docs/git-switch",
+          "locator": "DESCRIPTION; -c",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 14,
+      "secondary_priority_counts": {
+        "recommended": 9,
+        "reference": 8,
+        "body_required": 1,
+        "other_required": 2
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-12",
+      "claim": "git switchコマンドを使うことで、既に存在している特定のブランチへと作業を切り替えることが可能です。",
+      "old_verdict": "確認できない",
+      "state": "unchanged",
+      "reason": "指定したブランチへ切替。いまの取得許可済み固定版とも一致。",
+      "sources": [
+        {
+          "title": "Git switch",
+          "url": "https://git-scm.com/docs/git-switch",
+          "locator": "DESCRIPTION",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 15,
+      "secondary_priority_counts": {
+        "recommended": 9,
+        "reference": 8,
+        "body_required": 1,
+        "other_required": 2
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-13",
+      "claim": "リモートとは、共同開発を行う際にデータをやり取りするための、外部リポジトリを参照する設定のことです。",
+      "old_verdict": "確認できない",
+      "state": "review",
+      "reason": "追跡対象リポジトリとURLの管理という定義。共同作業用途は教程のpush節で補足できるが説明の範囲は要確認。",
+      "sources": [
+        {
+          "title": "Git remote",
+          "url": "https://git-scm.com/docs/git-remote",
+          "locator": "DESCRIPTION; add",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 16,
+      "secondary_priority_counts": {
+        "recommended": 12,
+        "reference": 9,
+        "body_required": 1,
+        "other_required": 3
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-14",
+      "claim": "git fetchコマンドを実行すると、リモートの最新情報を取得しますが、通常は現在のブランチには統合されません。",
+      "old_verdict": "確認できない",
+      "state": "unchanged",
+      "reason": "リモートの参照・オブジェクトを取得する。通常は統合操作と別。",
+      "sources": [
+        {
+          "title": "Git fetch",
+          "url": "https://git-scm.com/docs/git-fetch",
+          "locator": "DESCRIPTION",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 17,
+      "secondary_priority_counts": {
+        "recommended": 12,
+        "reference": 9,
+        "body_checked": 1,
+        "other_required": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-15",
+      "claim": "git pushコマンドは、ローカルで作成したGitオブジェクトを送信し、リモート側の参照先を更新します。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "遠隔の参照更新と必要なデータ送付。",
+      "sources": [
+        {
+          "title": "Git push",
+          "url": "https://git-scm.com/docs/git-push",
+          "locator": "DESCRIPTION",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 18,
+      "secondary_priority_counts": {
+        "recommended": 9,
+        "reference": 8,
+        "body_required": 1,
+        "other_required": 2
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-16",
+      "claim": "Gitにおいて自動的な競合解決ができない場合は、手動による調整をユーザーに求める仕組みになっています。",
+      "old_verdict": "確認できない",
+      "state": "unchanged",
+      "reason": "自動解決できない競合は解消まで停止。固定版の根拠とも一致。",
+      "sources": [
+        {
+          "title": "Git merge",
+          "url": "https://git-scm.com/docs/git-merge",
+          "locator": "HOW CONFLICTS ARE PRESENTED; DESCRIPTION",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 19,
+      "secondary_priority_counts": {
+        "recommended": 9,
+        "reference": 8,
+        "body_checked": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-17",
+      "claim": "フォークとは、元のリポジトリと関連付けられた、自分専用のコピーリポジトリのことです。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "元とつながった別リポジトリ。",
+      "sources": [
+        {
+          "title": "GitHub Forks",
+          "url": "https://docs.github.com/en/pull-requests/reference/forks",
+          "locator": "What makes forks distinct from branches",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 20,
+      "secondary_priority_counts": {
+        "recommended": 5,
+        "reference": 8,
+        "body_checked": 1,
+        "other_required": 4
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-18",
+      "claim": "フォークしたリポジトリは独立しており、独自の権限や設定を持つことが可能です。",
+      "old_verdict": "支持される",
+      "state": "review",
+      "reason": "個別設定を持てるが、フォークネットワークの可視性や権限継承の制約がある。独立を無制約と解釈させない。",
+      "sources": [
+        {
+          "title": "GitHub Forks",
+          "url": "https://docs.github.com/en/pull-requests/reference/forks",
+          "locator": "Permissions of forks; Visibility of forks",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 21,
+      "secondary_priority_counts": {
+        "recommended": 12,
+        "reference": 8,
+        "body_checked": 1,
+        "other_required": 3
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-19",
+      "claim": "プルリクエストは、特定のブランチで行った変更を、別のブランチへ反映するよう依頼する機能です。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "ブランチ間の変更の提案・レビューを確認。",
+      "sources": [
+        {
+          "title": "GitHub About pull requests",
+          "url": "https://docs.github.com/en/pull-requests/get-started/about-pull-requests",
+          "locator": "About pull requests",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 22,
+      "secondary_priority_counts": {
+        "recommended": 10,
+        "reference": 8,
+        "body_required": 1,
+        "other_required": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-20",
+      "claim": "プルリクエストには、統合先の「base」ブランチと、変更が含まれる「head」ブランチがあります。",
+      "old_verdict": "確認できない",
+      "state": "unchanged",
+      "reason": "baseとcompare/headの役割を確認。",
+      "sources": [
+        {
+          "title": "GitHub Quickstart for pull requests",
+          "url": "https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart",
+          "locator": "Creating the pull request",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 23,
+      "secondary_priority_counts": {
+        "recommended": 9,
+        "reference": 8,
+        "body_checked": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-21",
+      "claim": "GitHub上のプルリクエスト画面から、具体的な変更差分やコミット履歴を詳細に確認できます。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "コミット履歴とファイル差分のタブがある。",
+      "sources": [
+        {
+          "title": "GitHub About pull requests",
+          "url": "https://docs.github.com/en/pull-requests/get-started/about-pull-requests",
+          "locator": "Key parts of a pull request",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 24,
+      "secondary_priority_counts": {
+        "recommended": 7,
+        "reference": 8,
+        "body_checked": 1,
+        "other_required": 2
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-22",
+      "claim": "GitHub flowでは、同一作業ブランチへの追加コミットが、自動的にプルリクエストへ反映されます。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "追加コミットをpushすると対応PRが更新される。",
+      "sources": [
+        {
+          "title": "GitHub flow",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+          "locator": "Address review comments",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 25,
+      "secondary_priority_counts": {
+        "recommended": 7,
+        "reference": 8,
+        "body_checked": 1,
+        "other_required": 2
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-23",
+      "claim": "GitHub flowにおいて、関係者の合意が得られた変更は、プルリクエストから直接取り込めます。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "承認後の統合。ブランチ保護など条件に従う。",
+      "sources": [
+        {
+          "title": "GitHub flow",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+          "locator": "Merge your pull request",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 26,
+      "secondary_priority_counts": {
+        "recommended": 11,
+        "reference": 8,
+        "body_required": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-24",
+      "claim": "共有された変更内容は、該当するGitHubリポジトリと作業ブランチを開くことで確認可能です。",
+      "old_verdict": "確認できない",
+      "state": "review",
+      "reason": "リポジトリでファイルを閲覧できる。作業ブランチ切替の全手順はこの節だけでは確認できない。",
+      "sources": [
+        {
+          "title": "GitHub Viewing and understanding files",
+          "url": "https://docs.github.com/en/repositories/working-with-files/using-files/viewing-and-understanding-files",
+          "locator": "Viewing and understanding files",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 27,
+      "secondary_priority_counts": {
+        "recommended": 9,
+        "reference": 8,
+        "body_checked": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-25",
+      "claim": "作業ブランチの変更をGitHub上で閲覧するには、あらかじめ変更内容をリモートへ送信してください。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "ローカル変更を共有するにはpushが必要。Web上で直接編集した場合とは区別。",
+      "sources": [
+        {
+          "title": "GitHub flow",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+          "locator": "Create a branch; Make changes",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 28,
+      "secondary_priority_counts": {
+        "recommended": 13,
+        "reference": 8,
+        "body_checked": 1,
+        "other_required": 5
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-26",
+      "claim": ".gitignoreは未追跡ファイルを除外しますが、既に追跡されているファイルには適用されません。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "追跡されていないファイルが対象。すでに追跡済みのファイルには効かない。",
+      "sources": [
+        {
+          "title": "Git ignore",
+          "url": "https://git-scm.com/docs/gitignore",
+          "locator": "DESCRIPTION; NOTES",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 29,
+      "secondary_priority_counts": {
+        "recommended": 9,
+        "reference": 8,
+        "body_checked": 1
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "claim_id": "git-27",
+      "claim": "GitHub flowは、ブランチ、コミット、プルリクエストを組み合わせて変更を共有・確認します。",
+      "old_verdict": "支持される",
+      "state": "unchanged",
+      "reason": "ブランチ・コミット・PRのレビューと統合の流れ。",
+      "sources": [
+        {
+          "title": "GitHub flow",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+          "locator": "GitHub flow",
+          "checked_date": "2026-12-30",
+          "method": "public official page via web search/read; no direct bulk retrieval or source text storage"
+        }
+      ],
+      "body_change_confirmed": false
+    },
+    {
+      "slide": 30,
+      "secondary_priority_counts": {
+        "recommended": 5,
+        "other_required": 3,
+        "reference": 5
+      },
+      "secondary_state": "RC4監査継承。図表・ノート・演習の全事実を新規独立裁定したとは扱わず、残る要確認を保持。",
+      "state": "unchanged",
+      "reason": "表紙・到達目標・まとめの構成を確認。本文対応表の独立した事実主張なし。",
+      "sources": []
+    }
+  ]
+}
