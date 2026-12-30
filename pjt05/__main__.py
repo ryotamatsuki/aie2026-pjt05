@@ -13,6 +13,9 @@ from .visuals import load_visuals, select_visuals
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == 'reference':
+        from .reference import cli
+        return cli(sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] == 'compare':
         from .compare import cli
         return cli(sys.argv[2:])
