@@ -1,6 +1,6 @@
 # PJT05 講義資料作成支援ツール
 
-## 提出候補 RC7 ｜ 講師が加えた内容を保護して必要箇所だけ更新
+## 提出版 RC7（再現手順修正済み） ｜ 講師が加えた内容を保護して必要箇所だけ更新
 
 [査読指摘とセルフチェック](evidence/rc7/check.md) ｜ [出典・判定80件](evidence/rc7/sources.json) ｜ [重複除外の明細](evidence/rc7/overlap.json)
 
@@ -8,18 +8,19 @@
 
 ### 講座内の最終成果を再現する
 
-Python 3.12以上、LibreOffice Impress、Git、Noto CJK、隔離実行が可能なLinuxを使用。公開デモの手順は後段。講座内ZIPを展開し、展開先を `B`、講座配布の原本2点とテンプレートのパスを指定します。リポジトリ直下で実行。原本とテンプレートは再配布対象外です。新しい出力先を指定してください。
+Python 3.12以上、LibreOffice Impress、Git、Noto CJK、隔離実行が可能なLinuxを使用。公開デモの手順は後段。講座内ZIPを展開し、展開先を `B`、講座配布の原本2点とテンプレートのパスを指定します。リポジトリ直下で実行。原本とテンプレートは再配布対象外です。出力はリポジトリ外の新規ディレクトリに限定します。下記の例では、親ディレクトリに一時作業場所を作ります。再実行時は WORK の作成からやり直してください。
 
 ```bash
 python -m pip install -r requirements.txt -r requirements-reference.txt Pillow
 B=/path/to/unpacked
-python -m evaluation.rc7.replay --bundle "$B/inputs" --out ./replayed \
+WORK=$(mktemp -d ../pjt05.XXXXXXXX) || exit 1
+python -m evaluation.rc7.replay --bundle "$B/inputs" --out "$WORK/replayed" \
   --template /path/to/course-template.pptx \
   --git-original '/path/to/01_Git・GitHub_講義資料.pdf' \
   --agents-original '/path/to/第3回 講義資料.pdf'
-python -m evaluation.rc7.audit ./replayed ./recomputed
-cmp evidence/rc7/sources.json ./recomputed/sources.json
-cmp evidence/rc7/overlap.json ./recomputed/overlap.json
+python -m evaluation.rc7.audit "$WORK/replayed" "$WORK/recomputed"
+cmp evidence/rc7/sources.json "$WORK/recomputed"/sources.json
+cmp evidence/rc7/overlap.json "$WORK/recomputed"/overlap.json
 python -m unittest discover -s tests
 PJT05_TEST_TEMPLATE=/path/to/course-template.pptx python -m unittest discover -s tests
 ```

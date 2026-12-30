@@ -46,3 +46,22 @@ class Integrity(unittest.TestCase):
         from evaluation.rc7.replay import validate
         with self.assertRaisesRegex(ValueError,'ハッシュ'):
             validate({'record':Path(__file__)},{'record':'0'*64})
+
+    def test_replay_rejects_internal_output_before_writes(self):
+        from evaluation.rc7 import replay
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve() / "repo"
+            root.mkdir()
+            link = root.parent / "alias"
+            link.symlink_to(root, target_is_directory=True)
+            with patch.object(replay.compare, "ROOT", root):
+                for dest in (root / "replay", link / "replay", root):
+                    argv = ["replay", "--out", str(dest), "--bundle", tmp,
+                            "--template", tmp, "--git-original", tmp, "--agents-original", tmp]
+                    with self.subTest(dest=dest), patch("sys.argv", argv), patch.object(replay, "validate") as validate:
+                        with self.assertRaisesRegex(ValueError, "リポジトリ外"):
+                            replay.main()
+                        validate.assert_not_called()
+                        self.assertEqual(list(root.iterdir()), [])

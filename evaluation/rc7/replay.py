@@ -12,7 +12,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('bundle','out','template','git-original','agents-original'):
         p.add_argument('--'+name,required=True,type=Path)
-    a=p.parse_args();d=a.bundle.resolve();o=a.out.resolve()
+    a=p.parse_args();d=a.bundle.resolve();o=compare.safe_out(a.out)
     files={n:d/n for n in ('agents.json','git.json','visuals.json','git-mapping.json','agents-mapping.json','live.json')}
     files.update(template=a.template.resolve(),git_original=a.git_original.resolve(),agents_original=a.agents_original.resolve())
     validate(files,core.read_json(ROOT/'evidence/rc7/inputs.json'))
