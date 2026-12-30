@@ -74,6 +74,13 @@ def lesson_row(card, item, position, *, after_update=False):
     if after_update:
         review.append('部分更新後の本文と出典です。演習・発問の適合性は講師が再確認してください。')
     sources = [source_ref(source['source_id'],source)]
+    for fact in card.get('fact_supplements', []):
+        ref = source_ref(fact['source_id'], fact['source'])
+        if fact['status'] not in STATUSES or not fact.get('reason') or not fact.get('claim'):
+            raise ValueError('補足事実の判定・理由・本文が必要です')
+        review.append(f"補足事実 [{ref['source_id']}] {fact['status']}：{fact['claim']} ／ {fact['reason']}")
+        if ref not in sources:
+            sources.append(ref)
     return {'slide_id':position['slide_id'],'slide_number':position['slide_number'],
             'slide_title':item['slide_title'],'claim_id':card['id'],
             'claim':item['claim'],'verdict':item['verdict'],'exercise':card['exercise'],'check':card['check'],
@@ -212,7 +219,7 @@ def check_note(slide,row,item=None):
         if any(row[k]!=item[k] for k in ('slide_title','claim','verdict')):
             raise ValueError('ノートの本文・判定が主張対応表と一致しません')
         source=item['evidence']
-        if row['sources']!=[source_ref(source['source_id'],source)]:
+        if not row['sources'] or row['sources'][0]!=source_ref(source['source_id'],source):
             raise ValueError('ノート出典が主張対応表と一致しません')
 
 

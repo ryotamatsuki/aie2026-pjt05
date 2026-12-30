@@ -1,0 +1,81 @@
+{
+  "calls": 8,
+  "checked_at": "2026-12-30T07:51:53.338743+00:00",
+  "rows": {
+    "https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md": {
+      "matched": false,
+      "urls": [
+        "https://github.com/openclaw/openclaw/blob/main/docs/concepts/memory.md",
+        "https://github.com/openclaw/openclaw/blob/v2026.3.2/docs/concepts/memory.md",
+        "https://github.com/openclaw/openclaw/blob/v2026.11.12/docs/concepts/memory.md",
+        "https://github.com/openclaw/docs/blob/main/docs/zh-CN/concepts/memory.md",
+        "https://github.com/openclaw/openclaw/raw/refs/heads/main/docs/concepts/memory.md"
+      ]
+    },
+    "https://docs.stripe.com/api/idempotent_requests": {
+      "matched": true,
+      "urls": [
+        "https://docs.stripe.com/api/idempotent_requests",
+        "https://docs.stripe.com/api/idempotent_requests.md"
+      ]
+    },
+    "https://www.nano-editor.org/dist/v8/cheatsheet.html": {
+      "matched": true,
+      "urls": [
+        "https://www.nano-editor.org/dist/v8/cheatsheet.html",
+        "https://www.nano-editor.org/dist/v3/cheatsheet.html",
+        "https://www.nano-editor.org/dist/v9/cheatsheet.html",
+        "https://www.nano-editor.org/dist/v7/cheatsheet.html",
+        "https://www.nano-editor.org/dist/v5/cheatsheet.html"
+      ]
+    },
+    "https://composio.dev/content/deepseek-harness-vd-pi-agent": {
+      "matched": true,
+      "urls": [
+        "https://composio.dev/content/deepseek-harness-vd-pi-agent",
+        "https://composio.dev/content/best-agent-harness-deepseek-v4-flash",
+        "https://composio.dev/toolkits/vercel/framework/deepseek"
+      ]
+    },
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs": {
+      "matched": false,
+      "urls": [
+        "https://platform.claude.com/docs/ja/build-with-claude/structured-outputs",
+        "https://platform.claude.com/docs/en/docs/build-with-claude/structured-outputs",
+        "https://platform.claude.com/docs/ko/build-with-claude/structured-outputs",
+        "https://platform.claude.com/en/docs/build-with-claude/structured-outputs"
+      ]
+    },
+    "https://sakana.ai/dgm/": {
+      "matched": true,
+      "urls": [
+        "https://sakana.ai/dgm-jp",
+        "https://sakana.ai/dgm",
+        "https://sakana.ai/careers/developer-marketing-manager",
+        "https://sakana.ai/rsi-lab",
+        "https://sakana.ai/api-platform"
+      ]
+    },
+    "https://www.anthropic.com/institute/recursive-self-improvement": {
+      "matched": true,
+      "urls": [
+        "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+        "https://www.anthropic.com/research/working-papers/2026-04",
+        "https://www.anthropic.com/news/piloting-a-speed-limit",
+        "https://www.anthropic.com/news/anthropic-institute-agenda",
+        "https://www.anthropic.com/institute/recursive-self-improvement"
+      ]
+    },
+    "https://code.claude.com/docs/en/agent-sdk/overview": {
+      "matched": true,
+      "urls": [
+        "https://code.claude.com/docs/zh-CN/agent-sdk/overview",
+        "https://code.claude.com/docs/zh-TW/agent-sdk/overview",
+        "https://code.claude.com/docs/en/agent-sdk/overview",
+        "https://code.claude.com/docs/ko/agent-sdk/overview",
+        "https://code.claude.com/docs/en/agent-sdk/input-and-output"
+      ]
+    }
+  },
+  "scope": "public metadata only"
+}

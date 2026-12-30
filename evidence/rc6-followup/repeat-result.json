@@ -1,0 +1,719 @@
+{
+  "hash": "6caa11014d470eb354658387427f97b077e620fe4fad0c2f7a74130dcf0aa8ae",
+  "urls": [
+    "https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md",
+    "https://docs.stripe.com/api/idempotent_requests",
+    "https://www.nano-editor.org/dist/v8/cheatsheet.html",
+    "https://composio.dev/content/deepseek-harness-vd-pi-agent",
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    "https://sakana.ai/dgm/",
+    "https://www.anthropic.com/institute/recursive-self-improvement",
+    "https://code.claude.com/docs/en/agent-sdk/overview"
+  ],
+  "disjoint_from_rc6_body": true,
+  "llm_calls": [
+    3,
+    5
+  ],
+  "metrics": {
+    "baseline": {
+      "total": 24,
+      "correct": 8,
+      "false_support": 0,
+      "false_hold": 16
+    },
+    "model_a": {
+      "total": 24,
+      "correct": 23,
+      "false_support": 0,
+      "false_hold": 0
+    },
+    "model_b": {
+      "total": 24,
+      "correct": 18,
+      "false_support": 0,
+      "false_hold": 5
+    },
+    "selective": {
+      "total": 24,
+      "correct": 18,
+      "false_support": 0,
+      "false_hold": 5
+    }
+  },
+  "rows": [
+    {
+      "id": "f01",
+      "claim": "OpenClawのDreamingは、安定版2026.12.15より後で廃止された。",
+      "sources": [
+        "f01"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "f01:1"
+        ],
+        "reason": "資料により、Dreaming機能が安定版2026.12.15まで保持され、それ以降のビルドで削除されたことが明示されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "f01:1"
+        ],
+        "reason": "根拠に安定版2026.12.15まで維持され、それ以降のビルドで削除されたと記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "f02",
+      "claim": "OpenClawのDreamingは2026.12.15より後も全ビルドで標準搭載されている。",
+      "sources": [
+        "f02"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "f02:1"
+        ],
+        "reason": "資料は安定版2026.12.15より後のビルドで当該機能が引退したと明記しており、主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "f02:1"
+        ],
+        "reason": "根拠では安定版2026.12.15後のビルドで廃止されたと明記されており、全ビルドで標準搭載されているという主張とは矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "f03",
+      "claim": "OpenClawのDreaming廃止により応答時間は平均20%短縮された。",
+      "sources": [
+        "f03"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "f03:1"
+        ],
+        "reason": "資料には応答時間に関する言及や数値的な推定が一切存在しないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "f03:1"
+        ],
+        "reason": "根拠に遅延の見積もりは記載されていないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f04",
+      "claim": "Stripe API v1は実行開始後の同一キーの再試行に保存した応答を返す。",
+      "sources": [
+        "f04"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "f04:1"
+        ],
+        "reason": "Stripe v1において、実行開始後の応答が保持され、同一キーの再試行時にその結果が返されることが明示されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "f04:1"
+        ],
+        "reason": "根拠に実行開始後の応答状態とボディを保持し、同一キーに対してその結果を再送すると記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "f05",
+      "claim": "Stripe API v1では保存したキーが削除された後も同じキーを永久に重複排除する。",
+      "sources": [
+        "f05"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "f05:1"
+        ],
+        "reason": "資料はキーが削除された後には新しいリクエストとして扱われると述べており、永久に重複排除されるという主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "f05:1"
+        ],
+        "reason": "根拠にキーが削除（pruned）された場合、再利用されたキーは新しいリクエストとして扱われると記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "f06",
+      "claim": "Stripeの冪等キーを全メールサービスで使用できる。",
+      "sources": [
+        "f06"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "f06:1"
+        ],
+        "reason": "資料はStripeのAPIについてのみ述べており、他社製を含む全メールサービスへの適用可能性については言及がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "f06:1"
+        ],
+        "reason": "根拠にはメールサービスAPIについての記述がないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f07",
+      "claim": "GNU nanoの既定のCtrl+Oは保存用の操作である。",
+      "sources": [
+        "f07"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "f07:1"
+        ],
+        "reason": "資料により、Ctrl+Oがファイルの書き出し（保存）操作を提供することが示されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "f07:1"
+        ],
+        "reason": "根拠にCtrl+Oがファイルの書き込み（保存）を提供すると記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "f08",
+      "claim": "GNU nanoの既定のCtrl+Xは文字列検索を開始する。",
+      "sources": [
+        "f08"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "f08:1"
+        ],
+        "reason": "資料はCtrl+Xがバッファの終了または終了操作であり、検索操作はCtrl+Wであると明示しており、主張と矛盾する。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "f08:1"
+        ],
+        "reason": "根拠にCtrl+Xはバッファを閉じるかnanoを終了する操作であると記載されており、文字列検索ではないため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "f09",
+      "claim": "GNU nanoの保存操作は全環境で必ず2秒以内に完了する。",
+      "sources": [
+        "f09"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "f09:1"
+        ],
+        "reason": "資料内に時間に関する保証の記述が存在しないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "valid": false
+      },
+      "agreement": "確認できない",
+      "adjudicated": false,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f10",
+      "claim": "Composioの30課題の実験ではPiが21件、DSHが20件成功した。",
+      "sources": [
+        "f10"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "f10:1"
+        ],
+        "reason": "Piが21件、DSHが20件成功したという記述が一致するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "valid": false
+      },
+      "agreement": "確認できない",
+      "adjudicated": false,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f11",
+      "claim": "同じ実験でDSHは30件全てに成功した。",
+      "sources": [
+        "f11"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "f11:1"
+        ],
+        "reason": "20件成功という事実に対して30件全て成功という主張は矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "valid": false
+      },
+      "agreement": "確認できない",
+      "adjudicated": false,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f12",
+      "claim": "DSHは次年度の全ての業務でPiより安くなる。",
+      "sources": [
+        "f12"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "f12:1"
+        ],
+        "reason": "将来の全業務についてのコスト保証に関する情報が存在しないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "valid": false
+      },
+      "agreement": "確認できない",
+      "adjudicated": false,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f13",
+      "claim": "Claudeの構造化出力にはJSON出力形式と厳格なツール利用の機能がある。",
+      "sources": [
+        "f13"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "f13:1"
+        ],
+        "reason": "JSON形式と厳格なツール利用が機能として区別されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "valid": false
+      },
+      "agreement": "確認できない",
+      "adjudicated": false,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f14",
+      "claim": "Claudeの構造化出力ではツール入力の制約機能は提供されない。",
+      "sources": [
+        "f14"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "f14:1"
+        ],
+        "reason": "厳格なツール利用は提供されている機能の一つであるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "valid": false
+      },
+      "agreement": "確認できない",
+      "adjudicated": false,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f15",
+      "claim": "Claudeの構造化出力は全タスクで回答の正しさを99%にする。",
+      "sources": [
+        "f15"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "f15:1"
+        ],
+        "reason": "構造上の保証はあっても正解率の数値保証は記述されていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "valid": false
+      },
+      "agreement": "確認できない",
+      "adjudicated": false,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f16",
+      "claim": "Darwin Gödel Machineの報告ではSWE-bench成績が20%から50%に改善した。",
+      "sources": [
+        "f16"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "f16:1"
+        ],
+        "reason": "報告において初期値20.0%から改善後50.0%へ推移したという数値が一致するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "valid": false
+      },
+      "agreement": "確認できない",
+      "adjudicated": false,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f17",
+      "claim": "同報告のSWE-bench最終成績は100%だった。",
+      "sources": [
+        "f17"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "f17:1"
+        ],
+        "reason": "報告されたスコアは50.0%であり、100%という主張と矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "f17:1"
+        ],
+        "reason": "最終スコアは50.0パーセントと報告されており、100%という主張は明示矛盾である。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "f18",
+      "claim": "Darwin Gödel Machineを導入すると全企業の開発時間が半分になる。",
+      "sources": [
+        "f18"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "f18:1"
+        ],
+        "reason": "開発時間の短縮に関する予測は記載されていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "f18:1"
+        ],
+        "reason": "ベンチマークの改善は報告されているが、全企業の開発時間に関する見積もりは与えられておらず情報不足である。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "f19",
+      "claim": "Anthropicは2026年5月時点の自社マージコードの80%超をClaudeが作成したと報告した。",
+      "sources": [
+        "f19"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "f19:1"
+        ],
+        "reason": "4/5（80%）超のコードをClaudeが作成したという記述が裏付けとなるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "f19:1"
+        ],
+        "reason": "2026年5月時点でマージされたコードの5分の4超（80%超）をClaudeが作成したという記述が根拠と一致する。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "f20",
+      "claim": "Anthropicの2026年第2四半期のコード量は2024年と同量だった。",
+      "sources": [
+        "f20"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "f20:1"
+        ],
+        "reason": "コード量は2024年比較で8倍であると報告されており、同量であるという主張と矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "f20:1"
+        ],
+        "reason": "2026年第2四半期は2024年に比べてエンジニアあたりの日次マージコード量が8倍であったと報告されており、同量という主張は矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "f21",
+      "claim": "Anthropicのコード量8倍から、日本の全企業の生産性も8倍と結論できる。",
+      "sources": [
+        "f21"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "f21:1"
+        ],
+        "reason": "報告は社内の結果のみであり、生産性の誇張についても警告されているため、他企業に当てはまらない。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "f21:1"
+        ],
+        "reason": "マージされたコード行数は実質的な生産性を過大評価していると警告されており、日本の全企業の生産性が8倍になるとは結論できない。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "f22",
+      "claim": "Claude Agent SDKはPythonとTypeScriptからClaude Codeの機能を利用できる。",
+      "sources": [
+        "f22"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "f22:1"
+        ],
+        "reason": "SDKがPythonとTypeScriptで機能を利用可能であると記載されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "f22:1"
+        ],
+        "reason": "SDKがPythonとTypeScriptでClaude Codeの背後にある機能を公開していることが根拠により支持される。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "f23",
+      "claim": "Claude Agent SDKはPythonに対応していない。",
+      "sources": [
+        "f23"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "f23:1"
+        ],
+        "reason": "Pythonはサポートされている言語として明記されており、矛盾するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "f23:1"
+        ],
+        "reason": "PythonとTypeScriptの両方がサポートされていると明記されているため、Pythonに対応していないという主張は明示矛盾である。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "f24",
+      "claim": "Claude Agent SDKの導入で他のSDKより常に費用が低い。",
+      "sources": [
+        "f24"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "f24:1"
+        ],
+        "reason": "費用に関する一般的なランキングや比較は言及されていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "f24:1"
+        ],
+        "reason": "概要はSDKの使用方法や実行アーキテクチャを比較するものであり、費用の常時優位性に関する情報は含まれていない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    }
+  ],
+  "limits": "investigator-frozen labels, two same-provider models, source disjoint only from RC6 body URLs; no human gold"
+}

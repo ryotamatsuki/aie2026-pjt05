@@ -760,3 +760,11 @@ python scripts/verify_rc6_browser.py /private/compare/index.html /private/browse
 - `python -m pjt05.modules apply --base BASE.pptx --base-map BASE.json --candidate CANDIDATE.pptx --candidate-map CANDIDATE.json --receipt /private/module-selection.json --output /private/updated`
 - 全体再構成候補と選択適用実証は別。実教材4枚選択、対象外56枚のOOXML部品を維持。講師による承認・作業時間は未測定。
 - 再現記録: [evaluation/rc6](evaluation/rc6/README.md)。原本、配布テンプレート、生成PPTX、提出PDFは公開しない。
+
+### RC6 追加検証（2026-12-30）
+
+- 公式文書の実変更例：OpenClaw Dreaming は stable 2026.12.15 より後、beta 2026.12.18-beta.1 より後では廃止。旧版の設定依存機能と現行仕様を区別する。公開デモを使い、Chromium 161.0.8219.4 の実ブラウザで新旧画像の読込、選択・解除、選択記録ダウンロード、古いハッシュ拒否、対象外パッケージ保持を検証した。[実行記録](https://github.com/ryotamatsuki/aie2026-pjt05/actions/runs/52706991938)。
+- 原本の部分対応19ページは66の論点を個別裁定（支持37、条件付き7、反証2、保留14、仮想例6）。未確認の事例・性能値は教材の断定に採用しない。講座内原本・個別裁定表・生成物は非公開に分離。
+- 本文、図表、演習、講師ノート等の全要素を対象に、元判定と別の裁定をハッシュで結び付ける `python -m pjt05.full_audit --coverage COVERAGE.json --decisions DECISIONS.json --output AUDIT.json`。元判定を上書きせず、未知の要素は保留。講師による配布承認とは別。
+- RC6本文と出典URLが重ならない24問を事前固定し、Tavily・Geminiで2回評価。基準8/24（両回、誤支持0、過剰保留16）、2モデル選択型23/24・18/24（誤支持0・0、過剰保留0・5）。同一提供元の2モデル、調査者による暫定正解ラベルであり、人間の独立採点ではない。1件は根拠不足を反証にした過剰反証。評価の揺れも保持する。明細と再現コード：`evidence/rc6-followup/`、`python -m evaluation.rc6_followup.live --out OUT`（API呼び出しあり、キーは環境変数）。
+- 過去120/108件の凍結集計は変更しない。公開・配布テンプレート回帰は各110件合格。実教材では再構成した旧版に対し現行候補を1枚選択し、対象外の部品はすべて同一。実講師の作業時間は未測定、承認未実施、mainへ未統合。
