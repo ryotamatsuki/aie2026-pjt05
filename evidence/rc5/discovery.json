@@ -1,0 +1,247 @@
+{
+  "mode": "Tavily discovery only, no source body retrieved by Tavily",
+  "calls": {
+    "git": 16,
+    "agents": 4
+  },
+  "rows": [
+    {
+      "topic": "git",
+      "url": "https://docs.github.com/en/get-started/using-git/about-git",
+      "state": "not-matched",
+      "candidates": [
+        "https://docs.github.com/zh/get-started/using-git/about-git",
+        "https://docs.github.com/en/enterprise-server@3.14/get-started/start-your-journey/about-github-and-git",
+        "https://docs.github.com/fr/get-started/using-git/about-git"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://git-scm.com/docs/gittutorial",
+      "state": "not-matched",
+      "candidates": [
+        "https://git-scm.com/docs/gittutorial/2.98.0",
+        "https://git-scm.com/doc/ext.html",
+        "https://git-scm.com/doc/ext",
+        "https://git-scm.com/docs/git/2.33.1"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-diff",
+      "state": "not-matched",
+      "candidates": [
+        "https://git-scm.com/docs/git-diff/2.36.0",
+        "https://git-scm.com/docs/git-diff/2.23.0",
+        "https://git-scm.com/docs/git-diff/2.56.1",
+        "https://git-scm.com/docs/git-diff/2.14.6",
+        "https://git-scm.com/docs/git-diff/2.38.0"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-log",
+      "state": "matched",
+      "candidates": [
+        "https://git-scm.com/docs/git-log",
+        "https://git-scm.com/docs/git-log/2.56.1",
+        "https://git-scm.com/docs/git-log/2.0.5",
+        "https://git-scm.com/docs/git-whatchanged/2.43.0",
+        "https://git-scm.com/docs/git-whatchanged/pt_BR"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-branch",
+      "state": "not-matched",
+      "candidates": [
+        "https://git-scm.com/docs/git-branch/2.13.7",
+        "https://git-scm.com/docs/git-branch/2.54.0",
+        "https://git-scm.com/docs/git-branch.html",
+        "https://git-scm.com/docs/git-branch/2.4.12"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-switch",
+      "state": "not-matched",
+      "candidates": [
+        "https://git-scm.com/docs/git-switch/2.44.0",
+        "https://git-scm.com/docs/git-switch/zh_HANT",
+        "https://git-scm.com/docs/git-switch/zh_HANS-CN",
+        "https://git-scm.com/docs/git-switch.html",
+        "https://git-scm.com/docs/git-switch/fr"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-remote",
+      "state": "not-matched",
+      "candidates": [
+        "https://git-scm.com/docs/git-remote.html",
+        "https://git-scm.com/docs/git-remote/2.6.7",
+        "https://git-scm.com/docs/git-remote/2.35.0",
+        "https://git-scm.com/docs/git-remote/sv",
+        "https://git-scm.com/docs/git-remote/2.18.0"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-fetch",
+      "state": "not-matched",
+      "candidates": [
+        "https://git-scm.com/docs/git-fetch/2.47.3",
+        "https://git-scm.com/docs/git-http-fetch/ru"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-push",
+      "state": "not-matched",
+      "candidates": [
+        "https://git-scm.com/docs/git-push/2.56.0",
+        "https://git-scm.com/docs/git-push/2.51.0",
+        "https://git-scm.com/docs/git-push/zh_HANS-CN",
+        "https://git-scm.com/docs/git-push/2.45.0",
+        "https://git-scm.com/docs/git-push/2.4.12"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://git-scm.com/docs/git-merge",
+      "state": "not-matched",
+      "candidates": [
+        "https://git-scm.com/docs/git-merge/sv",
+        "https://git-scm.com/docs/git-merge/2.48.0",
+        "https://git-scm.com/docs/git-merge/2.56.1",
+        "https://git-scm.com/docs/git-merge-base/2.0.5",
+        "https://git-scm.com/docs/git-merge/2.50.0"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://docs.github.com/en/pull-requests/reference/forks",
+      "state": "matched",
+      "candidates": [
+        "https://docs.github.com/en/pull-requests/reference",
+        "https://docs.github.com/en/enterprise-server@3.20/pull-requests/reference",
+        "https://docs.github.com/en/pull-requests/reference/forks"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://docs.github.com/en/pull-requests/get-started/about-pull-requests",
+      "state": "matched",
+      "candidates": [
+        "https://docs.github.com/en/pull-requests/get-started/about-pull-requests",
+        "https://docs.github.com/en/enterprise-server@3.21/pull-requests/get-started/about-pull-requests",
+        "https://docs.github.com/en/enterprise-server@3.11/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+        "https://docs.github.com/en/pull-requests/get-started"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart",
+      "state": "matched",
+      "candidates": [
+        "https://docs.github.com/ja/pull-requests/get-started/pull-request-quickstart",
+        "https://docs.github.com/en/pull-requests/get-started/pull-request-quickstart",
+        "https://docs.github.com/zh/pull-requests/get-started/pull-request-quickstart"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "state": "not-matched",
+      "candidates": [
+        "https://docs.github.com/en/get-started/using-github/github-flow.md",
+        "https://docs.github.com/cn/get-started/quickstart/github-flow",
+        "https://docs.github.com/ja/get-started/using-github/github-flow",
+        "https://docs.github.com/ko/get-started/using-github/github-flow",
+        "https://docs.github.com/en/enterprise/2.15/user/articles/github-flow"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://docs.github.com/en/repositories/working-with-files/using-files/viewing-and-understanding-files",
+      "state": "not-matched",
+      "candidates": [
+        "https://docs.github.com/zh/enterprise-server@3.17/repositories/working-with-files/using-files/viewing-and-understanding-files",
+        "https://docs.github.com/ko/repositories/working-with-files/using-files/viewing-and-understanding-files",
+        "https://docs.github.com/es/repositories/working-with-files/using-files/viewing-a-file",
+        "https://docs.github.com/github/managing-files-in-a-repository/managing-files-on-github/tracking-changes-in-a-file"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "git",
+      "url": "https://git-scm.com/docs/gitignore",
+      "state": "not-matched",
+      "candidates": [
+        "https://git-scm.com/docs/gitignore/zh_HANT.html",
+        "https://git-scm.com/docs/gitignore/fr.html",
+        "https://git-scm.com/docs/gitignore/pt_BR.html",
+        "https://git-scm.com/docs/gitignore.html",
+        "https://git-scm.com/docs/gitignore/2.0.5"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "agents",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "state": "not-matched",
+      "candidates": [
+        "https://www.anthropic.com/engineering/building-effective-agents",
+        "https://www.anthropic.com/news/building-effective-agents"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "agents",
+      "url": "https://aistudio.google.com/docs/function-calling",
+      "state": "not-matched",
+      "candidates": [
+        "https://aistudio.google.com/docs/tools",
+        "https://aistudio.google.com/docs/generate-content/function-calling"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "agents",
+      "url": "https://developers.openai.com/api/docs/guides/conversation-state",
+      "state": "not-matched",
+      "candidates": [
+        "https://developers.openai.com/zh-Hans/api/docs/guides/conversation-state",
+        "https://developers.openai.com/api/docs/guides/conversation-state.md",
+        "https://developers.openai.com/ko-KR/api/docs/guides/conversation-state",
+        "https://developers.openai.com/zh-Hant/api/docs/guides/conversation-state",
+        "https://developers.openai.com/ja-JP/api/docs/guides/conversation-state"
+      ],
+      "family_matched": true
+    },
+    {
+      "topic": "agents",
+      "url": "https://aistudio.google.com/docs/structured-output",
+      "state": "not-matched",
+      "candidates": [
+        "https://aistudio.google.com/docs/tools.md"
+      ],
+      "family_matched": false
+    }
+  ],
+  "family_analysis": "post-run URL family normalization; does not certify current content"
+}

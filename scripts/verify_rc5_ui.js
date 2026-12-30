@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync(process.argv[2],'utf8');
+const code=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+let exported,clicked=false;
+const element=(props={})=>({...props,events:{},addEventListener(k,f){this.events[k]=f}});
+const choices=[element({value:'git-12',checked:false}),element({value:'git-16',checked:false})];
+const rows=[element({dataset:{state:'ready'}}),element({dataset:{state:'review'}}),element({dataset:{state:'unchanged'}})];
+const byId={save:element({disabled:true}),count:element(),filter:element()};
+const document={getElementById:k=>byId[k],querySelectorAll:s=>s==='article'?rows:choices,createElement:()=>({click(){clicked=true}})};
+const ctx={document,Blob:class{constructor(x){exported=JSON.parse(x[0])}},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL:()=>{}},setTimeout:f=>f()};
+vm.runInNewContext(code,ctx);assert(byId.save.disabled);
+choices[0].checked=true;choices[0].events.change();assert.equal(byId.count.textContent,'1件選択');assert(!byId.save.disabled);
+byId.save.events.click();assert(clicked);assert.deepEqual(exported.selected,['git-12']);
+assert(exported.deck_sha256&&exported.plan_sha256);
+byId.filter.events.change({target:{value:'review'}});assert(rows[0].hidden);assert(!rows[1].hidden);assert(rows[2].hidden);
+choices[0].checked=false;choices[0].events.change();assert(byId.save.disabled);
+console.log('UI JS selection/filter/export passed (DOM mock; not real browser)');fs.writeFileSync(process.argv[3],JSON.stringify(exported,null,2));

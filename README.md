@@ -711,3 +711,23 @@ python -m pjt05 layout-check ../review/git-edited.pptx \
 - `workflow` の生成後 `routes.json` に三値判定を変えない確認経路を提示。部分更新の `changes.html` に旧・新本文、判定理由、新しい出典を表示。
 - API記録を用いたデモ（API不要）：`python -m evaluation.rc4_demo --input evidence/rc4 --out ../rc4-demo`。配布テンプレート版は `--template /path/to/course-template.pptx`。生成PPTXと配布テンプレートは非公開。実講師の時間・短縮率は未測定。
 - [RC4最終回帰](evidence/rc4/final-regression.json)：公開・配布テンプレート各92/92、各日英120枚、R-1各8/8残件0。実資料に基づく本文更新3件を両設定で適用、対象外・講師追記保持、競合拒否、変更3枚の描画読み戻し成功。開発終了を推奨、条件付き統合可（最終の独立査読・発注書/提出物との照合）。main・提出PDFは変更しない。
+
+### RC5（提出教材の現行情報照合と比較承認、2026-12-30）
+
+[結果と再現手順](evidence/rc5/report.md)。RC4固定版 `21b01f69cab2e74f0218590d5f9d576a5e9a9cfa` を起点に、実際の日本語教材60枚を確認対象として、54本文を20公式資料の該当節に照合（調査者による事実要点、独立した人間の裁定ではない）。47本文は現在も支持できると判断、7本文は範囲・表現の確認を残した。6枚は表紙・到達目標・まとめ。本文の技術変更を確定できた件数は0。旧保留のうち10件は現行資料で支持候補だが、許可・独立照合・実行付きの保護条件を満たした2件だけを根拠更新（Git 14・18枚目、本文は変更しない）。標準の保存記録、過去の判定、評価ラベルは上書きしない。
+
+新しいTavily実通信 [run 52650039951](https://github.com/ryotamatsuki/aie2026-pjt05/actions/runs/52650039951)：20URLに20検索、完全一致4、文書系列19（事後URL正規化、現在性の証明ではない）。別の許可済み固定版取得11/11、追加検索12、GitHub API14。新規の直接取得許可がない公式Webは調査者による閲覧と要点記録に限定。新規の実API独立判定は今回未実施、旧RC3の合意・同日版ハッシュ再照合を利用。図表・ノート・演習は既存全要素監査を継承し、個々の事実を新規独立裁定したとは扱わない。
+
+比較画面は実PPTXの画素を新旧横並び表示、元判定、現行資料、理由、候補だけ選択できるチェックボックス。選択JSONをダウンロードしCLIに渡す（署名ではない）。元PPTX・対応表・根拠・候補のハッシュと再計画を検査。適用後は隔離実行・ノート・確認優先度を再検証し、配布保留。任意の図表・実行例付きの変更は従来どおり保留。
+
+```bash
+# 元標準教材を再生成（既存の承認済み配布テンプレートはリポジトリ外）
+python -m pjt05 git --record evidence/replay/git-research.json --template ../private/course-template.pptx --speaker-notes --verify-execution --output ../base
+python -m pjt05 compare preview --pptx ../base/git.pptx --claim-map ../base/git-claim-map.json --new-evidence evidence/rc5/git-update-evidence.json --audit evidence/rc5/git-audit.json --output ../compare
+# ../compare/index.html を開き、講師が選択記録JSONを保存する
+python -m pjt05 compare apply --pptx ../base/git.pptx --claim-map ../base/git-claim-map.json --new-evidence evidence/rc5/git-update-evidence.json --preview-dir ../compare --approval /path/to/approval.json --output ../applied
+# AIエージェントは agents / agents-audit / agents-update-evidence に置換（適用候補0件）
+python -m evaluation.rc5_live --out ../rc5-live  # 明示的な外部通信、TAVILY_API_KEY必須
+```
+
+全回帰：公開版・配布テンプレート版95/95ずつ、追加の文書系列単体テスト別実行。両設定で実教材60枚中58枚の画素一致、対象2枚だけ変更（根拠・要確認表示・ノート）、対象外52主張対応表同一、本文54主張同一。必須確認表示123→121（本文15→13、本文外108保持）。これは時間削減の実測ではない。比較画面の選択・フィルタ・JSON出力はNodeのDOM模擬試験を実行、実ブラウザーでの手動動作は未検証。第三者査読、mainへの統合、講座への提出は行わない。

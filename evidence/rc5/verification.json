@@ -1,0 +1,100 @@
+{
+  "settings": {
+    "public": {
+      "test_full": {
+        "passed": 95,
+        "total": 95
+      },
+      "extra_test": "document family check passed separately",
+      "old_mandatory": 123,
+      "new_mandatory": 121,
+      "body_old": 15,
+      "body_new": 13,
+      "target_slides": [
+        14,
+        18
+      ],
+      "unchanged_pixels": 58,
+      "changed_package_parts": [
+        "ppt/slides/slide14.xml",
+        "ppt/slides/_rels/slide14.xml.rels",
+        "ppt/notesSlides/notesSlide14.xml",
+        "ppt/notesSlides/_rels/notesSlide14.xml.rels",
+        "ppt/slides/slide18.xml",
+        "ppt/slides/_rels/slide18.xml.rels",
+        "ppt/notesSlides/notesSlide18.xml",
+        "ppt/notesSlides/_rels/notesSlide18.xml.rels"
+      ],
+      "unchanged_body_claims": 54,
+      "untouched_claim_maps": 52,
+      "post_apply": {
+        "execution_failures": 0,
+        "note_conflicts": 0,
+        "execution_counts": {
+          "passed": 8,
+          "failed": 0,
+          "blocked": 0,
+          "unavailable": 0,
+          "not_requested": 0,
+          "not_applicable": 19
+        },
+        "note_counts": {
+          "matched": 30,
+          "conflict": 0
+        },
+        "distribution_ready": false
+      },
+      "original_unchanged": true
+    },
+    "course": {
+      "test_full": {
+        "passed": 95,
+        "total": 95
+      },
+      "extra_test": "document family check passed separately",
+      "old_mandatory": 123,
+      "new_mandatory": 121,
+      "body_old": 15,
+      "body_new": 13,
+      "target_slides": [
+        14,
+        18
+      ],
+      "unchanged_pixels": 58,
+      "changed_package_parts": [
+        "ppt/slides/slide14.xml",
+        "ppt/slides/_rels/slide14.xml.rels",
+        "ppt/notesSlides/notesSlide14.xml",
+        "ppt/notesSlides/_rels/notesSlide14.xml.rels",
+        "ppt/slides/slide18.xml",
+        "ppt/slides/_rels/slide18.xml.rels",
+        "ppt/notesSlides/notesSlide18.xml",
+        "ppt/notesSlides/_rels/notesSlide18.xml.rels"
+      ],
+      "unchanged_body_claims": 54,
+      "untouched_claim_maps": 52,
+      "post_apply": {
+        "execution_failures": 0,
+        "note_conflicts": 0,
+        "execution_counts": {
+          "passed": 8,
+          "failed": 0,
+          "blocked": 0,
+          "unavailable": 0,
+          "not_requested": 0,
+          "not_applicable": 19
+        },
+        "note_counts": {
+          "matched": 30,
+          "conflict": 0
+        },
+        "distribution_ready": false
+      },
+      "original_unchanged": true
+    }
+  },
+  "ui": "Node DOM mock selection/filter/download test passed, no actual browser test",
+  "approval": "explicit scripted selection, not lecturer approval",
+  "distribution_ready": false,
+  "old_benchmark_unchanged": true
+}

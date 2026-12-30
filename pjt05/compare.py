@@ -74,8 +74,10 @@ def prepare(pptx,map_path,evidence,out,audit_path=None):
     for i in range(1,len(before)+1):
         r=by_slide.get(i); ar=audit_rows.get(i,{})
         a=f'before/slide-{i:02d}.png';b=f'after/slide-{i:02d}.png' if ready else a
-        state=r['state'] if r else ar.get('state','not-reviewed')
+        state=r['state'] if r else ('review' if ar.get('old_verdict') in ('確認できない','支持されない') else ar.get('state','not-reviewed'))
         desc=esc(ar.get('reason',''))
+        if ar.get('old_verdict'):desc+=' ｜ 元判定：'+esc(ar['old_verdict'])+' ｜ 現行資料の調査区分：'+esc(ar['state'])
+        if ar.get('secondary_state'):desc+=' ｜ '+esc(ar['secondary_state'])
         detail=''
         if r:
             old,new=r['before'],r['after']
@@ -111,6 +113,24 @@ def validate_audit(audit,mapping,n):
             if u.scheme!='https' or not u.hostname or u.username or not s.get('locator'):raise ValueError('不正な出典')
     return {r['slide']:r for r in rows}
 
+
+def recheck(target,map_path,out):
+    from . import execution, notes, coverage
+    from .review import write_review
+    m=core.read_json(map_path)
+    ex=execution.verify(target,m)
+    no=notes.verify(target,m) if m.get('speaker_notes') else None
+    core.write_json(out/'execution-report.json',ex)
+    if no:core.write_json(out/'notes-report.json',no)
+    html=out/'review.html'
+    write_review(html,m['title'],m,ex,no,coverage=True)
+    coverage.publish(target,m,html,execution_report=ex,notes_report=no)
+    result={'execution_failures':sum(ex['counts'][s] for s in ('failed','blocked','unavailable')),
+            'note_conflicts':no['counts']['conflict'] if no else 0,'execution_counts':ex['counts'],
+            'note_counts':no['counts'] if no else {},'distribution_ready':False}
+    core.write_json(out/'post-apply-verification.json',result)
+    return result
+
 def cli(argv):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=['preview','apply'])
@@ -126,5 +146,8 @@ def cli(argv):
         bound=binding(a.pptx,a.claim_map,a.new_evidence,plan)
         if core.read_json(a.preview_dir/'binding.json')!=bound or core.read_json(a.preview_dir/'plan.json')!=plan:raise ValueError('比較画面が古いか変更されています')
         ids=selection(core.read_json(a.approval),bound,[r['claim_id'] for r in plan['candidates'] if r['state']=='ready'])
-        return update.cli('update-apply',['--pptx',str(a.pptx),'--claim-map',str(a.claim_map),'--new-evidence',str(a.new_evidence),'--plan',str(a.preview_dir/'plan.json'),'--output',str(a.output),*[x for cid in ids for x in ('--claim-id',cid)]])
+        update.cli('update-apply',['--pptx',str(a.pptx),'--claim-map',str(a.claim_map),'--new-evidence',str(a.new_evidence),'--plan',str(a.preview_dir/'plan.json'),'--output',str(a.output),*[x for cid in ids for x in ('--claim-id',cid)]])
+        target=a.output/(a.pptx.stem+'-updated.pptx')
+        report=recheck(target,a.output/'claim-map.json',a.output)
+        return 2 if report['execution_failures'] or report['note_conflicts'] else 0
     except (ValueError,KeyError,TypeError,OSError) as e:p.exit(1,f'比較・適用失敗: {e}\n')

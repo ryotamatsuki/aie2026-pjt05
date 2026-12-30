@@ -19,3 +19,11 @@ class ApprovalTest(TestCase):
     def test_digest_binds_plan(self):
         self.assertEqual(plan_digest({'a':1,'b':2}),plan_digest({'b':2,'a':1}))
         self.assertNotEqual(plan_digest({'a':1}),plan_digest({'a':2}))
+
+    def test_document_family_not_current_proof(self):
+        from evaluation.rc5_live import family
+        u='https://git-scm.com/docs/git-switch'
+        self.assertTrue(family(u,u+'/2.44.0'))
+        self.assertTrue(family(u,u+'.html'))
+        self.assertFalse(family(u,u+'-other'))
+        self.assertFalse(family(u,'https://evil.example/docs/git-switch'))
