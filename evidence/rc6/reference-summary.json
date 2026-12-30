@@ -1,0 +1,92 @@
+{
+  "git": {
+    "reference_page_count": 55,
+    "dispositions": {
+      "context": 12,
+      "partial": 14,
+      "mapped": 19,
+      "gap": 10
+    },
+    "visual_review": 55,
+    "empty_text_pages": 0,
+    "generated_slides": 30,
+    "body_changed": [
+      "git-14"
+    ],
+    "verdict_changed": [],
+    "review_raw": {
+      "other_required": 68,
+      "recommended": 283,
+      "reference": 239,
+      "body_checked": 20,
+      "body_required": 7
+    },
+    "review_grouped": {
+      "other_required": 51,
+      "recommended": 227,
+      "reference": 107,
+      "body_checked": 20,
+      "body_required": 7
+    },
+    "execution": {
+      "passed": 7,
+      "failed": 0,
+      "blocked": 0,
+      "unavailable": 0,
+      "not_requested": 1,
+      "not_applicable": 19
+    },
+    "speaker_notes": {
+      "matched": 30,
+      "conflict": 0
+    },
+    "api_calls": 0,
+    "distribution_ready": false
+  },
+  "agents": {
+    "reference_page_count": 71,
+    "dispositions": {
+      "context": 14,
+      "partial": 20,
+      "gap": 31,
+      "mapped": 6
+    },
+    "visual_review": 71,
+    "empty_text_pages": 0,
+    "generated_slides": 30,
+    "body_changed": [
+      "agents-09"
+    ],
+    "verdict_changed": [
+      "agents-09"
+    ],
+    "review_raw": {
+      "other_required": 71,
+      "recommended": 256,
+      "reference": 229,
+      "body_checked": 20,
+      "body_required": 7
+    },
+    "review_grouped": {
+      "other_required": 55,
+      "recommended": 196,
+      "reference": 47,
+      "body_checked": 20,
+      "body_required": 7
+    },
+    "execution": {
+      "passed": 2,
+      "failed": 0,
+      "blocked": 0,
+      "unavailable": 0,
+      "not_requested": 0,
+      "not_applicable": 25
+    },
+    "speaker_notes": {
+      "matched": 30,
+      "conflict": 0
+    },
+    "api_calls": 0,
+    "distribution_ready": false
+  }
+}

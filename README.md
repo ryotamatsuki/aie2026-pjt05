@@ -731,3 +731,22 @@ python -m evaluation.rc5_live --out ../rc5-live  # 明示的な外部通信、TA
 ```
 
 全回帰：公開版・配布テンプレート版95/95ずつ、追加の文書系列単体テスト別実行。両設定で実教材60枚中58枚の画素一致、対象2枚だけ変更（根拠・要確認表示・ノート）、対象外52主張対応表同一、本文54主張同一。必須確認表示123→121（本文15→13、本文外108保持）。これは時間削減の実測ではない。比較画面の選択・フィルタ・JSON出力はNodeのDOM模擬試験を実行、実ブラウザーでの手動動作は未検証。第三者査読、mainへの統合、講座への提出は行わない。
+
+### RC6（公式原本連携・暫定候補、2026-12-30）
+
+RC5固定コミットから専用ブランチで作業。[検証結果](evidence/rc6/report.md) / [公開集計](evidence/rc6/reference-summary.json)。講座原本をローカルのみで扱う。PDFの全ページをハッシュ・テキスト抽出・画像/描画/コード指標で棚卸しし、講師確認用の対応表（mapped/partial/gap/context）を必須にする。対応表は事実の支持判定とは独立し、原本が変わればハッシュ不一致で停止する。抽出された本文や画像は公開しない。各30枚はRC5を再生して原本で不足していた2論点を追加した候補であり、全原本の照合完了ではない。
+
+```bash
+python -m pip install -r requirements.txt -r requirements-reference.txt
+python -m pjt05 reference /private/original.pdf --output /private/inventory.json
+# 対応表は講座内で作成し、pdf_sha256/topic/pages/supplemental_cards を指定する
+python -m pjt05 reference /private/original.pdf --mapping /private/mapping.json --record /private/record.json --output /private/inventory.json
+python -m pjt05 git --record /private/record.json --template /private/course-template.pptx --speaker-notes --verify-execution --output /private/git
+python -m unittest discover -s tests -v
+PJT05_TEST_TEMPLATE=/private/course-template.pptx python -m unittest discover -s tests -v
+sha256sum -c evaluation/frozen.sha256
+# 実ブラウザーは Playwright と動作する Chromium が必要
+python scripts/verify_rc6_browser.py /private/compare/index.html /private/browser --chromium /path/to/chromium
+```
+
+全回帰公開版・配布版各103/103。新規APIなし、実ブラウザー未達（実行ファイル欠落）、独立採点未達。RC5から52本文を維持し、2本文の新候補を保留。原本126ページ、本文未対応41・部分対応34、視覚面全126ページ確認が残る。実講師の工数は未測定。配布・main統合・第三者査読は保留。
