@@ -1,0 +1,95 @@
+{
+  "frozen": {
+    "excluded": [],
+    "overlap": [],
+    "n": 24,
+    "runs": [
+      {
+        "baseline": 8,
+        "model_a": 23,
+        "model_b": 23,
+        "selective": 23
+      },
+      {
+        "baseline": 8,
+        "model_a": 23,
+        "model_b": 18,
+        "selective": 18
+      }
+    ]
+  },
+  "body": {
+    "excluded": [
+      "f01",
+      "f02",
+      "f03"
+    ],
+    "overlap": [
+      "https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md"
+    ],
+    "n": 21,
+    "runs": [
+      {
+        "baseline": 7,
+        "model_a": 20,
+        "model_b": 20,
+        "selective": 20
+      },
+      {
+        "baseline": 7,
+        "model_a": 20,
+        "model_b": 15,
+        "selective": 15
+      }
+    ]
+  },
+  "including_notes": {
+    "excluded": [
+      "f01",
+      "f02",
+      "f03",
+      "f04",
+      "f05",
+      "f06",
+      "f07",
+      "f08",
+      "f09",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21"
+    ],
+    "overlap": [
+      "https://composio.dev/content/deepseek-harness-vd-pi-agent",
+      "https://docs.stripe.com/api/idempotent_requests",
+      "https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md",
+      "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "https://sakana.ai/dgm/",
+      "https://www.anthropic.com/institute/recursive-self-improvement",
+      "https://www.nano-editor.org/dist/v8/cheatsheet.html"
+    ],
+    "n": 3,
+    "runs": [
+      {
+        "baseline": 1,
+        "model_a": 3,
+        "model_b": 3,
+        "selective": 3
+      },
+      {
+        "baseline": 1,
+        "model_a": 3,
+        "model_b": 3,
+        "selective": 3
+      }
+    ]
+  }
+}

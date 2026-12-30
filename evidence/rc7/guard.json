@@ -1,0 +1,24 @@
+{
+  "textbox": {
+    "state": "review",
+    "reason": "講師編集または生成時の基準なし。対象スライド・ノートの交換を停止",
+    "priority": "other_required",
+    "status": "確認できない"
+  },
+  "shape": {
+    "state": "review",
+    "reason": "講師編集または生成時の基準なし。対象スライド・ノートの交換を停止"
+  },
+  "note": {
+    "state": "review",
+    "reason": "ノートの文字列・書式・出典リンクが生成時と異なります（講師編集との競合）",
+    "priority": "other_required",
+    "status": "確認できない"
+  },
+  "unrelated": {
+    "state": "candidate",
+    "reason": "本文・出典・判定の差。教育改善、根拠更新、技術変更は別途判別。",
+    "priority": "other_required",
+    "status": "確認できない"
+  }
+}

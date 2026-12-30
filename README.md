@@ -1,5 +1,38 @@
 # PJT05 講義資料作成支援ツール
 
+## 提出候補 RC7 ｜ 講師が加えた内容を保護して必要箇所だけ更新
+
+[査読指摘とセルフチェック](evidence/rc7/check.md) ｜ [出典・判定80件](evidence/rc7/sources.json) ｜ [重複除外の明細](evidence/rc7/overlap.json)
+
+講師が編集したページは、更新前の生成記録と照合して交換を停止します。更新対象外の追記は保持します。比較画面で候補を選択して記録を保存し、別コマンドで適用します。古い対応表に基準がない場合も交換を停止します。元の編集済みファイルを生成時の基準に登録しないでください。競合は元資料と候補を見比べ、手で統合してください。自動配布承認は行いません。
+
+### 講座内の最終成果を再現する
+
+Python 3.12以上、LibreOffice Impress、Git、Noto CJK、隔離実行が可能なLinuxを使用。公開デモの手順は後段。講座内ZIPを展開し、展開先を `B`、講座配布の原本2点とテンプレートのパスを指定します。リポジトリ直下で実行。原本とテンプレートは再配布対象外です。新しい出力先を指定してください。
+
+```bash
+python -m pip install -r requirements.txt -r requirements-reference.txt Pillow
+B=/path/to/unpacked
+python -m evaluation.rc7.replay --bundle "$B/inputs" --out ./replayed \
+  --template /path/to/course-template.pptx \
+  --git-original '/path/to/01_Git・GitHub_講義資料.pdf' \
+  --agents-original '/path/to/第3回 講義資料.pdf'
+python -m evaluation.rc7.audit ./replayed ./recomputed
+cmp evidence/rc7/sources.json ./recomputed/sources.json
+cmp evidence/rc7/overlap.json ./recomputed/overlap.json
+python -m unittest discover -s tests
+PJT05_TEST_TEMPLATE=/path/to/course-template.pptx python -m unittest discover -s tests
+```
+
+9入力のSHA-256を検査し、保存記録のみで生成、隔離実行、確認一覧の再集計、候補描画、テスト選択、旧選択拒否を行います。出力は `git/git.pptx` と `change/applied.pptx`、比較画面は `change/preview/index.html`。元の調査記録、テンプレート、原本を変更しません。期待値は verified、1,237要素、必須111出現・88群。実講師の作業時間・短縮率は未測定。本文54、補足26。旧取得時刻が残っていない79件は日付を保持し、再確認時刻を別記。GNUマニュアル2 URLはHTMLを取得できず、公式PDFの検索情報のみ確認。再確認は資料名・参照先が対象で、全件の独立した意味再評価ではありません。
+
+### 評価の解釈
+
+凍結24問（8 URL）の選択型は23/24・18/24。最終本文と重なるf01–03を除くと20/21・15/21、基準7/21・7/21、モデルAは両回20/21。補足まで除くと1 URL・3問、選択型3/3・3/3で一般化できません。保存時の旧仕様を現行の正解と見なしません。過去120問及び108問の集計は別評価です。
+
+---
+
+
 AIエンジニアリング実践講座 2026 Autumn 最終課題。GitとGitHubの使い方、AIエージェントの２題材を、共通の処理で講師確認用のPowerPointにします。
 
 ## 最終課題での取り組み
@@ -763,10 +796,10 @@ python scripts/verify_rc6_browser.py /private/compare/index.html /private/browse
 
 ### RC6 追加検証（2026-12-30）
 
-- 公式文書の実変更例：OpenClaw Dreaming は stable 2026.12.15 より後、beta 2026.12.18-beta.1 より後では廃止。旧版の設定依存機能と現行仕様を区別する。公開デモを使い、Chromium 161.0.8219.4 の実ブラウザで新旧画像の読込、選択・解除、選択記録ダウンロード、古いハッシュ拒否、対象外パッケージ保持を検証した。[実行記録](https://github.com/ryotamatsuki/aie2026-pjt05/actions/runs/52706991938)。
+- 旧評価時点の記録（現行判定には使用不可）：OpenClaw Dreaming は stable 2026.12.15 より後、beta 2026.12.18-beta.1 より後では廃止。旧版の設定依存機能と現行仕様を区別する。公開デモを使い、Chromium 161.0.8219.4 の実ブラウザで新旧画像の読込、選択・解除、選択記録ダウンロード、古いハッシュ拒否、対象外パッケージ保持を検証した。[実行記録](https://github.com/ryotamatsuki/aie2026-pjt05/actions/runs/52706991938)。
 - 原本の部分対応19ページは66の論点を個別裁定（支持37、条件付き7、反証2、保留14、仮想例6）。未確認の事例・性能値は教材の断定に採用しない。講座内原本・個別裁定表・生成物は非公開に分離。
 - 本文、図表、演習、講師ノート等の全要素を対象に、元判定と別の裁定をハッシュで結び付ける `python -m pjt05.full_audit --coverage COVERAGE.json --decisions DECISIONS.json --output AUDIT.json`。元判定を上書きせず、未知の要素は保留。講師による配布承認とは別。
-- RC6本文と出典URLが重ならない24問を事前固定し、Tavily・Geminiで2回評価。基準8/24（両回、誤支持0、過剰保留16）、2モデル選択型23/24・18/24（誤支持0・0、過剰保留0・5）。同一提供元の2モデル、調査者による暫定正解ラベルであり、人間の独立採点ではない。1件は根拠不足を反証にした過剰反証。評価の揺れも保持する。明細と再現コード：`evidence/rc6-followup/`、`python -m evaluation.rc6_followup.live --out OUT`（API呼び出しあり、キーは環境変数）。
+- 選定時の旧本文と出典URLが重ならない24問（最終版では本文で3問、補足込みで21問が重複）を事前固定し、Tavily・Geminiで2回評価。基準8/24（両回、誤支持0、過剰保留16）、2モデル選択型23/24・18/24（誤支持0・0、過剰保留0・5）。同一提供元の2モデル、調査者による暫定正解ラベルであり、人間の独立採点ではない。1件は根拠不足を反証にした過剰反証。評価の揺れも保持する。明細と再現コード：`evidence/rc6-followup/`、`python -m evaluation.rc6_followup.live --out OUT`（API呼び出しあり、キーは環境変数）。
 - 過去120/108件の凍結集計は変更しない。公開・配布テンプレート回帰は各110件合格。実教材では再構成した旧版に対し現行候補を1枚選択し、対象外の部品はすべて同一。実講師の作業時間は未測定、承認未実施、mainへ未統合。
 - 追加の講座内候補では、旧評価の3保留を破棄せず、git-init・git-branch・Copilot Review outputの公式記述に合う別の命題へ限定改訂。本文54件（うち3件は作業者の一次資料裁定、別1件は実仕様変更の裁定）を支持とした。全1236要素の別裁定（事実80、概念図56、実行要素36、出典・構成691、指示319、本文重複54）。これは作業者の照合であり、独立した全件意味採点を終えたとはみなさない。元のcoverage必須88グループを保持。原本の数値等14論点は保留のまま詳細記録し、配布不可の扱いを維持する。
 

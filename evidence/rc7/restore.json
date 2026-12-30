@@ -1,0 +1,12 @@
+{
+  "slide": 12,
+  "offset_emu": 3200000,
+  "restored": true,
+  "actions": [
+    {
+      "slide": 12,
+      "shape_id": 6,
+      "name": "claim:agents-10"
+    }
+  ]
+}
