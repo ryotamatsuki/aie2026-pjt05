@@ -1,0 +1,29 @@
+name: RC6 final live maintenance gate
+on:
+  push:
+    branches: [release/pjt05-rc6]
+    paths: ['evaluation/rc6_final/run.request']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Bounded public discovery and source recheck
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m evaluation.rc6_final.live --out /tmp/rc6-final
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc6-final-live
+          path: /tmp/rc6-final

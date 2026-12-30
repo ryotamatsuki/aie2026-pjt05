@@ -1,0 +1,15 @@
+id	query	domain
+q01	Terminal-Bench official benchmark latest results methodology version	tbench.ai
+q02	METR time horizon doubling trend estimation methodology	metr.org
+q03	METR Claude Opus 4.6 time horizon correction March report	metr.org
+q04	TypeSafe Jev system one model latency costs benchmark	typesafe.ai
+q05	ACRFence checkpoint recovery side effects experiment paper	arxiv.org
+q06	Peter Steinberger personal daily commits measurement	steipete.me
+q07	Darwin Godel Machine evaluation reward hacking paper	arxiv.org
+q08	Google ADK release history language SDK dates	github.com
+q09	Claude structured outputs tool choice release notes	platform.claude.com
+q10	Claude tool use tool search release history	platform.claude.com
+q11	Claude tool search cost benchmark methodology	platform.claude.com
+q12	METR 50 percent and 80 percent time horizon confidence intervals	metr.org
+q13	METR evaluation limitations long tasks reliability	metr.org
+q14	OpenAI Hugging Face incident mitigation evaluation measurement	openai.com
