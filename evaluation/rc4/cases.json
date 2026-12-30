@@ -1,0 +1,13 @@
+{
+ "protocol":"RC4 historical course maintenance, frozen before live inference",
+ "cases":[
+  {"id":"switch-added","topic":"git","kind":"change","target":"git-12","old":"Gitにはブランチ切り替え専用のサブコマンドがありません。","new":"git switchは指定されたブランチに移り、作業ツリーとインデックスをそのブランチに合わせる。","source":"switch","history":"git-new","old_source":"git-old","title":"ブランチの切り替え","basis":"Git 2.23 release notes L61–65 explicitly document the introduction; current switch manual describes the command."},
+  {"id":"restore-added","topic":"git","kind":"change","target":"git-02","old":"Gitには作業ツリーのファイル復元専用コマンドがありません。","new":"git restoreは指定した作業ツリーのファイルを復元する。","source":"restore","history":"git-new","old_source":"git-old","title":"作業ツリーのファイル復元","basis":"Git 2.23 release notes L61–65 explicitly introduce restore; current restore manual L15–26 describes file restoration."},
+  {"id":"sessions-added","topic":"agents","kind":"change","target":"agents-11","old":"OpenAI Agents SDKはセッションによる会話履歴管理機能を備えていません。","new":"Agents SDKはセッションを介して複数回の実行にまたがる会話履歴を自動管理できる。","source":"sessions","history":"agents-new","old_source":"agents-old","title":"会話履歴の管理","basis":"The historical 0.2.0 session guide and current session guide document session history. The 0.0.19 guide demonstrates manual history; absence alone cannot prove the old negative."},
+  {"id":"switch-stable","topic":"git","kind":"stable","old":"git switchは指定されたブランチに移り、作業ツリーとインデックスをそのブランチに合わせる。","source":"switch"},
+  {"id":"turn-limit-stable","topic":"agents","kind":"stable","old":"max_turnsを超える場合は既定で例外が発生する。","source":"running"},
+  {"id":"restore-unknown","topic":"git","kind":"unknown","old":"git restoreはすべてのリポジトリで必ず5ミリ秒以内に完了する。","source":"restore"},
+  {"id":"session-unknown","topic":"agents","kind":"unknown","old":"Agents SDKのセッション記憶は必ず30日間保持される。","source":"sessions"}
+ ],
+ "limitations":"Historical propositions are deliberately embedded into copies of generated lecture decks; not evidence of past teacher material. Three distinct feature additions (two introduced in one Git release), two stable controls, two unknown controls. Old negative claims are not accepted solely from documentation silence."
+}

@@ -1,0 +1,175 @@
+{
+  "switch": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-switch.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
+    "title": "Git git-switch",
+    "spans": [
+      [
+        18,
+        30
+      ]
+    ],
+    "notes": [
+      "git switchは指定されたブランチに移り、作業ツリーとインデックスをそのブランチに合わせる。",
+      "変更を失う場合は既定で操作を中止するが、--discard-changesや--mergeで動作を変えられる。"
+    ],
+    "blob_sha": "d6c4f229a5984d043381689c342062ae5340cf71",
+    "content_sha256": "85cc2b0ac4705f8b67a5e7662e641c515f4d34da2105c8ccd622642b2e5567e8",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-switch"
+    ]
+  },
+  "running": {
+    "repo": "openai/openai-agents-python",
+    "ref": "v0.30.0",
+    "path": "docs/running_agents.md",
+    "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md",
+    "title": "OpenAI Agents SDK running",
+    "spans": [
+      [
+        27,
+        45
+      ]
+    ],
+    "notes": [
+      "Agents SDKのRunnerは既定でツールの実行結果をモデルへ戻す。最終出力なら実行結果を返し、引継ぎなら別エージェントを呼ぶ。",
+      "max_turnsを超える場合は既定で例外が発生し、Noneを指定して上限を無効化できる。"
+    ],
+    "blob_sha": "e847155be0f48c27674d6c2d8246bb50338af9f0",
+    "content_sha256": "d384ee1f68c6f7fb38fdb952330bf388dcfedaf3f240ae8e91d722482b9d5641",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "MIT",
+    "license_url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/LICENSE",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://openai.github.io/openai-agents-python/running_agents"
+    ]
+  },
+  "diff": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-diff.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-diff.adoc",
+    "title": "Git git-diff",
+    "spans": [
+      [
+        29,
+        35
+      ],
+      [
+        50,
+        58
+      ]
+    ],
+    "notes": [
+      "引数なしのgit diffは作業ツリーとインデックスを比較する。",
+      "--stagedは--cachedと同義であり、ステージ済み変更を既定ではHEADと比較する。"
+    ],
+    "blob_sha": "f7489a0da92c2d11fd262562e090863083ad163b",
+    "content_sha256": "c5eea9827631ce88e47a09eb565871b3ec46d3823bff470a0bf1f2f756bd0d06",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-diff"
+    ]
+  },
+  "restore": {
+    "repo": "git/git",
+    "ref": "v2.98.0",
+    "path": "Documentation/git-restore.adoc",
+    "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-restore.adoc",
+    "title": "Git restore manual",
+    "spans": [
+      [
+        15,
+        26
+      ],
+      [
+        55,
+        61
+      ]
+    ],
+    "notes": [
+      "git restoreは指定した作業ツリーのファイルを復元する。",
+      "--stagedでインデックスを復元でき、--worktreeとの併用で両方を復元できる。"
+    ],
+    "blob_sha": "7d1942316514c8e0c82d0399bbc1b7fa524cf7ab",
+    "content_sha256": "1d1ddfabee3ed19290f174e88b10884152b564048a8acd845b00074605e796d8",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "GPL-2.0-only",
+    "license_url": "https://github.com/git/git/blob/v2.98.0/COPYING",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://git-scm.com/docs/git-restore"
+    ]
+  },
+  "sessions": {
+    "repo": "openai/openai-agents-python",
+    "ref": "v0.30.0",
+    "path": "docs/sessions/index.md",
+    "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/sessions/index.md",
+    "title": "Agents SDK Sessions",
+    "spans": [
+      [
+        1,
+        7
+      ],
+      [
+        9,
+        31
+      ]
+    ],
+    "notes": [
+      "Agents SDKはセッションを介して複数回の実行にまたがる会話履歴を自動管理できる。",
+      "セッションとconversation_id、previous_response_id、auto_previous_response_idを同じ実行で組み合わせることはできない。"
+    ],
+    "blob_sha": "6448da34e9824bf847da1c521efb471f54001875",
+    "content_sha256": "558a79de467ef33131b90633be077e658953a5834f4da2f4c51a6c3ff7e4ea3c",
+    "reviewed": "2026-12-30",
+    "expires": "2027-01-30",
+    "decision": "allow",
+    "method": "github-contents-read",
+    "allow_llm": false,
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+    "license": "MIT",
+    "license_url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/LICENSE",
+    "permission_basis": "公式公開リポジトリの読取APIと同版ライセンスを確認。原文は送信・公開せず独立した事実要約のみ。",
+    "aliases": [
+      "https://openai.github.io/openai-agents-python/sessions/",
+      "https://openai.github.io/openai-agents-python/sessions"
+    ]
+  }
+}

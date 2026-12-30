@@ -1,0 +1,30 @@
+name: RC4 historical to current maintenance
+on:
+  push:
+    branches: [release/pjt05-rc4]
+    paths: ['evaluation/rc4/run.request']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Bounded real source and independent judgments
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m evaluation.rc4_live --out /tmp/rc4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc4-maintenance
+          path: /tmp/rc4
+          retention-days: 14
