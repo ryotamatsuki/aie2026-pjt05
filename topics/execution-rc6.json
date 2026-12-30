@@ -1,0 +1,92 @@
+{
+  "git-03": {
+    "kind": "git",
+    "code": "git init -b main repo\ngit clone repo copy",
+    "fixture": "空の練習用ディレクトリ",
+    "expected": "repo と copy に .git ができる",
+    "claim": "git initは空のリポジトリを作成でき、git cloneは既存リポジトリの複製を作る。",
+    "title": "スタート方法を選ぶ",
+    "source_id": "current-git-03",
+    "source_url": "https://git-scm.com/docs/git"
+  },
+  "git-05": {
+    "kind": "git",
+    "code": "git status --short",
+    "fixture": "追跡済み note.txt を編集済み",
+    "expected": " M note.txt が表示される",
+    "claim": "git statusはHEAD・インデックス・作業ツリーの差の状態を表示する。",
+    "title": "状態を確認する",
+    "source_id": "current-git-05",
+    "source_url": "https://git-scm.com/docs/git-status"
+  },
+  "git-06": {
+    "kind": "git",
+    "code": "git diff\ngit diff --staged",
+    "fixture": "note.txt の変更を追加後、再編集",
+    "expected": "作業ツリーとステージで異なる差分",
+    "claim": "git diffは通常作業ツリーとインデックスを比較し、--stagedはステージ済み差分を表示する。",
+    "title": "変更の差を読む",
+    "source_id": "current-git-06",
+    "source_url": "https://git-scm.com/docs/git-diff"
+  },
+  "git-08": {
+    "kind": "git",
+    "code": "git commit -m \"Add note\"",
+    "fixture": "note.txt をステージ済み",
+    "expected": "新しいコミットに note.txt が記録される",
+    "claim": "パスや追加オプションを指定しない通常のgit commitはインデックスの内容を記録する。",
+    "title": "コミットを作る",
+    "source_id": "current-git-08",
+    "source_url": "https://git-scm.com/docs/git-commit"
+  },
+  "git-09": {
+    "kind": "git",
+    "code": "git log --oneline",
+    "fixture": "現在の履歴2件・未統合の別枝に1件",
+    "expected": "2件のコミットメッセージを表示",
+    "claim": "git logはコミットの履歴を表示する。",
+    "title": "履歴を確認する",
+    "source_id": "current-git-09",
+    "source_url": "https://git-scm.com/docs/git-log"
+  },
+  "git-11": {
+    "kind": "git",
+    "code": "git switch -c fix-readme",
+    "fixture": "main に初期コミットあり",
+    "expected": "fix-readme に切り替わる",
+    "claim": "git switch -cは新規ブランチを作成して切り替える。",
+    "title": "新しい枝を作る",
+    "source_id": "current-git-11",
+    "source_url": "https://git-scm.com/docs/git-switch"
+  },
+  "git-15": {
+    "kind": "git",
+    "code": "git push origin main",
+    "fixture": "同一隔離環境の模擬リモート",
+    "expected": "リモートmainがローカルHEADと一致",
+    "claim": "git pushはリモート側の参照を更新し、必要なオブジェクトを送る。",
+    "title": "ブランチを送る",
+    "source_id": "current-git-15",
+    "source_url": "https://git-scm.com/docs/git-push"
+  },
+  "agents-13": {
+    "kind": "python",
+    "code": "for step in range(3):\n    print(step + 1)",
+    "fixture": "最大3回の仮想処理",
+    "expected": "1、2、3を出力して停止",
+    "claim": "OpenAI Agents SDKのRunnerには出力完了、チェックポイントなど実行を止める仕組みがある。",
+    "title": "終了の判定",
+    "source_id": "current-agents-13",
+    "source_url": "https://openai.github.io/openai-agents-python/running_agents/"
+  },
+  "agents-20": {
+    "kind": "python",
+    "code": "known = {\"source-1\"}\nresult = {\"source_id\": \"unknown\"}\nprint(result[\"source_id\"] in known)",
+    "fixture": "取得結果を模擬した辞書",
+    "expected": "False（登録されていない出典ID）",
+    "claim": "JSON Schemaが表せない業務上の制約は構造化出力の利用時も別途検証する必要がある。",
+    "title": "値の意味を検証する",
+    "source_id": "current-agents-20",
+    "source_url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+  }
+}

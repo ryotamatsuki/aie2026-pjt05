@@ -750,3 +750,13 @@ python scripts/verify_rc6_browser.py /private/compare/index.html /private/browse
 ```
 
 全回帰公開版・配布版各103/103。新規APIなし、実ブラウザー未達（実行ファイル欠落）、独立採点未達。RC5から52本文を維持し、2本文の新候補を保留。原本126ページ、本文未対応41・部分対応34、視覚面全126ページ確認が残る。実講師の工数は未測定。配布・main統合・第三者査読は保留。
+
+### RC6 教材原本対応・現行一次資料再照合（2026-12-30）
+
+- 公開命題54件・一次資料URL41件、Tavily 41検索（完全一致20件、未一致21件は別途公式資料確認）。2モデル照合51支持・3保留。新しい生成候補の判定であり、旧版が誤りだったという意味ではない。
+- 事前固定の24件: ルール7/24、選択型22/24、誤支持0→0、過剰保留17→1。人間の独立採点ではない。過去120件/108件の保存評価とは別。
+- 原本126ページの主題対応: 81主要テーマ、19部分、26文脈。個別事実・画像・時系列までの全数裁定は未完了。
+- `python -m pjt05.modules preview --base BASE.pptx --base-map BASE.json --candidate CANDIDATE.pptx --candidate-map CANDIDATE.json --output /private/preview`
+- `python -m pjt05.modules apply --base BASE.pptx --base-map BASE.json --candidate CANDIDATE.pptx --candidate-map CANDIDATE.json --receipt /private/module-selection.json --output /private/updated`
+- 全体再構成候補と選択適用実証は別。実教材4枚選択、対象外56枚のOOXML部品を維持。講師による承認・作業時間は未測定。
+- 再現記録: [evaluation/rc6](evaluation/rc6/README.md)。原本、配布テンプレート、生成PPTX、提出PDFは公開しない。

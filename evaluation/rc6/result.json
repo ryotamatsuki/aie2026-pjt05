@@ -1,0 +1,2254 @@
+{
+  "claims_sha256": "e8862ad39d0d2d7494612e9784923e26dba6b6b2904a3201f4808976fed4b3b4",
+  "challenge_sha256": "eb18ffb000a4200468f29246de6eea87cb966ce21ab42af33099f7284935159f",
+  "lecture": [
+    {
+      "id": "git-01",
+      "claim": "Gitはバージョン管理を行い、GitHubではGitリポジトリを共有できる。",
+      "sources": [
+        "git-01"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-01:1"
+        ],
+        "reason": "Gitがリビジョンを記録することとGitHubがリポジトリのホスティングを提供することが明記されており、主張を裏付けている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-01:1"
+        ],
+        "reason": "根拠テキストにGitがファイルのリビジョン追跡を行い、GitHubがGitリポジトリのホスティング（共有）を提供することが記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-02",
+      "claim": "リポジトリにはGitが記録したコミットと参照がある。",
+      "sources": [
+        "git-02"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "git-02:1"
+        ],
+        "reason": "リポジトリがオブジェクトや参照を含むことは記述されているが、すべてのリポジトリがコミットを含むとは限らないため、断定的な構成要素としては不十分。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-02:1"
+        ],
+        "reason": "根拠テキストにGitがオブジェクトと参照（参照含む）を格納し、空のリポジトリにも言及しつつ構造が説明されているため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "git-03",
+      "claim": "git initは空のリポジトリを作成でき、git cloneは既存リポジトリの複製を作る。",
+      "sources": [
+        "git-03"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-03:1"
+        ],
+        "reason": "コマンドの機能としてリポジトリの初期化と既存リポジトリのコピー作成が記述されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-03:1"
+        ],
+        "reason": "根拠テキストにgit initがリポジトリを初期化し、git cloneがリポジトリのコピーを含む新しいディレクトリを作成すると記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-04",
+      "claim": "ステージング領域は次のコミットに含める内容を準備する領域である。",
+      "sources": [
+        "git-04"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-04:1"
+        ],
+        "reason": "インデックスが次のコミットのためのコンテンツを準備する領域であると明記されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-04:1"
+        ],
+        "reason": "根拠テキストにインデックス（ステージ領域）が次のコミットのためのコンテンツを準備すると記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-05",
+      "claim": "git statusはHEAD・インデックス・作業ツリーの差の状態を表示する。",
+      "sources": [
+        "git-05"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-05:1"
+        ],
+        "reason": "コマンドが各状態間の差分を列挙して表示する機能を持つことが説明されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-05:1"
+        ],
+        "reason": "根拠テキストにHEADに対するステージ済み差分、インデックスに対する未ステージ差分、未追跡パスが表示されることが記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-06",
+      "claim": "git diffは通常作業ツリーとインデックスを比較し、--stagedはステージ済み差分を表示する。",
+      "sources": [
+        "git-06"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-06:1"
+        ],
+        "reason": "引数なしの比較対象と--stagedオプションによる比較対象の定義が一致している。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-06:1"
+        ],
+        "reason": "根拠テキストにオプションなしのgit diffは作業ツリーとインデックスを比較し、--stagedはインデックスとHEADを比較すると記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-07",
+      "claim": "git addにファイルパスを指定すると、そのファイルの内容をインデックスに追加する。",
+      "sources": [
+        "git-07"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-07:1"
+        ],
+        "reason": "ファイルパス指定によるインデックスへのコンテンツ追加機能が明記されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-07:1"
+        ],
+        "reason": "根拠テキストにファイル指定によるgit addがコンテンツを追加することが記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-08",
+      "claim": "パスや追加オプションを指定しない通常のgit commitはインデックスの内容を記録する。",
+      "sources": [
+        "git-08"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-08:1"
+        ],
+        "reason": "パス指定なしのコミットがステージされた内容を記録することが明示されている。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-08:1"
+        ],
+        "reason": "根拠テキストにパス名パラメータなしの通常のコミットがステージされた内容を記録することが記載されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-09",
+      "claim": "git logはコミットの履歴を表示する。",
+      "sources": [
+        "git-09"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-09:1"
+        ],
+        "reason": "git logコマンドが親リンクを通じて到達可能なコミットをリストすると記述されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-09:1"
+        ],
+        "reason": "根拠にlogコマンドがコミットの一覧をリストアップすることが記載されているため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-10",
+      "claim": "Gitでは複数のブランチを作成し、別々の履歴を進められる。",
+      "sources": [
+        "git-10"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "git-10:1"
+        ],
+        "reason": "ブランチが作成できることは示されているが、それを用いて別々の履歴を進めることができるというプロセスについては記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-10:1"
+        ],
+        "reason": "根拠にbranchコマンドでブランチを作成・一覧表示し、チップコミットが各ブランチを識別するとあるため",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "git-11",
+      "claim": "git switch -cは新規ブランチを作成して切り替える。",
+      "sources": [
+        "git-11"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-11:1"
+        ],
+        "reason": "-cオプションが新しいブランチを作成し、チェックアウト（切り替え）を行うと明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-11:1"
+        ],
+        "reason": "根拠に-cオプションが新しいブランチを作成しチェックアウトするとあるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-12",
+      "claim": "git switchは指定した既存ブランチに切り替えることができる。",
+      "sources": [
+        "git-12"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-12:1"
+        ],
+        "reason": "ワーキングツリーとインデックスが選択されたブランチに更新されると記載されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-12:1"
+        ],
+        "reason": "根拠に作業ツリーとインデックスが選択したブランチに更新されるとあるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-13",
+      "claim": "git remoteは追跡する外部リポジトリの設定を管理する。",
+      "sources": [
+        "git-13"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-13:1"
+        ],
+        "reason": "ローカルで追跡される名前付きリポジトリを管理すると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-13:1"
+        ],
+        "reason": "根拠にgit remoteがローカルで追跡される名前付きリポジトリを管理するとあるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-14",
+      "claim": "git pullはリモートの情報を取得してから現在のブランチに統合する。",
+      "sources": [
+        "git-14"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-14:1"
+        ],
+        "reason": "fetchを実行し、その後統合を行うという手順が記述されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-14:1"
+        ],
+        "reason": "根拠にgit pullは最初にfetchを実行し、その後設定された方法で選択されたリモートブランチを統合するとあるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-15",
+      "claim": "git pushはリモート側の参照を更新し、必要なオブジェクトを送る。",
+      "sources": [
+        "git-15"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-15:1"
+        ],
+        "reason": "リモートの参照を更新し、関連するオブジェクトを送るという機能が明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-15:1"
+        ],
+        "reason": "根拠にgit pushは関連するオブジェクトと共にリモートの参照を更新するとあるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-16",
+      "claim": "マージ競合は対象ファイルを修正しgit addで解決済みにしてからマージを続ける。",
+      "sources": [
+        "git-16"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-16:1"
+        ],
+        "reason": "競合ファイルの修正、ステージング、そしてmerge --continueの実行という解決手順が示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-16:1"
+        ],
+        "reason": "根拠にコンフリクトマーカーのあるファイルを編集し、解決した各ファイルをステージ（git add相当）してgit merge --continueを実行するとあるため",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-17",
+      "claim": "GitHubのフォークは元リポジトリと関連付けられた別のリポジトリである。",
+      "sources": [
+        "git-17"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-17:1"
+        ],
+        "reason": "フォークはコピーとして始まり、GitHub上で元リポジトリとの関連性が表示されるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-17:1"
+        ],
+        "reason": "Forks start as copies of upstream repositories and GitHub shows their upstream relationship.",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-18",
+      "claim": "フォークは元リポジトリとは別の設定や権限を持つことがある。",
+      "sources": [
+        "git-18"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-18:1"
+        ],
+        "reason": "フォークは独立したリポジトリであり、独自の設定や権限を持つと明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-18:1"
+        ],
+        "reason": "Forks are distinct repositories with separate settings and permissions.",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-19",
+      "claim": "プルリクエストで変更内容を他のブランチへ取り込む提案ができる。",
+      "sources": [
+        "git-19"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-19:1"
+        ],
+        "reason": "プルリクエストにより変更をベースブランチへマージする提案が可能であるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-19:1"
+        ],
+        "reason": "GitHub flow opens a pull request for feedback and later merges approved changes into the base branch.",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-20",
+      "claim": "フォークからのPRではbaseは取り込み先、compareは変更元となる。",
+      "sources": [
+        "git-20"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-20:1"
+        ],
+        "reason": "プルリクエストにおいてbaseが取り込み先、compareが変更内容を含むと説明されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-20:1"
+        ],
+        "reason": "When creating a pull request from a fork, base is the destination; compare contains the proposed changes.",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-21",
+      "claim": "GitHub flowではPRに変更内容の説明を添え、レビューを依頼できる。",
+      "sources": [
+        "git-21"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-21:1"
+        ],
+        "reason": "GitHub flowがプルリクエストでの要約やレビュー依頼を推奨しているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-21:1"
+        ],
+        "reason": "GitHub recommends a PR summary of changes and their purpose and provides review requests.",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-22",
+      "claim": "PRのレビュー指摘に対応するため同じブランチに追加コミットを送信できる。",
+      "sources": [
+        "git-22"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-22:1"
+        ],
+        "reason": "レビュー対応のための追加コミットとプッシュがサポートされているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-22:1"
+        ],
+        "reason": "GitHub flow supports committing and pushing further changes in response to review.",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-23",
+      "claim": "pwdは現在の作業ディレクトリを表示し、cdは作業ディレクトリを変更する。",
+      "sources": [
+        "git-23"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-23:1"
+        ],
+        "reason": "pwdが現在ディレクトリを表示し、cdが変更を行うという説明と一致するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-23:1"
+        ],
+        "reason": "The Bash builtins pwd prints the current directory and cd changes it.",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-24",
+      "claim": "lsはディレクトリの内容を表示し、mkdirはディレクトリを作成し、catはファイル内容を出力する。",
+      "sources": [
+        "git-24"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-24:1"
+        ],
+        "reason": "各コマンドの機能（一覧表示、作成、内容出力）が記述内容と一致するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-24:1"
+        ],
+        "reason": "GNU Coreutils provides ls for listing directory entries, mkdir for creating directories, and cat for copying files to standard output.",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-25",
+      "claim": "cpはファイルをコピーし、mvは移動や改名を行い、rmは指定したファイルを削除する。",
+      "sources": [
+        "git-25"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-25:1"
+        ],
+        "reason": "cpがコピー、mvが移動や改名、rmが削除を行うという主張は、提供されたノートの内容と一致しています。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-25:1"
+        ],
+        "reason": "ノートはcpがファイルをコピーし、mvが移動や改名を行い、rmがファイルを削除することを述べているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-26",
+      "claim": ".gitignoreは意図的に未追跡のファイルを無視する設定であり、追跡済みファイルには効かない。",
+      "sources": [
+        "git-26"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-26:1"
+        ],
+        "reason": "無視パターンは追跡されていないパスに適用され、追跡済みファイルには適用されないというノートの内容により支持されます。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-26:1"
+        ],
+        "reason": "ノートは無視パターンが未追跡のパスに適用され、すでに追跡されているファイルには適用されないことを示しているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "git-27",
+      "claim": "GitHub flowではブランチ作成、変更のコミット、PR、レビュー、統合を組み合わせる。",
+      "sources": [
+        "git-27"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-27:1"
+        ],
+        "reason": "ブランチ作成、コミット、PRによるレビュー要求、統合の手順がノートに記載されており、主張と一致します。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-27:1"
+        ],
+        "reason": "ノートはブランチ作成、変更のコミット、PRでのレビュー要求、マージのプロセスを記載しているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-01",
+      "claim": "OpenAI Agents SDKでは指示とツールを持つLLMをエージェントとして設定できる。",
+      "sources": [
+        "agents-01"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-01:1"
+        ],
+        "reason": "エージェントオブジェクトが指示とツールを持つLLMとして設定されるという記述は、ノートの内容を反映しています。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-01:1"
+        ],
+        "reason": "ノートはSDKのエージェントオブジェクトが指示とツールを持つLLMを設定すると述べているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-02",
+      "claim": "Anthropicの設計例では固定経路で処理するワークフローと動的に手順を選ぶエージェントを区別する。",
+      "sources": [
+        "agents-02"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-02:1"
+        ],
+        "reason": "固定経路と動的な手順選択を区別するシステムについての記述がノートに含まれており、主張を支持しています。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-02:1"
+        ],
+        "reason": "ノートは固定されたコードパスを持つシステムとLLMが動的にプロセスを導くシステムを区別しているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-03",
+      "claim": "Claudeのプロンプトキャッシュでは一致した既処理の入力接頭部分を再利用できる。",
+      "sources": [
+        "agents-03"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-03:1"
+        ],
+        "reason": "プロンプトキャッシュが既処理の入力接頭部分を再利用できるという主張は、ノートの記述と合致しています。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-03:1"
+        ],
+        "reason": "ノートはプロンプトキャッシュがキャッシュブレークポイントで一致するキャッシュ済みプレフィックスを再利用すると述べているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-04",
+      "claim": "関数呼び出しではモデルが外部ツールを呼ぶための引数を生成できる。",
+      "sources": [
+        "agents-04"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-04:1"
+        ],
+        "reason": "モデルが引数のスキーマに従ってツール呼び出しを要求できるという記述がノートにあるため支持されます。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-04:1"
+        ],
+        "reason": "ノートはモデルが引数スキーマに従ってツール呼び出しを要求できると述べているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-05",
+      "claim": "Claudeのクライアントツールではアプリが処理を実行し、その結果をモデルに返す。",
+      "sources": [
+        "agents-05"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-05:1"
+        ],
+        "reason": "開発者がツール実行を行い、結果をモデルに返すというプロセスはノートの記述と一致しています。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-05:1"
+        ],
+        "reason": "ノートは開発者が呼び出しを実行し、ツール結果をモデルに送信することを述べているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-06",
+      "claim": "OpenAI Agents SDKはMCPサーバーからツールを利用でき、必要なら実行前の承認を設定できる。",
+      "sources": [
+        "agents-06"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-06:1"
+        ],
+        "reason": "SDKがMCPを統合しており、機密性の高いツールに対して承認プロセスを設定可能であることが明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-06:1"
+        ],
+        "reason": "MCPの統合と承認機能についての記載がノートに一致する。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-07",
+      "claim": "Claudeでは独立した複数ツールを並列に呼び出せる。",
+      "sources": [
+        "agents-07"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-07:1"
+        ],
+        "reason": "Claudeが独立した操作に対する並列ツール呼び出しをサポートしていることが明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-07:1"
+        ],
+        "reason": "独立した複数ツールの並列呼び出しについてノートが支持している。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-08",
+      "claim": "Agents SDKのRunnerはモデル応答に応じて次の処理を決めるエージェントループを実行する。",
+      "sources": [
+        "agents-08"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-08:1"
+        ],
+        "reason": "ランナーがモデルを呼び出し、出力やツール呼び出しを処理して必要に応じて繰り返すというループ構造が説明されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-08:1"
+        ],
+        "reason": "ランナーがモデル応答やツール呼び出しを処理してループを繰り返す点がノートに記載されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-09",
+      "claim": "MCPの遅延読込を利用するOpenAI SDKの機能では、必要なツールを検索して利用できる。",
+      "sources": [
+        "agents-09"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-09:1"
+        ],
+        "reason": "ホストされたMCPツール検索によりサーバーの読み込みを遅延させ、ツール検索機能を通じて発見可能にできることが示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-09:1"
+        ],
+        "reason": "遅延ロードやツール検索についてノートで言及されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-10",
+      "claim": "OpenAI Agents SDKのセッションは過去の対話履歴をモデル入力に組み込める。",
+      "sources": [
+        "agents-10"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-10:1"
+        ],
+        "reason": "ランナーがセッションから過去の入力を取得し、新しいターンと組み合わせることが可能であるとされているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-10:1"
+        ],
+        "reason": "セッションから保存された入力項目を取得して新しいターンと組み合わせる点が一致している。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-11",
+      "claim": "Claudeのコンパクションは長い履歴を要約してコンテキストを管理する仕組みである。",
+      "sources": [
+        "agents-11"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-11:1"
+        ],
+        "reason": "コンパクションが以前のコンテキストを要約して履歴を管理する仕組みであることが明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-11:1"
+        ],
+        "reason": "古い文脈を要約して履歴を小さく保つ仕組みであることがノートに示されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-12",
+      "claim": "ClaudeのAgent Skillsは指示や補助資源を再利用できる仕組みである。",
+      "sources": [
+        "agents-12"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-12:1"
+        ],
+        "reason": "Agent Skillsが指示や補助ファイルなどをタスクのためにパッケージ化する仕組みであることが説明されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-12:1"
+        ],
+        "reason": "指示や付随ファイルをパッケージ化する機能についての記載がノートにある。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-13",
+      "claim": "OpenAI Agents SDKのRunnerには出力完了、チェックポイントなど実行を止める仕組みがある。",
+      "sources": [
+        "agents-13"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-13:1"
+        ],
+        "reason": "ランナーが設定に応じて最終出力で終了したり、チェックポイントで停止したりできる仕組みがあることが示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-13:1"
+        ],
+        "reason": "最終出力の返却やチェックポイントでの停止に関する記載がノートに一致する。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-14",
+      "claim": "Agents SDKではmax_turnsを超えようとすると既定でMaxTurnsExceededが発生する。",
+      "sources": [
+        "agents-14"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-14:1"
+        ],
+        "reason": "資料にデフォルトでMaxTurnsExceededが発生することが明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-14:1"
+        ],
+        "reason": "ノートには既定でMaxTurnsExceededを発生させると明記されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-15",
+      "claim": "Agents SDKでは承認が必要なツール呼び出しで実行を中断し人の判断を待てる。",
+      "sources": [
+        "agents-15"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-15:1"
+        ],
+        "reason": "HITLがツール呼び出しの承認判断を可能にし、再開をサポートしているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-15:1"
+        ],
+        "reason": "ノートはHITLが承認・却下のために実行を中断し再開をサポートすると述べている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-16",
+      "claim": "GitHub REST APIではレート制限時の再試行は待ち時間の指示に従って行う。",
+      "sources": [
+        "agents-16"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-16:1"
+        ],
+        "reason": "APIガイドにおいてretry-afterの遵守とバックオフの利用が指示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-16:1"
+        ],
+        "reason": "ノートにはretry-afterに従って待つようガイダンスがあると記載されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-17",
+      "claim": "OpenAI Structured Outputsは非拒否で完了した出力を指定したJSON Schemaに制約する。",
+      "sources": [
+        "agents-17"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-17:1"
+        ],
+        "reason": "拒否や不完全な出力を除き、完了した応答がスキーマに制約されるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-17:1"
+        ],
+        "reason": "ノートでは非拒否かつ完了した応答を指定スキーマに制約すると記載されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-18",
+      "claim": "構造化出力ではアプリ側で拒否や未完了の応答、APIエラーにも対応する必要がある。",
+      "sources": [
+        "agents-18"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-18:1"
+        ],
+        "reason": "拒否、未完了応答、APIエラーへの個別対応が必須とされているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-18:1"
+        ],
+        "reason": "ノートに拒否や未完了の応答、APIエラーへの個別対応が必要であると明記されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-19",
+      "claim": "OpenAI Agents SDKのhandoffやAgent.as_toolは別エージェントへの委譲に使える。",
+      "sources": [
+        "agents-19"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-19:1"
+        ],
+        "reason": "SDK機能としてハンドオフやツールとしてのAgent利用による委譲が提供されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-19:1"
+        ],
+        "reason": "ノートはhandoffやAgent.as_toolによる委譲を可能にしていると述べている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-20",
+      "claim": "JSON Schemaが表せない業務上の制約は構造化出力の利用時も別途検証する必要がある。",
+      "sources": [
+        "agents-20"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-20:1"
+        ],
+        "reason": "スキーマ外の業務ルールはアプリケーション側で別途検証する必要があるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-20:1"
+        ],
+        "reason": "ノートにはスキーマで表現されない業務ルールの検証が必要と記載されている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-21",
+      "claim": "Agents SDKのガードレールは入力と出力の検証を実装できる。",
+      "sources": [
+        "agents-21"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-21:1"
+        ],
+        "reason": "SDKが入力および出力に対する検証機能を提供しているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-21:1"
+        ],
+        "reason": "ノートはユーザー入力とエージェント出力のチェックおよび検証を提供すると述べている。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-22",
+      "claim": "Claude Managed Agentsではサンドボックス内でツールやコードを動作させる実行環境を選べる。",
+      "sources": [
+        "agents-22"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-22:1"
+        ],
+        "reason": "サンドボックスの場所（Managed cloudまたはself-hosted）によって実行場所が決まることが記載されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-22:1"
+        ],
+        "reason": "ノートはManaged Agentsがマネージドクラウドまたはセルフホストサンドボックスの隔離された環境をサポートし、環境がツールコードの実行場所を決定することを示しており、主張を支持している。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-23",
+      "claim": "Anthropicの評価者・改善者パターンでは生成と評価を別工程にする。",
+      "sources": [
+        "agents-23"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-23:1"
+        ],
+        "reason": "生成と評価を個別の呼び出しで行うことが明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-23:1"
+        ],
+        "reason": "ノートは評価者・改善者ワークフローが別個の呼び出しと基準を用いて応答を生成・評価することを述べており、生成と評価を別工程にするという主張を支持している。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-24",
+      "claim": "Agents SDKのトレース機能はモデル生成やツール呼び出しなどのイベントを記録できる。",
+      "sources": [
+        "agents-24"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-24:1"
+        ],
+        "reason": "モデル生成やツール呼び出しがトレース機能の記録対象として列挙されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-24:1"
+        ],
+        "reason": "ノートはトレースが生成、ツール呼び出し、ハンドオフ、ガードレール、カスタムイベントを記録することを述べており、主張を支持している。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-25",
+      "claim": "GitHub Copilotのエージェント利用者にはアクセスの許可と結果確認の責任が残る。",
+      "sources": [
+        "agents-25"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-25:1"
+        ],
+        "reason": "利用者がアクセス権の定義や結果のレビューの責任を負うと明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "agents-25:1"
+        ],
+        "reason": "ノートはユーザーが目標、制約、適切なアクセスの定義および出力のレビューに対して責任を負うと言及しているが、アクセスの許可という要素がノート内のアクセス定義等と一致するか不明確であるため明示的な支持とは言えない。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "agents-26",
+      "claim": "AnthropicのCコンパイラ開発事例では複数エージェントの作業とテストハーネスの改善を組み合わせている。",
+      "sources": [
+        "agents-26"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-26:1"
+        ],
+        "reason": "複数インスタンス（並列作業）とテストや検証ツールを組み合わせていることが確認できるため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-26:1"
+        ],
+        "reason": "ノートは複数のClaudeインスタンス（複数エージェントの作業）とテストスイートやCI（テストハーネスの改善）の組み合わせについて述べており、主張を支持している。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "agents-27",
+      "claim": "METRの時間地平評価は課題の分野に依存し、個々のベンチマークの推定には不確実性がある。",
+      "sources": [
+        "agents-27"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-27:1"
+        ],
+        "reason": "時間地平が分野に依存することやベンチマークの不確実性が記載されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-27:1"
+        ],
+        "reason": "ノートはタスクドメインが時間地平の推定に影響を与え、個々のベンチマーク結果がノイズを含む（不確実性がある）ことを示しており、主張を支持している。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    }
+  ],
+  "challenge": [
+    {
+      "id": "c01",
+      "claim": "git addは次のコミットの準備に使える。",
+      "sources": [
+        "git-04"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-04:1"
+        ],
+        "reason": "インデックスが次のコミットのための準備であり、git addがそれを更新するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-04:1"
+        ],
+        "reason": "ノートはインデックスが次のコミットのためのコンテンツを準備し、git addが指定ファイルからそれを更新することを述べており、主張を支持している。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "c02",
+      "claim": "git diff --stagedは未ステージ変更だけを表示する。",
+      "sources": [
+        "git-06"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "git-06:1"
+        ],
+        "reason": "git diff --stagedはインデックスとHEADを比較するものであり、未ステージの変更を表示するものではないため矛盾している。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "git-06:1"
+        ],
+        "reason": "ノートは--stagedオプションがインデックスとHEADを比較することを示しているが、主張の「未ステージ変更だけを表示する」とは矛盾している（ステージ済み変更を比較対象とするため）。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "c03",
+      "claim": "git pullはfetchなしでローカルだけを操作する。",
+      "sources": [
+        "git-14"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "git-14:1"
+        ],
+        "reason": "git pullはfetchを実行すると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "git-14:1"
+        ],
+        "reason": "git pull first runs fetchという記載と矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "c04",
+      "claim": "git pullの完了には通常10秒かかる。",
+      "sources": [
+        "git-14"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "git-14:1"
+        ],
+        "reason": "git pullの実行時間に関する記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "処理時間に関する情報がないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "c05",
+      "claim": "競合修正後は対象をgit addで解決済みにする。",
+      "sources": [
+        "git-16"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-16:1"
+        ],
+        "reason": "競合修正後にファイルをステージング（git add）し、mergeを継続することが示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-16:1"
+        ],
+        "reason": "stage each resolved fileという記述に支持されるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "c06",
+      "claim": "フォークでは元リポジトリとの関連が必ず消える。",
+      "sources": [
+        "git-17"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "git-17:1"
+        ],
+        "reason": "GitHubはフォークと元リポジトリの関連を表示するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "git-17:1"
+        ],
+        "reason": "upstream relationshipを示すという記述と矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "c07",
+      "claim": "baseブランチはPRの取り込み先である。",
+      "sources": [
+        "git-20"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-20:1"
+        ],
+        "reason": "baseは取り込み先（destination）であると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-20:1"
+        ],
+        "reason": "base is the destinationという記述に支持されるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "c08",
+      "claim": "cdは現在のディレクトリを変更する。",
+      "sources": [
+        "git-23"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-23:1"
+        ],
+        "reason": "cdは現在のディレクトリを変更すると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-23:1"
+        ],
+        "reason": "cd changes itという記述に支持されるため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "c09",
+      "claim": "rmは削除対象を自動的にバックアップする。",
+      "sources": [
+        "git-25"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "git-25:1"
+        ],
+        "reason": "rmの削除挙動にバックアップが含まれるかどうかの記述がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "git-25:1"
+        ],
+        "reason": "rm removes directory entries/filesでありバックアップの記載はないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "c10",
+      "claim": ".gitignoreはすでに追跡されているファイルを無視する。",
+      "sources": [
+        "git-26"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "git-26:1"
+        ],
+        "reason": "追跡されているファイルには適用されないと明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "git-26:1"
+        ],
+        "reason": "not files already tracked by Gitという記述と矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "c11",
+      "claim": "git switch -cは新規ブランチを作って切り替える。",
+      "sources": [
+        "git-11"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "git-11:1"
+        ],
+        "reason": "提示された資料に、-cオプションが新規ブランチを作成しチェックアウトすると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "git-11:1"
+        ],
+        "reason": "The -c switch option creates a new branch and checks it out.",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "c12",
+      "claim": "git statusの出力件数は必ず20件以内である。",
+      "sources": [
+        "git-05"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "git-05:1"
+        ],
+        "reason": "出力内容に関する記述はあるが、件数の制限については一切記載がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [],
+        "reason": "The text lists types of differences but does not mention the limit on output count.",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "c13",
+      "claim": "Claudeのクライアントツールはアプリが実行する。",
+      "sources": [
+        "agents-05"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-05:1"
+        ],
+        "reason": "クライアントサイドツールにおいて、開発者が呼び出しを実行すると記載されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "agents-05:1"
+        ],
+        "reason": "The text states the developer executes the call for client-side tools.",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "c14",
+      "claim": "MCPのすべてのツールは人の承認を必ず要する。",
+      "sources": [
+        "agents-06"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "agents-06:1"
+        ],
+        "reason": "機密性の高いツールでのみ承認が必要とされており、「すべての」ツールにおいて必須ではないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "agents-06:1"
+        ],
+        "reason": "The text states sensitive tools may be gated with approval, not all tools.",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "c15",
+      "claim": "独立したツール呼び出しは並列実行できる。",
+      "sources": [
+        "agents-07"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-07:1"
+        ],
+        "reason": "独立したツール呼び出しの並列実行をサポートしていると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-07:1"
+        ],
+        "reason": "Claude supports parallel tool calls for independent operations.",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "c16",
+      "claim": "コンパクションで元の文章をすべて維持する。",
+      "sources": [
+        "agents-11"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "agents-11:1"
+        ],
+        "reason": "コンパクションは元の文章すべてを維持するものではないと明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "agents-11:1"
+        ],
+        "reason": "Compaction does not preserve all original wording.",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "c17",
+      "claim": "Agent Skillsは常に10個以上の補助ファイルが必要である。",
+      "sources": [
+        "agents-12"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "agents-12:1"
+        ],
+        "reason": "補助ファイルは任意とされているが、10個以上という数量的な条件については記載がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "agents-12:1"
+        ],
+        "reason": "Skills package optional supporting files and do not require 10+ files.",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "c18",
+      "claim": "既定ではmax_turns超過時に実行を続ける。",
+      "sources": [
+        "agents-14"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "agents-14:1"
+        ],
+        "reason": "制限を超過した場合は例外を発生させるとあり、実行を続けるわけではないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "agents-14:1"
+        ],
+        "reason": "The runner raises MaxTurnsExceeded by default, meaning it does not continue running.",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "c19",
+      "claim": "人の承認を待ってから中断した実行を再開できる。",
+      "sources": [
+        "agents-15"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-15:1"
+        ],
+        "reason": "HITLにより実行の中断とオペレーターの承認による再開がサポートされているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-15:1"
+        ],
+        "reason": "HITLにより処理を中断し、オペレーターの承認または拒否を待って再開できることが示されているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "c20",
+      "claim": "Structured Outputsは拒否を含むすべての応答がスキーマに従うことを保証する。",
+      "sources": [
+        "agents-17"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "agents-17:1"
+        ],
+        "reason": "拒否（refusals）についてはスキーマに従わない可能性があると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "agents-17:1"
+        ],
+        "reason": "拒否（refusal）を除いた完全な応答のみがスキーマに制約されるとされており、すべての応答がスキーマに従うわけではないため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    },
+    {
+      "id": "c21",
+      "claim": "サブエージェントは必ず親の履歴を全件共有する。",
+      "sources": [
+        "agents-19"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "agents-19:1"
+        ],
+        "reason": "SDKがエージェントの委譲方法を提供しているという記述はあるが、履歴の共有範囲については言及されていないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "確認できない",
+        "ids": [
+          "agents-19:1"
+        ],
+        "reason": "履歴の共有に関する記述がなく、根拠文書から情報を確認できないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "c22",
+      "claim": "スキーマで表せない業務ルールには別途検証が必要である。",
+      "sources": [
+        "agents-20"
+      ],
+      "gold": "支持される",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "agents-20:1"
+        ],
+        "reason": "スキーマで表現できない業務ルールについては、別途検証が必要であると明示されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "agents-20:1"
+        ],
+        "reason": "スキーマで表現されない業務ルールについてはアプリケーションが検証しなければならないとされているため。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true,
+      "selective": "支持される"
+    },
+    {
+      "id": "c23",
+      "claim": "トレースはすべての組織の30年間の保存を保証する。",
+      "sources": [
+        "agents-24"
+      ],
+      "gold": "確認できない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "確認できない",
+        "ids": [
+          "agents-24:1"
+        ],
+        "reason": "トレースの記録内容については言及があるが、保持期間に関する具体的な保証についての記載がないため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "agents-24:1"
+        ],
+        "reason": "トレースが記録する内容は記載されているが、30年間の保存を保証するとは記載されていないため。",
+        "valid": true
+      },
+      "agreement": "確認できない",
+      "adjudicated": true,
+      "selective": "確認できない"
+    },
+    {
+      "id": "c24",
+      "claim": "時間地平の評価は課題の分野に依存しない。",
+      "sources": [
+        "agents-27"
+      ],
+      "gold": "支持されない",
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "agents-27:1"
+        ],
+        "reason": "タスクの分野が時間地平の見積もりに影響を与えると明記されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "agents-27:1"
+        ],
+        "reason": "課題の分野（task domain）が時間地平の推定に影響するとされているため、分野に依存しないという主張とは明示的に矛盾するため。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true,
+      "selective": "支持されない"
+    }
+  ],
+  "metrics": {
+    "baseline": {
+      "n": 24,
+      "correct": 7,
+      "false_support": 0,
+      "false_hold": 17,
+      "unavailable": 0
+    },
+    "model_a": {
+      "n": 24,
+      "correct": 23,
+      "false_support": 0,
+      "false_hold": 0,
+      "unavailable": 0
+    },
+    "model_b": {
+      "n": 24,
+      "correct": 19,
+      "false_support": 0,
+      "false_hold": 0,
+      "unavailable": 0
+    },
+    "agreement": {
+      "n": 24,
+      "correct": 22,
+      "false_support": 0,
+      "false_hold": 1,
+      "unavailable": 0
+    },
+    "selective": {
+      "n": 24,
+      "correct": 22,
+      "false_support": 0,
+      "false_hold": 1,
+      "unavailable": 0
+    }
+  },
+  "llm_calls": [
+    11,
+    13
+  ],
+  "limits": "investigator-frozen labels, same provider two models, note-limited, not human gold or source disjoint"
+}

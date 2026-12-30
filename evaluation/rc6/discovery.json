@@ -1,0 +1,416 @@
+{
+  "source_urls": 41,
+  "calls": 41,
+  "rows": {
+    "https://docs.github.com/en/get-started/using-git/about-git": {
+      "matched": false,
+      "urls": [
+        "https://docs.github.com/fr/get-started/using-git/about-git",
+        "https://docs.github.com/zh/get-started/using-git/about-git",
+        "https://docs.github.com/es/get-started/using-git/about-git",
+        "https://docs.github.com/ru/get-started/using-git/about-git"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-init": {
+      "matched": true,
+      "urls": [
+        "https://git-scm.com/docs/git-init/2.47.0",
+        "https://git-scm.com/docs/git-init/ro",
+        "https://git-scm.com/docs/git-init/zh_HANS-CN",
+        "https://git-scm.com/docs/git-init.html",
+        "https://git-scm.com/docs/git-init/es"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git": {
+      "matched": false,
+      "urls": [
+        "https://git-scm.com/docs/git/2.14.6",
+        "https://git-scm.com/docs/git/2.33.1",
+        "https://git-scm.com/docs/git/2.30.0",
+        "https://git-scm.com/docs/git/2.44.0"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-add": {
+      "matched": true,
+      "urls": [
+        "https://git-scm.com/docs/git-add/2.38.0",
+        "https://git-scm.com/docs/git-add/zh_HANT",
+        "https://git-scm.com/docs/git-add/ja",
+        "https://git-scm.com/docs/git-add.html"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-status": {
+      "matched": false,
+      "urls": [
+        "https://www.git-scm.com/docs/git-status/2.34.0",
+        "https://git-scm.com/docs/git-status/2.4.12",
+        "https://git-scm.com/docs/git-status/zh_HANT",
+        "https://git-scm.com/docs/git-status/zh_HANS-CN.html"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-diff": {
+      "matched": false,
+      "urls": [
+        "https://git-scm.com/docs/git-diff/2.23.0",
+        "https://git-scm.com/docs/git-diff/2.14.6",
+        "https://git-scm.com/docs/git-diff/2.38.0",
+        "https://git-scm.com/docs/git-diff/2.56.1",
+        "https://git-scm.com/docs/git-diff/2.31.0"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-commit": {
+      "matched": false,
+      "urls": [
+        "https://git-scm.com/docs/git-commit/2.56.0",
+        "https://git-scm.com/docs/git-commit/zh_HANT",
+        "https://git-scm.com/docs/git-commit/zh_HANS-CN.html",
+        "https://git-scm.com/docs/git-commit/2.43.1",
+        "https://git-scm.com/docs/git-commit/2.43.0"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-log": {
+      "matched": true,
+      "urls": [
+        "https://git-scm.com/docs/git-log/2.56.1",
+        "https://git-scm.com/docs/git-log",
+        "https://git-scm.com/docs/git-log/2.4.12",
+        "https://git-scm.com/docs/git-log/2.14.6",
+        "https://git-scm.com/docs/git-log/zh_HANS-CN.html"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-branch": {
+      "matched": true,
+      "urls": [
+        "https://git-scm.com/docs/git-branch/2.13.7",
+        "https://git-scm.com/docs/git-branch/2.54.0",
+        "https://git-scm.com/docs/git-branch.html",
+        "https://git-scm.com/docs/git-branch/2.4.12"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-switch": {
+      "matched": true,
+      "urls": [
+        "https://git-scm.com/docs/git-switch/2.38.0",
+        "https://git-scm.com/docs/git-switch/2.56.0",
+        "https://git-scm.com/docs/git-switch/zh_HANT",
+        "https://git-scm.com/docs/git-switch.html",
+        "https://git-scm.com/docs/git-switch/zh_HANS-CN"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-remote": {
+      "matched": false,
+      "urls": [
+        "https://git-scm.com/docs/git-remote/zh_HANS-CN"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-pull": {
+      "matched": false,
+      "urls": [
+        "https://git-scm.com/docs/git-pull/2.25.1"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/git-push": {
+      "matched": false,
+      "urls": [
+        "https://git-scm.com/docs/git-push/2.51.0",
+        "https://git-scm.com/docs/git-push/2.6.7",
+        "https://git-scm.com/docs/git-push/2.22.0",
+        "https://git-scm.com/docs/git-push/2.56.0",
+        "https://git-scm.com/docs/git-push/zh_HANS-CN"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/gitmergeconflicts": {
+      "matched": true,
+      "urls": [
+        "https://git-scm.com/docs/gitmergeconflicts.html",
+        "https://git-scm.com/docs/git-merge/2.56.0",
+        "https://git-scm.com/docs/git-revert/2.98.0",
+        "https://git-scm.com/docs/git-cherry-pick/2.98.0",
+        "https://git-scm.com/docs/git-revert/zh_HANT"
+      ],
+      "state": "searched"
+    },
+    "https://docs.github.com/en/pull-requests/reference/forks": {
+      "matched": false,
+      "urls": [
+        "https://docs.github.com/en/enterprise-server@3.20/pull-requests/reference",
+        "https://docs.github.com/en/enterprise-server@3.23/pull-requests/get-started/about-forks",
+        "https://docs.github.com/enterprise-server@3.22/pull-requests/get-started/about-forks"
+      ],
+      "state": "searched"
+    },
+    "https://docs.github.com/en/get-started/using-github/github-flow": {
+      "matched": false,
+      "urls": [
+        "https://docs.github.com/en/get-started/using-github/github-flow.md",
+        "https://docs.github.com/de/get-started/quickstart/github-flow",
+        "https://docs.github.com/get-started/using-github/github-flow",
+        "https://docs.github.com/get-started/quickstart/github-flow",
+        "https://docs.github.com/en/enterprise-server@3.10/get-started/using-github/github-flow"
+      ],
+      "state": "searched"
+    },
+    "https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork": {
+      "matched": false,
+      "urls": [],
+      "state": "searched"
+    },
+    "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html": {
+      "matched": true,
+      "urls": [
+        "https://ftp.gnu.org/old-gnu/Manuals/bash/html_node/bashref_54.html",
+        "https://www.gnu.org/software/bash/manual/bash.html",
+        "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+        "https://ftp.gnu.org/old-gnu/Manuals/bash/html_node/bashref_55.html",
+        "https://doc.guix.gnu.org/bash/latest/en/html_node/Bourne-Shell-Builtins.html"
+      ],
+      "state": "searched"
+    },
+    "https://www.gnu.org/software/coreutils/manual/html_node/index.html": {
+      "matched": true,
+      "urls": [
+        "https://www.gnu.org/software/coreutils/manual",
+        "https://www.gnu.org/software//coreutils/manual/coreutils.pdf",
+        "https://www.gnu.org/software/coreutils/index.html",
+        "https://www.gnu.org/software/coreutils/manual/html_node/index.html",
+        "https://www.gnu.org/s/coreutils/manual/html_node/index.html"
+      ],
+      "state": "searched"
+    },
+    "https://git-scm.com/docs/gitignore": {
+      "matched": true,
+      "urls": [
+        "https://git-scm.com/docs/gitignore",
+        "https://git-scm.com/docs/gitignore/2.1.4",
+        "https://git-scm.com/docs/gitignore/zh_HANT.html",
+        "https://git-scm.com/docs/gitignore/zh_HANS-CN"
+      ],
+      "state": "searched"
+    },
+    "https://openai.github.io/openai-agents-python/agents/": {
+      "matched": true,
+      "urls": [
+        "https://openai.github.io/openai-agents-python/beta/ja/agents",
+        "https://openai.github.io/openai-agents-python/beta/agents",
+        "https://openai.github.io/openai-agents-js/guides/agents",
+        "https://openai.github.io/openai-agents-python/agents",
+        "https://openai.github.io/openai-agents-python/sandbox"
+      ],
+      "state": "searched"
+    },
+    "https://www.anthropic.com/research/building-effective-agents": {
+      "matched": false,
+      "urls": [
+        "https://www.anthropic.com/engineering/building-effective-agents"
+      ],
+      "state": "searched"
+    },
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-caching": {
+      "matched": false,
+      "urls": [
+        "https://platform.claude.com/docs/zh-CN/build-with-claude/prompt-caching",
+        "https://platform.claude.com/docs/en/docs/build-with-claude/prompt-caching",
+        "https://platform.claude.com/docs/ko/build-with-claude/prompt-caching",
+        "https://platform.claude.com/docs/fr/build-with-claude/prompt-caching"
+      ],
+      "state": "searched"
+    },
+    "https://developers.openai.com/api/docs/guides/function-calling": {
+      "matched": true,
+      "urls": [
+        "https://developers.openai.com/ja-JP/api/docs/guides/function-calling",
+        "https://developers.openai.com/api/docs/guides/function-calling",
+        "https://developers.openai.com/fr-FR/api/docs/guides/function-calling",
+        "https://developers.openai.com/es-419/api/docs/guides/function-calling"
+      ],
+      "state": "searched"
+    },
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works": {
+      "matched": false,
+      "urls": [
+        "https://platform.claude.com/en/docs/agents-and-tools/tool-use/how-tool-use-works",
+        "https://platform.claude.com/docs/en/docs/tool-use",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use",
+        "https://platform.claude.com/docs/de/agents-and-tools/tool-use/how-tool-use-works"
+      ],
+      "state": "searched"
+    },
+    "https://openai.github.io/openai-agents-python/mcp/": {
+      "matched": false,
+      "urls": [
+        "https://openai.github.io/openai-agents-python/ko/mcp",
+        "https://openai.github.io/openai-agents-python/beta/ko/mcp",
+        "https://openai.github.io/openai-agents-python/beta/zh/mcp",
+        "https://openai.github.io/openai-agents-python/zh/mcp",
+        "https://openai.github.io/openai-agents-python/ja/mcp"
+      ],
+      "state": "searched"
+    },
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use": {
+      "matched": false,
+      "urls": [
+        "https://platform.claude.com/docs/zh-TW/agents-and-tools/tool-use/parallel-tool-use",
+        "https://platform.claude.com/docs/zh-CN/agents-and-tools/tool-use/parallel-tool-use",
+        "https://platform.claude.com/docs/de/agents-and-tools/tool-use/parallel-tool-use",
+        "https://platform.claude.com/docs/ko/agents-and-tools/tool-use/parallel-tool-use"
+      ],
+      "state": "searched"
+    },
+    "https://openai.github.io/openai-agents-python/running_agents/": {
+      "matched": true,
+      "urls": [
+        "https://openai.github.io/openai-agents-python/running_agents",
+        "https://openai.github.io/openai-agents-js/guides/running-agents",
+        "https://openai.github.io/openai-agents-python/beta/running_agents",
+        "https://openai.github.io/openai-agents-js/zh/guides/running-agents",
+        "https://openai.github.io/openai-agents-python/zh/running_agents"
+      ],
+      "state": "searched"
+    },
+    "https://openai.github.io/openai-agents-python/sessions/": {
+      "matched": false,
+      "urls": [
+        "https://openai.github.io/openai-agents-python/beta/v1/sessions",
+        "https://openai.github.io/openai-agents-python/beta/ja/sessions",
+        "https://openai.github.io/openai-agents-python/zh/sessions",
+        "https://openai.github.io/openai-agents-python/beta/ko/sessions",
+        "https://openai.github.io/openai-agents-python/beta/sessions"
+      ],
+      "state": "searched"
+    },
+    "https://platform.claude.com/docs/en/build-with-claude/compaction": {
+      "matched": true,
+      "urls": [
+        "https://platform.claude.com/docs/id/build-with-claude/compaction-threshold",
+        "https://platform.claude.com/docs/zh-CN/build-with-claude/compaction",
+        "https://platform.claude.com/docs/en/build-with-claude/compaction",
+        "https://platform.claude.com/docs/id/build-with-claude/compaction"
+      ],
+      "state": "searched"
+    },
+    "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview": {
+      "matched": true,
+      "urls": [
+        "https://platform.claude.com/docs/es/agents-and-tools/agent-skills/overview",
+        "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+        "https://platform.claude.com/docs/id/agents-and-tools/agent-skills/overview",
+        "https://platform.claude.com/docs/pt-BR/agents-and-tools/agent-skills/overview",
+        "https://platform.claude.com/docs/ja/agents-and-tools/agent-skills/overview"
+      ],
+      "state": "searched"
+    },
+    "https://openai.github.io/openai-agents-python/human_in_the_loop/": {
+      "matched": true,
+      "urls": [
+        "https://openai.github.io/openai-agents-python/ja/human_in_the_loop",
+        "https://openai.github.io/openai-agents-python/human_in_the_loop",
+        "https://openai.github.io/openai-agents-js/guides/human-in-the-loop",
+        "https://openai.github.io/openai-agents-python/beta/human_in_the_loop"
+      ],
+      "state": "searched"
+    },
+    "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api": {
+      "matched": false,
+      "urls": [
+        "https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api",
+        "https://docs.github.com/en/rest/guides/best-practices-for-using-the-rest-api"
+      ],
+      "state": "searched"
+    },
+    "https://developers.openai.com/api/docs/guides/structured-outputs": {
+      "matched": false,
+      "urls": [
+        "https://developers.openai.com/docs/guides/structured-outputs",
+        "https://developers.openai.com/de-DE/api/docs/guides/structured-outputs",
+        "https://developers.openai.com/pt-BR/api/docs/guides/structured-outputs",
+        "https://developers.openai.com/fr-FR/api/docs/guides/structured-outputs"
+      ],
+      "state": "searched"
+    },
+    "https://openai.github.io/openai-agents-python/": {
+      "matched": false,
+      "urls": [
+        "https://openai.github.io/openai-agents-python/refusal",
+        "https://openai.github.io/openai-agents-python/concepts/agents",
+        "https://openai.github.io/openai-agents-python/llms.txt",
+        "https://openai.github.io/openai-agents-python/tools/computer"
+      ],
+      "state": "searched"
+    },
+    "https://openai.github.io/openai-agents-python/guardrails/": {
+      "matched": true,
+      "urls": [
+        "https://openai.github.io/openai-guardrails-python",
+        "https://openai.github.io/openai-agents-js/guides/guardrails",
+        "https://openai.github.io/openai-guardrails-python/agents_sdk_integration",
+        "https://openai.github.io/openai-agents-python/guardrails"
+      ],
+      "state": "searched"
+    },
+    "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment": {
+      "matched": true,
+      "urls": [
+        "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment",
+        "https://platform.claude.com/docs/zh-CN/managed-agents/choosing-an-environment",
+        "https://platform.claude.com/docs/zh-TW/managed-agents/choosing-an-environment",
+        "https://platform.claude.com/docs/fr/managed-agents/choosing-an-environment",
+        "https://platform.claude.com/docs/es/managed-agents/choosing-an-environment"
+      ],
+      "state": "searched"
+    },
+    "https://openai.github.io/openai-agents-python/tracing/": {
+      "matched": true,
+      "urls": [
+        "https://openai.github.io/openai-agents-js/guides/tracing",
+        "https://openai.github.io/openai-agents-python/zh/tracing",
+        "https://openai.github.io/openai-agents-python/tracing",
+        "https://openai.github.io/openai-agents-python/ko/tracing"
+      ],
+      "state": "searched"
+    },
+    "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents": {
+      "matched": true,
+      "urls": [
+        "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents.md",
+        "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+        "https://docs.github.com/es/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+        "https://docs.github.com/copilot/concepts/agent-capabilities/about-agents"
+      ],
+      "state": "searched"
+    },
+    "https://www.anthropic.com/research/building-c-compiler": {
+      "matched": false,
+      "urls": [
+        "https://www.anthropic.com/engineering/building-c-compiler"
+      ],
+      "state": "searched"
+    },
+    "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/": {
+      "matched": true,
+      "urls": [
+        "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains",
+        "https://metr.org/notes/2026-01-22-time-horizon-limitations",
+        "https://metr.org/time-horizons",
+        "https://metr.org/research",
+        "https://metr.org/zh-hans/research"
+      ],
+      "state": "searched"
+    }
+  },
+  "checked_at": "2026-12-30T07:35:11.238139+00:00",
+  "scope": "metadata only; no raw or snippets"
+}

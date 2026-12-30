@@ -20,6 +20,10 @@ def catalog():
     return read_json(ROOT/'topics/execution.json')
 
 
+def alternatives(cid):
+    return [x for x in (catalog().get(cid), read_json(ROOT/'topics/execution-rc6.json').get(cid)) if x]
+
+
 def matching(card, source, status, spec):
     return (card['title']==spec['title'] and card['claim']==spec['claim']
             and card['source_id']==spec['source_id'] and source['url']==spec['source_url']
@@ -27,9 +31,12 @@ def matching(card, source, status, spec):
 
 
 def select_examples(record,cards,checks):
-    specs=catalog()
-    return {c['id']:specs[c['id']] for c,k in zip(cards,checks,strict=True)
-            if c['id'] in specs and matching(c,record['sources'][c['source_id']],k['status'],specs[c['id']])}
+    result={}
+    for c,k in zip(cards,checks,strict=True):
+        for spec in alternatives(c['id']):
+            if matching(c,record['sources'][c['source_id']],k['status'],spec):
+                result[c['id']]=spec;break
+    return result
 
 
 def _isolated_run(cid,spec,timeout=15):
@@ -78,22 +85,22 @@ def _isolated_run(cid,spec,timeout=15):
 
 
 def run_approved(cid,spec):
-    if catalog().get(cid)!=spec:
+    if spec not in alternatives(cid):
         return {'state':'blocked','reason':'未承認の実行定義','steps':[],'checks':[]}
     return _isolated_run(cid,spec)
 
 
 def verify(path,mapping,runner=run_approved):
     deck=open_deck(path,mapping)
-    specs=catalog()
     rows=[]
     for cid,item in mapping['claims'].items():
         meta=item['pptx'].get('execution')
-        spec=specs.get(cid)
+        choices=alternatives(cid)
+        spec=next((s for s in choices if matching({'title':item['slide_title'],'claim':item['claim'],'source_id':item['evidence']['source_id']},item['evidence'],item['verdict']['status'],s)),None)
         row={'claim_id':cid,'slide_number':item['pptx']['slide_number']}
         if not meta:
-            rows.append(dict(row,state='not_applicable' if not spec else 'not_requested',
-                             reason='登録実行例なし' if not spec else '実行例なし・照合対象外'))
+            rows.append(dict(row,state='not_applicable' if not choices else 'not_requested',
+                             reason='登録実行例なし' if not choices else '実行例なし・照合対象外'))
             continue
         row.update(code=meta.get('code'),fixture=meta.get('fixture'),expected=meta.get('expected'),
                    shape_name=meta.get('shape_name'))

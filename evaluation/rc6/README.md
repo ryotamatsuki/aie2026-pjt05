@@ -1,0 +1,5 @@
+# RC6 public evidence
+Run 52704100009, commit 62cd11a18e4e44ef343cc79cd52743c26636d798.
+41 Tavily metadata searches, exact canonical URL matched 20/41; other URLs require manual source discovery. No raw source or course PDF was sent to Tavily or Gemini. The notes are investigator-authored paraphrases from primary-document review, not Tavily snippets.
+54 body claims, two models, 51 supported and 3 unknown; same-provider distinct models, not human adjudication. 24 preregistered investigator-labelled challenges: rule baseline 7/24, 0 false supports, 17 false holds; selective 22/24, 0 false supports, 1 false hold. This is not a source-disjoint or representative population estimate. No reduction in false support can be concluded because baseline was already zero.
+Module comparison is a candidate diff, not proof of change in real-world facts; the official course input was reviewed locally. Selected slide replacement preserves unselected OOXML package bytes and refuses shared chart changes. A selection does not authorize distribution.
