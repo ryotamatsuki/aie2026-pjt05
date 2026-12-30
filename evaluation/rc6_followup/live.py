@@ -34,4 +34,5 @@ def main():
   def pred(r):return r[method]['status'] if isinstance(r[method],dict) else r[method]
   metrics[method]={'total':len(rows),'correct':sum(pred(r)==r['gold'] for r in rows),'false_support':sum(pred(r)==S and r['gold']!=S for r in rows),'false_hold':sum(pred(r)==U and r['gold']!=U for r in rows)}
  core.write_json(a.out/'result.json',dict(hash=hashlib.sha256((ROOT/'holdout.tsv').read_bytes()).hexdigest(),urls=urls,disjoint_from_rc6_body=True,llm_calls=[ma.calls,mb.calls],metrics=metrics,rows=rows,limits='investigator-frozen labels, two same-provider models, source disjoint only from RC6 body URLs; no human gold'))
+ print(json.dumps({"metrics":metrics,"search_calls":search.calls,"matches":sum(x.get("matched",False) for x in discovery.values()),"llm_calls":[ma.calls,mb.calls]},ensure_ascii=False))
 if __name__=='__main__':main()

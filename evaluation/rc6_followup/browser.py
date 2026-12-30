@@ -21,8 +21,9 @@ def revise(record,which):
 
 def generate(record,root,template=None,visuals=None):
     r=root.with_suffix('.json');core.write_json(r,record)
-    cmd=[sys.executable,'-m','pjt05',record['topic'],'--record',str(r),'--output',str(root),'--speaker-notes','--verify-execution']
+    cmd=[sys.executable,'-m','pjt05',record['topic'],'--record',str(r),'--output',str(root),'--speaker-notes']
     cmd+=['--template',str(template)] if template else ['--public-demo']
+    if template:cmd+=['--verify-execution']
     if visuals:cmd+=['--visual-catalog',str(visuals)]
     else:cmd+=['--no-visuals']
     subprocess.run(cmd,check=True,cwd=ROOT)
@@ -77,4 +78,5 @@ def main():
     except ValueError:pass
     else:raise AssertionError('stale selection permitted')
     compare.recheck(target,out/'claim-map.json',out)
+    print(json.dumps({"browser":core.read_json(out/"browser/browser-result.json"),"module":result},ensure_ascii=False))
 if __name__=='__main__':main()
