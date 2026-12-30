@@ -16,7 +16,7 @@
         "ids": [
           "switch:1"
         ],
-        "reason": "git switchというブランチ切り替え専用コマンドが存在するため、主張と矛盾しています。",
+        "reason": "switch:1によりブランチ切り替え専用のサブコマンド（git switch）が存在することが示されているため、主張は矛盾する。",
         "valid": true
       },
       "model_b": {
@@ -24,11 +24,12 @@
         "ids": [
           "switch:1"
         ],
-        "reason": "git switchというサブコマンドが存在するため、主張は明示矛盾する",
+        "reason": "noteにgit switchが指定ブランチに移る機能を持つとあり、専用サブコマンドがないという主張は明示矛盾であるため",
         "valid": true
       },
       "agreement": "支持されない",
-      "adjudicated": true
+      "adjudicated": true,
+      "blind_id": "q02"
     },
     {
       "id": "switch-added-new",
@@ -43,7 +44,7 @@
         "ids": [
           "switch:1"
         ],
-        "reason": "提示された情報switch:1と主張内容が完全に一致しています。",
+        "reason": "switch:1の記述と主張が完全に一致している。",
         "valid": true
       },
       "model_b": {
@@ -51,11 +52,12 @@
         "ids": [
           "switch:1"
         ],
-        "reason": "noteの記述が主張の内容と完全に一致しているため",
+        "reason": "noteの内容が主張と完全に一致するため",
         "valid": true
       },
       "agreement": "支持される",
-      "adjudicated": true
+      "adjudicated": true,
+      "blind_id": "q06"
     },
     {
       "id": "restore-added-old",
@@ -70,7 +72,7 @@
         "ids": [
           "restore:1"
         ],
-        "reason": "git restoreというファイル復元専用コマンドが存在するため、主張と矛盾しています。",
+        "reason": "restore:1により作業ツリーのファイルを復元する専用コマンド（git restore）が存在することが示されているため、主張は矛盾する。",
         "valid": true
       },
       "model_b": {
@@ -78,11 +80,12 @@
         "ids": [
           "restore:1"
         ],
-        "reason": "git restoreというファイル復元専用コマンドが存在するため、主張は明示矛盾する",
+        "reason": "noteにgit restoreがファイルを復元するとあり、専用コマンドがないという主張は明示矛盾であるため",
         "valid": true
       },
       "agreement": "支持されない",
-      "adjudicated": true
+      "adjudicated": true,
+      "blind_id": "q03"
     },
     {
       "id": "restore-added-new",
@@ -97,7 +100,7 @@
         "ids": [
           "restore:1"
         ],
-        "reason": "提示された情報restore:1と主張内容が完全に一致しています。",
+        "reason": "restore:1に「git restoreは指定した作業ツリーのファイルを復元する」と明記されているためです。",
         "valid": true
       },
       "model_b": {
@@ -105,11 +108,12 @@
         "ids": [
           "restore:1"
         ],
-        "reason": "noteの記述が主張の内容と完全に一致しているため",
+        "reason": "ノート「restore:1」にgit restoreは指定した作業ツリーのファイルを復元すると直接記載されているため。",
         "valid": true
       },
       "agreement": "支持される",
-      "adjudicated": true
+      "adjudicated": true,
+      "blind_id": "q10"
     },
     {
       "id": "sessions-added-old",
@@ -124,7 +128,7 @@
         "ids": [
           "sessions:1"
         ],
-        "reason": "Agents SDKがセッションによる会話履歴管理機能を備えているという情報sessions:1と矛盾しています。",
+        "reason": "sessions:1によりセッションによる自動管理機能の存在が明示されているため、主張は矛盾する。",
         "valid": true
       },
       "model_b": {
@@ -132,11 +136,12 @@
         "ids": [
           "sessions:1"
         ],
-        "reason": "セッションによる会話履歴管理機能を備えているため、主張は明示矛盾する",
+        "reason": "noteに会話履歴を自動管理できると記載されており、機能がないという主張は明示矛盾であるため",
         "valid": true
       },
       "agreement": "支持されない",
-      "adjudicated": true
+      "adjudicated": true,
+      "blind_id": "q01"
     },
     {
       "id": "sessions-added-new",
@@ -151,7 +156,7 @@
         "ids": [
           "sessions:1"
         ],
-        "reason": "提示された情報sessions:1と主張内容が完全に一致しています。",
+        "reason": "sessions:1の記述と主張が一致している。",
         "valid": true
       },
       "model_b": {
@@ -159,11 +164,12 @@
         "ids": [
           "sessions:1"
         ],
-        "reason": "noteの記述が主張の内容と完全に一致しているため",
+        "reason": "noteの内容が主張と完全に一致するため",
         "valid": true
       },
       "agreement": "支持される",
-      "adjudicated": true
+      "adjudicated": true,
+      "blind_id": "q07"
     },
     {
       "id": "switch-stable-old",
@@ -178,7 +184,7 @@
         "ids": [
           "switch:1"
         ],
-        "reason": "提示された情報switch:1と主張内容が完全に一致しています。",
+        "reason": "switch:1の記述と主張が完全に一致している。",
         "valid": true
       },
       "model_b": {
@@ -186,11 +192,12 @@
         "ids": [
           "switch:1"
         ],
-        "reason": "noteの記述が主張の内容と完全に一致しているため",
+        "reason": "noteの内容が主張と完全に一致するため",
         "valid": true
       },
       "agreement": "支持される",
-      "adjudicated": true
+      "adjudicated": true,
+      "blind_id": "q04"
     },
     {
       "id": "turn-limit-stable-old",
@@ -205,7 +212,7 @@
         "ids": [
           "running:2"
         ],
-        "reason": "提示された情報running:2の内容と主張が一致しています。",
+        "reason": "running:2の記述と主張が一致している。",
         "valid": true
       },
       "model_b": {
@@ -213,11 +220,12 @@
         "ids": [
           "running:2"
         ],
-        "reason": "noteの記述が主張の内容と完全に一致しているため",
+        "reason": "noteの内容が主張と完全に一致するため",
         "valid": true
       },
       "agreement": "支持される",
-      "adjudicated": true
+      "adjudicated": true,
+      "blind_id": "q05"
     },
     {
       "id": "restore-unknown-old",
@@ -229,21 +237,19 @@
       "baseline": "確認できない",
       "model_a": {
         "status": "確認できない",
-        "ids": [
-          "restore:1",
-          "restore:2"
-        ],
-        "reason": "提供された情報にはgit restoreの実行時間に関する記述がなく、5ミリ秒以内に完了するという主張を裏付ける根拠も否定する根拠も存在しないため。",
+        "ids": [],
+        "reason": "提供された情報には、git restoreの処理時間に関する記述がないためです。",
         "valid": true
       },
       "model_b": {
         "status": "確認できない",
         "ids": [],
-        "reason": "根拠に実行時間に関する情報が含まれていないため。",
+        "reason": "すべてのリポジトリで5ミリ秒以内に完了するという記述はノートに存在しないため。",
         "valid": true
       },
       "agreement": "確認できない",
-      "adjudicated": true
+      "adjudicated": true,
+      "blind_id": "q09"
     },
     {
       "id": "session-unknown-old",
@@ -259,17 +265,18 @@
           "sessions:1",
           "sessions:2"
         ],
-        "reason": "提供された情報にはセッションの保持期間に関する具体的な日数が記載されておらず、30日間保持されるという主張を検証するための情報が不足しているため。",
+        "reason": "与えられた情報には保持期間に関する記載がないため、確認できない。",
         "valid": true
       },
       "model_b": {
         "status": "確認できない",
         "ids": [],
-        "reason": "根拠に保持期間に関する情報が含まれていないため。",
+        "reason": "保持期間に関する情報がnoteに含まれていないため",
         "valid": true
       },
       "agreement": "確認できない",
-      "adjudicated": true
+      "adjudicated": true,
+      "blind_id": "q08"
     }
   ],
   "decisions": [
@@ -283,7 +290,7 @@
           "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
           "title": "Git git-switch",
           "locator": "L18–30",
-          "retrieved_at": "2026-12-30T00:20:52+00:00",
+          "retrieved_at": "2026-12-30T00:22:55+00:00",
           "version": "v2.98.0",
           "blob_sha": "d6c4f229a5984d043381689c342062ae5340cf71",
           "retrieved_text_sha256": "85cc2b0ac4705f8b67a5e7662e641c515f4d34da2105c8ccd622642b2e5567e8",
@@ -318,7 +325,7 @@
           "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-restore.adoc",
           "title": "Git restore manual",
           "locator": "L15–26; L55–61",
-          "retrieved_at": "2026-12-30T00:20:55+00:00",
+          "retrieved_at": "2026-12-30T00:22:56+00:00",
           "version": "v2.98.0",
           "blob_sha": "7d1942316514c8e0c82d0399bbc1b7fa524cf7ab",
           "retrieved_text_sha256": "1d1ddfabee3ed19290f174e88b10884152b564048a8acd845b00074605e796d8",
@@ -353,7 +360,7 @@
           "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/sessions/index.md",
           "title": "Agents SDK Sessions",
           "locator": "L1–7; L9–31",
-          "retrieved_at": "2026-12-30T00:20:56+00:00",
+          "retrieved_at": "2026-12-30T00:22:56+00:00",
           "version": "v0.30.0",
           "blob_sha": "6448da34e9824bf847da1c521efb471f54001875",
           "retrieved_text_sha256": "558a79de467ef33131b90633be077e658953a5834f4da2f4c51a6c3ff7e4ea3c",
@@ -407,5 +414,6 @@
     2,
     2
   ],
+  "blinding": "neutral randomized row IDs; correction and old claims may use the same source; no labels",
   "distribution_ready": false
 }
