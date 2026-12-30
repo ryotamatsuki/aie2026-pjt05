@@ -1,0 +1,261 @@
+{
+  "checked": "2026-12-30T09:06:30.924278+00:00",
+  "search_calls": 15,
+  "github_calls": 3,
+  "probes": [
+    {
+      "id": "q01",
+      "urls": [
+        "https://www.tbench.ai/news/terminal-bench-4-0",
+        "https://www.tbench.ai/blog/terminal-bench-4-0",
+        "https://www.tbench.ai/benchmarks",
+        "https://www.tbench.ai/blog/terminal-bench-2-1",
+        "https://www.tbench.ai/news/terminal-bench-3-0"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q02",
+      "urls": [
+        "https://metr.org/assets/images/q4-2026-capability-update/8835b7b420aed38c.json",
+        "https://metr.org/blog/2026-11-20-q4-2026-capability-update",
+        "https://metr.org/es/blog/2026-11-20-q4-2026-capability-update",
+        "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains",
+        "https://metr.org/blog/2026-01-29-time-horizon-1-1"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q03",
+      "urls": [
+        "https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results",
+        "https://metr.org/time-horizons",
+        "https://metr.org/team/nikola-jurkovic"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q04",
+      "urls": [
+        "https://typesafe.ai/blog/introducing-system-one-models-and-jev",
+        "https://docs.typesafe.ai/models",
+        "https://www.typesafe.ai/blog/jack-jill-jev-case-study"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q05",
+      "urls": [
+        "https://ar5iv.labs.arxiv.org/html/2603.20625",
+        "https://arxiv.org/pdf/2603.20625",
+        "https://arxiv.org/html/2603.20625v1",
+        "https://arxiv.org/abs/2603.20625",
+        "https://arxiv.org/abs/2603.20625v1"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q06",
+      "urls": [
+        "https://steipete.me/posts/2025/vibetunnel-first-anniversary",
+        "https://steipete.me/posts/2025/startup-slop",
+        "https://steipete.me/rss.xml",
+        "https://steipete.me/posts/just-talk-to-it"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q07",
+      "urls": [
+        "https://arxiv.org/pdf/2505.22954v1",
+        "https://arxiv.org/html/2603.28063v1",
+        "https://export.arxiv.org/pdf/2609.19101v1.pdf",
+        "https://arxiv.org/pdf/2505.22954v2",
+        "https://ar5iv.labs.arxiv.org/html/2505.22954"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q08",
+      "urls": [
+        "https://github.com/byte-ish/google-adk-vs-langchain-langgraph",
+        "https://github.com/google/agents-cli/releases",
+        "https://github.com/google/adk-java/releases",
+        "https://github.com/jgujerry/python-frameworks/commit/01bc438b97d9cb0c7b4f92b16999bd4a01c7162a",
+        "https://github.com/JAICHANGPARK/workshop-harness/releases"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q09",
+      "urls": [
+        "https://platform.claude.com/docs/release-notes/overview",
+        "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q10",
+      "urls": [
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference.md",
+        "https://platform.claude.com/docs/de/agents-and-tools/tool-use/tool-search-tool",
+        "https://platform.claude.com/docs/ru/agents-and-tools/tool-use/tool-reference",
+        "https://platform.claude.com/docs/ja/agents-and-tools/tool-use/tool-search-tool"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q11",
+      "urls": [
+        "https://platform.claude.com/cookbook/evals-agentic-search-reproduce-agentic-search-benchmarks",
+        "https://platform.claude.com/docs/fr/about-claude/models/optimizing-for-cost-and-intelligence",
+        "https://platform.claude.com/docs/pt-BR/about-claude/models/optimizing-for-cost-and-intelligence",
+        "https://platform.claude.com/docs/zh-TW/about-claude/models/optimizing-for-cost-and-intelligence",
+        "https://platform.claude.com/docs/es/about-claude/models/optimizing-for-cost-and-intelligence"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q12",
+      "urls": [
+        "https://metr.org/assets/images/q4-2026-capability-update/8835b7b420aed38c.json",
+        "https://metr.org/assets/images/q4-2026-capability-update/0b82c649db0a5059.json",
+        "https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q13",
+      "urls": [
+        "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks",
+        "https://metr.org/time-horizons",
+        "https://metr.org/notes/2026-01-22-time-horizon-limitations",
+        "https://metr.org/blog/2026-11-20-q4-2026-capability-update",
+        "https://metr.org/blog/2026-06-26-gpt-5-6-sol"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    },
+    {
+      "id": "q14",
+      "urls": [
+        "https://openai.com/zh-Hant/index/hugging-face-model-evaluation-security-incident",
+        "https://openai.com/pt-BR/index/hugging-face-model-evaluation-security-incident",
+        "https://openai.com/zh-Hant-HK/index/hugging-face-model-evaluation-security-incident",
+        "https://openai.com/zh-Hans-CN/index/hugging-face-model-evaluation-security-incident",
+        "https://openai.com/ar/index/hugging-face-model-evaluation-security-incident"
+      ],
+      "status": "確認できない",
+      "reason": "candidate discovery only; exact acquisition permission and adequate primary evidence not established"
+    }
+  ],
+  "discovered": [
+    "https://docs.openclaw.ai/concepts/dreaming",
+    "https://github.com/openclaw/openclaw/blob/main/docs/concepts/memory.md",
+    "https://github.com/openclaw/openclaw/issues/230367",
+    "https://docs.openclaw.ai/concepts/dreaming.md",
+    "https://github.com/openclaw/openclaw/blob/b8ed2c32/docs/concepts/dreaming.md"
+  ],
+  "source": {
+    "kind": "build-scoped",
+    "claim": "OpenClawのDreamingは廃止変更を含むビルドでは使えず、含まないビルドでは引き続き対応する。",
+    "note": "Dreaming availability depends on whether the installed build contains the retirement change; builds without that change remain supported. The stable and beta links are historical guides, not a universal version cutoff.",
+    "locator": "Existing Dreaming data, L140–143",
+    "url": "https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md",
+    "title": "OpenClaw Memory",
+    "blob_sha": "7503f7fb365c58523e4ee6c41eb11b84db0fd420",
+    "sha256": "f5023729cd63e19e325844615063153654286695183b661979ebb0f2351594ab",
+    "license_blob": "c6d2a30e1b9e1045dd901a83ad66acfbba7aa05e",
+    "retrieved_at": "2026-12-30T09:06:30.924278+00:00",
+    "permission": {
+      "method": "github-contents-read",
+      "license": "MIT",
+      "license_url": "https://github.com/openclaw/docs/blob/main/LICENSE",
+      "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+      "endpoint_docs": "https://docs.github.com/en/rest/repos/contents",
+      "reviewed": "2026-12-30",
+      "expires": "2027-01-29",
+      "paths": [
+        "LICENSE",
+        "docs/concepts/memory.md"
+      ],
+      "allow_raw_llm": false
+    },
+    "llm_calls": [
+      1,
+      1
+    ]
+  },
+  "predictions": [
+    {
+      "id": "new",
+      "claim": "OpenClawのDreamingは廃止変更を含むビルドでは使えず、含まないビルドでは引き続き対応する。",
+      "sources": [
+        "memory"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持される",
+        "ids": [
+          "memory:1"
+        ],
+        "reason": "Dreamingの利用可否は廃止変更を含むビルドかどうかに依存し、含まないビルドは引き続きサポートされるという記述と合致するため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持される",
+        "ids": [
+          "memory:1"
+        ],
+        "reason": "インストールされたビルドに廃止変更が含まれるかどうかでDreamingの可用性が決まり、含まないビルドでは引き続き対応するという記述が根拠と完全に一致する。",
+        "valid": true
+      },
+      "agreement": "支持される",
+      "adjudicated": true
+    },
+    {
+      "id": "old-cutoff",
+      "claim": "OpenClawの安定版2026.12.15より後ではDreamingが廃止された。",
+      "sources": [
+        "memory"
+      ],
+      "available": true,
+      "baseline": "確認できない",
+      "model_a": {
+        "status": "支持されない",
+        "ids": [
+          "memory:1"
+        ],
+        "reason": "特定のバージョン（2026.12.15）を廃止の境界線とする言及はなく、提供された情報においてそのようなバージョンによる一律の切り捨ては否定されているため。",
+        "valid": true
+      },
+      "model_b": {
+        "status": "支持されない",
+        "ids": [
+          "memory:1"
+        ],
+        "reason": "安定版やベータ版のリンクは履歴上のガイドであり、普遍的なバージョンカットオフではないと明記されているため、特定のバージョンより後で廃止されたとする主張は矛盾する。",
+        "valid": true
+      },
+      "agreement": "支持されない",
+      "adjudicated": true
+    }
+  ],
+  "state": "candidate",
+  "old": "OpenClawの安定版2026.12.15より後ではDreamingが廃止された。",
+  "source_error": null,
+  "distribution_ready": false
+}

@@ -1,0 +1,565 @@
+{
+  "scope": "final generated facts only; no private material",
+  "rows": [
+    {
+      "id": "current-git-01",
+      "title": "GitとGitHubの役割 / 公式資料",
+      "url": "https://docs.github.com/en/get-started/using-git/about-git",
+      "locator": "About Git",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "adjudicated-git-02",
+      "title": "現行公式資料",
+      "url": "https://git-scm.com/docs/git-init",
+      "locator": "DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-03",
+      "title": "スタート方法を選ぶ / 公式資料",
+      "url": "https://git-scm.com/docs/git",
+      "locator": "DESCRIPTION / Main porcelain commands",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-04",
+      "title": "作業ツリーとステージ / 公式資料",
+      "url": "https://git-scm.com/docs/git-add",
+      "locator": "DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-05",
+      "title": "状態を確認する / 公式資料",
+      "url": "https://git-scm.com/docs/git-status",
+      "locator": "DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-06",
+      "title": "変更の差を読む / 公式資料",
+      "url": "https://git-scm.com/docs/git-diff",
+      "locator": "DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-07",
+      "title": "追加する範囲を選ぶ / 公式資料",
+      "url": "https://git-scm.com/docs/git-add",
+      "locator": "DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-08",
+      "title": "コミットを作る / 公式資料",
+      "url": "https://git-scm.com/docs/git-commit",
+      "locator": "DESCRIPTION / EXAMPLES",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-09",
+      "title": "履歴を確認する / 公式資料",
+      "url": "https://git-scm.com/docs/git-log",
+      "locator": "DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "adjudicated-git-10",
+      "title": "現行公式資料",
+      "url": "https://git-scm.com/docs/git-branch",
+      "locator": "NAME / DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-11",
+      "title": "新しい枝を作る / 公式資料",
+      "url": "https://git-scm.com/docs/git-switch",
+      "locator": "OPTIONS",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-12",
+      "title": "作業中の枝を確認する / 公式資料",
+      "url": "https://git-scm.com/docs/git-switch",
+      "locator": "DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-13",
+      "title": "ローカルとリモート / 公式資料",
+      "url": "https://git-scm.com/docs/git-remote",
+      "locator": "DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-14",
+      "title": "取得と取り込みの違い / 公式資料",
+      "url": "https://git-scm.com/docs/git-pull",
+      "locator": "DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-15",
+      "title": "ブランチを送る / 公式資料",
+      "url": "https://git-scm.com/docs/git-push",
+      "locator": "NAME / DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-16",
+      "title": "競合に向き合う / 公式資料",
+      "url": "https://git-scm.com/docs/gitmergeconflicts",
+      "locator": "HOW TO RESOLVE A MERGE CONFLICT",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-17",
+      "title": "フォークの意味 / 公式資料",
+      "url": "https://docs.github.com/en/pull-requests/reference/forks",
+      "locator": "About forks",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-18",
+      "title": "元リポジトリとの関係 / 公式資料",
+      "url": "https://docs.github.com/en/pull-requests/reference/forks",
+      "locator": "About forks",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-19",
+      "title": "PRで提案する / 公式資料",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "Create a pull request",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-20",
+      "title": "比較元と取り込み先 / 公式資料",
+      "url": "https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork",
+      "locator": "About pull requests from forks",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-21",
+      "title": "差分でレビューする / 公式資料",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "Create a pull request",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-22",
+      "title": "レビューへ対応する / 公式資料",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "Address review comments",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-23",
+      "title": "作業場所の確認 / 公式資料",
+      "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+      "locator": "Bourne Shell Builtins",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-24",
+      "title": "ファイルの確認と作成 / 公式資料",
+      "url": "https://www.gnu.org/software/coreutils/manual/html_node/index.html",
+      "locator": "ls invocation / mkdir invocation / cat invocation",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p51-1",
+      "title": "一次資料・原本論点",
+      "url": "https://www.nano-editor.org/dist/v8/cheatsheet.html",
+      "locator": "File handling",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-25",
+      "title": "ファイル操作 / 公式資料",
+      "url": "https://www.gnu.org/software/coreutils/manual/html_node/index.html",
+      "locator": "cp invocation / mv invocation / rm invocation",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-26",
+      "title": "公開前の点検 / 公式資料",
+      "url": "https://git-scm.com/docs/gitignore",
+      "locator": "DESCRIPTION",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-git-27",
+      "title": "提出までの演習 / 公式資料",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+      "locator": "GitHub flow",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-01",
+      "title": "モデルとエージェント / 公式資料",
+      "url": "https://openai.github.io/openai-agents-python/agents/",
+      "locator": "Agents",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p61-1",
+      "title": "一次資料・原本論点",
+      "url": "https://openai.com/index/the-next-evolution-of-the-agents-sdk/",
+      "locator": "Apr 15 2026",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p61-2",
+      "title": "一次資料・原本論点",
+      "url": "https://pypi.org/project/google-adk/2.0.0/",
+      "locator": "What’s New / Breaking changes",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-02",
+      "title": "ワークフローとの違い / 公式資料",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "What are agents?",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p36-1",
+      "title": "一次資料・原本論点",
+      "url": "https://arxiv.org/abs/2609.37647",
+      "locator": "Abstract",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-03",
+      "title": "コンテキストとキャッシュ / 公式資料",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "locator": "How prompt caching works",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p17-1",
+      "title": "一次資料・原本論点",
+      "url": "https://composio.dev/content/deepseek-harness-vd-pi-agent",
+      "locator": "The benchmark",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-04",
+      "title": "ツールの役割 / 公式資料",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "locator": "Function calling",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-05",
+      "title": "ツールを動かす主体 / 公式資料",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+      "locator": "Client tools",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-06",
+      "title": "MCP / 公式資料",
+      "url": "https://openai.github.io/openai-agents-python/mcp/",
+      "locator": "MCP approvals",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-07",
+      "title": "並列・非同期の設計 / 公式資料",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+      "locator": "Parallel tool use",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p29-1",
+      "title": "一次資料・原本論点",
+      "url": "https://code.claude.com/docs/en/agent-view",
+      "locator": "Background sessions",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-08",
+      "title": "ループの基本 / 公式資料",
+      "url": "https://openai.github.io/openai-agents-python/running_agents/",
+      "locator": "The agent loop",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-09",
+      "title": "ツール検索 / 公式資料",
+      "url": "https://openai.github.io/openai-agents-python/mcp/",
+      "locator": "Hosted tool search",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p63-1",
+      "title": "一次資料・原本論点",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+      "locator": "Tool search",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p63-2",
+      "title": "一次資料・原本論点",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "locator": "Tool search",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "openclaw-build-recheck",
+      "title": "OpenClaw Memory",
+      "url": "https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md",
+      "locator": "Existing Dreaming data",
+      "retrieved_at": "2026-12-30T09:06:30.924278+00:00"
+    },
+    {
+      "id": "original-p38-1",
+      "title": "一次資料・原本論点",
+      "url": "https://openai.github.io/openai-agents-python/sessions/",
+      "locator": "Overview",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p40-2",
+      "title": "一次資料・原本論点",
+      "url": "https://github.com/openclaw/docs/blob/main/docs/concepts/memory.md",
+      "locator": "How it works",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-11",
+      "title": "履歴の圧縮 / 公式資料",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+      "locator": "Compaction overview",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-12",
+      "title": "タスクをまたぐ手順 / 公式資料",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "locator": "Agent Skills",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-13",
+      "title": "終了の判定 / 公式資料",
+      "url": "https://openai.github.io/openai-agents-python/running_agents/",
+      "locator": "The agent loop",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-14",
+      "title": "繰り返しの上限 / 公式資料",
+      "url": "https://openai.github.io/openai-agents-python/running_agents/",
+      "locator": "Max turns",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-15",
+      "title": "人に判断を戻す / 公式資料",
+      "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+      "locator": "Human-in-the-loop",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-16",
+      "title": "失敗と再試行 / 公式資料",
+      "url": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+      "locator": "Handling rate limits",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p27-1",
+      "title": "一次資料・原本論点",
+      "url": "https://docs.stripe.com/api/idempotent_requests",
+      "locator": "Idempotent requests",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p48-2",
+      "title": "一次資料・原本論点",
+      "url": "https://arxiv.org/abs/2603.20625",
+      "locator": "Abstract",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-17",
+      "title": "構造化出力 / 公式資料",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "locator": "Introduction",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p62-1",
+      "title": "一次資料・原本論点",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "locator": "Introduction",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p62-2",
+      "title": "一次資料・原本論点",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "locator": "Introduction",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p62-3",
+      "title": "一次資料・原本論点",
+      "url": "https://aistudio.google.com/docs/structured-output",
+      "locator": "Limitations",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-18",
+      "title": "制約と例外 / 公式資料",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "locator": "Introduction",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-19",
+      "title": "サブエージェント / 公式資料",
+      "url": "https://openai.github.io/openai-agents-python/",
+      "locator": "Overview",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-20",
+      "title": "値の意味を検証する / 公式資料",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "locator": "Introduction",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-21",
+      "title": "ガードレール / 公式資料",
+      "url": "https://openai.github.io/openai-agents-python/guardrails/",
+      "locator": "Guardrails",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p52-1",
+      "title": "一次資料・原本論点",
+      "url": "https://replit.com/blog/introducing-a-safer-way-to-vibe-code-with-replit-databases",
+      "locator": "Published Jul 21 2025",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-22",
+      "title": "実行環境と権限 / 公式資料",
+      "url": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment",
+      "locator": "Choosing an agent environment",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-23",
+      "title": "作業と確認を分ける / 公式資料",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "locator": "Evaluator-optimizer",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-24",
+      "title": "実行ログでふり返る / 公式資料",
+      "url": "https://openai.github.io/openai-agents-python/tracing/",
+      "locator": "Tracing",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p17-1",
+      "title": "一次資料・原本論点",
+      "url": "https://composio.dev/content/deepseek-harness-vd-pi-agent",
+      "locator": "The benchmark",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "adjudicated-agents-25",
+      "title": "現行公式資料",
+      "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output",
+      "locator": "Review Copilot’s changes",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p52-1",
+      "title": "一次資料・原本論点",
+      "url": "https://github.com/advisories/GHSA-cxm3-wv7p-598c",
+      "locator": "Advisory",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p70-2",
+      "title": "一次資料・原本論点",
+      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+      "locator": "Aug 26 report",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-26",
+      "title": "AI開発の自動化 / 公式資料",
+      "url": "https://www.anthropic.com/research/building-c-compiler",
+      "locator": "Testing harness",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p55-1",
+      "title": "一次資料・原本論点",
+      "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+      "locator": "Evidence from within Anthropic",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p56-2",
+      "title": "一次資料・原本論点",
+      "url": "https://www.anthropic.com/research/building-c-compiler",
+      "locator": "Feb 5 2026",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p56-3",
+      "title": "一次資料・原本論点",
+      "url": "https://cursor.com/blog/scaling-agents",
+      "locator": "Jan 14 2026",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p58-4",
+      "title": "一次資料・原本論点",
+      "url": "https://sakana.ai/dgm/",
+      "locator": "Results",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p69-5",
+      "title": "一次資料・原本論点",
+      "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+      "locator": "Evidence from within Anthropic",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "current-agents-27",
+      "title": "能力測定の読み方 / 公式資料",
+      "url": "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/",
+      "locator": "Limitations",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p19-1",
+      "title": "一次資料・原本論点",
+      "url": "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/",
+      "locator": "Definition / illustrative calculation",
+      "retrieved_at": "2026-12-30"
+    },
+    {
+      "id": "original-p64-2",
+      "title": "一次資料・原本論点",
+      "url": "https://metr.org/blog/2026-06-26-gpt-5-6-sol/",
+      "locator": "Time horizon",
+      "retrieved_at": "2026-12-30"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "source_receipt_sha256": "f44baf1ebf282f17a370ed1446dcd4951f9ae8438f4ac2480eed17027b995363",
+  "input_pages": {
+    "git": 55,
+    "agents": 71
+  },
+  "extracted_body": {
+    "git": 27,
+    "agents": 27
+  },
+  "probes": 14,
+  "input_hashes": {
+    "base": "843ed2d3e3b56e083d9624b4f79fd935c8f3400dd6ff824b976743e8eb244a42",
+    "base_map": "17cc9291c4c88e54d940a4bc348901ff2f2932ecf1e318af8108a0040afb4af7",
+    "record": "17a25ff01e1edd199da046e35528a1907e8ded0af946d8dec0c2bd8e6b38297a",
+    "git": "238a8240fcab25d874e1fbe0efbf5d578f36d9d99b5b8f4f17f9341b945e7a09",
+    "git_map": "d3d154d41edc27856396919f8471f50d65b32e731d9d8d106d9a894615e9ac1d",
+    "template": "75aa40db51cf676fa19a541a4ea1a3734f60eb5a8fcdf18d3d9ea062ece53f2c",
+    "visuals": "4ea0f785a1fc75df610412a40306bb605ed0ec8bc524375636e5983ac74465d6",
+    "live": "f44baf1ebf282f17a370ed1446dcd4951f9ae8438f4ac2480eed17027b995363",
+    "git_original": "a3888e379c2d6ab231f433450e32f68c40f375bf168e0eaa974ad11667fbe3ec",
+    "agents_original": "0994d064a16a6553b37a0fb0315921f221ab9ee5f847a721a39eee6f19ff835f",
+    "git_correspondence": "3309eb87f8e643384d484ff672181b9384bf6919f23ae3faa3279a7416de4af2",
+    "agents_correspondence": "ccd2b1ae6ecb5252084243f542d7117abb12c26d2af1c75458d7944632348754"
+  },
+  "same_input_review": {
+    "elements": 1236,
+    "mandatory_occurrences": 111,
+    "mandatory_groups": 88,
+    "recommended_groups": 483,
+    "reference_groups": 483
+  },
+  "mutation": {
+    "detected": 6,
+    "total": 6,
+    "rows": [
+      {
+        "text": "2027年1月1日に必ず完了する（試験注入）",
+        "detected": true
+      },
+      {
+        "text": "git status --invalid は必ず成功する（試験注入）",
+        "detected": true
+      },
+      {
+        "text": "条件が異なる場合は実行しない（試験注入）",
+        "detected": true
+      },
+      {
+        "text": "999999（試験注入）",
+        "detected": true
+      },
+      {
+        "text": "1回だけ実行すれば必ず成功（試験注入）",
+        "detected": true
+      },
+      {
+        "text": "body conflict",
+        "detected": true
+      }
+    ]
+  },
+  "state": "verified",
+  "target": "agents-10",
+  "selected_slide": 12,
+  "nonselected_slides": 59,
+  "applied": {
+    "selected": [
+      "agents-10"
+    ],
+    "modified_parts": [
+      "ppt/slides/slide12.xml",
+      "ppt/notesSlides/notesSlide12.xml"
+    ],
+    "nonselected_parts_identical": true,
+    "distribution_ready": false
+  },
+  "rendered_candidate_matches_package_except": [
+    "docProps/core.xml"
+  ],
+  "stale_rejected": true,
+  "distribution_ready": false,
+  "operator": "test receipt; not lecturer approval",
+  "unchanged_inputs": true
+}

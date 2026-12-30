@@ -1,0 +1,495 @@
+{
+  "audit_counts": {
+    "structure": 691,
+    "instruction": 319,
+    "supported": 80,
+    "duplicate": 54,
+    "concept": 56,
+    "executed": 36
+  },
+  "rows": [
+    {
+      "id": "git-01",
+      "source_id": "current-git-01",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-02",
+      "source_id": "adjudicated-git-02",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "git-03",
+      "source_id": "current-git-03",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-04",
+      "source_id": "current-git-04",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-05",
+      "source_id": "current-git-05",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-06",
+      "source_id": "current-git-06",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-07",
+      "source_id": "current-git-07",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-08",
+      "source_id": "current-git-08",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-09",
+      "source_id": "current-git-09",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-10",
+      "source_id": "adjudicated-git-10",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "git-11",
+      "source_id": "current-git-11",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-12",
+      "source_id": "current-git-12",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-13",
+      "source_id": "current-git-13",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-14",
+      "source_id": "current-git-14",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-15",
+      "source_id": "current-git-15",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-16",
+      "source_id": "current-git-16",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-17",
+      "source_id": "current-git-17",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-18",
+      "source_id": "current-git-18",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-19",
+      "source_id": "current-git-19",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-20",
+      "source_id": "current-git-20",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-21",
+      "source_id": "current-git-21",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-22",
+      "source_id": "current-git-22",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-23",
+      "source_id": "current-git-23",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-24",
+      "source_id": "current-git-24",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-24/original-p51-1",
+      "source_id": "original-p51-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "git-25",
+      "source_id": "current-git-25",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-26",
+      "source_id": "current-git-26",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "git-27",
+      "source_id": "current-git-27",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-01",
+      "source_id": "current-agents-01",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-01/original-p61-1",
+      "source_id": "original-p61-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-01/original-p61-2",
+      "source_id": "original-p61-2",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-02",
+      "source_id": "current-agents-02",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-02/original-p36-1",
+      "source_id": "original-p36-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-03",
+      "source_id": "current-agents-03",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-03/original-p17-1",
+      "source_id": "original-p17-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-04",
+      "source_id": "current-agents-04",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-05",
+      "source_id": "current-agents-05",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-06",
+      "source_id": "current-agents-06",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-07",
+      "source_id": "current-agents-07",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-07/original-p29-1",
+      "source_id": "original-p29-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-08",
+      "source_id": "current-agents-08",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-09",
+      "source_id": "current-agents-09",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-09/original-p63-1",
+      "source_id": "original-p63-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-09/original-p63-2",
+      "source_id": "original-p63-2",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-10",
+      "source_id": "openclaw-build-recheck",
+      "decision": "支持される",
+      "basis": "現行一次資料と2モデル"
+    },
+    {
+      "id": "agents-10/original-p38-1",
+      "source_id": "original-p38-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-10/original-p40-2",
+      "source_id": "original-p40-2",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-11",
+      "source_id": "current-agents-11",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-12",
+      "source_id": "current-agents-12",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-13",
+      "source_id": "current-agents-13",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-14",
+      "source_id": "current-agents-14",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-15",
+      "source_id": "current-agents-15",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-16",
+      "source_id": "current-agents-16",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-16/original-p27-1",
+      "source_id": "original-p27-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-16/original-p48-2",
+      "source_id": "original-p48-2",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-17",
+      "source_id": "current-agents-17",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-17/original-p62-1",
+      "source_id": "original-p62-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-17/original-p62-2",
+      "source_id": "original-p62-2",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-17/original-p62-3",
+      "source_id": "original-p62-3",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-18",
+      "source_id": "current-agents-18",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-19",
+      "source_id": "current-agents-19",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-20",
+      "source_id": "current-agents-20",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-21",
+      "source_id": "current-agents-21",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-21/original-p52-1",
+      "source_id": "original-p52-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-22",
+      "source_id": "current-agents-22",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-23",
+      "source_id": "current-agents-23",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-24",
+      "source_id": "current-agents-24",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-24/original-p17-1",
+      "source_id": "original-p17-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-25",
+      "source_id": "adjudicated-agents-25",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-25/original-p52-1",
+      "source_id": "original-p52-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-25/original-p70-2",
+      "source_id": "original-p70-2",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-26",
+      "source_id": "current-agents-26",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-26/original-p55-1",
+      "source_id": "original-p55-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-26/original-p56-2",
+      "source_id": "original-p56-2",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-26/original-p56-3",
+      "source_id": "original-p56-3",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-26/original-p58-4",
+      "source_id": "original-p58-4",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-26/original-p69-5",
+      "source_id": "original-p69-5",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-27",
+      "source_id": "current-agents-27",
+      "decision": "支持される",
+      "basis": "保存一次資料要点による裁定"
+    },
+    {
+      "id": "agents-27/original-p19-1",
+      "source_id": "original-p19-1",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    },
+    {
+      "id": "agents-27/original-p64-2",
+      "source_id": "original-p64-2",
+      "decision": "支持される",
+      "basis": "作業者による原資料裁定"
+    }
+  ],
+  "original_held": 14,
+  "distribution_ready": false,
+  "independent_human_review": false
+}
