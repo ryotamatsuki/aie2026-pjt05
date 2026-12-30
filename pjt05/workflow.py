@@ -3,11 +3,14 @@ All writes go to a new directory. Applying a proposal remains a separate
 explicit action; this command never overwrites or approves distribution.
 """
 from argparse import ArgumentParser
+from datetime import date,datetime,timezone,timedelta
 from hashlib import sha256
 from html import escape
 from pathlib import Path
 import subprocess,sys
 from .core import read_json,write_json
+from .maintenance import select_route
+from .research import freshness
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -66,6 +69,12 @@ def cli(argv):
             candidates=read_json(out/'update-plan.json')['candidates']
             state['candidates']=[{k:r[k] for k in ('claim_id','state','reason')} for r in candidates]
             state['links']['部分更新候補（未適用）']='update-plan.json'
+            detail=[]
+            for r in candidates:
+                before,after=r['before'],r['after'];ev=after['evidence']
+                detail.append('<section><h2>'+escape(r['claim_id'])+'｜'+escape(r['state'])+'</h2><p>'+escape(r['reason'])+'</p><p>旧本文：'+escape(before['claim'])+'</p><p>新本文：'+escape(after['claim'])+'</p><p><a href="'+escape(ev['url'],quote=True)+'">新しい一次資料</a> — '+escape(ev['locator'])+'</p></section>')
+            (out/'changes.html').write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><title>更新候補</title><h1>更新候補（未適用）</h1>'+''.join(detail)+'<p>配布保留。元資料は未変更です。</p></html>',encoding='utf-8')
+            state['links']['旧本文・新本文・根拠の比較']='changes.html'
             state['apply_guidance']='候補と元資料を講師が確認後、update-apply を --claim-id とともに別途実行する。'
         else:
             opts=['--template',a.template.resolve()] if a.template else ['--public-demo']
@@ -73,6 +82,17 @@ def cli(argv):
             state['links']['講師の必須確認']=f'draft/{a.topic}-review.html'
             state['links']['講義PPTX（配布保留）']=f'draft/{a.topic}.pptx'
             state['links']['監査JSON']=f'draft/{a.topic}-coverage.json'
+            # A route is advisory, never changes the existing three-way verdict.
+            today=datetime.now(timezone(timedelta(hours=9))).date()
+            mapped=read_json(out/'draft'/f'{a.topic}-claim-map.json')
+            route_rows=[]
+            for cid,item in mapped['claims'].items():
+                verdict=item['verdict']['status'];evidence=item['evidence']
+                fresh=freshness(evidence.get('retrieved_at'),today,90)
+                route_rows.append({'id':cid,'status':verdict,'freshness':fresh,'route':select_route(verdict,fresh=fresh['state']=='recent',critical=bool(item['pptx'].get('execution')))})
+            state['routes']=route_rows
+            write_json(out/'routes.json',{'mode':'advisory; 90-day review threshold, not proof of latest version','rows':route_rows})
+            state['links']['調査・鮮度確認の推奨経路']='routes.json'
         state['state']='review-required'
     except (ValueError,OSError,KeyError,TypeError) as e:
         state['state']='incomplete';state['error']=str(e)[:180]

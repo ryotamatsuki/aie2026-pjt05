@@ -1,0 +1,457 @@
+{
+  "day": "2026-12-30",
+  "sources": {
+    "switch": {
+      "source_id": "versioned-eb3bbbd7602f",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
+      "title": "Git git-switch",
+      "locator": "L18–30",
+      "retrieved_at": "2026-12-30T00:20:52+00:00",
+      "version": "v2.98.0",
+      "blob_sha": "d6c4f229a5984d043381689c342062ae5340cf71",
+      "retrieved_text_sha256": "85cc2b0ac4705f8b67a5e7662e641c515f4d34da2105c8ccd622642b2e5567e8",
+      "primary": true,
+      "notes": [
+        "git switchは指定されたブランチに移り、作業ツリーとインデックスをそのブランチに合わせる。",
+        "変更を失う場合は既定で操作を中止するが、--discard-changesや--mergeで動作を変えられる。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "GPL-2.0-only",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://git-scm.com/docs/git-switch/2.38.0",
+      "discovery_scope": "document family only; discovered version is not used as current evidence"
+    },
+    "running": {
+      "source_id": "versioned-91c412836f67",
+      "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md",
+      "title": "OpenAI Agents SDK running",
+      "locator": "L27–45",
+      "retrieved_at": "2026-12-30T00:20:54+00:00",
+      "version": "v0.30.0",
+      "blob_sha": "e847155be0f48c27674d6c2d8246bb50338af9f0",
+      "retrieved_text_sha256": "d384ee1f68c6f7fb38fdb952330bf388dcfedaf3f240ae8e91d722482b9d5641",
+      "primary": true,
+      "notes": [
+        "Agents SDKのRunnerは既定でツールの実行結果をモデルへ戻す。最終出力なら実行結果を返し、引継ぎなら別エージェントを呼ぶ。",
+        "max_turnsを超える場合は既定で例外が発生し、Noneを指定して上限を無効化できる。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "MIT",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://github.com/openai/openai-agents-python/blob/v0.18.0/docs/running_agents.md",
+      "discovery_scope": "document family only; discovered version is not used as current evidence"
+    },
+    "diff": {
+      "source_id": "versioned-58b4809b14b2",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-diff.adoc",
+      "title": "Git git-diff",
+      "locator": "L29–35; L50–58",
+      "retrieved_at": "2026-12-30T00:20:54+00:00",
+      "version": "v2.98.0",
+      "blob_sha": "f7489a0da92c2d11fd262562e090863083ad163b",
+      "retrieved_text_sha256": "c5eea9827631ce88e47a09eb565871b3ec46d3823bff470a0bf1f2f756bd0d06",
+      "primary": true,
+      "notes": [
+        "引数なしのgit diffは作業ツリーとインデックスを比較する。",
+        "--stagedは--cachedと同義であり、ステージ済み変更を既定ではHEADと比較する。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "GPL-2.0-only",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://git-scm.com/docs/git-diff/2.23.0",
+      "discovery_scope": "document family only; discovered version is not used as current evidence"
+    },
+    "restore": {
+      "source_id": "versioned-2489cdeb78cc",
+      "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-restore.adoc",
+      "title": "Git restore manual",
+      "locator": "L15–26; L55–61",
+      "retrieved_at": "2026-12-30T00:20:55+00:00",
+      "version": "v2.98.0",
+      "blob_sha": "7d1942316514c8e0c82d0399bbc1b7fa524cf7ab",
+      "retrieved_text_sha256": "1d1ddfabee3ed19290f174e88b10884152b564048a8acd845b00074605e796d8",
+      "primary": true,
+      "notes": [
+        "git restoreは指定した作業ツリーのファイルを復元する。",
+        "--stagedでインデックスを復元でき、--worktreeとの併用で両方を復元できる。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "GPL-2.0-only",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://git-scm.com/docs/git-restore",
+      "discovery_scope": "document family only; discovered version is not used as current evidence"
+    },
+    "sessions": {
+      "source_id": "versioned-c09f9695b2df",
+      "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/sessions/index.md",
+      "title": "Agents SDK Sessions",
+      "locator": "L1–7; L9–31",
+      "retrieved_at": "2026-12-30T00:20:56+00:00",
+      "version": "v0.30.0",
+      "blob_sha": "6448da34e9824bf847da1c521efb471f54001875",
+      "retrieved_text_sha256": "558a79de467ef33131b90633be077e658953a5834f4da2f4c51a6c3ff7e4ea3c",
+      "primary": true,
+      "notes": [
+        "Agents SDKはセッションを介して複数回の実行にまたがる会話履歴を自動管理できる。",
+        "セッションとconversation_id、previous_response_id、auto_previous_response_idを同じ実行で組み合わせることはできない。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "MIT",
+      "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+      "mode": "live",
+      "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+      "discovered_url": "https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md",
+      "discovery_scope": "document family only; discovered version is not used as current evidence"
+    }
+  },
+  "audit": {
+    "switch": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-switch official documentation",
+          "urls": [
+            "https://git-scm.com/docs/git-switch/2.38.0",
+            "https://git-scm.com/docs/git-switch/2.56.0",
+            "https://git-scm.com/docs/git-switch/zh_HANT",
+            "https://git-scm.com/docs/git-switch",
+            "https://git-scm.com/docs/git-switch/zh_HANS-CN.html"
+          ],
+          "matched": [
+            "https://git-scm.com/docs/git-switch/2.38.0",
+            "https://git-scm.com/docs/git-switch/2.56.0",
+            "https://git-scm.com/docs/git-switch"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
+      "observed_stable": "v2.98.0",
+      "evidence": {
+        "source_id": "versioned-eb3bbbd7602f",
+        "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-switch.adoc",
+        "title": "Git git-switch",
+        "locator": "L18–30",
+        "retrieved_at": "2026-12-30T00:20:52+00:00",
+        "version": "v2.98.0",
+        "blob_sha": "d6c4f229a5984d043381689c342062ae5340cf71",
+        "retrieved_text_sha256": "85cc2b0ac4705f8b67a5e7662e641c515f4d34da2105c8ccd622642b2e5567e8",
+        "primary": true,
+        "notes": [
+          "git switchは指定されたブランチに移り、作業ツリーとインデックスをそのブランチに合わせる。",
+          "変更を失う場合は既定で操作を中止するが、--discard-changesや--mergeで動作を変えられる。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://git-scm.com/docs/git-switch/2.38.0",
+        "discovery_scope": "document family only; discovered version is not used as current evidence"
+      }
+    },
+    "running": {
+      "attempts": [
+        {
+          "query": "https://openai.github.io/openai-agents-python/running_agents official documentation",
+          "urls": [
+            "https://github.com/openai/openai-agents-python/blob/v0.18.0/docs/running_agents.md",
+            "https://openai.github.io/openai-agents-python/running_agents",
+            "https://openai.github.io/openai-agents-js/guides/running-agents",
+            "https://github.com/openai/openai-agents-python/blob/main/docs/running_agents.md",
+            "https://github.com/openai/openai-agents-python/blob/v0.19.1/docs/running_agents.md"
+          ],
+          "matched": [
+            "https://github.com/openai/openai-agents-python/blob/v0.18.0/docs/running_agents.md",
+            "https://openai.github.io/openai-agents-python/running_agents",
+            "https://github.com/openai/openai-agents-python/blob/main/docs/running_agents.md",
+            "https://github.com/openai/openai-agents-python/blob/v0.19.1/docs/running_agents.md"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md",
+      "observed_stable": "v0.30.0",
+      "evidence": {
+        "source_id": "versioned-91c412836f67",
+        "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/running_agents.md",
+        "title": "OpenAI Agents SDK running",
+        "locator": "L27–45",
+        "retrieved_at": "2026-12-30T00:20:54+00:00",
+        "version": "v0.30.0",
+        "blob_sha": "e847155be0f48c27674d6c2d8246bb50338af9f0",
+        "retrieved_text_sha256": "d384ee1f68c6f7fb38fdb952330bf388dcfedaf3f240ae8e91d722482b9d5641",
+        "primary": true,
+        "notes": [
+          "Agents SDKのRunnerは既定でツールの実行結果をモデルへ戻す。最終出力なら実行結果を返し、引継ぎなら別エージェントを呼ぶ。",
+          "max_turnsを超える場合は既定で例外が発生し、Noneを指定して上限を無効化できる。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "MIT",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://github.com/openai/openai-agents-python/blob/v0.18.0/docs/running_agents.md",
+        "discovery_scope": "document family only; discovered version is not used as current evidence"
+      }
+    },
+    "diff": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-diff official documentation",
+          "urls": [
+            "https://git-scm.com/docs/git-diff/2.23.0",
+            "https://git-scm.com/docs/git-diff/2.14.6",
+            "https://git-scm.com/docs/git-diff/2.56.1",
+            "https://git-scm.com/docs/git-diff/2.28.0",
+            "https://git-scm.com/docs/git-diff/2.36.0"
+          ],
+          "matched": [
+            "https://git-scm.com/docs/git-diff/2.23.0",
+            "https://git-scm.com/docs/git-diff/2.14.6",
+            "https://git-scm.com/docs/git-diff/2.56.1",
+            "https://git-scm.com/docs/git-diff/2.28.0",
+            "https://git-scm.com/docs/git-diff/2.36.0"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-diff.adoc",
+      "observed_stable": "v2.98.0",
+      "evidence": {
+        "source_id": "versioned-58b4809b14b2",
+        "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-diff.adoc",
+        "title": "Git git-diff",
+        "locator": "L29–35; L50–58",
+        "retrieved_at": "2026-12-30T00:20:54+00:00",
+        "version": "v2.98.0",
+        "blob_sha": "f7489a0da92c2d11fd262562e090863083ad163b",
+        "retrieved_text_sha256": "c5eea9827631ce88e47a09eb565871b3ec46d3823bff470a0bf1f2f756bd0d06",
+        "primary": true,
+        "notes": [
+          "引数なしのgit diffは作業ツリーとインデックスを比較する。",
+          "--stagedは--cachedと同義であり、ステージ済み変更を既定ではHEADと比較する。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://git-scm.com/docs/git-diff/2.23.0",
+        "discovery_scope": "document family only; discovered version is not used as current evidence"
+      }
+    },
+    "restore": {
+      "attempts": [
+        {
+          "query": "https://git-scm.com/docs/git-restore official documentation",
+          "urls": [
+            "https://git-scm.com/docs/git-restore",
+            "https://git-scm.com/docs/git-restore/2.51.0.html",
+            "https://git-scm.com/docs/git-restore/zh_HANS-CN.html",
+            "https://git-scm.com/docs/git-restore/zh_HANS-CN"
+          ],
+          "matched": [
+            "https://git-scm.com/docs/git-restore",
+            "https://git-scm.com/docs/git-restore/2.51.0.html"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-restore.adoc",
+      "observed_stable": "v2.98.0",
+      "evidence": {
+        "source_id": "versioned-2489cdeb78cc",
+        "url": "https://github.com/git/git/blob/v2.98.0/Documentation/git-restore.adoc",
+        "title": "Git restore manual",
+        "locator": "L15–26; L55–61",
+        "retrieved_at": "2026-12-30T00:20:55+00:00",
+        "version": "v2.98.0",
+        "blob_sha": "7d1942316514c8e0c82d0399bbc1b7fa524cf7ab",
+        "retrieved_text_sha256": "1d1ddfabee3ed19290f174e88b10884152b564048a8acd845b00074605e796d8",
+        "primary": true,
+        "notes": [
+          "git restoreは指定した作業ツリーのファイルを復元する。",
+          "--stagedでインデックスを復元でき、--worktreeとの併用で両方を復元できる。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "GPL-2.0-only",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://git-scm.com/docs/git-restore",
+        "discovery_scope": "document family only; discovered version is not used as current evidence"
+      }
+    },
+    "sessions": {
+      "attempts": [
+        {
+          "query": "https://openai.github.io/openai-agents-python/sessions/ official documentation",
+          "urls": [
+            "https://openai.github.io/openai-agents-python/beta/v1/sessions",
+            "https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md",
+            "https://openai.github.io/openai-agents-python/sessions/index.html",
+            "https://github.com/openai/openai-agents-python/blob/v1.0.0-alpha.2/docs/sessions/index.md",
+            "https://github.com/openai/openai-agents-python/blob/main/docs/zh/sessions/index.md"
+          ],
+          "matched": [
+            "https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md"
+          ]
+        }
+      ],
+      "state": "retrieved",
+      "permission": "allow",
+      "expected_url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/sessions/index.md",
+      "observed_stable": "v0.30.0",
+      "evidence": {
+        "source_id": "versioned-c09f9695b2df",
+        "url": "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/sessions/index.md",
+        "title": "Agents SDK Sessions",
+        "locator": "L1–7; L9–31",
+        "retrieved_at": "2026-12-30T00:20:56+00:00",
+        "version": "v0.30.0",
+        "blob_sha": "6448da34e9824bf847da1c521efb471f54001875",
+        "retrieved_text_sha256": "558a79de467ef33131b90633be077e658953a5834f4da2f4c51a6c3ff7e4ea3c",
+        "primary": true,
+        "notes": [
+          "Agents SDKはセッションを介して複数回の実行にまたがる会話履歴を自動管理できる。",
+          "セッションとconversation_id、previous_response_id、auto_previous_response_idを同じ実行で組み合わせることはできない。"
+        ],
+        "contradicts": [],
+        "permission_reviewed": "2026-12-30",
+        "permission_expires": "2027-01-30",
+        "license": "MIT",
+        "acquisition_method": "Tavily canonical discovery -> official Contents REST",
+        "mode": "live",
+        "currentness": "release pinned to observed tags on 2026-12-30; not future/latest proof",
+        "discovered_url": "https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md",
+        "discovery_scope": "document family only; discovered version is not used as current evidence"
+      }
+    }
+  },
+  "history": {
+    "agents-new": {
+      "source_id": "versioned-9201af2a6b39",
+      "url": "https://github.com/openai/openai-agents-python/blob/v0.2.0/docs/sessions.md",
+      "title": "Agents SDK 0.2.0 Sessions",
+      "locator": "L1–5; L46–52",
+      "retrieved_at": "2026-12-30T00:20:56+00:00",
+      "version": "v0.2.0",
+      "blob_sha": "956712438c1df70ff7be3230204073bda4492809",
+      "retrieved_text_sha256": "546aae3f95b8ede653af736f22b9337bd6c97b6d41b3bc5a4dfad4d95efe660e",
+      "primary": true,
+      "notes": [
+        "OpenAI Agents SDKではセッションを使って会話履歴を管理できます。"
+      ],
+      "contradicts": [
+        "OpenAI Agents SDKはセッションによる会話履歴管理機能を備えていません。"
+      ],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "MIT",
+      "acquisition_method": "official historical Contents REST",
+      "mode": "live",
+      "currentness": "fixed historical version; not latest-version proof"
+    },
+    "agents-old": {
+      "source_id": "versioned-1690eb76a287",
+      "url": "https://github.com/openai/openai-agents-python/blob/v0.0.19/docs/running_agents.md",
+      "title": "Agents SDK 0.0.19 Run loop",
+      "locator": "L75–85",
+      "retrieved_at": "2026-12-30T00:20:57+00:00",
+      "version": "v0.0.19",
+      "blob_sha": "f631cf46f9e93dc66f5c78098f8a4f3c4a81204a",
+      "retrieved_text_sha256": "60212bd778a68dcd03241e257f0029fce3b4fffe0511b2372bb30078a010d6ee",
+      "primary": true,
+      "notes": [
+        "Agents SDK 0.0.19の会話例では前回結果から履歴を組み立てて次の呼出しに渡します。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "MIT",
+      "acquisition_method": "official historical Contents REST",
+      "mode": "live",
+      "currentness": "fixed historical version; not latest-version proof"
+    },
+    "git-new": {
+      "source_id": "versioned-807501869dee",
+      "url": "https://github.com/git/git/blob/v2.23.0/Documentation/RelNotes/2.23.0.txt",
+      "title": "Git 2.23リリースノート",
+      "locator": "L61–65",
+      "retrieved_at": "2026-12-30T00:20:57+00:00",
+      "version": "v2.23.0",
+      "blob_sha": "e3c4e7826510da28d0a60b6d278077e68ac1d528",
+      "retrieved_text_sha256": "cf375745764bd60e6d6b8ab09dccc782687ba64b87b9f30fa320dda9ef026ca3",
+      "primary": true,
+      "notes": [
+        "Git 2.23ではブランチ切り替え専用のgit switchが導入されました。"
+      ],
+      "contradicts": [
+        "Gitにはブランチ切り替え専用のサブコマンドがありません。"
+      ],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "GPL-2.0-only",
+      "acquisition_method": "official historical Contents REST",
+      "mode": "live",
+      "currentness": "fixed historical version; not latest-version proof"
+    },
+    "git-old": {
+      "source_id": "versioned-615a34e60c38",
+      "url": "https://github.com/git/git/blob/v2.22.0/command-list.txt",
+      "title": "Git 2.22 コマンド一覧",
+      "locator": "L57–66",
+      "retrieved_at": "2026-12-30T00:20:57+00:00",
+      "version": "v2.22.0",
+      "blob_sha": "3a9af104b55c9e2de4bc82390f4d1c48e6c407c3",
+      "retrieved_text_sha256": "eff98dcc2ec6490976743462afa7f2f9b59a7df927defe144f074fb9c205add3",
+      "primary": true,
+      "notes": [
+        "Git 2.22のコマンド一覧にはgit checkoutが記録されています。"
+      ],
+      "contradicts": [],
+      "permission_reviewed": "2026-12-30",
+      "permission_expires": "2027-01-30",
+      "license": "GPL-2.0-only",
+      "acquisition_method": "official historical Contents REST",
+      "mode": "live",
+      "currentness": "fixed historical version; not latest-version proof"
+    }
+  },
+  "history_failures": {},
+  "search_calls": {
+    "git": 3,
+    "agents": 2
+  },
+  "github_calls": 12
+}

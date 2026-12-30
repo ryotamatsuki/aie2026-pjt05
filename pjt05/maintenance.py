@@ -26,9 +26,10 @@ def verified_source(rule,evidence,day):
           and evidence['primary'] is True and evidence['mode']=='live')
     except (ValueError,KeyError,TypeError): return False
 
-def agreed(row,status):
+def agreed(row,status,source,note_count):
     return bool(row and row.get('adjudicated') and row.get('agreement')==status
-      and all(row.get(k,{}).get('valid') and row[k]['status']==status and row[k]['ids'] for k in ('model_a','model_b')))
+      and all(row.get(k,{}).get('valid') and row[k]['status']==status and isinstance(row[k]['ids'],list) and row[k]['ids']
+              and all(i in {f'{source}:{j}' for j in range(1,note_count+1)} for i in row[k]['ids']) for k in ('model_a','model_b')))
 
 def decide(case,rule,evidence,audit,old_result,new_result,history_ok,day):
     """No change unless source, active version, semantics and reviewed scope pass."""
@@ -37,9 +38,9 @@ def decide(case,rule,evidence,audit,old_result,new_result,history_ok,day):
     if old_result.get('claim')!=case['old'] or old_result.get('sources')!=[case['source']]:
         return 'semantic-review',None
     if case['kind']!='change':
-        return ('unchanged' if agreed(old_result,S) else 'review'),None
+        return ('unchanged' if agreed(old_result,S,case['source'],len(evidence['notes'])) else 'review'),None
     if not (history_ok and case.get('basis') and new_result.get('claim')==case['new']
-      and new_result.get('sources')==[case['source']] and agreed(old_result,R) and agreed(new_result,S)
+      and new_result.get('sources')==[case['source']] and agreed(old_result,R,case['source'],len(evidence['notes'])) and agreed(new_result,S,case['source'],len(evidence['notes']))
       and case['new'] in evidence['notes'] and case['old']!=case['new']):
         return 'semantic-review',None
     ev=deepcopy(evidence)

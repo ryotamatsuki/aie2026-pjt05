@@ -1,0 +1,992 @@
+{
+  "mode": "frozen predicted labels, no new inference",
+  "stats": {
+    "all120": {
+      "n": 120,
+      "standard_correct": 117,
+      "rc4_correct": 117,
+      "changed": 0,
+      "false_support": 0,
+      "routes": {
+        "additional-research": 37,
+        "standard": 40,
+        "independent-review": 43
+      }
+    },
+    "url_excluded108": {
+      "n": 108,
+      "standard_correct": 105,
+      "rc4_correct": 105,
+      "changed": 0,
+      "false_support": 0,
+      "routes": {
+        "additional-research": 33,
+        "standard": 36,
+        "independent-review": 39
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "h14-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h07-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h07-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h06-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h13-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h17-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h14-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h13-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h12-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h15-5",
+      "gold": "確認できない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h14-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h06-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h10-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h17-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h15-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h05-6",
+      "gold": "確認できない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h13-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h20-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h09-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h17-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h14-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h10-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h03-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h10-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h19-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h17-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h05-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h11-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h12-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h16-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h12-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h01-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h01-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h15-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h17-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h16-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h05-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h03-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h16-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h10-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h18-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h16-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h09-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h12-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h05-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h18-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h07-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h19-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h18-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h01-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h20-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h19-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h18-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h11-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h06-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h07-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h08-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h08-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h08-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h09-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h08-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h02-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h02-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h19-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h17-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h15-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h04-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h18-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h09-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h05-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h04-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h16-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h09-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h06-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h04-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h12-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h11-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h05-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h20-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h20-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h06-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h01-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h03-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h11-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h07-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h20-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h01-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h08-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h04-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h02-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h06-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h16-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h04-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h14-5",
+      "gold": "確認できない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h04-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h13-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h18-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h10-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h19-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h02-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h13-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h11-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h12-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h02-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h15-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h14-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h11-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h02-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h13-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h20-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h07-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h09-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h08-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h10-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h03-4",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h19-3",
+      "gold": "支持されない",
+      "standard": "支持されない",
+      "route": "independent-review",
+      "rc4": "支持されない",
+      "alternative_agreement": "支持されない"
+    },
+    {
+      "id": "h03-5",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h15-1",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    },
+    {
+      "id": "h03-6",
+      "gold": "確認できない",
+      "standard": "確認できない",
+      "route": "additional-research",
+      "rc4": "確認できない",
+      "alternative_agreement": "確認できない"
+    },
+    {
+      "id": "h01-2",
+      "gold": "支持される",
+      "standard": "支持される",
+      "route": "standard",
+      "rc4": "支持される",
+      "alternative_agreement": "支持される"
+    }
+  ],
+  "limits": "routing does not improve standard accuracy; stale and critical metadata not present for all frozen items; not actual instructor time"
+}
