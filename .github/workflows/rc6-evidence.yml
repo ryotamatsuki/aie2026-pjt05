@@ -1,0 +1,30 @@
+name: RC6 bounded evidence and blind evaluation
+on:
+  push:
+    branches: [release/pjt05-rc6]
+    paths: ['evaluation/rc6/run.request']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Public claim discovery and blind dual-model evaluation
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m evaluation.rc6.live --out /tmp/rc6-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc6-evidence
+          path: /tmp/rc6-evidence
+          retention-days: 14
